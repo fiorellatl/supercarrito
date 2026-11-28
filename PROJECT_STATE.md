@@ -4,6 +4,18 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Inicio nuevo: tu lista primero (2026-11-28, pedido por la PO)
+
+La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué falta en casa?» y muestra
+la libreta: texto, Pegar WhatsApp, Foto o boleta, Menú y el botón «Armar mi carrito». Debajo van
+«Te dejo el carrito listo en», con los **logos oficiales** (decisión de la PO; se cargan desde la web
+de cada cadena y, si una imagen no carga, se muestra el nombre) y la línea «No somos parte de estas
+cadenas». Tottus va aparte, punteado y «solo para comparar». Siguen las 4 cards de «Así funciona»
+(Papa, Papaya, Yuca y carrito) y la demo. Lo anotado espera a que elijas tienda y tarjeta (2 de 3 y
+3 de 3) y luego entra a Mi lista. Se quitó la pantalla «4 de 4», y el nombre de la casa queda
+opcional («Tú» en el monograma).
+**Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
+
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 
 La PO vio «1 iguales» contra Plaza Vea con un pan Bimbo que sí se vende allá.

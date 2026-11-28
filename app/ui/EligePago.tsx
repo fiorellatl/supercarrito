@@ -1,6 +1,6 @@
 "use client";
 
-// «¿Pagas con alguna?», paso 3 de 4, justo después de elegir la tienda
+// «¿Pagas con alguna?», paso 3 de 3, justo después de elegir la tienda
 // (decisión de la PO, 2026-11-27): en Wong, con Tarjeta Cencosud, los precios
 // cambian, y conviene saberlo desde el principio.
 //
@@ -31,7 +31,7 @@ export default function EligePago({
       <div className="sc-bv-letrero" style={{ margin: "0 -22px" }}>
         <div style={{ background: color.papaya, color: "#fff", padding: "calc(22px + env(safe-area-inset-top, 0px)) 22px 20px" }}>
           <Logo tamano="chico" claro />
-          <div style={{ marginTop: 18, fontSize: 13, fontWeight: 800, opacity: 0.9 }}>3 de 4</div>
+          <div style={{ marginTop: 18, fontSize: 13, fontWeight: 800, opacity: 0.9 }}>3 de 3</div>
           <h1
             style={{
               fontFamily: fuente,

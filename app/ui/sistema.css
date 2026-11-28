@@ -440,6 +440,7 @@ nav,
   .sc-inicio .sc-in-supers { grid-area: supers; }
   .sc-inicio .sc-in-muestra { grid-area: muestra; align-self: start; }
   .sc-inicio .sc-in-pasos { grid-area: pasos; }
+  .sc-inicio .sc-in-logos { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   .sc-inicio .sc-in-cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
   .sc-inicio .sc-in-firma { grid-area: firma; }
 }

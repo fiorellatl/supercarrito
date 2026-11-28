@@ -80,7 +80,7 @@ import { repositorioCasa } from "@/lib/perfil-store";
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
 import EligeAqui from "@/app/ui/EligeAqui";
-import Bienvenida from "@/app/ui/Bienvenida";
+import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
 import Boton from "@/app/ui/Boton";
@@ -109,7 +109,6 @@ import {
 import type { LineaAComparar } from "@/lib/comparar";
 import PantallaCalma from "@/app/ui/PantallaCalma";
 import Papaya, { type Pepa } from "@/app/ui/Papaya";
-import AsiFunciona from "@/app/ui/AsiFunciona";
 
 // Rediseño del flujo (2026-11-26, PO): dos pasos y no cinco. La lista ES el
 // carrito —cada línea se convierte en su producto al anotarla— y «pedir» es el
@@ -406,7 +405,8 @@ export default function App() {
   const [arrancado, setArrancado] = useState(false);
   const [hojaTienda, setHojaTienda] = useState(false);
   // «Así funciona»: solo justo después de elegir la tienda por primera vez.
-  const [verAsiFunciona, setVerAsiFunciona] = useState(false);
+  // Lo que la familia anotó en el inicio, esperando a que elija tienda.
+  const [pendiente, setPendiente] = useState<Entrada | null>(null);
   const [verPago, setVerPago] = useState(false);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
@@ -820,6 +820,21 @@ export default function App() {
   }, [ruta]);
 
   const ir = (r: Ruta) => setRuta(r);
+
+  // Lo anotado en el inicio entra a Mi lista recién cuando ya hay tienda (o la
+  // familia decidió seguir sin ella): antes no hay precios que buscar.
+  useEffect(() => {
+    if (!pendiente || !perfilListo || pideTienda || verPago) return;
+    const entrada = pendiente;
+    setPendiente(null);
+    if (entrada.tipo === "texto") {
+      if (entrada.pegada) pegarConversacion(entrada.texto);
+      else anotarTexto(entrada.texto);
+    }
+    else if (entrada.tipo === "foto") void subirCaptura(entrada.archivo);
+    else setHojaMenus(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendiente, perfilListo, pideTienda, verPago]);
 
   // --- Las cuatro puertas ----------------------------------------------------
 
@@ -1495,8 +1510,9 @@ export default function App() {
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Bienvenida
-          onEntrar={(nombre) => {
-            const nueva = crearCasa(nombre);
+          onEntrar={(entrada) => {
+            const nueva = crearCasa("");
+            setPendiente(entrada);
             setCasa(nueva);
             void repositorioCasa.guardar(nueva);
             void cargarTiendas();
@@ -1541,20 +1557,9 @@ export default function App() {
           onElegir={(t, otra) => {
             actualizarPerfil((p) => responderPago(p, t, otra));
             setVerPago(false);
-            setVerAsiFunciona(true);
           }}
-          onSaltar={() => {
-            setVerPago(false);
-            setVerAsiFunciona(true);
-          }}
+          onSaltar={() => setVerPago(false)}
         />
-      </main>
-    );
-
-  if (verAsiFunciona)
-    return (
-      <main className="sc-papel sc-marco" style={marco}>
-        <AsiFunciona tienda={perfil.tienda?.nombre} cadena={tuCadena} onSeguir={() => setVerAsiFunciona(false)} />
       </main>
     );
 
@@ -1567,7 +1572,7 @@ export default function App() {
             <Cabecera
               monograma={monograma(casa)}
               nombre={casa.nombre}
-              titulo={vacia ? "Arma tu lista" : `Tu lista, ${saludo(casa)}`}
+              titulo={vacia ? "Arma tu lista" : saludo(casa) ? `Tu lista, ${saludo(casa)}` : "Tu lista"}
               cuenta={vivos.length || undefined}
               tienda={perfil.tienda?.nombre}
               tarjeta={
@@ -2006,7 +2011,7 @@ export default function App() {
       {ruta === "casa" && (
         <Pantalla
           sentido={sentido}
-          titulo={`Mis compras · ${casa.nombre}`}
+          titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
           onVolver={() => ir("lista")}
           navegacion={
             <Navegacion
