@@ -31,7 +31,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Boton from "@/app/ui/Boton";
-import Logo, { Carrito } from "@/app/ui/Logo";
+import Logo, { Carrito, MarcaCarrito } from "@/app/ui/Logo";
+import Papa from "@/app/ui/Papa";
+import { DibujoPapaya } from "@/app/ui/Papaya";
+import { Yuca } from "@/app/ui/Elenco";
 import { color, fuente, lapiz, plata, soles } from "@/app/ui/sistema";
 
 // Cuatro formas equivalentes de empezar. Ninguna va primera por ser mejor: van
@@ -178,138 +181,204 @@ function Muestra() {
   );
 }
 
-export default function Bienvenida({ onEntrar }: { onEntrar: (nombre: string) => void }) {
-  const [nombre, setNombre] = useState("");
+// Con quién trabajamos. Los nombres en nuestra letra, cada uno en su letrero
+// de puesto: dice dónde compras sin hacerse pasar por la tienda.
+const SUPERS = ["Wong", "Metro", "Plaza Vea", "Makro", "Flora y Fauna"];
 
-  // Estilo «puesto de mercado» (2026-11-26): el letrero rojo con su toldo es
-  // lo primero que se ve, igual que en la lista. En escritorio, dos columnas:
-  // la promesa a la izquierda, la demostración y la puerta a la derecha.
+function Letrero({ nombre, soloComparar }: { nombre: string; soloComparar?: boolean }) {
   return (
-    <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
+    <li
+      style={{
+        flex: "0 0 auto",
+        borderRadius: 14,
+        overflow: "hidden",
+        background: color.blanco,
+        border: soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${color.tinta}`,
+        minWidth: 0,
+      }}
+    >
+      {!soloComparar && (
+        <div
+          aria-hidden
+          style={{ height: 7, background: `repeating-linear-gradient(90deg, ${color.papaya} 0 10px, #fff 10px 20px)` }}
+        />
+      )}
+      <div style={{ padding: soloComparar ? "8px 12px" : "6px 12px 8px", textAlign: "center" }}>
+        <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: soloComparar ? color.lapiz : color.tinta, whiteSpace: "nowrap" }}>
+          {nombre}
+        </div>
+        {soloComparar && <div style={{ ...lapiz, fontSize: 11, marginTop: 1, whiteSpace: "nowrap" }}>solo para comparar</div>}
+      </div>
+    </li>
+  );
+}
+
+const PASOS: { titulo: string; texto: string; dibujo: React.ReactNode }[] = [
+  { titulo: "Anota como te salga", texto: "Escribe, pega el WhatsApp de la familia o sube la foto de tu boleta.", dibujo: <Papa px={64} momento="reposo" /> },
+  { titulo: "Elige tu súper", texto: "Busco cada cosa en tu tienda, con los precios de hoy.", dibujo: <DibujoPapaya pepas={4} px={62} /> },
+  { titulo: "La 1.ª vez eliges marcas", texto: "Después me acuerdo y ya no te pregunto.", dibujo: <Yuca px={66} /> },
+  { titulo: "Pagas en el súper", texto: "Te dejo el carrito armado en su web. Solo te falta pagar.", dibujo: <MarcaCarrito px={58} id="paso" /> },
+];
+
+export default function Bienvenida({ onEntrar }: { onEntrar: (lista: string) => void }) {
+  const [lista, setLista] = useState("");
+  const atajo = (texto: string) => (
+    <button
+      type="button"
+      className="sc-boton"
+      style={{
+        flex: "0 0 auto",
+        whiteSpace: "nowrap",
+        minHeight: 38,
+        padding: "0 14px",
+        borderRadius: 999,
+        border: 0,
+        background: color.papel2,
+        color: color.tinta,
+        fontFamily: fuente,
+        fontSize: 14,
+        fontWeight: 700,
+        cursor: "pointer",
+      }}
+    >
+      {texto}
+    </button>
+  );
+
+  return (
+    <div className="sc-bienvenida sc-inicio" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
+      {/* El letrero: la pregunta va arriba, porque lo primero es tu lista. */}
       <div className="sc-bv-letrero" style={{ margin: "0 -22px" }}>
         <div
           className="sc-entra"
-          style={{
-            background: color.papaya,
-            color: "#fff",
-            padding: "calc(28px + env(safe-area-inset-top, 0px)) 22px 22px",
-          }}
+          style={{ background: color.papaya, color: "#fff", padding: "calc(20px + env(safe-area-inset-top, 0px)) 22px 18px" }}
         >
-          <div className="sc-bv-ancho">
-            <Logo claro animado />
+          <div className="sc-in-letrero">
+            <Logo claro animado tamano="chico" />
             <h1
               style={{
                 fontFamily: fuente,
-                fontSize: "clamp(34px, 6vw, 56px)",
+                fontSize: "clamp(34px, 6vw, 60px)",
                 fontWeight: 800,
                 letterSpacing: "-0.045em",
                 lineHeight: 1,
-                margin: "22px 0 12px",
+                margin: "20px 0 8px",
                 textWrap: "balance",
               }}
             >
-              Tu lista del súper, ya hecha.
+              ¿Qué falta en casa?
             </h1>
-            {/* La frase que define el producto. Sin "IA", sin "plataforma", sin
-                "optimiza": lo que hace, dicho como lo diría una vecina. */}
-            <p style={{ fontSize: 16, lineHeight: 1.5, margin: 0, maxWidth: "34ch", opacity: 0.95 }}>
-              Anota lo que falta en casa como te salga. Yo lo convierto en tu
-              carrito de Wong, Metro, Plaza Vea y más, con los precios de tu tienda.
+            <p style={{ fontSize: 16, lineHeight: 1.45, margin: 0, maxWidth: "36ch", opacity: 0.95 }}>
+              Anótalo como te salga. Yo te armo el carrito del súper con los precios de tu tienda.
             </p>
           </div>
         </div>
         <div className="sc-toldo" aria-hidden />
       </div>
 
-      <div className="sc-bv-cuerpo" style={{ display: "grid", gap: 20, padding: "22px 0 calc(28px + var(--abajo))" }}>
-        <div className="sc-bv-izq" style={{ display: "grid", gap: 20, alignContent: "start" }}>
-          <Muestra />
-          <ul
-            className="sc-entra sc-bv-cards"
-            style={{ animationDelay: "180ms", listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}
+      <div className="sc-in-cuerpo" style={{ display: "grid", gap: 28, padding: "18px 0 calc(28px + var(--abajo))" }}>
+        {/* 1. La libreta: lo principal de la pantalla. */}
+        <form
+          className="sc-entra sc-in-libreta"
+          style={{ animationDelay: "90ms" }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (lista.trim()) onEntrar(lista);
+          }}
+        >
+          <div
+            style={{
+              borderRadius: 22,
+              border: `2px solid ${color.tinta}`,
+              background: color.blanco,
+              padding: 14,
+              display: "grid",
+              gap: 12,
+            }}
           >
-            {CAPACIDADES.map((c, i) => (
+            <textarea
+              className="sc-campo"
+              value={lista}
+              onChange={(e) => setLista(e.target.value)}
+              placeholder={"pan, leche, 2 kg de papa,\naceite primor, huevos…"}
+              rows={4}
+              style={{
+                width: "100%",
+                resize: "none",
+                border: 0,
+                outline: "none",
+                fontFamily: fuente,
+                fontSize: 18,
+                fontWeight: 600,
+                lineHeight: 1.45,
+                color: color.tinta,
+                background: "transparent",
+                boxSizing: "border-box",
+              }}
+            />
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+              {atajo("Pegar WhatsApp")}
+              {atajo("Foto o boleta")}
+              {atajo("Menú de la semana")}
+            </div>
+            <Boton variante="lleno" type="submit" disabled={!lista.trim()} style={{ width: "100%" }}>
+              Armar mi carrito
+            </Boton>
+          </div>
+          <p style={{ ...lapiz, fontSize: 12.5, margin: "10px 0 0", textAlign: "center" }}>
+            Sin cuenta ni correo. Tu lista se queda en tu celular.
+          </p>
+        </form>
+
+        {/* 2. Dónde te lo dejo listo. */}
+        <section className="sc-entra sc-in-supers" style={{ animationDelay: "180ms" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
+            Te dejo el carrito listo en
+          </h2>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {SUPERS.map((s) => (
+              <Letrero key={s} nombre={s} />
+            ))}
+            <Letrero nombre="Tottus" soloComparar />
+          </ul>
+        </section>
+
+        {/* 3. Así funciona, en cards. */}
+        <section className="sc-entra sc-in-pasos" style={{ animationDelay: "270ms" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
+            Así funciona
+          </h2>
+          <ol className="sc-in-cards" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+            {PASOS.map((p, i) => (
               <li
-                key={c.texto}
-                style={{
-                  display: "grid",
-                  gap: 6,
-                  alignContent: "start",
-                  padding: "12px 12px 13px",
-                  borderRadius: 16,
-                  background: color.papel2,
-                  minWidth: 0,
-                }}
+                key={p.titulo}
+                style={{ position: "relative", display: "grid", gap: 6, alignContent: "start", padding: "12px 12px 14px", borderRadius: 18, background: color.papel2, minWidth: 0 }}
               >
                 <span
                   aria-hidden
-                  style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: 999,
-                    display: "grid",
-                    placeItems: "center",
-                    fontSize: 13,
-                    color: "#fff",
-                    background: [color.papaya, color.pino, "#C9A227", "#3B82C4"][i % 4],
-                  }}
+                  style={{ position: "absolute", top: 10, left: 10, width: 24, height: 24, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontSize: 12.5, fontWeight: 800 }}
                 >
-                  {c.icono}
+                  {i + 1}
                 </span>
-                <span style={{ fontSize: 14.5, fontWeight: 700, color: color.tinta, lineHeight: 1.2 }}>{c.texto}</span>
-                <span style={{ ...lapiz, fontSize: 12.5, lineHeight: 1.35 }}>{c.ejemplo}</span>
+                <div style={{ height: 70, display: "grid", placeItems: "center" }}>{p.dibujo}</div>
+                <span style={{ fontSize: 15, fontWeight: 800, color: color.tinta, lineHeight: 1.2 }}>{p.titulo}</span>
+                <span style={{ ...lapiz, fontSize: 13, lineHeight: 1.35 }}>{p.texto}</span>
               </li>
             ))}
-          </ul>
-        </div>
+          </ol>
+        </section>
 
-        <form
-          className="sc-entra sc-bv-der"
-          style={{ animationDelay: "270ms", alignSelf: "start" }}
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (nombre.trim()) onEntrar(nombre);
-          }}
-        >
-          <label
-            htmlFor="sc-nombre"
-            style={{ display: "block", marginBottom: 8, fontSize: 18, fontWeight: 800, color: color.tinta, letterSpacing: "-0.02em" }}
-          >
-            ¿Cómo llamamos a tu casa?
-          </label>
-          <input
-            id="sc-nombre"
-            className="sc-campo"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-            placeholder="Rosa · los Torres · casa"
-            autoComplete="off"
-            enterKeyHint="go"
-            style={{
-              width: "100%",
-              fontFamily: fuente,
-              fontSize: 16,
-              color: color.tinta,
-              background: color.blanco,
-              border: `2px solid ${color.tinta}`,
-              borderRadius: 999,
-              padding: "13px 18px",
-              outline: "none",
-              marginBottom: 12,
-              boxSizing: "border-box",
-            }}
-          />
-          <Boton variante="lleno" type="submit" disabled={!nombre.trim()} style={{ width: "100%" }}>
-            Empezar
-          </Boton>
+        {/* 4. La demostración, para quien todavía duda. */}
+        <section className="sc-entra sc-in-muestra" style={{ animationDelay: "360ms" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
+            Mira cómo queda
+          </h2>
+          <Muestra />
+        </section>
 
-          {/* Se dice antes de que lo pregunte, y pegado al botón: sin esta
-              línea, un campo de texto en la primera pantalla parece el
-              principio de un registro largo. */}
-          <p style={{ ...lapiz, fontSize: 12.5, margin: "10px 0 0", textAlign: "center" }}>
-            Sin contraseñas y sin correo. Nada sale de este celular.
-          </p>
-        </form>
+        <p className="sc-in-firma" style={{ margin: 0, textAlign: "center", fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", color: color.papaya }}>
+          Más papaya.
+        </p>
       </div>
     </div>
   );

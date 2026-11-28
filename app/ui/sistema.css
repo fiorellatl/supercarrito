@@ -425,3 +425,21 @@ nav,
 @media (prefers-reduced-motion: reduce) {
   .sc-marca-carrito *, .sc-marca-carrito { animation: none !important; }
 }
+
+/* --- Inicio (2026-11-28): la libreta primero, luego súpers y «Así funciona». */
+@media (min-width: 900px) {
+  .sc-inicio .sc-in-letrero { max-width: 1000px; margin: 0 auto; }
+  .sc-inicio .sc-in-cuerpo {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-areas: "libreta muestra" "supers muestra" "pasos pasos" "firma firma";
+    column-gap: 48px; row-gap: 36px !important; padding-top: 36px !important;
+    max-width: 1000px; margin: 0 auto; width: 100%;
+  }
+  .sc-inicio .sc-in-libreta { grid-area: libreta; }
+  .sc-inicio .sc-in-libreta textarea { font-size: 21px !important; }
+  .sc-inicio .sc-in-supers { grid-area: supers; }
+  .sc-inicio .sc-in-muestra { grid-area: muestra; align-self: start; }
+  .sc-inicio .sc-in-pasos { grid-area: pasos; }
+  .sc-inicio .sc-in-cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .sc-inicio .sc-in-firma { grid-area: firma; }
+}
