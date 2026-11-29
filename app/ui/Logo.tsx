@@ -96,7 +96,7 @@ export function Listaza({
           margin: "0 0.055em 0 0.045em",
         }}
       >
-        <span style={{ position: "absolute", left: "50%", top: "-0.44em", width: "0.34em", height: "0.34em", marginLeft: "-0.17em" }}>
+        <span style={{ position: "absolute", left: "50%", top: "-0.44em", width: "0.34em", height: "0.34em", marginLeft: "-0.11em" }}>
           <MarcaCheck px={px * 0.34} claro={claro} momento={momento} />
         </span>
       </span>
