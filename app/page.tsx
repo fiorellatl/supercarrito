@@ -86,6 +86,7 @@ import Navegacion from "@/app/ui/Navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
+import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
@@ -410,6 +411,7 @@ export default function App() {
   // La lista guardada que está ahora en Mi lista, si vino de una o se guardó.
   const [listaActualId, setListaActualId] = useState<string | null>(null);
   const [hojaGuardar, setHojaGuardar] = useState(false);
+  const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
   // `total` es cuántas había al empezar, para decir «2 de 3».
@@ -442,7 +444,27 @@ export default function App() {
       setPerfilListo(true);
     });
     void repositorioCompras.cargar().then(setCompras);
-    void repositorioListas.cargar().then(setListas);
+    void repositorioListas.cargar().then((ls) => {
+      // ¿Llegó por un enlace con una lista? Se guarda en sus listas y se pone
+      // en Mi lista; el enlace se limpia para que recargar no la duplique.
+      const valor = new URLSearchParams(window.location.search).get("lista");
+      const recibida = valor ? listaDeEnlace(valor) : null;
+      if (valor) window.history.replaceState(null, "", window.location.pathname);
+      if (!recibida) return setListas(ls);
+      // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
+      const huella = (l: Pick<ListaGuardada, "nombre" | "lineas">) =>
+        JSON.stringify([l.nombre, l.lineas.map((x) => [x.nombre, x.cantidad, x.unidad])]);
+      const ya = ls.find((l) => huella(l) === huella(recibida));
+      if (ya) {
+        setListas(ls);
+        return setListaRecibida(ya);
+      }
+      const nueva: ListaGuardada = { ...recibida, id: `l${Date.now()}`, creada: Date.now() };
+      const todas = [nueva, ...ls];
+      setListas(todas);
+      void repositorioListas.guardar(todas);
+      setListaRecibida(nueva);
+    });
     // El carrito vuelve tal y como se dejó: los mismos productos, los mismos
     // SKU, las mismas cantidades. Los precios y el stock los volverá a preguntar
     // el efecto de la tienda —eso sí caduca—, pero nadie vuelve a decidir CUÁL
@@ -822,6 +844,25 @@ export default function App() {
   }, [ruta]);
 
   const ir = (r: Ruta) => setRuta(r);
+
+  // La lista que llegó por enlace: a quien ya usa la app se le pone en Mi lista;
+  // a quien llega por primera vez, entra como lo anotado en el inicio y pasa
+  // directo a elegir dónde le llevan la compra.
+  useEffect(() => {
+    if (!listaRecibida || !listo) return;
+    const r = listaRecibida;
+    setListaRecibida(null);
+    if (!tieneCasa(casa)) {
+      const nueva = crearCasa("");
+      setCasa(nueva);
+      void repositorioCasa.guardar(nueva);
+      void cargarTiendas();
+    }
+    setListaActualId(r.id);
+    repetir({ lineas: r.lineas });
+    setAviso({ texto: `Te pasaron «${r.nombre}». Quedó en tus listas.` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listaRecibida, listo]);
 
   // Lo anotado en el inicio entra a Mi lista recién cuando ya hay tienda (o la
   // familia decidió seguir sin ella): antes no hay precios que buscar.
@@ -2261,6 +2302,33 @@ export default function App() {
                   </span>
                 </label>
               ))}
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 8px" }}>
+                <Boton
+                  chico
+                  onClick={() => {
+                    const url = enlaceDeLista(verLista, window.location.origin);
+                    const texto = `Te paso mi lista «${verLista.nombre}» de SuperCarrito: ${url}`;
+                    if (navigator.share) void navigator.share({ title: verLista.nombre, text: texto }).catch(() => {});
+                    else window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+                  }}
+                >
+                  Compartir por WhatsApp
+                </Boton>
+                <Boton
+                  chico
+                  onClick={async () => {
+                    const url = enlaceDeLista(verLista, window.location.origin);
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      setAviso({ texto: "Copié el enlace. Ábrelo en otro celular o en la compu y la lista aparece allá." });
+                    } catch {
+                      setAviso({ texto: "No pude copiar el enlace. Usa «Compartir por WhatsApp»." });
+                    }
+                  }}
+                >
+                  Copiar enlace
+                </Boton>
+              </div>
               <button
                 onClick={() => {
                   const borrada = verLista;

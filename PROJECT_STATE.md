@@ -31,6 +31,10 @@ defecto (`perfil.envio.nombre`, `punto`), solo en el celular. No pedimos la call
 necesitaría un servicio de mapas con costo. La esposa de la PO no sabía de qué Wong venía su pedido.
 **Opciones (2026-11-29):** ante algo sin marca se traen hasta 16 opciones (VTEX count=24) y se
 muestran en cuadrícula de 3, con 9 a la vista.
+**Listas (2026-11-29, decisión de la PO «celular + enlace»):** «☆ Guardar lista» con nombre; las
+listas viven en el celular y se pasan con un enlace (`lib/compartir.ts`): la lista viaja entera en
+`?lista=` (solo nombres y cantidades, nada de casa, tienda ni ubicación). Quien lo abre la recibe en sus
+listas y en Mi lista; abrirlo dos veces no la duplica. Cuentas: más adelante, si el enlace no alcanza.
 **Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
