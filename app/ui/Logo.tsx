@@ -1,18 +1,15 @@
 "use client";
 
-// La identidad del producto (decisión de la PO, 2026-11-28, opción «G» de la
-// exploración de logos): el carrito de un solo trazo cuya canasta sonríe, con
-// la papa —sin gorro— asomándose desde adentro, y «supercarrito» en minúsculas
-// con la letra de la casa. Limpio a propósito: el logo vive en 24 px y en el
-// ícono del teléfono. La papa dibujada a mano (Papa.tsx) sigue como personaje
-// dentro de la app; aquí no.
+// La identidad del producto (decisión de la PO, 2026-11-29, «bolita
+// encestada»): tu lista arrugada en una bolita de papel, encestada en un carrito
+// rojo de tinta negra. Las viñetas de la lista son las ruedas. Sin personaje: el
+// chiste es el gesto de arrugar y encestar. Vive en 24 px y en el ícono.
 //
 // Se mueve poco y con intención:
-//   · en la bienvenida (`animado`) el carrito entra rodando, la papa se asoma
-//     y la canasta sonríe;
-//   · con `cuenta`, cada vez que la lista crece la papa salta dentro del
-//     carrito; si se achica, el carrito se sacude. El número va en un globito;
-//   · si no, la papa parpadea de vez en cuando.
+//   · en la bienvenida (`animado`) el carrito entra rodando y la bolita cae
+//     adentro dando vueltas;
+//   · con `cuenta`, cada vez que la lista crece la bolita salta dentro del
+//     carrito; si se achica, el carrito se sacude. El número va en un globito.
 // Con `prefers-reduced-motion` no se mueve nada (ver sistema.css).
 
 import { useEffect, useRef, useState } from "react";
@@ -20,21 +17,25 @@ import { color, fuente } from "@/app/ui/sistema";
 
 type MomentoMarca = "quieta" | "entra" | "crece" | "achica";
 
-// El dibujo, en su caja de 100×100. `claro` = trazo blanco sobre el rojo del
-// toldo; si no, trazo tomate sobre papel. La papa se recorta bajo el borde de
-// la canasta, así que la canasta no necesita relleno: sirve sobre cualquier fondo.
+// El dibujo, en su caja de 100×100. `claro` = sobre el rojo del toldo: la
+// canasta va en papel con rayas rojas; si no, canasta roja con rayas blancas.
+// La bolita se dibuja antes que la canasta, así queda asomada detrás del borde.
+const TINTA_MARCA = "#1B1712";
+const BOLITA =
+  "M60.0 19.0 L65.2 22.9 L71.7 25.2 L71.0 32.0 L72.1 39.0 L65.0 40.7 L60.0 45.0 L54.2 42.0 L47.9 39.0 L49.5 32.0 L49.2 25.8 L54.5 22.5 Z";
+
 export function MarcaCarrito({
   px = 30,
   claro = false,
   momento = "quieta",
-  id = "m",
 }: {
   px?: number;
   claro?: boolean;
   momento?: MomentoMarca;
   id?: string;
 }) {
-  const trazo = claro ? "#FFFFFF" : color.papaya;
+  const canasta = claro ? "#FFFDF6" : color.papaya;
+  const rayas = claro ? color.papaya : "#FFFDF6";
   return (
     <svg
       className={`sc-marca-carrito sc-mc-${momento}`}
@@ -44,32 +45,49 @@ export function MarcaCarrito({
       aria-hidden
       style={{ display: "block", overflow: "visible", flex: "0 0 auto" }}
     >
-      <defs>
-        <clipPath id={`sc-mc-${id}`}>
-          <rect x="-10" y="-30" width="120" height="68" />
-        </clipPath>
-      </defs>
       <g className="mc-carro">
-        <g clipPath={`url(#sc-mc-${id})`}>
-          <g className="mc-papa">
-            <path d="M44 40 C41 26 49 13 62 12 C70 11 76 15 79 22 C82 29 82 35 80 40 Z" fill="#E3A857" />
-            <circle cx="52" cy="21" r="1.4" fill="#C98B3C" />
-            <circle cx="75" cy="23" r="1.3" fill="#C98B3C" />
-            <g className="mc-ojos">
-              <circle cx="57" cy="27" r="5" fill="#FFFFFF" />
-              <circle cx="58.5" cy="28" r="2.5" fill="#141414" />
-              <circle cx="71" cy="26" r="3.6" fill="#FFFFFF" />
-              <circle cx="72" cy="27" r="1.8" fill="#141414" />
-            </g>
-          </g>
+        <g className="mc-papa">
+          <path
+            d={BOLITA}
+            fill="#FFFDF6"
+            stroke={TINTA_MARCA}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M53 29 q3.5 -3 7 0 t7 0 M52 36 q4 -3 8 0 t6 0"
+            fill="none"
+            stroke={color.papaya}
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
-        <g fill="none" stroke={trazo} strokeLinecap="round" strokeLinejoin="round" strokeWidth="8">
-          <path d="M14 24 H26 L34 40" />
-          <path d="M30 36 H86 C84 54 72 66 56 66 H48 C40 66 34 60 32 52 Z" />
-          <path className="mc-sonrisa" d="M48 48 C54 54 64 54 70 48" strokeWidth="6" />
-        </g>
-        <circle className="mc-rueda" cx="46" cy="82" r="7" fill={trazo} />
-        <circle className="mc-rueda" cx="72" cy="82" r="7" fill={trazo} />
+        <path
+          d="M8 24 H18 L27 40"
+          fill="none"
+          stroke={TINTA_MARCA}
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M24 40 L93 40 L86 67 L33 67 Z"
+          fill={canasta}
+          stroke={TINTA_MARCA}
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M34 50 H84 M37 58 H81"
+          stroke={rayas}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <circle className="mc-rueda" cx="42" cy="81" r="8" fill={TINTA_MARCA} />
+        <circle cx="42" cy="81" r="2.4" fill="#FFFDF6" />
+        <circle className="mc-rueda" cx="77" cy="81" r="8" fill={TINTA_MARCA} />
+        <circle cx="77" cy="81" r="2.4" fill="#FFFDF6" />
       </g>
     </svg>
   );
@@ -86,7 +104,9 @@ export function Carrito({
   cuenta?: number; // productos en la lista: se ve como un globito
   animado?: boolean; // entra rodando y la papa se asoma
 }) {
-  const [momento, setMomento] = useState<MomentoMarca>(animado ? "entra" : "quieta");
+  const [momento, setMomento] = useState<MomentoMarca>(
+    animado ? "entra" : "quieta",
+  );
   const anterior = useRef(cuenta);
   const [id] = useState(() => Math.random().toString(36).slice(2, 8));
 
@@ -107,9 +127,22 @@ export function Carrito({
 
   const lado = px * 1.45;
   return (
-    <span style={{ position: "relative", display: "inline-block", flex: "0 0 auto" }} aria-hidden>
+    <span
+      style={{
+        position: "relative",
+        display: "inline-block",
+        flex: "0 0 auto",
+      }}
+      aria-hidden
+    >
       {/* Cambiar el momento remonta el dibujo: así la animación se repite cada vez. */}
-      <MarcaCarrito key={`${momento}-${cuenta ?? "x"}`} px={lado} claro={claro} momento={momento} id={id} />
+      <MarcaCarrito
+        key={`${momento}-${cuenta ?? "x"}`}
+        px={lado}
+        claro={claro}
+        momento={momento}
+        id={id}
+      />
       {cuenta ? (
         <span
           style={{
@@ -152,8 +185,19 @@ export default function Logo({
 }) {
   const chico = tamano === "chico";
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: chico ? (cuenta ? 10 : 6) : 10 }}>
-      <Carrito px={chico ? 22 : 40} claro={claro} cuenta={cuenta} animado={animado} />
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: chico ? (cuenta ? 10 : 6) : 10,
+      }}
+    >
+      <Carrito
+        px={chico ? 22 : 40}
+        claro={claro}
+        cuenta={cuenta}
+        animado={animado}
+      />
       <span
         style={{
           fontFamily: fuente,
