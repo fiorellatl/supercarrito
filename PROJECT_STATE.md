@@ -35,7 +35,7 @@ muestran en cuadrícula de 3, con 9 a la vista.
 listas viven en el celular y se pasan con un enlace (`lib/compartir.ts`): la lista viaja entera en
 `?lista=` (solo nombres y cantidades, nada de casa, tienda ni ubicación). Quien lo abre la recibe en sus
 listas y en Mi lista; abrirlo dos veces no la duplica. Cuentas: más adelante, si el enlace no alcanza.
-**Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
+**Logos (2026-11-29):** servidos desde `public/supers/` (SVG oficiales de cada web; el de Wong antes era el de Cencosud).
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 
