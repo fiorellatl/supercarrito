@@ -1,7 +1,7 @@
 "use client";
 
 // La entrada al producto. La primera pantalla que ve alguien que nunca ha oído
-// hablar de SuperCarrito.
+// hablar de Listaza.
 //
 // Tiene que contestar tres cosas en cinco segundos, y ni una más:
 //   1. ¿Qué es esto?        → el logo grande y una frase, sin jerga.
@@ -11,7 +11,7 @@
 // 2026-11-29 — «Kiosko y boleta» (PO, tras probarlo con una familia: «no es
 // memorable» y no se entendía qué hacía). El mostrador es papel kraft; arriba,
 // fijo, el toldo del kiosko con un letrero colgado que cuenta lo que va a tu
-// carrito. Lo que SuperCarrito imprime es una boleta. Al bajar, la historia se
+// carrito. Lo que Listaza imprime es una boleta. Al bajar, la historia se
 // cuenta sola: la ticketera imprime tu lista, dos boletas se comparan y la que
 // gana se lleva el sello, y al final ves la web del supermercado con tu carrito
 // llenándose. Ese último paso es la propuesta de valor y la PO pidió que se vea
@@ -21,8 +21,8 @@
 // carrusel ni tour. Pedir una cuenta antes de demostrar valor es cobrar antes
 // de servir. Lo de abajo es una demostración (PO, 2026-11-29: sin «Es un ejemplo»).
 
-import { useEffect, useRef, useState } from "react";
-import { MarcaCarrito } from "@/app/ui/Logo";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Listaza } from "@/app/ui/Logo";
 import { color, fuente, soles } from "@/app/ui/sistema";
 
 // Con quién trabajamos (PO, 2026-11-28: logos oficiales). SVG de la web de cada
@@ -149,6 +149,86 @@ const RENGLONES: {
 const PRODUCTOS = 14;
 
 // El paso a paso del final (PO, 2026-11-29: reemplaza «Más papaya»).
+// «Una lista bien lista.» (PO, 2026-11-29): lo que Listaza hace por tu compra,
+// en seis cards. Solo funciones que la app cumple hoy; Lady Yapa va marcada
+// «Pronto» porque es lo siguiente que se construye. Dibujos de tinta con el
+// rojo del check, quietos: las escenas de arriba ya se mueven.
+const K_TINTA = "#1B1712";
+const K_ROJO = "#E8412C";
+const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] = [
+  {
+    t: "Tu carrito, ya armado",
+    d: "Te dejo el carrito lleno en la web de tu supermercado. Tú solo revisas y pagas.",
+    dibujo: (
+      <>
+        <path d="M8 12 H32 L29 32 H11 Z" />
+        <path d="M14 12 V9 a6 6 0 0 1 12 0 V12" />
+        <circle cx="20" cy="22" r="6.5" fill={K_ROJO} stroke={K_ROJO} />
+        <path d="M16.8 22 L19 24.3 L23.4 19.6" stroke="#fff" strokeWidth="2.4" />
+      </>
+    ),
+  },
+  {
+    t: "El más barato, a la vista",
+    d: "Comparo los mismos productos en otros supermercados, con el envío aparte.",
+    dibujo: (
+      <>
+        <path d="M6 30 V16 H16 V30 M24 30 V10 H34 V30" />
+        <path d="M4 30 H36" />
+        <path d="M21 6 l3 -3 l3 3 M24 3 V8" stroke={K_ROJO} />
+      </>
+    ),
+  },
+  {
+    t: "El precio con tu tarjeta",
+    d: "Si tienes Tarjeta Cencosud o Sip, te muestro cuánto te toca pagar con ella.",
+    dibujo: (
+      <>
+        <rect x="5" y="10" width="30" height="20" rx="3" />
+        <path d="M5 16 H35 M10 24 H18" />
+        <circle cx="29" cy="25" r="3" fill={K_ROJO} stroke={K_ROJO} />
+      </>
+    ),
+  },
+  {
+    t: "Pega, escribe o toma foto",
+    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
+    dibujo: (
+      <>
+        <rect x="9" y="7" width="22" height="28" rx="3" />
+        <path d="M15 7 V5 H25 V7 M14 16 H26 M14 21 H26 M14 26 H21" />
+        <path d="M24 26 l2 2 l4 -5" stroke={K_ROJO} />
+      </>
+    ),
+  },
+  {
+    t: "Se acuerda de tus marcas",
+    d: "Eliges una vez la leche que te gusta y la próxima vez ya está.",
+    dibujo: (
+      <>
+        <path d="M13 8 H27 V14 L30 19 V34 H10 V19 L13 14 Z M13 14 H27" />
+        <path d="M16 25 l3 3 l6 -7" stroke={K_ROJO} />
+      </>
+    ),
+  },
+  {
+    t: "Lady Yapa te avisa",
+    d: "Cuando llevar dos o cambiar de marca te ahorra de verdad, te lo dice.",
+    pronto: true,
+    dibujo: (
+      <g transform="translate(2 1) scale(.3)" strokeWidth="5">
+        <path d="M44 30 C70 22 92 36 88 66 C84 100 66 126 40 136 C54 112 56 94 46 74 C38 56 30 36 44 30 Z" fill="#FFB000" />
+        <path d="M42 30 Q62 18 80 30 Q62 38 42 30 Z" fill="#5BAE4F" strokeWidth="4.5" />
+        <path d="M62 24 C60 12 70 4 84 6" strokeWidth="10" />
+        <path d="M62 24 C60 12 70 4 84 6" stroke="#5BAE4F" strokeWidth="5" />
+        <ellipse cx="57" cy="54" rx="6" ry="7.5" fill="#fff" strokeWidth="3.4" />
+        <circle cx="58.5" cy="55.5" r="3.4" fill={K_TINTA} stroke="none" />
+        <path d="M70 55 Q76 49 82 55 M61 67 Q66 72 71 66" strokeWidth="3.6" />
+      </g>
+    ),
+  },
+];
+
 const RESUMEN = [
   { t: "Pasa tu lista", d: "Escrita, de WhatsApp o en foto." },
   {
@@ -260,7 +340,7 @@ function useEscenas() {
       pedido = 0;
       const m = meta();
       const sig = actual.map((a, i) =>
-        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.3,
+        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.2,
       ) as [number, number, number];
       if (sig.some((v, i) => v !== actual[i])) {
         actual = sig;
@@ -530,7 +610,7 @@ function Escena3({ p }: { p: number }) {
         <div className={`sc-k-pegatina${p > 0.75 ? " sc-k-ve" : ""}`}>
           ARMADO POR
           <br />
-          SUPERCARRITO
+          LISTAZA
         </div>
       </div>
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
@@ -609,8 +689,7 @@ export default function Bienvenida({
         <div className="sc-k-ondas" aria-hidden />
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
-            <MarcaCarrito px={26} id="toldo" />
-            supercarrito
+            <Listaza px={20} />
           </span>
           <LetreroCarrito n={enCarrito} />
         </div>
@@ -618,9 +697,9 @@ export default function Bienvenida({
 
       <section className="sc-k-hero">
         <div className="sc-k-hero-texto">
-          <div className="sc-k-marca" aria-label="supercarrito">
-            <MarcaCarrito px={96} momento="entra" id="inicio" />
-            <span>supercarrito</span>
+          <div className="sc-k-marca">
+            <Listaza px={52} momento="entra" />
+            <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
           </div>
           <h1>
             Pásame
@@ -704,7 +783,7 @@ export default function Bienvenida({
       <section
         ref={refs[0]}
         className="sc-k-escena"
-        style={{ height: "180vh" }}
+        style={{ height: "240vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -719,7 +798,7 @@ export default function Bienvenida({
       <section
         ref={refs[1]}
         className="sc-k-escena"
-        style={{ height: "190vh" }}
+        style={{ height: "220vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -734,7 +813,7 @@ export default function Bienvenida({
       <section
         ref={refs[2]}
         className="sc-k-escena"
-        style={{ height: "210vh" }}
+        style={{ height: "250vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -744,6 +823,35 @@ export default function Bienvenida({
           <div className="sc-k-visual">
             <Escena3 p={p[2]} />
           </div>
+        </div>
+      </section>
+
+      <section className="sc-k-ventajas">
+        <div className="sc-k-titulo">
+          <h2>Una lista bien lista.</h2>
+          <p className="sc-k-bajada">Todo lo que Listaza hace por tu compra de la semana.</p>
+        </div>
+        <div className="sc-k-rejilla">
+          {VENTAJAS.map((v) => (
+            <article key={v.t} className="sc-k-ventaja">
+              {v.pronto && <span className="sc-k-pronto">Pronto</span>}
+              <svg
+                viewBox="0 0 40 40"
+                aria-hidden
+                fill="none"
+                stroke={K_TINTA}
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {v.dibujo}
+              </svg>
+              <div>
+                <h3>{v.t}</h3>
+                <p>{v.d}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -785,15 +893,14 @@ export default function Bienvenida({
         <div className="sc-k-pie-in">
           <div className="sc-k-pie-marca">
             <span className="sc-k-logo">
-              <MarcaCarrito px={30} id="pie" />
-              supercarrito
+              <Listaza px={24} />
             </span>
             <p>Hecho en Lima para las compras de la casa.</p>
           </div>
           <ul className="sc-k-pie-datos">
             <li>Sin cuenta ni correo: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
-            <li>© {new Date().getFullYear()} SuperCarrito</li>
+            <li>© {new Date().getFullYear()} Listaza</li>
           </ul>
         </div>
       </footer>
