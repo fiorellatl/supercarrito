@@ -43,7 +43,7 @@ export default function LineaCarrito({
   decision,
   faltaElegir,
   conTarjeta,
-  cadena = "tu súper",
+  cadena = "tu supermercado",
 }: {
   cadena?: string; // el súper de la familia: «buscando en Metro…», no siempre Wong
   // El precio con la tarjeta de la familia, tal como lo publica la tienda.

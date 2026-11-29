@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: "/enlace.png",
         width: 1200,
         height: 630,
-        alt: "SuperCarrito — la papa del carrito: tu lista del súper, ya hecha en tu Wong, Metro o Plaza Vea",
+        alt: "SuperCarrito — la papa del carrito: tu lista del supermercado, ya hecha en tu Wong, Metro o Plaza Vea",
       },
     ],
   },

@@ -251,9 +251,9 @@ function Letrero({ s }: { s: Super }) {
 
 const PASOS: { titulo: string; texto: string; dibujo: React.ReactNode }[] = [
   { titulo: "Anota como te salga", texto: "Escribe, pega el WhatsApp de la familia o sube la foto de tu boleta.", dibujo: <Papa px={64} momento="reposo" /> },
-  { titulo: "Elige tu súper", texto: "Busco cada cosa en tu tienda, con los precios de hoy.", dibujo: <DibujoPapaya pepas={4} px={62} /> },
+  { titulo: "Elige tu supermercado", texto: "Busco cada cosa en tu tienda, con los precios de hoy.", dibujo: <DibujoPapaya pepas={4} px={62} /> },
   { titulo: "La 1.ª vez eliges marcas", texto: "Después me acuerdo y ya no te pregunto.", dibujo: <Yuca px={66} /> },
-  { titulo: "Pagas en el súper", texto: "Te dejo el carrito armado en su web. Solo te falta pagar.", dibujo: <MarcaCarrito px={58} id="paso" /> },
+  { titulo: "Pagas en el supermercado", texto: "Te dejo el carrito armado en su web. Solo te falta pagar.", dibujo: <MarcaCarrito px={58} id="paso" /> },
 ];
 
 
@@ -283,7 +283,7 @@ function Historia() {
   return (
     <>
       <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", color: color.tinta, margin: "0 0 12px", lineHeight: 1.1 }}>
-        De tu lista al carrito del súper
+        De tu lista al carrito del supermercado
       </h2>
       <ol className="sc-in-cards" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
         <Vineta n={1} titulo="Me pasas tu lista">
@@ -310,7 +310,7 @@ function Historia() {
             <span style={{ ...lapiz, fontSize: 12.5, maxWidth: "11ch", lineHeight: 1.3 }}>escrita, de WhatsApp o foto</span>
           </div>
         </Vineta>
-        <Vineta n={2} titulo="Comparo los súpers">
+        <Vineta n={2} titulo="Comparo los supermercados">
           <div style={{ display: "grid", gap: 6 }}>
             <span style={{ ...lapiz, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em" }}>Ejemplo</span>
             <div style={{ ...fila, outline: `2px solid ${color.pino}` }}>
@@ -427,7 +427,7 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
               Pásame tu lista.
             </h1>
             <p style={{ fontSize: 17, lineHeight: 1.4, margin: 0, maxWidth: "30ch", fontWeight: 600 }}>
-              Comparo los súpers y te dejo el carrito armado en su web. Tú solo pagas.
+              Comparo los supermercados y te dejo el carrito armado en su web. Tú solo pagas.
             </p>
           </div>
         </div>
@@ -519,7 +519,7 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
             ))}
           </ul>
           <p style={{ ...lapiz, fontSize: 12, margin: "8px 0 0" }}>
-            No somos parte de estas cadenas. Sus logos y marcas son de sus dueños.
+            No somos parte de estas cadenas.
           </p>
         </section>
 

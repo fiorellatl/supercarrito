@@ -370,7 +370,7 @@ export function OtraTienda({
         <Punto on={false} />
         <span className={estado.tipo === "cargando" ? "sc-pulso" : undefined} style={lapiz}>
           {estado.tipo === "cargando"
-            ? "Comparando con el otro súper…"
+            ? "Comparando con el otro supermercado…"
             : "Ahora no pude comparar: una de las tiendas no contestó."}
         </span>
       </div>
