@@ -74,16 +74,16 @@ function tarjetaCaso(r: Resultado) {
 
 const html = `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Evals SuperCarrito</title>
+<title>Evals SuperCarrito</title><meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--fondo:#fbf8f3;--papel:#ffffff;--tinta:#1f1b16;--suave:#6b6359;--linea:#e7e0d6;--pista:#efe9e0;
 --bien:#2f7d4f;--medio:#b7791f;--mal:#c0392b;--acento:#c0392b;--chip-ok:#e3f1e8;--chip-no:#f9e1dd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#161412;--papel:#201d1a;--tinta:#f2ede6;--suave:#a89f94;--linea:#36312b;--pista:#2c2824;
---bien:#5fbf86;--medio:#e0a84a;--mal:#ef7d6e;--acento:#ef7d6e;--chip-ok:#1f3a2a;--chip-no:#4a2621}}
+--bien:#5fbf86;--medio:#e0a84a;--mal:#ef7d6e;--acento:#ef7d6e;--chip-ok:#1f3a2a;--chip-no:#4a2621;color-scheme:dark}}
 :root[data-theme="dark"]{--fondo:#161412;--papel:#201d1a;--tinta:#f2ede6;--suave:#a89f94;--linea:#36312b;--pista:#2c2824;
---bien:#5fbf86;--medio:#e0a84a;--mal:#ef7d6e;--acento:#ef7d6e;--chip-ok:#1f3a2a;--chip-no:#4a2621}
+--bien:#5fbf86;--medio:#e0a84a;--mal:#ef7d6e;--acento:#ef7d6e;--chip-ok:#1f3a2a;--chip-no:#4a2621;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+main{max-width:880px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 10px}
 .meta{color:var(--suave);font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
