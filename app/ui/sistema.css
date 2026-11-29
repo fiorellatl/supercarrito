@@ -551,7 +551,7 @@ nav,
 .sc-k-pagas.sc-k-ve { opacity: 1; }
 
 .sc-k-cierre { padding: 40px 0 8px; display: grid; gap: 18px; }
-/* «Una lista bien lista.»: seis cards de papel de boleta; en el celular, una por fila con el dibujo al costado. */
+/* «Hasta la lista, baby.»: seis cards de papel de boleta; en el celular, una por fila con el dibujo al costado. */
 .sc-k-ventajas { padding: 48px 0 8px; display: grid; gap: 18px; }
 .sc-k-ventajas h2 { font-size: clamp(40px, 11vw, 72px); margin: 0 0 6px; }
 .sc-k-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
