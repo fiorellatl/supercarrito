@@ -18,13 +18,13 @@ const DESCRIPCION =
 export const metadata: Metadata = {
   metadataBase: new URL("https://supercarrito.netlify.app"),
   title: {
-    default: "SuperCarrito",
+    default: "Listaza",
     // Dentro de la aplicación la pestaña dice dónde estás. Con la aplicación
     // instalada no se ve; en el escritorio, con seis pestañas abiertas, sí.
-    template: "%s · SuperCarrito",
+    template: "%s · Listaza",
   },
   description: DESCRIPCION,
-  applicationName: "SuperCarrito",
+  applicationName: "Listaza",
   // No es una web que quiera tráfico: es la compra de una casa. No se indexa.
   robots: { index: false, follow: false },
   // Cómo se ve el enlace cuando alguien lo pega en un WhatsApp — que es
@@ -33,21 +33,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_PE",
-    siteName: "SuperCarrito",
-    title: "SuperCarrito",
+    siteName: "Listaza",
+    title: "Listaza",
     description: DESCRIPCION,
     images: [
       {
         url: "/enlace.png",
         width: 1200,
         height: 630,
-        alt: "SuperCarrito — la papa del carrito: tu lista del supermercado, ya hecha en tu Wong, Metro o Plaza Vea",
+        alt: "Listaza — tu lista, del carrito a tu casa: tu lista del supermercado, ya armada en Wong, Metro o Plaza Vea",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SuperCarrito",
+    title: "Listaza",
     description: DESCRIPCION,
     images: ["/enlace.png"],
   },
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "SuperCarrito",
+    title: "Listaza",
     // El papel también arriba: con la aplicación instalada, la barra de estado
     // tiene que ser la misma hoja, no una franja negra.
     statusBarStyle: "default",

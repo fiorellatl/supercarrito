@@ -1,7 +1,7 @@
 "use client";
 
 // La entrada al producto. La primera pantalla que ve alguien que nunca ha oído
-// hablar de SuperCarrito.
+// hablar de Listaza.
 //
 // Tiene que contestar tres cosas en cinco segundos, y ni una más:
 //   1. ¿Qué es esto?        → el logo grande y una frase, sin jerga.
@@ -11,7 +11,7 @@
 // 2026-11-29 — «Kiosko y boleta» (PO, tras probarlo con una familia: «no es
 // memorable» y no se entendía qué hacía). El mostrador es papel kraft; arriba,
 // fijo, el toldo del kiosko con un letrero colgado que cuenta lo que va a tu
-// carrito. Lo que SuperCarrito imprime es una boleta. Al bajar, la historia se
+// carrito. Lo que Listaza imprime es una boleta. Al bajar, la historia se
 // cuenta sola: la ticketera imprime tu lista, dos boletas se comparan y la que
 // gana se lleva el sello, y al final ves la web del supermercado con tu carrito
 // llenándose. Ese último paso es la propuesta de valor y la PO pidió que se vea
@@ -22,7 +22,7 @@
 // de servir. Lo de abajo es una demostración (PO, 2026-11-29: sin «Es un ejemplo»).
 
 import { useEffect, useRef, useState } from "react";
-import { MarcaCarrito } from "@/app/ui/Logo";
+import { Listaza } from "@/app/ui/Logo";
 import { color, fuente, soles } from "@/app/ui/sistema";
 
 // Con quién trabajamos (PO, 2026-11-28: logos oficiales). SVG de la web de cada
@@ -530,7 +530,7 @@ function Escena3({ p }: { p: number }) {
         <div className={`sc-k-pegatina${p > 0.75 ? " sc-k-ve" : ""}`}>
           ARMADO POR
           <br />
-          SUPERCARRITO
+          LISTAZA
         </div>
       </div>
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
@@ -609,8 +609,7 @@ export default function Bienvenida({
         <div className="sc-k-ondas" aria-hidden />
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
-            <MarcaCarrito px={26} id="toldo" />
-            supercarrito
+            <Listaza px={20} />
           </span>
           <LetreroCarrito n={enCarrito} />
         </div>
@@ -618,9 +617,9 @@ export default function Bienvenida({
 
       <section className="sc-k-hero">
         <div className="sc-k-hero-texto">
-          <div className="sc-k-marca" aria-label="supercarrito">
-            <MarcaCarrito px={96} momento="entra" id="inicio" />
-            <span>supercarrito</span>
+          <div className="sc-k-marca">
+            <Listaza px={52} momento="entra" />
+            <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
           </div>
           <h1>
             Pásame
@@ -785,15 +784,14 @@ export default function Bienvenida({
         <div className="sc-k-pie-in">
           <div className="sc-k-pie-marca">
             <span className="sc-k-logo">
-              <MarcaCarrito px={30} id="pie" />
-              supercarrito
+              <Listaza px={24} />
             </span>
             <p>Hecho en Lima para las compras de la casa.</p>
           </div>
           <ul className="sc-k-pie-datos">
             <li>Sin cuenta ni correo: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
-            <li>© {new Date().getFullYear()} SuperCarrito</li>
+            <li>© {new Date().getFullYear()} Listaza</li>
           </ul>
         </div>
       </footer>
