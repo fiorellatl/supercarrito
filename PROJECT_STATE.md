@@ -10,8 +10,11 @@ La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué fal
 la libreta: texto, Pegar WhatsApp, Foto o boleta, Menú y el botón «Armar mi carrito». Debajo van
 «Te dejo el carrito listo en», con los **logos oficiales** (decisión de la PO; se cargan desde la web
 de cada cadena y, si una imagen no carga, se muestra el nombre) y la línea «No somos parte de estas
-cadenas». Tottus va aparte, punteado y «solo para comparar». Siguen las 4 cards de «Así funciona»
-(Papa, Papaya, Yuca y carrito) y la demo. Lo anotado espera a que elijas tienda y tarjeta (2 de 3 y
+cadenas». Tottus va aparte, punteado y «solo para comparar». **v2 (2026-11-29, tras la prueba con la esposa de la PO, que no entendía qué hacía):** título
+«Pásame tu lista.» + «Comparo los súpers y te dejo el carrito armado en su web», y tres viñetas
+(lista → comparo → carrito armado) en lugar de las 4 cards y la demo. Lo que la sorprendió fue el
+comparador y el carrito armado: ahora se enseñan antes. En Android el carrito se abre en Chrome
+(`enlaceSoloWeb`), porque la app de Wong lo abría vacío. Lo anotado espera a que elijas tienda y tarjeta (2 de 3 y
 3 de 3) y luego entra a Mi lista. Se quitó la pantalla «4 de 4», y el nombre de la casa queda
 opcional («Tú» en el monograma).
 **Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
