@@ -12,6 +12,7 @@
 // 🚪 La salida abierta: «Ninguno de estos» devuelve la palabra a la caja para
 // que la familia escriba la marca. Nunca se la obliga a elegir una mentira.
 
+import { useState } from "react";
 import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
@@ -33,6 +34,10 @@ export default function EligeAqui({
   onQuitar?: () => void;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
+  // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
+  // foto y precio; las primeras nueve, y el resto a un toque.
+  const [todas, setTodas] = useState(false);
+  const visibles = todas ? opciones : opciones.slice(0, 9);
   return (
     <div
       className="sc-entra"
@@ -53,8 +58,8 @@ export default function EligeAqui({
         </div>
       </div>
 
-      <div role="list" style={{ display: "grid", gap: 7, padding: "10px 12px 2px" }}>
-        {opciones.map((o) => {
+      <div role="list" className="sc-elige-rejilla" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 7, padding: "10px 12px 2px" }}>
+        {visibles.map((o) => {
           const agotado = o.disponible === false;
           return (
             <button
@@ -65,40 +70,59 @@ export default function EligeAqui({
               className="sc-boton"
               aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 11,
+                display: "grid",
+                gridTemplateRows: "auto 1fr auto",
+                gap: 4,
+                justifyItems: "center",
                 width: "100%",
-                padding: "8px 12px 8px 8px",
+                padding: "8px 6px 8px",
                 borderRadius: 14,
                 background: color.blanco,
                 border: `1px solid ${color.renglon}`,
                 cursor: "pointer",
                 font: "inherit",
-                textAlign: "left",
-                minHeight: 44,
-                opacity: agotado ? 0.6 : 1,
+                textAlign: "center",
+                minWidth: 0,
+                opacity: agotado ? 0.55 : 1,
               }}
             >
               <Foto src={o.imagen} alt={o.nombre ?? ingrediente} apagada={agotado} />
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: 13.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
-                  {o.nombre ?? o.marca}
-                </span>
-                {agotado && (
-                  <span style={{ display: "inline-block", marginTop: 4 }}>
-                    <Sello tono="problema">hoy no hay</Sello>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: color.tinta,
+                  lineHeight: 1.25,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  wordBreak: "break-word",
+                }}
+              >
+                {o.nombre ?? o.marca}
+              </span>
+              <span>
+                {agotado ? (
+                  <Sello tono="problema">hoy no hay</Sello>
+                ) : (
+                  <span style={{ ...plata, fontSize: 13.5 }}>
+                    {o.precio != null ? soles(o.precio) : "—"}
+                    {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
                   </span>
                 )}
-              </span>
-              <span style={{ textAlign: "right", flex: "0 0 auto" }}>
-                <span style={{ ...plata, display: "block", fontSize: 14 }}>{o.precio != null ? soles(o.precio) : "—"}</span>
-                {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 11 }}>el kg</span>}
               </span>
             </button>
           );
         })}
       </div>
+      {!todas && opciones.length > 9 && (
+        <div style={{ padding: "8px 12px 0" }}>
+          <button type="button" onClick={() => setTodas(true)} style={{ ...enlace, fontWeight: 700 }}>
+            Ver {opciones.length - 9} más
+          </button>
+        </div>
+      )}
 
       <div style={{ display: "flex", gap: 16, padding: "6px 12px 0", fontSize: 13 }}>
         <button type="button" onClick={onNinguno} style={enlace}>

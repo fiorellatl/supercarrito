@@ -306,10 +306,10 @@ function reordenarPorClase(consulta: string, p: ProductoWong): ProductoWong {
     .sort((a, b) => b.punto - a.punto || a.i - b.i)
     .map((x) => x.c);
 
-  // Top-6, como siempre: el proveedor puede traer más para que haya margen al
-  // reordenar, pero la familia no tiene por qué ver diez opciones.
+  // Hasta 16 (pedido de la PO, 2026-11-29: ante «pan de molde» la familia
+  // quiere ver la mayor cantidad de opciones). Antes era el Top-6.
   const [mejor, ...resto] = ordenados;
-  return { ...mejor, alternativas: resto.slice(0, 5) };
+  return { ...mejor, alternativas: resto.slice(0, 15) };
 }
 
 // --- Instrumentación de matching (solo investigación) ------------------------

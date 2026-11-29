@@ -58,7 +58,7 @@ export async function buscarEnWongVtex(
   // pasar por delante el producto suelto cuando la tienda pone primero los packs.
   const url = `${cadena.base}/api/io/_v/api/intelligent-search/product_search/?query=${encodeURIComponent(
     ingrediente
-  )}&count=10&page=1&locale=es-PE`;
+  )}&count=24&page=1&locale=es-PE`;
 
   // fetch lanza en timeout/red; !ok lo convertimos en throw -> el dispatcher degrada.
   const res = await fetch(url, {
@@ -121,7 +121,7 @@ async function seguirRedireccion(destino: string, cadena: Cadena): Promise<VtexP
     const intentos = [comoCategorias(partes)];
     if (partes.length > 1) intentos.push(`${comoCategorias(partes.slice(0, -1))}/brand/${partes[partes.length - 1]}`);
     for (const facetas of intentos) {
-      url = `${cadena.base}/api/io/_v/api/intelligent-search/product_search/${facetas}?count=10&page=1&locale=es-PE`;
+      url = `${cadena.base}/api/io/_v/api/intelligent-search/product_search/${facetas}?count=24&page=1&locale=es-PE`;
       const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
       if (!res.ok) continue;
       const productos = ((await res.json()) as { products?: VtexProduct[] })?.products;

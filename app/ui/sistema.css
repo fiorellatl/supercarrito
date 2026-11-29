@@ -442,4 +442,5 @@ nav,
   .sc-inicio .sc-in-pasos { grid-area: pasos; align-self: start; }
   .sc-inicio .sc-in-logos { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .sc-inicio .sc-in-firma { grid-area: firma; }
+  .sc-elige-rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
