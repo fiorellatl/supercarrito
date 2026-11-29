@@ -1686,7 +1686,7 @@ export default function App() {
               onMarchaBlanca={() =>
                 setAviso({
                   texto:
-                    `SuperCarrito recién empieza. Los precios los confirma tu ${tuCadena} antes de pagar; si algo sale raro, cuéntanos y lo arreglamos.`,
+                    `Listaza recién empieza. Los precios los confirma tu ${tuCadena} antes de pagar; si algo sale raro, cuéntanos y lo arreglamos.`,
                 })
               }
             />
@@ -2382,7 +2382,7 @@ export default function App() {
                   chico
                   onClick={() => {
                     const url = enlaceDeLista(verLista, window.location.origin);
-                    const texto = `Te paso mi lista «${verLista.nombre}» de SuperCarrito: ${url}`;
+                    const texto = `Te paso mi lista «${verLista.nombre}» de Listaza: ${url}`;
                     if (navigator.share) void navigator.share({ title: verLista.nombre, text: texto }).catch(() => {});
                     else window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
                   }}

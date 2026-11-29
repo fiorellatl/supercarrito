@@ -12,8 +12,8 @@ import type { MetadataRoute } from "next";
 // ve al abrir tiene que ser la libreta, no una marca gritando.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SuperCarrito",
-    short_name: "SuperCarrito",
+    name: "Listaza",
+    short_name: "Listaza",
     description:
       "Anota lo que falta en casa como te salga. Yo lo convierto en tu carrito del supermercado (Wong, Metro o Plaza Vea), con los precios de tu tienda.",
     lang: "es-PE",
