@@ -618,6 +618,139 @@
     ]
    },
    "revisar": "¿Cuál es el tope razonable para una compra del hogar?"
+  },
+  {
+   "id": "C-030",
+   "titulo": "«2 docenas de huevos» son 24",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 docenas de huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 24,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-031",
+   "titulo": "«un kilo y medio de carne»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "un kilo y medio de carne"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "carne",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-032",
+   "titulo": "«3,5 kg de papa» con coma decimal",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "3,5 kg de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 3.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-033",
+   "titulo": "La coma entre productos sí separa: «pan, 2 kg de papa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "pan, 2 kg de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pan",
+      "cantidad": null
+     },
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-034",
+   "titulo": "«kilo de pollo» es 1 kg",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "kilo de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-035",
+   "titulo": "Lista numerada con decimales: «1. 1.5 kg de pollo»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1. 1.5 kg de pollo\n2. arroz"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     },
+     {
+      "busca": "arroz"
+     }
+    ]
+   }
   }
  ]
 }

@@ -45,10 +45,14 @@ const nuevoId = () => `l${Date.now().toString(36)}${(contador++).toString(36)}`;
 // Lo que NO se toca, a propósito: mayúsculas, tildes, faltas, emojis y el
 // «mami» del principio. Su desorden es suyo y sobrevive tal cual hasta el
 // momento de comprar.
+//
+// Dos trampas medidas por los evals (2026-11-29): la coma decimal («1,5 kilos
+// de pollo») no separa, y «1.5 kg» no es la viñeta «1.» de una lista
+// numerada: la viñeta siempre va seguida de un espacio.
 export function partir(texto: string): string[] {
   return (texto ?? "")
-    .split(/[\n;]+|,(?![^(]*\))/g)
-    .map((t) => t.replace(/^\s*(?:[-–—*•]|\d+[.)])\s*/, "").trim())
+    .split(/[\n;]+|,(?!(?<=\d,)\d)(?![^(]*\))/g)
+    .map((t) => t.replace(/^\s*(?:[-–—*•]|\d+[.)](?=\s))\s*/, "").trim())
     .filter(Boolean);
 }
 
@@ -159,25 +163,44 @@ export function aPedidos(libreta: Libreta) {
 // «500 g de carne», «3 leches». Antes se ignoraba y «2 kg de papa» salía como
 // una bolsa de 1 kg sin avisar (prueba de punta a punta, 2026-11-26). El texto
 // no se toca: solo se lee. Lo que no encaja en estas formas no se adivina.
+//
+// Formas habladas añadidas tras los evals (2026-11-29): «una docena» (12),
+// «media docena» (6), «1 kg y medio» y «kilo y medio» (1,5 kg). Antes «una
+// docena de huevos» era UN huevo y «1 kg y medio» era 1 kg, sin avisar.
+//
+// Una sola gramática para leer la cantidad (aquí) y para quitarla de lo que se
+// busca (`quitarCantidadInicial`, que usa lib/cart.ts): si fueran dos, un día
+// se leería una cantidad y se buscaría otra.
+const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis`;
+const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?`;
+const PREFIJO = new RegExp(
+  String.raw`^\s*(?:(${NUMERO})\s*(${UNIDAD})?|(kilo|docena))(\s+y\s+medio)?\.?\s+(?:de\s+)?(?=\S)`,
+  "i"
+);
+const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
+
+// Lo que se busca en la tienda, sin la cantidad del principio.
+export function quitarCantidadInicial(texto: string): string {
+  return texto.replace(PREFIJO, "");
+}
+
 export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" } | undefined {
-  const m = texto
-    .trim()
-    .toLowerCase()
-    .replace(/^1\/2\b/, "medio")
-    .match(/^(\d+(?:[.,]\d+)?|medio|un|una|dos|tres|cuatro|cinco|seis)\s*(kg|kgs|kilos?|k|g|gr|grs|gramos)?\.?\s+(?:de\s+)?\S/);
+  const m = texto.trim().toLowerCase().match(PREFIJO);
   if (!m) return undefined;
   // Litros y mililitros no son ni kilos ni piezas: mejor preguntar que adivinar.
   if (/^\S+\s*(?:l|lt|lts|litros?|ml)\b/i.test(texto.trim())) return undefined;
-  const palabras: Record<string, number> = { medio: 0.5, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
-  const n = palabras[m[1]] ?? Number(m[1].replace(",", "."));
+  const [, num, unidadEscrita, sola, yMedio] = m;
+  const n = num ? (PALABRAS[num] ?? Number(num.replace(",", "."))) : 1;
+  const u = unidadEscrita ?? sola;
   if (!Number.isFinite(n) || n <= 0) return undefined;
-  const u = m[2];
+  const extra = yMedio ? 0.5 : 0;
+  if (u && /^docena/.test(u)) return { cantidad: (n + extra) * 12, unidad: "un" };
   if (!u) {
     // «medio pollo», «un pan»: sin unidad no sabemos si es kilo o pieza.
-    if (m[1] === "medio" || !Number.isInteger(n) || n > 60) return undefined;
+    if (num === "medio" || num === "media" || yMedio || !Number.isInteger(n) || n > 60) return undefined;
     return { cantidad: n, unidad: "un" };
   }
-  return { cantidad: /^g/.test(u) ? n / 1000 : n, unidad: "kg" };
+  return { cantidad: (/^g/.test(u) ? n / 1000 : n) + extra, unidad: "kg" };
 }
 
 export function origenLegible(origen: OrigenLinea): string {
