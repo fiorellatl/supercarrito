@@ -42,7 +42,7 @@ import {
   type Perfil,
   type Preferencia,
 } from "@/lib/preferencias";
-import { cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
+import { alCentimo, cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
 import {
   repositorioCarrito,
   repositorioCompras,
@@ -251,7 +251,7 @@ function subtotalDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   if (it.porElegir) return undefined;
   const cantidad = cantidadDe(it, perfil);
   if (cantidad == null || p.precio == null) return undefined;
-  return Math.round(p.precio * cantidad * 100) / 100;
+  return alCentimo(cantidad, p.precio);
 }
 
 // El total solo cuenta lo confirmado. Un total que aparenta estar completo

@@ -240,7 +240,12 @@ export const EVALUADORES: Evaluador[] = [
     claves: ["noBusca"],
     evaluar(o, e) {
       const r = new Revision();
-      const buscado = [...(o.pedidos ?? []).map((p: any) => p.busca), ...items(o).map((i) => i.terminoUsado)];
+      // Con carrito, «buscado» es lo que llegó a la tienda: una línea que el
+      // servidor descarta sin buscar («menú 9» que no existe) no cuenta.
+      // Sin carrito (capa de lectura), lo que se mandaría a buscar.
+      const buscado = "carrito" in o
+        ? items(o).map((i) => i.terminoUsado)
+        : (o.pedidos ?? []).map((p: any) => p.busca);
       for (const palabra of e.noBusca)
         for (const b of buscado) r.check(!contienePalabra(b, palabra), `se buscó «${b}», y «${palabra}» no es algo que se compre aquí`);
       return r.resultado(this.nombre);

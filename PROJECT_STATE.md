@@ -85,9 +85,10 @@ Más de 50 kg queda pendiente con «¿Cuánto?» (no se propone ni suma).
 Evals: 174 de 180 (97%), 0 regresiones.
 «Una bolsa de pan» queda pendiente con «pediste una bolsa: ¿cuántos?» (decisión
 de la PO: preguntar cuántos panes). Evals: 176 de 181.
-**Quedan (5):** «menú 9» inexistente se busca;
-«lomos de atún en agua y sal» confirmado se parte en dos; «pan integral» en el
-catálogo ficticio; redondeo 0.35 × 39.90 = 13.96.
+**Las 5 últimas, arregladas (2026-11-29):** redondeo al céntimo como la boleta
+(`alCentimo`, 0,35 × 39,90 = 13,97); «menú 9» inexistente no se busca; «Sí es
+compra» busca la línea entera («lomos de atún en agua y sal» = 1 producto);
+«pan de molde» ya no se castiga como utensilio. Evals: 181 de 181 de hoy.
 **Pendiente de la PO:** si una orden como
 «saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
 corrida) en medir el lector de capturas.
