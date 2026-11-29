@@ -177,16 +177,23 @@ const DIBUJOS = {
   ),
 };
 
-// Cuánto de una escena ya pasó al bajar: 0 al llegar, 1 al irse.
+// Cuánto de una escena ya pasó al bajar: 0 cuando se queda fija, 1 cuando se
+// suelta. Se mide con lo que de verdad está fijo (no con innerHeight), así la
+// barra del navegador del celular, que aparece y se esconde, no la hace saltar.
 function avance(el: HTMLElement | null): number {
-  if (!el) return 0;
+  const fija = el?.firstElementChild as HTMLElement | null;
+  if (!el || !fija) return 0;
   const r = el.getBoundingClientRect();
-  const recorrido = r.height - window.innerHeight;
-  return Math.min(1, Math.max(0, -r.top / (recorrido || 1)));
+  const tope = parseFloat(getComputedStyle(fija).top) || 0;
+  const recorrido = r.height - fija.offsetHeight;
+  return Math.min(1, Math.max(0, (tope - r.top) / (recorrido || 1)));
 }
 
+const cerca = (a: number, b: number) => Math.abs(a - b) < 0.0005;
+
 // Las tres escenas: se quedan fijas mientras bajas y avanzan con el dedo.
-// Quien pidió menos movimiento las ve terminadas desde el principio.
+// El avance persigue al scroll con suavidad (la rueda del mouse salta de a
+// 100 px; así no se nota). Quien pidió menos movimiento las ve terminadas.
 function useEscenas() {
   const refs = [
     useRef<HTMLElement>(null),
@@ -202,18 +209,27 @@ function useEscenas() {
       return;
     }
     let pedido = 0;
-    const medir = () => {
+    let actual: [number, number, number] = [0, 0, 0];
+    const meta = () =>
+      refs.map((r) => avance(r.current)) as [number, number, number];
+    const paso = () => {
       pedido = 0;
-      setP([
-        avance(refs[0].current),
-        avance(refs[1].current),
-        avance(refs[2].current),
-      ]);
+      const m = meta();
+      const sig = actual.map((a, i) =>
+        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.22,
+      ) as [number, number, number];
+      if (sig.some((v, i) => v !== actual[i])) {
+        actual = sig;
+        setP(sig);
+      }
+      if (sig.some((v, i) => !cerca(v, m[i])))
+        pedido = requestAnimationFrame(paso);
     };
     const alBajar = () => {
-      if (!pedido) pedido = requestAnimationFrame(medir);
+      if (!pedido) pedido = requestAnimationFrame(paso);
     };
-    medir();
+    actual = meta();
+    setP(actual);
     window.addEventListener("scroll", alBajar, { passive: true });
     window.addEventListener("resize", alBajar);
     return () => {
@@ -225,6 +241,10 @@ function useEscenas() {
   }, []);
   return { refs, p };
 }
+
+// De 0 a 1 mientras `x` cruza la franja [desde, desde + ancho].
+const tramo = (x: number, desde: number, ancho: number) =>
+  Math.min(1, Math.max(0, (x - desde) / ancho));
 
 // El letrero colgado del toldo: se mece cada vez que cambia el número.
 function LetreroCarrito({ n }: { n: number }) {
@@ -255,24 +275,28 @@ function Escena1({ p }: { p: number }) {
       <div className="sc-k-ranura" aria-hidden />
       <div
         className="sc-k-rollo"
-        style={{ clipPath: `inset(0 0 ${Math.round((1 - hasta) * 100)}% 0)` }}
+        style={{ clipPath: `inset(0 0 ${((1 - hasta) * 100).toFixed(2)}% 0)` }}
       >
         <div className="sc-k-boleta">
-          {RENGLONES.map((r, i) => (
-            <div
-              key={r.n}
-              className="sc-k-renglon"
-              style={{
-                opacity: hasta > (i + 0.6) / (RENGLONES.length + 1) ? 1 : 0,
-              }}
-            >
-              <span>{r.n}</span>
-              <span>{r.c}</span>
-            </div>
-          ))}
+          {RENGLONES.map((r, i) => {
+            const o = tramo(hasta, (i + 0.6) / (RENGLONES.length + 1), 0.08);
+            return (
+              <div
+                key={r.n}
+                className="sc-k-renglon"
+                style={{
+                  opacity: o,
+                  transform: `translateY(${((1 - o) * 6).toFixed(1)}px)`,
+                }}
+              >
+                <span>{r.n}</span>
+                <span>{r.c}</span>
+              </div>
+            );
+          })}
           <div
             className="sc-k-renglon"
-            style={{ opacity: hasta > 0.95 ? 1 : 0 }}
+            style={{ opacity: tramo(hasta, 0.93, 0.07) }}
           >
             <span>… y {PRODUCTOS - RENGLONES.length} más</span>
           </div>
@@ -631,7 +655,6 @@ export default function Bienvenida({
 
       <section className="sc-k-cierre">
         <div className="sc-k-titulo">
-          <span className="sc-k-paso">En resumen</span>
           <h2>Así de fácil.</h2>
         </div>
         <div>
@@ -663,6 +686,23 @@ export default function Bienvenida({
           </button>
         </div>
       </section>
+
+      <footer className="sc-k-pie">
+        <div className="sc-k-pie-in">
+          <div className="sc-k-pie-marca">
+            <span className="sc-k-logo">
+              <MarcaCarrito px={30} id="pie" />
+              supercarrito
+            </span>
+            <p>Hecho en Lima para las compras de la casa.</p>
+          </div>
+          <ul className="sc-k-pie-datos">
+            <li>Sin cuenta ni correo: tu lista se queda en tu celular.</li>
+            <li>Precios y stock de la web de tu supermercado.</li>
+            <li>© {new Date().getFullYear()} SuperCarrito</li>
+          </ul>
+        </div>
+      </footer>
     </div>
   );
 }

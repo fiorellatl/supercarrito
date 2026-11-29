@@ -451,7 +451,7 @@ nav,
    boleta con borde dentado. Las tres escenas se quedan fijas mientras bajas. */
 .sc-kiosko {
   --kraft: #D6B78C; --boleta: #FFFDF6; --carbon: #1B1712; --rojo: #E23B2A; --crema: #FFF3E0;
-  margin: 0 -22px; padding: 0 22px calc(40px + var(--abajo));
+  margin: 0 -22px; padding: 0 22px;
   background: var(--kraft);
   background-image: radial-gradient(rgba(80,50,20,.10) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px);
   background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
@@ -508,9 +508,9 @@ nav,
 .sc-k-fija { position: sticky; top: 76px; height: calc(100svh - 76px); overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding: 14px 0; box-sizing: border-box; }
 .sc-k-escena h2 { font-size: clamp(34px, min(12vw, 8svh), 72px); margin-bottom: 18px; }
 .sc-k-ranura { height: 16px; border-radius: 8px; background: var(--carbon); margin: 0 -6px; position: relative; z-index: 2; }
-.sc-k-rollo { margin: -8px 6px 0; transition: clip-path .2s linear; }
+.sc-k-rollo { margin: -8px 6px 0; will-change: clip-path; }
 .sc-k-rollo .sc-k-boleta { padding-top: 20px; }
-.sc-k-renglon { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; transition: opacity .2s; }
+.sc-k-renglon { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
 .sc-k-renglon span:last-child { white-space: nowrap; }
 .sc-k-total { display: flex; justify-content: space-between; border-top: 1.5px dashed #B9B2A4; margin-top: 8px; padding-top: 8px; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 .sc-k-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
@@ -551,9 +551,20 @@ nav,
 .sc-k-resumen strong { font: 800 18px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; color: var(--carbon); }
 .sc-k-empezar { margin-top: 22px; font-size: 22px; padding: 18px; }
 
+/* Pie: mostrador oscuro a todo el ancho, con el borde de corte de la boleta. */
+.sc-k-pie { margin: 56px calc(50% - 50vw) 0; background: var(--carbon); color: #CFC6B8; padding: 0 16px calc(32px + var(--abajo)); }
+.sc-k-pie::before { content: ""; display: block; height: 12px; margin: 0 -16px; background: radial-gradient(circle at 10px 0, var(--kraft) 9.5px, transparent 10px) 0 0 / 20px 12px repeat-x; }
+.sc-k-pie-in { max-width: 520px; margin: 0 auto; padding-top: 28px; display: grid; gap: 22px; }
+.sc-k-pie-marca { display: grid; gap: 10px; justify-items: start; }
+.sc-k-pie-marca .sc-k-logo { color: var(--carbon); font-size: 20px; }
+.sc-k-pie p { margin: 0; font-size: 15px; color: var(--boleta); font-weight: 700; }
+.sc-k-pie-datos { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1.5px dashed #4A4238; display: grid; gap: 6px; font: 400 12px/1.5 'Space Mono', ui-monospace, Menlo, monospace; }
+
 /* Escritorio: el kiosko ocupa todo el ancho; cada bloque en dos columnas. */
 @media (min-width: 900px) {
-  .sc-kiosko { margin: 0 calc(50% - 50vw); padding: 0 max(40px, calc(50vw - 600px)) 56px; }
+  .sc-kiosko { margin: 0 calc(50% - 50vw); padding: 0 max(40px, calc(50vw - 600px)); }
+  .sc-k-pie-in { max-width: 1200px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 40px 24px 0; }
+  .sc-k-pie-datos { border-top: 0; padding: 0; text-align: right; }
   .sc-kiosko > section { max-width: 1200px; }
   .sc-k-toldo-in { max-width: 1200px; padding: 0 40px; }
   .sc-k-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding: 56px 0 72px; }
