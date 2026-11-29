@@ -19,6 +19,8 @@ export default function Cabecera({
   tarjeta,
   cadena = "Wong",
   onTienda,
+  guardada,
+  onGuardar,
   onCasa,
   onMarchaBlanca,
   cuenta,
@@ -33,6 +35,9 @@ export default function Cabecera({
   tarjeta?: string;
   cadena?: string;
   onTienda: () => void;
+  // Guardar esta lista con nombre (PO, 2026-11-29). `guardada` = su nombre si ya lo está.
+  guardada?: string;
+  onGuardar?: () => void;
   onCasa: () => void;
   onMarchaBlanca?: () => void;
 }) {
@@ -114,11 +119,11 @@ export default function Cabecera({
           {titulo}
         </h1>
 
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, alignItems: "center" }}>
         <button
           onClick={onTienda}
           className="sc-boton"
           style={{
-            marginTop: 8,
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
@@ -140,6 +145,33 @@ export default function Cabecera({
           </span>
           <span aria-hidden>▾</span>
         </button>
+        {onGuardar && (
+          <button
+            onClick={onGuardar}
+            className="sc-boton"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              border: 0,
+              background: guardada ? "rgba(255,255,255,.18)" : "#fff",
+              color: guardada ? "#fff" : color.papaya,
+              borderRadius: 999,
+              padding: "6px 12px",
+              minHeight: 34,
+              fontFamily: fuente,
+              fontSize: 13,
+              fontWeight: 800,
+              cursor: "pointer",
+              maxWidth: "100%",
+            }}
+          >
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {guardada ? `✓ ${guardada}` : "☆ Guardar lista"}
+            </span>
+          </button>
+        )}
+        </div>
         {tarjeta && (
           <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 600, opacity: 0.95 }}>
             💳 {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}

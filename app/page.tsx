@@ -407,6 +407,9 @@ export default function App() {
   // Lo que la familia anotó en el inicio, esperando a que elija tienda.
   const [pendiente, setPendiente] = useState<Entrada | null>(null);
   const [verAtajos, setVerAtajos] = useState(false);
+  // La lista guardada que está ahora en Mi lista, si vino de una o se guardó.
+  const [listaActualId, setListaActualId] = useState<string | null>(null);
+  const [hojaGuardar, setHojaGuardar] = useState(false);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
   // `total` es cuántas había al empezar, para decir «2 de 3».
@@ -1132,6 +1135,34 @@ export default function App() {
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
   }
 
+  // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
+  // línea se guarda con el producto que quedó elegido (su nombre exacto es la
+  // búsqueda que mejor acierta) y su cantidad; si aún no hay producto, con lo
+  // que escribió la familia.
+  function guardarListaActual(nombre: string) {
+    const lineas = lineasCompra.map((l) => {
+      const it = (items ?? []).find((i) => i.lineaId === l.id && i.elegido?.encontrado && !i.porElegir);
+      if (!it?.elegido) return { nombre: l.texto, activa: true };
+      const cantidad = cantidadDe(it, perfil);
+      return {
+        nombre: it.elegido.nombre ?? l.texto,
+        ...(cantidad != null ? { cantidad, unidad: it.elegido.unidadVenta === "kg" ? ("kg" as const) : ("un" as const) } : {}),
+        activa: true,
+      };
+    });
+    const previa = listas.find((x) => x.id === listaActualId);
+    const lista: ListaGuardada = {
+      id: previa?.id ?? `l${Date.now()}`,
+      nombre: nombre.trim(),
+      creada: previa?.creada ?? Date.now(),
+      lineas,
+    };
+    cambiarListas((ls) => [lista, ...ls.filter((x) => x.id !== lista.id)]);
+    setListaActualId(lista.id);
+    setHojaGuardar(false);
+    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Mis compras.` });
+  }
+
   function responderCantidad(ingrediente: string, cantidad: number) {
     setItems((xs) =>
       (xs ?? []).map((it) => (it.ingrediente === ingrediente ? { ...it, cantidadElegida: cantidad } : it))
@@ -1186,6 +1217,7 @@ export default function App() {
   // se resuelve. Lo registramos al ABRIR el enlace, que es lo último que
   // podemos observar: si paga o no, ya no es asunto nuestro y no lo fingimos.
   function entregar() {
+    setListaActualId(null); // la próxima lista empieza sin nombre
     // Se compró lo que CRUZÓ, ni uno más. Antes dábamos por comprado todo lo
     // que sumaba al total; ahora la única fuente de verdad es el enlace que la
     // familia acaba de abrir. Lo que no cruzó no se resuelve de la libreta.
@@ -1563,6 +1595,11 @@ export default function App() {
               }
               cadena={tuCadena}
               onTienda={abrirTienda}
+              guardada={listas.find((x) => x.id === listaActualId)?.nombre}
+              onGuardar={vacia ? undefined : () => {
+                setNombreLista(listas.find((x) => x.id === listaActualId)?.nombre ?? "");
+                setHojaGuardar(true);
+              }}
               onCasa={() => ir("casa")}
               onMarchaBlanca={() =>
                 setAviso({
@@ -1655,6 +1692,14 @@ export default function App() {
                   },
                   { clave: "captura", texto: "Foto o captura", onClick: () => archivoRef.current?.click() },
                   { clave: "menu", texto: "Menú de la semana", onClick: () => setHojaMenus(true) },
+                  ...listas.slice(0, 4).map((x) => ({
+                    clave: `lista-${x.id}`,
+                    texto: `📋 ${x.nombre}`,
+                    onClick: () => {
+                      setListaActualId(x.id);
+                      repetir({ lineas: x.lineas.filter((y) => y.activa) });
+                    },
+                  })),
                   ...(compras[0]
                     ? [
                         {
@@ -2238,7 +2283,10 @@ export default function App() {
               <Boton
                 variante="lleno"
                 disabled={activas.length === 0}
-                onClick={() => repetir({ lineas: activas })}
+                onClick={() => {
+                  setListaActualId(verLista.id);
+                  repetir({ lineas: activas });
+                }}
                 style={{ width: "100%" }}
               >
                 {activas.length === 0
@@ -2313,6 +2361,32 @@ export default function App() {
             texto="Sin prisa. Tu captura se queda aquí pase lo que pase."
           />
         </div>
+      )}
+
+      {hojaGuardar && (
+        <Hoja titulo="¿Cómo la llamamos?" sub="Para pedirla otra vez, igual o cambiándola." onCerrar={() => setHojaGuardar(false)}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (nombreLista.trim()) guardarListaActual(nombreLista);
+            }}
+            style={{ display: "grid", gap: 12, paddingBottom: 8 }}
+          >
+            <input
+              autoFocus
+              aria-label="Nombre de la lista"
+              value={nombreLista}
+              onChange={(e) => setNombreLista(e.target.value)}
+              placeholder="Compra semanal"
+              maxLength={40}
+              className="sc-campo"
+              style={{ font: "inherit", fontSize: 17, padding: "13px 14px", borderRadius: 14, border: `2px solid ${color.tinta}`, background: color.blanco }}
+            />
+            <Boton variante="lleno" disabled={!nombreLista.trim()} style={{ width: "100%" }}>
+              Guardar
+            </Boton>
+          </form>
+        </Hoja>
       )}
 
       {hojaPago && (
