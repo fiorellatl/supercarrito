@@ -260,7 +260,7 @@ function useEscenas() {
       pedido = 0;
       const m = meta();
       const sig = actual.map((a, i) =>
-        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.3,
+        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.2,
       ) as [number, number, number];
       if (sig.some((v, i) => v !== actual[i])) {
         actual = sig;
@@ -703,7 +703,7 @@ export default function Bienvenida({
       <section
         ref={refs[0]}
         className="sc-k-escena"
-        style={{ height: "180vh" }}
+        style={{ height: "240vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -718,7 +718,7 @@ export default function Bienvenida({
       <section
         ref={refs[1]}
         className="sc-k-escena"
-        style={{ height: "190vh" }}
+        style={{ height: "220vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -733,7 +733,7 @@ export default function Bienvenida({
       <section
         ref={refs[2]}
         className="sc-k-escena"
-        style={{ height: "210vh" }}
+        style={{ height: "250vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
