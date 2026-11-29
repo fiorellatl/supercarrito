@@ -1,0 +1,29 @@
+# Evals de humo en cada PR: solo reglas deterministas y respuestas de la tienda
+# grabadas. Sin red, sin claves y sin modelos de pago.
+#
+# Bloquea SOLO si algo que pasaba en evals/linea-base.json ahora falla
+# (regresión). Los fallos ya conocidos se ven en el resumen, pero no frenan.
+name: Evals
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Evals de humo
+        run: npm run evals:smoke
+      - name: Reporte
+        if: always()
+        run: npm run evals:reporte
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-evals
+          path: evals/resultados/

@@ -28,6 +28,7 @@
 
 import type { ProductoWong, UnidadVenta } from "@/lib/catalog";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
+import { alCentimo } from "@/lib/cantidades";
 
 // Dirección, canal y seller vienen de la cadena (lib/cadenas.ts). Lo de abajo
 // es la historia de cómo se averiguaron los de Wong; vale igual para Metro.
@@ -145,7 +146,7 @@ export function entregaPorEnlace(cadena: Cadena): EntregaEnTienda {
         precio: producto.precio,
         subtotalQueCruza:
           producto.precio != null
-            ? Math.round(producto.precio * cruza * 100) / 100
+            ? alCentimo(cruza, producto.precio)
             : undefined,
       });
 
@@ -187,3 +188,21 @@ export function entregaPorEnlace(cadena: Cadena): EntregaEnTienda {
 }
 
 export const wongDeepLink: EntregaEnTienda = entregaPorEnlace(CADENA_POR_DEFECTO);
+
+// Siempre en la web, nunca en la app (pedido de la PO, 2026-11-29). En Android
+// la app de Wong (y la de cada cadena) reclama sus enlaces y abre su propio
+// carrito, vacío: nuestro carrito vive en la web. Un enlace `intent://` con el
+// paquete de Chrome obliga a abrirlo en el navegador; si no hay Chrome, cae al
+// enlace normal. En iPhone ya lo evita `qcart=1`.
+export function enlaceSoloWeb(url: string, userAgent: string): string {
+  if (!/Android/i.test(userAgent)) return url;
+  try {
+    const u = new URL(url);
+    return (
+      `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;` +
+      `S.browser_fallback_url=${encodeURIComponent(url)};end`
+    );
+  } catch {
+    return url;
+  }
+}

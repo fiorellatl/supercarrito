@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: "/enlace.png",
         width: 1200,
         height: 630,
-        alt: "SuperCarrito — la papa del carrito: tu lista del súper, ya hecha en tu Wong, Metro o Plaza Vea",
+        alt: "SuperCarrito — la papa del carrito: tu lista del supermercado, ya hecha en tu Wong, Metro o Plaza Vea",
       },
     ],
   },
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Lilita+One&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Lilita+One&family=Space+Mono:wght@400;700&display=swap"
         />
       </head>
       <body>

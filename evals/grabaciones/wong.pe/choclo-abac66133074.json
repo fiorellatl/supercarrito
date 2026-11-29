@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=choclo&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:13.178Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2918",
+    "productName": "Choclo Serrano x unid",
+    "brand": "Genérico",
+    "linkText": "choclo-serrano-x-unid-117222-2",
+    "link": "/choclo-serrano-x-unid-117222-2/p",
+    "productReference": "117222",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "2920",
+      "name": "Choclo Serrano x unid",
+      "measurementUnit": "un",
+      "ean": "29490370",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/161626/Choclo-Serrano-Wong-117222.jpg?v=636111892767870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12166",
+    "productName": "Maíz Morado x kg",
+    "brand": "Wong",
+    "linkText": "maiz-morado-x-kg-4030",
+    "link": "/maiz-morado-x-kg-4030/p",
+    "productReference": "4030",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "12178",
+      "name": "Maíz Morado x kg",
+      "measurementUnit": "kg",
+      "ean": "2540890000004",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179685/Maiz-Morado-Wong-1-43711.jpg?v=636447386057670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574271",
+    "productName": "Choclo Americano Green Food Super Dulce 1kg",
+    "brand": "Fresh Frozen",
+    "linkText": "choclo-americano-green-food-super-dulce-1kg-784402",
+    "link": "/choclo-americano-green-food-super-dulce-1kg-784402/p",
+    "productReference": "784402",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39172056",
+      "name": "Choclo Americano Green Food Super Dulce 1kg",
+      "measurementUnit": "un",
+      "ean": "5413408112216",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/439323/Choclo-Americano-Super-Dulce-Fresh-Frozen-Bolsa-1-Kg-CH-AMGRPRECX1KG-1-126697431.jpg?v=637571436663230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.2,
+         "ListPrice": 16.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1097168",
+    "productName": "Choclo Dulce Americano 2un",
+    "brand": "Genérico",
+    "linkText": "choclo-dulce-americano-2un-1055650",
+    "link": "/choclo-dulce-americano-2un-1055650/p",
+    "productReference": "1055650",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39332727",
+      "name": "Choclo Dulce Americano 2un",
+      "measurementUnit": "un",
+      "ean": "7754415000003",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807390/CHOCLO-DULCE-AMERICANO-x-2-UN-FRESCAS-1-351711421.jpg?v=639016006201130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2877",
+    "productName": "Choclo Desgranado Wong Bandeja 450g",
+    "brand": "Wong",
+    "linkText": "choclo-desgranado-wong-bandeja-450g-16289-2",
+    "link": "/choclo-desgranado-wong-bandeja-450g-16289-2/p",
+    "productReference": "16289",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "2879",
+      "name": "Choclo Desgranado Wong Bandeja 450g",
+      "measurementUnit": "un",
+      "ean": "7757877346856",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/463676/16289-01-7384.jpg?v=637650011602000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39649",
+    "productName": "Choclo Extra Dulce Viva 2un",
+    "brand": "Viva",
+    "linkText": "choclo-extra-dulce-viva-2un-527911",
+    "link": "/choclo-extra-dulce-viva-2un-527911/p",
+    "productReference": "527911",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39563",
+      "name": "Choclo Extra Dulce Viva 2un",
+      "measurementUnit": "un",
+      "ean": "7751021000373",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/811161/Choclo-Extra-Dulce-Viva-Bandeja-2-unid-1-76035.jpg?v=639032421740230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023241",
+    "productName": "Maíz Morado Deshidratado Guva 1kg",
+    "brand": "Guva",
+    "linkText": "ma-z-morado-deshidratado-guva-1kg-984622",
+    "link": "/ma-z-morado-deshidratado-guva-1kg-984622/p",
+    "productReference": "984622",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39259046",
+      "name": "Maíz Morado Deshidratado Guva 1kg",
+      "measurementUnit": "un",
+      "ean": "7756372000171",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690948/Ma-z-Morado-Deshidratado-Guva-1kg-1-351642880.jpg?v=638433669977800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18,
+         "ListPrice": 18,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023242",
+    "productName": "Mix para Chicha Morada Guva 500g",
+    "brand": "Guva",
+    "linkText": "mix-para-chicha-morada-guva-500g-984623",
+    "link": "/mix-para-chicha-morada-guva-500g-984623/p",
+    "productReference": "984623",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39259047",
+      "name": "Mix para Chicha Morada Guva 500g",
+      "measurementUnit": "un",
+      "ean": "7756372000164",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690949/Mix-para-Chicha-Morada-Guva-500g-1-351642881.jpg?v=638433669981200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20,
+         "ListPrice": 20,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50563",
+    "productName": "Choclo Imperial x unid",
+    "brand": "Wong",
+    "linkText": "choclo-imperial-x-unid-390334-2-2",
+    "link": "/choclo-imperial-x-unid-390334-2-2/p",
+    "productReference": "390334",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "49925",
+      "name": "Choclo Imperial x unid",
+      "measurementUnit": "un",
+      "ean": "29719501",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/273156/Choclo-Imperial-x-Unid-1-49668.jpg?v=636846408498270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "568339",
+    "productName": "Maíz Morado Justo al Día 700g",
+    "brand": "Justo al Día",
+    "linkText": "maiz-morado-justo-al-dia-700g-2",
+    "link": "/maiz-morado-justo-al-dia-700g-2/p",
+    "productReference": "903858",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39166145",
+      "name": "Maíz Morado Justo al Día 700g",
+      "measurementUnit": "un",
+      "ean": "7755935000047",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/418916/Ma-z-Morado-Justo-al-D-a-Bolsa-700-g-1-185999079.jpg?v=637511634137870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.59,
+         "ListPrice": 16.59,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

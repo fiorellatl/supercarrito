@@ -1,0 +1,612 @@
+{
+ "categoria": "F",
+ "nombre": "Presupuestos y precios",
+ "nota": "Los precios de la capa «carrito» son los del catálogo FICTICIO (data/catalogo.json); los de tarjetas son los verificados con capturas de la PO y documentados en PROJECT_STATE.md. No hay precios inventados en los casos.",
+ "casos": [
+  {
+   "id": "F-001",
+   "titulo": "El total es la suma de cantidad × precio",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "texto": "pollo, arroz, leche"
+   },
+   "esperado": {
+    "totalExplicable": true,
+    "pendientes": 0
+   }
+  },
+  {
+   "id": "F-002",
+   "titulo": "«2 pollos» suma dos veces el precio",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 pollos"
+   },
+   "esperado": {
+    "items": [
+     {
+      "cantidad": 2
+     }
+    ],
+    "totalExplicable": true
+   }
+  },
+  {
+   "id": "F-003",
+   "titulo": "Menú completo: el total se explica línea por línea",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "recetas"
+   ],
+   "entrada": {
+    "texto": "menú 1"
+   },
+   "esperado": {
+    "totalExplicable": true
+   }
+  },
+  {
+   "id": "F-004",
+   "titulo": "Sin cantidad no suma",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "subtotalDe",
+    "args": [
+     {
+      "encontrado": true,
+      "precio": 18.9,
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "F-005",
+   "titulo": "Agotado suma 0",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "subtotalDe",
+    "args": [
+     {
+      "encontrado": true,
+      "disponible": false,
+      "precio": 5,
+      "cantidad": 2
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 0
+   }
+  },
+  {
+   "id": "F-006",
+   "titulo": "3 × 4.15 = 12.45",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "subtotalDe",
+    "args": [
+     {
+      "encontrado": true,
+      "precio": 4.15,
+      "cantidad": 3
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 12.45
+   }
+  },
+  {
+   "id": "F-007",
+   "titulo": "Redondeo al céntimo: 0.35 kg × 39.90 = 13.97",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "subtotalDe",
+    "args": [
+     {
+      "encontrado": true,
+      "precio": 39.9,
+      "cantidad": 0.35
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 13.97
+   },
+   "por_que": "13.965 se redondea a 13.97; la coma flotante lo deja en 13.96."
+  },
+  {
+   "id": "F-008",
+   "titulo": "Redondeo al céntimo: 1.15 kg × 9.90 = 11.39",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "subtotalDe",
+    "args": [
+     {
+      "encontrado": true,
+      "precio": 9.9,
+      "cantidad": 1.15
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 11.39
+   }
+  },
+  {
+   "id": "F-009",
+   "titulo": "Con Wong: un pesable sin cantidad queda pendiente y no suma",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "papa amarilla\nleche gloria"
+   },
+   "esperado": {
+    "items": [
+     {
+      "cantidad": null,
+      "subtotal": null
+     },
+     {}
+    ],
+    "pendientes": 1,
+    "totalExplicable": true
+   }
+  },
+  {
+   "id": "F-010",
+   "titulo": "Con Wong: «2 kg de pollo» suma 2 × precio del kilo",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 kg de pollo"
+   },
+   "esperado": {
+    "totalExplicable": true,
+    "pendientes": 0
+   }
+  },
+  {
+   "id": "F-011",
+   "titulo": "Tarjeta Cencosud 20%: 91.00 → 72.80",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "preciosConTarjeta",
+    "args": [
+     [
+      {
+       "nombre": "[TCENCO] Nov26 - Juguetes - Con 20% Dscto Con TC Wong",
+       "minimo": 0,
+       "condiciones": {
+        "RestrictionsBins": "123456"
+       },
+       "efectos": {
+        "PercentualDiscount": "20"
+       }
+      }
+     ],
+     91
+    ]
+   },
+   "esperado": {
+    "valor": [
+     {
+      "tarjeta": "Tarjeta Cencosud",
+      "precio": 72.8,
+      "porcentaje": 20
+     }
+    ]
+   },
+   "por_que": "Rummikub, captura de la PO del 2026-11-27."
+  },
+  {
+   "id": "F-012",
+   "titulo": "Tarjeta Sip en Plaza Vea: 3.90 − 2.03 = 1.87",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "preciosConTarjeta",
+    "args": [
+     [
+      {
+       "nombre": "TARJETA OH - PVEA",
+       "minimo": 0,
+       "condiciones": {
+        "PaymentMethodId": "407"
+       },
+       "efectos": {
+        "PromotionalPriceTableItemsDiscount": "2.03"
+       }
+      }
+     ],
+     2.34,
+     3.9
+    ]
+   },
+   "esperado": {
+    "valor": [
+     {
+      "tarjeta": "Tarjeta Sip",
+      "precio": 1.87
+     }
+    ]
+   },
+   "por_que": "Bola Lazo DECO HOME, captura de la PO del 2026-11-27."
+  },
+  {
+   "id": "F-013",
+   "titulo": "Promoción que pide comprar varios no se promete",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "preciosConTarjeta",
+    "args": [
+     [
+      {
+       "nombre": "[TCENCO] 3x2 con TC",
+       "minimo": 3,
+       "condiciones": {
+        "RestrictionsBins": "123456"
+       },
+       "efectos": {
+        "PercentualDiscount": "33"
+       }
+      }
+     ],
+     10
+    ]
+   },
+   "esperado": {
+    "valor": []
+   }
+  },
+  {
+   "id": "F-014",
+   "titulo": "Promoción de una tarjeta que no conocemos no se dice",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "preciosConTarjeta",
+    "args": [
+     [
+      {
+       "nombre": "Promo banco desconocido",
+       "minimo": 0,
+       "condiciones": {
+        "RestrictionsBins": "999999"
+       },
+       "efectos": {
+        "PercentualDiscount": "15"
+       }
+      }
+     ],
+     10
+    ]
+   },
+   "esperado": {
+    "valor": []
+   }
+  },
+  {
+   "id": "F-015",
+   "titulo": "Wong Prime: desde S/ 79.90 el envío es gratis",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "primeEnEnvio",
+    "args": [
+     "wong",
+     [
+      "Wong Prime"
+     ],
+     85
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "aplica": true,
+     "desde": 79.9
+    }
+   }
+  },
+  {
+   "id": "F-016",
+   "titulo": "Wong Prime: justo en el borde (79.90)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "primeEnEnvio",
+    "args": [
+     "wong",
+     [
+      "Wong Prime"
+     ],
+     79.9
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "aplica": true,
+     "desde": 79.9
+    }
+   }
+  },
+  {
+   "id": "F-017",
+   "titulo": "Wong Prime: cuánto falta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "primeEnEnvio",
+    "args": [
+     "wong",
+     [
+      "Wong Prime"
+     ],
+     60
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "aplica": false,
+     "faltan": 19.9,
+     "desde": 79.9
+    }
+   }
+  },
+  {
+   "id": "F-018",
+   "titulo": "Wong Prime no aplica en Metro",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "primeEnEnvio",
+    "args": [
+     "metro",
+     [
+      "Wong Prime"
+     ],
+     120
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "F-019",
+   "titulo": "Producto sin precio en la tienda no se ofrece",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "mapear",
+    "args": [
+     "leche",
+     {
+      "productName": "Leche X",
+      "items": [
+       {
+        "itemId": "1",
+        "sellers": [
+         {
+          "commertialOffer": {
+           "Price": 0
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "encontrado": false,
+     "precio": null,
+     "unidadVenta": null,
+     "cantidadMinima": null,
+     "conTarjeta": null
+    }
+   }
+  },
+  {
+   "id": "F-020",
+   "titulo": "Flora y Fauna: se suma el IGV que publica aparte",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "mapear",
+    "args": [
+     "leche",
+     {
+      "productName": "Leche Danlac",
+      "items": [
+       {
+        "itemId": "1",
+        "measurementUnit": "un",
+        "unitMultiplier": 1,
+        "sellers": [
+         {
+          "commertialOffer": {
+           "Price": 6.86,
+           "Tax": 1.23,
+           "IsAvailable": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "florayfauna"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "encontrado": true,
+     "precio": 8.09,
+     "unidadVenta": "un",
+     "cantidadMinima": 1,
+     "conTarjeta": null
+    }
+   },
+   "por_que": "Leche Danlac 6.86 → 8.09, medido el 2026-11-27."
+  },
+  {
+   "id": "F-021",
+   "titulo": "Al peso: el precio de VTEX es por kilo y el mínimo es la cantidad mínima",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "mapear",
+    "args": [
+     "trucha",
+     {
+      "productName": "Trucha",
+      "items": [
+       {
+        "itemId": "1",
+        "measurementUnit": "kg",
+        "unitMultiplier": 0.4,
+        "sellers": [
+         {
+          "commertialOffer": {
+           "Price": 29.9,
+           "IsAvailable": true
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "encontrado": true,
+     "precio": 29.9,
+     "unidadVenta": "kg",
+     "cantidadMinima": 0.4,
+     "conTarjeta": null
+    }
+   }
+  },
+  {
+   "id": "F-022",
+   "titulo": "«tengo 100 soles» no es un producto",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "intencion"
+   ],
+   "entrada": {
+    "texto": "tengo 100 soles"
+   },
+   "esperado": {
+    "nPedidos": 0
+   }
+  },
+  {
+   "id": "F-023",
+   "titulo": "Presupuesto máximo: «arma la compra con 100 soles»",
+   "capa": "carrito",
+   "alcance": "futuro",
+   "dimensiones": [
+    "calculos"
+   ],
+   "entrada": {
+    "texto": "pollo, arroz, leche, pan\nmáximo 100 soles"
+   },
+   "esperado": {
+    "noBusca": [
+     "maximo",
+     "soles"
+    ],
+    "totalExplicable": true
+   }
+  }
+ ]
+}

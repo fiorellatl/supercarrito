@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pl%C3%A1tano&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:27.781Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2784",
+    "productName": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+    "brand": "Genérico",
+    "linkText": "pl-tano-de-seda-tipo-exportaci-n-x-kg-110329",
+    "link": "/pl-tano-de-seda-tipo-exportaci-n-x-kg-110329/p",
+    "productReference": "110329",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2786",
+      "name": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+      "measurementUnit": "kg",
+      "ean": "2546590000009",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/661136/Pl-tano-de-Seda-Tipo-Exportaci-n-x-kg-2-3125.jpg?v=638313467449870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 6.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2791",
+    "productName": "Plátano Bizcocho Tipo Exportación x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bizcocho-tipo-exportacion-x-kg-163001",
+    "link": "/platano-bizcocho-tipo-exportacion-x-kg-163001/p",
+    "productReference": "163001",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2793",
+      "name": "Plátano Bizcocho Tipo Exportación x kg",
+      "measurementUnit": "kg",
+      "ean": "2548960000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159347/Platano-Biscocho-Wong-Tipo-Exportacion-163001.jpg?v=636089437991430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.99,
+         "ListPrice": 6.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969533",
+    "productName": "Plátano Isla Wong x kg",
+    "brand": "Genérico",
+    "linkText": "platano-isla-wong-x-kg-968371-2",
+    "link": "/platano-isla-wong-x-kg-968371-2/p",
+    "productReference": "968371",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207364",
+      "name": "Plátano Isla Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2569320000001",
+      "unitMultiplier": 0.17,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547829/Pl-tano-Isla-Wong-x-kg-1-318810613.jpg?v=637896154275230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.49,
+         "ListPrice": 6.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9114",
+    "productName": "Plátano de Seda Wong x kg",
+    "brand": "Genérico",
+    "linkText": "platano-de-seda-wong-x-kg-190507",
+    "link": "/platano-de-seda-wong-x-kg-190507/p",
+    "productReference": "190507",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "9126",
+      "name": "Plátano de Seda Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2449970000002",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/280136/190507-01-21378.jpg?v=636875676258800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.89,
+         "ListPrice": 4.19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939265",
+    "productName": "Plátano Bizcocho Orgánico x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bizcocho-organico-x-kg-903444",
+    "link": "/platano-bizcocho-organico-x-kg-903444/p",
+    "productReference": "903444",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "39179934",
+      "name": "Plátano Bizcocho Orgánico x kg",
+      "measurementUnit": "kg",
+      "ean": "2585170000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722159/Pl-tano-Bizcocho-Org-nico-x-Unid-1-185109279.jpg?v=638605713879730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.89,
+         "ListPrice": 7.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39940",
+    "productName": "Plátano Bellaco x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bellaco-x-kg-67281-2",
+    "link": "/platano-bellaco-x-kg-67281-2/p",
+    "productReference": "67281",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39853",
+      "name": "Plátano Bellaco x kg",
+      "measurementUnit": "kg",
+      "ean": "2544570000001",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/236957/Platano-Bellaco-Metro-x-kg-1-234101.jpg?v=636693487732800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969534",
+    "productName": "Plátano Palillo x kg",
+    "brand": "Genérico",
+    "linkText": "platano-palillo-x-kg-968372-2",
+    "link": "/platano-palillo-x-kg-968372-2/p",
+    "productReference": "968372",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207365",
+      "name": "Plátano Palillo x kg",
+      "measurementUnit": "kg",
+      "ean": "2569350000002",
+      "unitMultiplier": 0.35,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547830/Pl-tano-Palillo-x-kg-1-318810614.jpg?v=637896154276970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.99,
+         "ListPrice": 6.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "41359",
+    "productName": "Plátano Bellaco Orgánico Patt Fresh x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bellaco-organico-patt-fresh-x-kg-564108-2",
+    "link": "/platano-bellaco-organico-patt-fresh-x-kg-564108-2/p",
+    "productReference": "564108",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "41249",
+      "name": "Plátano Bellaco Orgánico Patt Fresh x kg",
+      "measurementUnit": "kg",
+      "ean": "2545800000006",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/245050/Platano-Bellaco-Organico-Patt-Fresh--1-82962.jpg?v=636728899189170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.89,
+         "ListPrice": 6.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969535",
+    "productName": "Plátano Morado x kg",
+    "brand": "Genérico",
+    "linkText": "platano-morado-x-kg-968373-2",
+    "link": "/platano-morado-x-kg-968373-2/p",
+    "productReference": "968373",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207366",
+      "name": "Plátano Morado x kg",
+      "measurementUnit": "kg",
+      "ean": "2569250000003",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547831/Pl-tano-Morado-x-kg-1-318810615.jpg?v=637896154279130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.49,
+         "ListPrice": 7.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "19376",
+    "productName": "Plátano de Isla Orgánico Patt Fresh x kg",
+    "brand": "Patt Fresh",
+    "linkText": "pl-tano-de-isla-org-nico-patt-fresh-x-kg-564240",
+    "link": "/pl-tano-de-isla-org-nico-patt-fresh-x-kg-564240/p",
+    "productReference": "564240",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "18055",
+      "name": "Plátano de Isla Orgánico Patt Fresh x kg",
+      "measurementUnit": "kg",
+      "ean": "2548330000003",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179751/Platano-de-isla-Organico-El-Almenar-1-82965.jpg?v=636447386448470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.89,
+         "ListPrice": 6.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

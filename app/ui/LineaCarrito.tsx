@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
@@ -41,7 +43,7 @@ export default function LineaCarrito({
   decision,
   faltaElegir,
   conTarjeta,
-  cadena = "tu súper",
+  cadena = "tu supermercado",
 }: {
   cadena?: string; // el súper de la familia: «buscando en Metro…», no siempre Wong
   // El precio con la tarjeta de la familia, tal como lo publica la tienda.
@@ -75,6 +77,8 @@ export default function LineaCarrito({
   onCantidad?: { menos: () => void; mas: () => void; abrir: () => void };
 }) {
   const agotado = estado === "agotado";
+  // Lista limpia (PO, 2026-11-29): marca, sello y acciones quedan a un toque.
+  const [abierta, setAbierta] = useState(false);
   const retraso = Math.min(orden ?? 0, 7) * 26;
 
   // Sin resultado no es un error de la familia: es algo que no supimos
@@ -143,8 +147,20 @@ export default function LineaCarrito({
       )}
 
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div
+        {/* Tocar el nombre abre lo demás: marca, otras opciones, quitar. */}
+        <button
+          type="button"
+          onClick={() => setAbierta((a) => !a)}
+          aria-expanded={abierta}
           style={{
+            display: "block",
+            width: "100%",
+            textAlign: "left",
+            border: 0,
+            background: "none",
+            padding: 0,
+            cursor: "pointer",
+            fontFamily: "inherit",
             fontSize: 15,
             fontWeight: 600,
             color: color.tinta,
@@ -153,7 +169,10 @@ export default function LineaCarrito({
           }}
         >
           {producto?.nombre ?? ingrediente}
-        </div>
+          <span aria-hidden style={{ color: color.lapiz2, fontSize: 12, marginLeft: 6, display: "inline-block", transform: abierta ? "rotate(180deg)" : "none" }}>
+            ▾
+          </span>
+        </button>
 
         {/* La multiplicación. Nunca el resultado a secas. La cantidad es el
             único número tocable: es la decisión que la familia sigue teniendo
@@ -225,7 +244,7 @@ export default function LineaCarrito({
           </div>
         )}
 
-        {(producto?.marca || producto?.presentacion) && (
+        {abierta && (producto?.marca || producto?.presentacion) && (
           <div style={{ ...lapiz, fontSize: 11, color: color.lapiz2, marginTop: 2 }}>
             {[producto.marca, producto.presentacion].filter(Boolean).join(" · ")}
           </div>
@@ -250,13 +269,13 @@ export default function LineaCarrito({
           </div>
         )}
 
-        {confianza && (
+        {confianza && !agotado && (abierta || confianza.tono === "pendiente" || confianza.tono === "problema") && (
           <div style={{ marginTop: 6 }}>
             <Sello tono={confianza.tono}>{confianza.texto}</Sello>
           </div>
         )}
 
-        {acciones && acciones.length > 0 && <AccionesLinea acciones={acciones} />}
+        {abierta && acciones && acciones.length > 0 && <AccionesLinea acciones={acciones} />}
       </div>
 
       {/* Lo que no sabemos vale un guion, jamás un cero: un S/ 0.00 al lado de

@@ -160,9 +160,9 @@ export async function comparar(
   // tendría a mano. Se dice cuál es; no se esconde la elección.
   const tiendasDestino = await catDestino.tiendas();
   if (tiendasDestino.length === 0) throw new Error("sin tiendas en la otra cadena");
-  const tiendaDestino = [...tiendasDestino].sort(
-    (a, b) => distancia(a, origen.tienda) - distancia(b, origen.tienda)
-  )[0];
+  // Con «Mi casa» (2026-11-29), la más cercana a la casa, no a la otra tienda.
+  const ref = lugarEnvio ?? origen.tienda;
+  const tiendaDestino = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref))[0];
 
   const { porSku: equivalentes, parecidos } = await equivalentesEn(destino, lineas);
 

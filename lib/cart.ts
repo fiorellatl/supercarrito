@@ -2,7 +2,8 @@ import { promises as fs } from "fs";
 import path from "path";
 import { buscarEnWong, type ProductoWong } from "@/lib/wong";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
-import { sinEncabezado } from "@/lib/libreta";
+import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
+import { alCentimo, cantidadSegunVenta } from "@/lib/cantidades";
 
 type Menus = Record<string, { nombre: string; platos: string[] }>;
 type Recipes = Record<string, string[]>;
@@ -97,16 +98,22 @@ export async function normalizarIntencion(mensaje: string): Promise<Intencion | 
   if (menu) return { ...menu, titulo: menu.menu };
 
   // 2) Receta por nombre (coincidencia flexible con data/recipes.json).
+  // Sin tildes ni mayúsculas («aji de gallina»), y varias en una línea
+  // («lomo saltado y ají de gallina»): solo si TODAS las partes son recetas;
+  // «pan y leche» sigue siendo lista libre (evals, 2026-11-29).
   const { recipes } = await cargarDatos();
-  const clave = Object.keys(recipes).find(
-    (n) => n.toLowerCase() === texto.toLowerCase()
-  );
-  if (clave) {
+  const igual = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const receta = (parte: string) => Object.keys(recipes).find((n) => igual(n) === igual(parte));
+  const partes = texto.split(/\s*(?:,|\by\b|\+)\s*/i).filter(Boolean);
+  const platos = partes.map(receta);
+  if (platos.length > 0 && platos.every(Boolean)) {
+    const nombres = [...new Set(platos as string[])];
+    const titulo = nombres.join(" y ");
     return {
-      menu: clave,
-      titulo: clave,
-      platos: [clave],
-      ingredientes: [...new Set(recipes[clave] ?? [])],
+      menu: titulo,
+      titulo,
+      platos: nombres,
+      ingredientes: [...new Set(nombres.flatMap((n) => recipes[n] ?? []))],
     };
   }
 
@@ -152,10 +159,13 @@ export type ItemCarrito = ProductoWong & {
   // producto va al peso.
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un";
+  envasePedido?: string; // «una bolsa»: se pregunta cuántos
 };
 
 // Una intención de compra: qué producto y, si se sabe, cuánto.
-export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un" };
+// `envase`: «una bolsa», una medida que no se puede contar. La línea queda sin
+// cantidad y se pregunta cuántos.
+export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string };
 
 // La cantidad que traía la evidencia solo sirve si habla la misma unidad que el
 // producto. La captura dice "Queso Edam · 1 un" pero Wong lo vende al peso: esa
@@ -163,7 +173,9 @@ export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"
 // Un producto por pieza sin cantidad explícita es 1: no hay nada que preguntar.
 function cantidadAplicable(p: ProductoWong, pedido: Pedido): number | undefined {
   const unidad = p.unidadVenta ?? "un";
-  if (pedido.cantidad && pedido.unidad === unidad) return pedido.cantidad;
+  if (pedido.envase) return undefined;
+  // Pedido con su unidad: la misma regla que la pantalla (lib/cantidades.ts).
+  if (pedido.cantidad && pedido.unidad) return cantidadSegunVenta(p, pedido.cantidad, pedido.unidad).cantidad;
   return unidad === "un" ? (pedido.cantidad && !pedido.unidad ? pedido.cantidad : 1) : undefined;
 }
 
@@ -189,9 +201,6 @@ function cantidadAplicable(p: ProductoWong, pedido: Pedido): number | undefined 
 // términos que traen sufijo, y todas van en paralelo.
 const SUFIJO_DE_VENTA = /\s+(?:x|por)\s+(?:kg|kilo|kilos|un|und|unid|unidad|unidades)\.?\s*$/i;
 
-const CANTIDAD_INICIAL =
-  /^\s*(?:\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis)\s*(?:kg|kgs|kilos?|k|g|gr|grs|gramos)?\.?\s+(?:de\s+)?(?=\S)/i;
-
 export function terminoDeBusqueda(texto: string): string {
   // Y por delante, el encabezado del mensaje: "mami compra 2 kg de pollo" se
   // busca como "2 kg de pollo". Ver `sinEncabezado` — lista cerrada, solo al
@@ -200,7 +209,7 @@ export function terminoDeBusqueda(texto: string): string {
   // La cantidad del principio tampoco se busca: ya viaja aparte (ver
   // `cantidadEscrita` en lib/libreta.ts). Con ella dentro, Wong contestaba a
   // «6 huevos» con un pack de 6 galletas (prueba con Wong real, 2026-11-26).
-  const sinCantidad = sinCabeza.replace(CANTIDAD_INICIAL, "");
+  const sinCantidad = quitarCantidadInicial(sinCabeza);
   return sinCantidad.replace(SUFIJO_DE_VENTA, "").replace(/\s+/g, " ").trim() || texto.trim();
 }
 
@@ -274,7 +283,10 @@ function puntuarCandidato(consulta: string, p: ProductoWong): number {
 
   // 2. Un utensilio se va al fondo. No se borra: sigue siendo una alternativa,
   //    y quizá era justo lo que quería — pero nunca es la apuesta por defecto.
-  if (UTENSILIO.test(nombre)) punto -= 1;
+  //    «Pan de Molde» es pan, no un molde; y si la familia pidió el utensilio
+  //    («molde para torta»), no se castiga (evals B-026/B-033, 2026-11-29).
+  const sinPanDeMolde = nombre.replace(/\bpan(?:es)? de molde\b/g, "pan");
+  if (UTENSILIO.test(sinPanDeMolde) && !UTENSILIO.test(limpiar(consulta))) punto -= 1;
 
   // 3. Desempate: en español el sustantivo principal del producto va primero.
   if (claves.length > 0 && nombre.startsWith(claves[0])) punto += 0.3;
@@ -306,10 +318,10 @@ function reordenarPorClase(consulta: string, p: ProductoWong): ProductoWong {
     .sort((a, b) => b.punto - a.punto || a.i - b.i)
     .map((x) => x.c);
 
-  // Top-6, como siempre: el proveedor puede traer más para que haya margen al
-  // reordenar, pero la familia no tiene por qué ver diez opciones.
+  // Hasta 16 (pedido de la PO, 2026-11-29: ante «pan de molde» la familia
+  // quiere ver la mayor cantidad de opciones). Antes era el Top-6.
   const [mejor, ...resto] = ordenados;
-  return { ...mejor, alternativas: resto.slice(0, 5) };
+  return { ...mejor, alternativas: resto.slice(0, 15) };
 }
 
 // --- Instrumentación de matching (solo investigación) ------------------------
@@ -414,6 +426,7 @@ async function buscarConAlternativa(
       cantidad: cantidadAplicable(exacto, pedido),
       cantidadPedida: pedido.cantidad,
       unidadPedida: pedido.unidad,
+      envasePedido: pedido.envase,
     };
   }
 
@@ -436,6 +449,7 @@ async function buscarConAlternativa(
         cantidad: cantidadAplicable(alt, pedido),
         cantidadPedida: pedido.cantidad,
         unidadPedida: pedido.unidad,
+        envasePedido: pedido.envase,
       };
     }
   }
@@ -447,6 +461,7 @@ async function buscarConAlternativa(
     alternativa: false,
     cantidadPedida: pedido.cantidad,
     unidadPedida: pedido.unidad,
+    envasePedido: pedido.envase,
   };
 }
 
@@ -468,7 +483,7 @@ export type Carrito = ResultadoMenu & {
 export function subtotalDe(it: ItemCarrito): number | undefined {
   if (!it.encontrado || it.disponible === false) return 0;
   if (it.cantidad == null || it.precio == null) return undefined;
-  return Math.round(it.precio * it.cantidad * 100) / 100;
+  return alCentimo(it.cantidad, it.precio);
 }
 
 // Corazón compartido: de una intención ya normalizada al carrito con productos.
@@ -567,7 +582,7 @@ export async function comprarLista(
 // Una línea que ya trae cantidad (viene de una captura) no se vuelve a parsear:
 // esa cantidad es justo lo que permite explicar su monto después.
 
-export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un" };
+export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string; entera?: boolean };
 
 export async function comprarLibreta(
   lineas: LineaPedida[],
@@ -581,11 +596,21 @@ export async function comprarLibreta(
       const texto = l.texto.trim();
       // Ya normalizada por el extractor: se respeta tal cual, con su cantidad.
       if (l.cantidad != null) return [{ producto: texto, cantidad: l.cantidad, unidad: l.unidad }];
+      // Confirmada por la familia como UNA compra: no se parte.
+      if (l.entera === true) return [{ producto: texto }];
+      // «menú 9» cuando ese menú no existe: no es un producto, no se busca
+      // (la pantalla dice «no lo entendí»). Evals D-008, 2026-11-29.
+      const numero = extraerNumeroMenu(texto);
+      if (numero && !(await cargarDatos()).menus[numero] && /^\s*men[uú](?![a-zñ])/i.test(texto)) return [];
       const base = await normalizarIntencion(texto);
       // Una línea que no entendemos no rompe la compra ni se inventa: se busca
       // tal como se escribió, y si no existe aparecerá entre los faltantes.
-      if (!base) return [{ producto: texto }];
-      return base.ingredientes.map((producto) => ({ producto }));
+      const envase = typeof l.envase === "string" ? l.envase.slice(0, 30) : undefined;
+      if (!base) return [{ producto: texto, envase }];
+      // «bolsa de pan francés» → el ingrediente es «pan francés»; la bolsa
+      // viaja aparte como la pregunta.
+      const sinBolsa = (x: string) => (envase ? x.replace(/^(?:\S+\s+)?(?:bolsas?|bolsitas?)\s+(?:de\s+)?/i, "") || x : x);
+      return base.ingredientes.map((producto) => ({ producto: sinBolsa(producto), envase }));
     })
   );
 

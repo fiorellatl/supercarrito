@@ -42,7 +42,7 @@ import {
   type Perfil,
   type Preferencia,
 } from "@/lib/preferencias";
-import { etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
+import { alCentimo, cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
 import {
   repositorioCarrito,
   repositorioCompras,
@@ -53,7 +53,7 @@ import {
   type CompraCerrada,
   type ListaGuardada,
 } from "@/lib/perfil-store";
-import type { ItemResuelto } from "@/lib/carrito";
+import { soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
   anotar,
@@ -70,7 +70,7 @@ import {
 import type { LineaExtraida } from "@/lib/evidencia";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
-import { entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
+import { enlaceSoloWeb, entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { LineaAValorar, Tienda } from "@/lib/tienda";
 
@@ -80,16 +80,16 @@ import { repositorioCasa } from "@/lib/perfil-store";
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
 import EligeAqui from "@/app/ui/EligeAqui";
-import Bienvenida from "@/app/ui/Bienvenida";
+import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
+import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
-import EligePago from "@/app/ui/EligePago";
 import { Compositor } from "@/app/ui/Libreta";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
 import { Pantalla, Seccion, Vacio } from "@/app/ui/Pantalla";
@@ -109,7 +109,6 @@ import {
 import type { LineaAComparar } from "@/lib/comparar";
 import PantallaCalma from "@/app/ui/PantallaCalma";
 import Papaya, { type Pepa } from "@/app/ui/Papaya";
-import AsiFunciona from "@/app/ui/AsiFunciona";
 
 // Rediseño del flujo (2026-11-26, PO): dos pasos y no cinco. La lista ES el
 // carrito —cada línea se convierte en su producto al anotarla— y «pedir» es el
@@ -122,6 +121,7 @@ type Item = ProductoWong & {
   terminoUsado: string;
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un";
+  envasePedido?: string;
 };
 
 type CarritoApi = {
@@ -183,6 +183,7 @@ function resolver(data: CarritoApi, perfil: Perfil) {
       porElegir,
       cantidadPedida: it.cantidadPedida,
       unidadPedida: it.unidadPedida,
+      envasePedido: it.envasePedido,
     };
   });
 
@@ -212,23 +213,15 @@ function tarjetaDeLaFamilia(p: ProductoWong | undefined, perfil: Perfil): ConTar
 function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   const unidad = it.elegido?.unidadVenta ?? "un";
   if (it.cantidadElegida != null) return it.cantidadElegida;
-  if (it.cantidadPedida != null && it.unidadPedida === unidad) return it.cantidadPedida;
-  // La familia pidió en otra unidad que la de venta: «2 kg de papa» y Wong la
-  // vende en bolsas de 1 kg. Si la cuenta es exacta (2 bolsas) se usa, y se ve
-  // en la línea como «2 × S/ 3.20 · 1 kg». Si no es exacta, NO se redondea ni
-  // se cae a «1» en silencio: queda pendiente y la familia decide.
-  // (Encontrado en la prueba de punta a punta, 2026-11-26.)
-  if (it.cantidadPedida != null && it.unidadPedida && it.unidadPedida !== unidad) {
-    if (it.unidadPedida === "kg" && unidad === "un") {
-      const m = (it.elegido?.presentacion ?? it.elegido?.nombre ?? "").match(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i);
-      if (m) {
-        const pesoKg = Number(m[1].replace(",", ".")) / (m[2].toLowerCase() === "g" ? 1000 : 1);
-        const n = it.cantidadPedida / pesoKg;
-        if (pesoKg > 0 && Math.abs(n - Math.round(n)) < 0.001 && Math.round(n) >= 1) return Math.round(n);
-      }
-    }
-    return undefined;
-  }
+  // Lo pedido se cruza con cómo se vende (lib/cantidades.ts, la misma regla
+  // que usa el servidor). «2 kg de papa» y la bolsa es de 1 kg: 2 bolsas. Si
+  // no calza («3 kg» y la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30)
+  // NO se redondea en silencio: queda pendiente con una propuesta que la
+  // familia confirma de un toque (decisión de la PO, 2026-11-29).
+  // «una bolsa de pan»: no sabemos cuántos trae. Se pregunta; ni 1 ni lo de siempre.
+  if (it.envasePedido) return undefined;
+  if (it.cantidadPedida != null && it.unidadPedida)
+    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida).cantidad;
 
   const pref = preferenciaDe(perfil, it.ingrediente);
   const habitual = pref?.cantidadHabitual;
@@ -245,13 +238,20 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   return habitual;
 }
 
+// Lo que se propone cuando lo pedido no calza con el envase. Solo mientras la
+// familia no haya elegido una cantidad.
+function propuestaDe(it: ItemResuelto) {
+  if (it.cantidadElegida != null || it.cantidadPedida == null || !it.unidadPedida || !it.elegido) return undefined;
+  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida).propuesta;
+}
+
 function subtotalDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   const p = it.elegido;
   if (!p?.encontrado || p.disponible === false) return 0;
   if (it.porElegir) return undefined;
   const cantidad = cantidadDe(it, perfil);
   if (cantidad == null || p.precio == null) return undefined;
-  return Math.round(p.precio * cantidad * 100) / 100;
+  return alCentimo(cantidad, p.precio);
 }
 
 // El total solo cuenta lo confirmado. Un total que aparenta estar completo
@@ -311,7 +311,7 @@ function confianzaDe(
     };
   if (estado === "pendiente" && it.porElegir)
     return { tono: "pendiente", texto: "la primera vez eliges tú" };
-  if (estado === "pendiente") return { tono: "pendiente", texto: "pendiente de confirmar" };
+  if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? (it.envasePedido ? `pediste ${it.envasePedido}: ¿cuántos?` : "pendiente de confirmar") };
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
   if (it.recienElegido) return { tono: "confirmado", texto: "lo acabas de elegir" };
@@ -406,8 +406,13 @@ export default function App() {
   const [arrancado, setArrancado] = useState(false);
   const [hojaTienda, setHojaTienda] = useState(false);
   // «Así funciona»: solo justo después de elegir la tienda por primera vez.
-  const [verAsiFunciona, setVerAsiFunciona] = useState(false);
-  const [verPago, setVerPago] = useState(false);
+  // Lo que la familia anotó en el inicio, esperando a que elija tienda.
+  const [pendiente, setPendiente] = useState<Entrada | null>(null);
+  const [verAtajos, setVerAtajos] = useState(false);
+  // La lista guardada que está ahora en Mi lista, si vino de una o se guardó.
+  const [listaActualId, setListaActualId] = useState<string | null>(null);
+  const [hojaGuardar, setHojaGuardar] = useState(false);
+  const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
   // `total` es cuántas había al empezar, para decir «2 de 3».
@@ -440,7 +445,27 @@ export default function App() {
       setPerfilListo(true);
     });
     void repositorioCompras.cargar().then(setCompras);
-    void repositorioListas.cargar().then(setListas);
+    void repositorioListas.cargar().then((ls) => {
+      // ¿Llegó por un enlace con una lista? Se guarda en sus listas y se pone
+      // en Mi lista; el enlace se limpia para que recargar no la duplique.
+      const valor = new URLSearchParams(window.location.search).get("lista");
+      const recibida = valor ? listaDeEnlace(valor) : null;
+      if (valor) window.history.replaceState(null, "", window.location.pathname);
+      if (!recibida) return setListas(ls);
+      // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
+      const huella = (l: Pick<ListaGuardada, "nombre" | "lineas">) =>
+        JSON.stringify([l.nombre, l.lineas.map((x) => [x.nombre, x.cantidad, x.unidad])]);
+      const ya = ls.find((l) => huella(l) === huella(recibida));
+      if (ya) {
+        setListas(ls);
+        return setListaRecibida(ya);
+      }
+      const nueva: ListaGuardada = { ...recibida, id: `l${Date.now()}`, creada: Date.now() };
+      const todas = [nueva, ...ls];
+      setListas(todas);
+      void repositorioListas.guardar(todas);
+      setListaRecibida(nueva);
+    });
     // El carrito vuelve tal y como se dejó: los mismos productos, los mismos
     // SKU, las mismas cantidades. Los precios y el stock los volverá a preguntar
     // el efecto de la tienda —eso sí caduca—, pero nadie vuelve a decidir CUÁL
@@ -593,7 +618,7 @@ export default function App() {
       fetch("/api/comparar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, destino: c.id }),
+        body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, punto: perfil.envio?.punto, destino: c.id }),
       })
         .then((r) => r.json())
         .then((d) => poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" }))
@@ -603,7 +628,7 @@ export default function App() {
       vivo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, firmaComparar, idTienda, perfil.envio?.distrito, hayOtraCadena]);
+  }, [ruta, firmaComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
 
   // El envío, preguntado a la tienda solo en «Revisar y pedir» y solo con lo
   // que de verdad va a viajar. Es SU tarifa para el distrito: no se calcula.
@@ -624,7 +649,7 @@ export default function App() {
     fetch("/api/envio", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tienda: perfil.tienda, lineas: aCobrar, distrito: distritoEnvio }),
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: aCobrar, distrito: distritoEnvio, punto: perfil.envio?.punto }),
     })
       .then((r) => r.json())
       .then((d) => {
@@ -645,7 +670,7 @@ export default function App() {
       vivo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, distritoEnvio, firmaEnvio, idTienda]);
+  }, [ruta, distritoEnvio, firmaEnvio, idTienda, perfil.envio?.punto?.lat]);
 
   useEffect(() => {
     if (!perfil.tienda || firmaValorar === "") return;
@@ -820,6 +845,40 @@ export default function App() {
   }, [ruta]);
 
   const ir = (r: Ruta) => setRuta(r);
+
+  // La lista que llegó por enlace: a quien ya usa la app se le pone en Mi lista;
+  // a quien llega por primera vez, entra como lo anotado en el inicio y pasa
+  // directo a elegir dónde le llevan la compra.
+  useEffect(() => {
+    if (!listaRecibida || !listo) return;
+    const r = listaRecibida;
+    setListaRecibida(null);
+    if (!tieneCasa(casa)) {
+      const nueva = crearCasa("");
+      setCasa(nueva);
+      void repositorioCasa.guardar(nueva);
+      void cargarTiendas();
+    }
+    setListaActualId(r.id);
+    repetir({ lineas: r.lineas });
+    setAviso({ texto: `Te pasaron «${r.nombre}». Quedó en tus listas.` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listaRecibida, listo]);
+
+  // Lo anotado en el inicio entra a Mi lista recién cuando ya hay tienda (o la
+  // familia decidió seguir sin ella): antes no hay precios que buscar.
+  useEffect(() => {
+    if (!pendiente || !perfilListo || pideTienda) return;
+    const entrada = pendiente;
+    setPendiente(null);
+    if (entrada.tipo === "texto") {
+      if (entrada.pegada) pegarConversacion(entrada.texto);
+      else anotarTexto(entrada.texto);
+    }
+    else if (entrada.tipo === "foto") void subirCaptura(entrada.archivo);
+    else setHojaMenus(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendiente, perfilListo, pideTienda]);
 
   // --- Las cuatro puertas ----------------------------------------------------
 
@@ -1004,13 +1063,8 @@ export default function App() {
       }
       setItems((xs) => {
         const otros = (xs ?? []).filter((x) => x.lineaId !== l.id);
-        // Lo mismo dos veces (un «arroz» suelto y el arroz de un menú) es
-        // memoria repetida, no dos compras: se queda el que ya estaba.
-        const ya = new Set(otros.map((x) => clave(x.ingrediente)));
-        const skus = new Set(otros.map((x) => x.elegido?.sku).filter(Boolean));
-        const propios = nuevos.filter(
-          (n) => !ya.has(clave(n.ingrediente)) && !(n.elegido?.sku && skus.has(n.elegido.sku))
-        );
+        // Lo mismo dos veces es memoria repetida, no dos compras (lib/carrito.ts).
+        const propios = soloLoNuevo(otros, nuevos);
         // Si TODO lo de esta línea ya estaba, se dice: la línea se leyó y no
         // trae nada nuevo. Nunca se compra dos veces lo mismo por accidente.
         return [
@@ -1118,6 +1172,34 @@ export default function App() {
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
   }
 
+  // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
+  // línea se guarda con el producto que quedó elegido (su nombre exacto es la
+  // búsqueda que mejor acierta) y su cantidad; si aún no hay producto, con lo
+  // que escribió la familia.
+  function guardarListaActual(nombre: string) {
+    const lineas = lineasCompra.map((l) => {
+      const it = (items ?? []).find((i) => i.lineaId === l.id && i.elegido?.encontrado && !i.porElegir);
+      if (!it?.elegido) return { nombre: l.texto, activa: true };
+      const cantidad = cantidadDe(it, perfil);
+      return {
+        nombre: it.elegido.nombre ?? l.texto,
+        ...(cantidad != null ? { cantidad, unidad: it.elegido.unidadVenta === "kg" ? ("kg" as const) : ("un" as const) } : {}),
+        activa: true,
+      };
+    });
+    const previa = listas.find((x) => x.id === listaActualId);
+    const lista: ListaGuardada = {
+      id: previa?.id ?? `l${Date.now()}`,
+      nombre: nombre.trim(),
+      creada: previa?.creada ?? Date.now(),
+      lineas,
+    };
+    cambiarListas((ls) => [lista, ...ls.filter((x) => x.id !== lista.id)]);
+    setListaActualId(lista.id);
+    setHojaGuardar(false);
+    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Mis compras.` });
+  }
+
   function responderCantidad(ingrediente: string, cantidad: number) {
     setItems((xs) =>
       (xs ?? []).map((it) => (it.ingrediente === ingrediente ? { ...it, cantidadElegida: cantidad } : it))
@@ -1172,6 +1254,7 @@ export default function App() {
   // se resuelve. Lo registramos al ABRIR el enlace, que es lo último que
   // podemos observar: si paga o no, ya no es asunto nuestro y no lo fingimos.
   function entregar() {
+    setListaActualId(null); // la próxima lista empieza sin nombre
     // Se compró lo que CRUZÓ, ni uno más. Antes dábamos por comprado todo lo
     // que sumaba al total; ahora la única fuente de verdad es el enlace que la
     // familia acaba de abrir. Lo que no cruzó no se resuelve de la libreta.
@@ -1419,12 +1502,18 @@ export default function App() {
 
     const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado);
     const acciones: { texto: string; onClick: () => void }[] = [];
+    const propuesta = estado === "pendiente" && !it.fuera ? propuestaDe(it) : undefined;
+    // Toda pregunta cerrada tiene salida abierta: la propuesta no obliga.
+    if (propuesta)
+      acciones.push({ texto: "Otra cantidad", onClick: () => setHoja({ tipo: "cantidad", ingrediente: it.ingrediente }) });
     // La única decisión que la línea espera, en su cartelito amarillo.
     const decision =
       it.fuera
         ? undefined
         : estado === "pendiente" && it.porElegir
           ? { texto: "Elegir", onClick: () => setHoja({ tipo: "opciones" as const, ingrediente: it.ingrediente }) }
+        : estado === "pendiente" && propuesta
+          ? { texto: propuesta.boton, onClick: () => responderCantidad(it.ingrediente, propuesta.cantidad) }
         : estado === "pendiente"
           ? { texto: "¿Cuánto?", onClick: () => setHoja({ tipo: "cantidad" as const, ingrediente: it.ingrediente }) }
           : estado === "agotado"
@@ -1495,8 +1584,9 @@ export default function App() {
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Bienvenida
-          onEntrar={(nombre) => {
-            const nueva = crearCasa(nombre);
+          onEntrar={(entrada) => {
+            const nueva = crearCasa("");
+            setPendiente(entrada);
             setCasa(nueva);
             void repositorioCasa.guardar(nueva);
             void cargarTiendas();
@@ -1512,10 +1602,8 @@ export default function App() {
       <main className="sc-papel sc-marco" style={marco}>
         <EligeTienda
           tiendas={tiendas}
-          onElegir={(t) => {
-            tomarTienda(t);
-            setVerPago(true);
-          }}
+          onElegir={(t) => tomarTienda(t)}
+          onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
           onReintentar={() => {
             setTiendas(null);
             void (async () => {
@@ -1532,32 +1620,6 @@ export default function App() {
       </main>
     );
 
-  if (verPago)
-    return (
-      <main className="sc-papel sc-marco" style={marco}>
-        <EligePago
-          cadena={tuCadena}
-          pago={perfil.pago}
-          onElegir={(t, otra) => {
-            actualizarPerfil((p) => responderPago(p, t, otra));
-            setVerPago(false);
-            setVerAsiFunciona(true);
-          }}
-          onSaltar={() => {
-            setVerPago(false);
-            setVerAsiFunciona(true);
-          }}
-        />
-      </main>
-    );
-
-  if (verAsiFunciona)
-    return (
-      <main className="sc-papel sc-marco" style={marco}>
-        <AsiFunciona tienda={perfil.tienda?.nombre} cadena={tuCadena} onSeguir={() => setVerAsiFunciona(false)} />
-      </main>
-    );
-
   return (
     <main className="sc-papel sc-marco" style={marco}>
       {ruta === "lista" && (
@@ -1567,7 +1629,7 @@ export default function App() {
             <Cabecera
               monograma={monograma(casa)}
               nombre={casa.nombre}
-              titulo={vacia ? "Arma tu lista" : `Tu lista, ${saludo(casa)}`}
+              titulo={vacia ? "Arma tu lista" : saludo(casa) ? `Tu lista, ${saludo(casa)}` : "Tu lista"}
               cuenta={vivos.length || undefined}
               tienda={perfil.tienda?.nombre}
               tarjeta={
@@ -1576,6 +1638,11 @@ export default function App() {
               }
               cadena={tuCadena}
               onTienda={abrirTienda}
+              guardada={listas.find((x) => x.id === listaActualId)?.nombre}
+              onGuardar={vacia ? undefined : () => {
+                setNombreLista(listas.find((x) => x.id === listaActualId)?.nombre ?? "");
+                setHojaGuardar(true);
+              }}
               onCasa={() => ir("casa")}
               onMarchaBlanca={() =>
                 setAviso({
@@ -1619,20 +1686,47 @@ export default function App() {
                   }}
                   onPegar={alPegar}
                 />
-                <Boton
-                  variante="lleno"
-                  chico
-                  disabled={!borrador.trim()}
-                  onClick={() => {
-                    if (anotarTexto(borrador)) setBorrador("");
-                    compRef.current?.focus();
-                  }}
-                >
-                  Buscar
-                </Boton>
+                {borrador.trim() ? (
+                  <Boton
+                    variante="lleno"
+                    chico
+                    onClick={() => {
+                      if (anotarTexto(borrador)) setBorrador("");
+                      compRef.current?.focus();
+                    }}
+                  >
+                    Buscar
+                  </Boton>
+                ) : (
+                  // Lista limpia (PO, 2026-11-29): pegar, foto y menú van detrás
+                  // de un solo «+», no en una fila siempre a la vista.
+                  <button
+                    type="button"
+                    aria-label="Más formas de agregar"
+                    aria-expanded={verAtajos}
+                    onClick={() => setVerAtajos((v) => !v)}
+                    className="sc-boton"
+                    style={{
+                      flex: "0 0 auto",
+                      width: 40,
+                      height: 40,
+                      borderRadius: 999,
+                      border: 0,
+                      background: verAtajos ? color.tinta : color.papel2,
+                      color: verAtajos ? "#fff" : color.tinta,
+                      fontSize: 24,
+                      lineHeight: 1,
+                      cursor: "pointer",
+                      transform: verAtajos ? "rotate(45deg)" : "none",
+                      transition: "transform 180ms",
+                    }}
+                  >
+                    +
+                  </button>
+                )}
               </div>
 
-              <Atajos
+              {(verAtajos || vacia) && <Atajos
                 atajos={[
                   {
                     clave: "pegar",
@@ -1641,6 +1735,14 @@ export default function App() {
                   },
                   { clave: "captura", texto: "Foto o captura", onClick: () => archivoRef.current?.click() },
                   { clave: "menu", texto: "Menú de la semana", onClick: () => setHojaMenus(true) },
+                  ...listas.slice(0, 4).map((x) => ({
+                    clave: `lista-${x.id}`,
+                    texto: `📋 ${x.nombre}`,
+                    onClick: () => {
+                      setListaActualId(x.id);
+                      repetir({ lineas: x.lineas.filter((y) => y.activa) });
+                    },
+                  })),
                   ...(compras[0]
                     ? [
                         {
@@ -1651,7 +1753,7 @@ export default function App() {
                       ]
                     : []),
                 ]}
-              />
+              />}
 
               {vacia && (
                 <p style={{ ...lapiz, margin: "18px 0 0", maxWidth: "34ch" }}>
@@ -1749,7 +1851,6 @@ export default function App() {
           pie={
             vivos.length > 0 ? (
               <>
-                {opinaPapaya && <Papaya pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
                 {perfil.tienda && preciosDeTienda === false && (
                   <div style={{ ...lapiz, marginBottom: 8 }}>
                     {perfil.tienda.nombre} no me contestó: estos precios son
@@ -1911,11 +2012,20 @@ export default function App() {
           pie={
             entrega.url ? (
               <>
+                {/* La Papaya opina aquí, al final, no mientras armas la lista. */}
+                {opinaPapaya && <Papaya pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
                 <a
                   href={entrega.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={entregar}
+                  onClick={(e) => {
+                    entregar();
+                    const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
+                    if (web !== entrega.url) {
+                      e.preventDefault();
+                      window.location.href = web;
+                    }
+                  }}
                   style={{ textDecoration: "none", display: "block" }}
                 >
                   <Boton variante="lleno" style={{ width: "100%" }}>
@@ -1925,7 +2035,7 @@ export default function App() {
                 {/* En Android la app de Wong se come el enlace: la copia es el
                     único camino, y tiene que estar ANTES del salto. */}
                 <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                  Pagas en {tuCadena} con tu cuenta
+                  En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
                   {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
                   {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
                   <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
@@ -1954,8 +2064,8 @@ export default function App() {
           }.`}
           texto={
             (ultimaCompra?.quedaron ?? 0) > 0
-              ? "Termina el pago allá. Lo que no cruzó sigue anotado aquí para la próxima."
-              : "Solo te falta pagar allá. Tu lista quedó limpia."
+              ? "Allá eliges el horario de entrega y pagas. Lo que no cruzó sigue anotado aquí para la próxima."
+              : "Allá eliges el horario de entrega y pagas. Tu lista quedó limpia."
           }
           accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
         >
@@ -2006,7 +2116,7 @@ export default function App() {
       {ruta === "casa" && (
         <Pantalla
           sentido={sentido}
-          titulo={`Mis compras · ${casa.nombre}`}
+          titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
           onVolver={() => ir("lista")}
           navegacion={
             <Navegacion
@@ -2194,6 +2304,33 @@ export default function App() {
                   </span>
                 </label>
               ))}
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "14px 0 8px" }}>
+                <Boton
+                  chico
+                  onClick={() => {
+                    const url = enlaceDeLista(verLista, window.location.origin);
+                    const texto = `Te paso mi lista «${verLista.nombre}» de SuperCarrito: ${url}`;
+                    if (navigator.share) void navigator.share({ title: verLista.nombre, text: texto }).catch(() => {});
+                    else window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+                  }}
+                >
+                  Compartir por WhatsApp
+                </Boton>
+                <Boton
+                  chico
+                  onClick={async () => {
+                    const url = enlaceDeLista(verLista, window.location.origin);
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      setAviso({ texto: "Copié el enlace. Ábrelo en otro celular o en la compu y la lista aparece allá." });
+                    } catch {
+                      setAviso({ texto: "No pude copiar el enlace. Usa «Compartir por WhatsApp»." });
+                    }
+                  }}
+                >
+                  Copiar enlace
+                </Boton>
+              </div>
               <button
                 onClick={() => {
                   const borrada = verLista;
@@ -2216,7 +2353,10 @@ export default function App() {
               <Boton
                 variante="lleno"
                 disabled={activas.length === 0}
-                onClick={() => repetir({ lineas: activas })}
+                onClick={() => {
+                  setListaActualId(verLista.id);
+                  repetir({ lineas: activas });
+                }}
                 style={{ width: "100%" }}
               >
                 {activas.length === 0
@@ -2291,6 +2431,32 @@ export default function App() {
             texto="Sin prisa. Tu captura se queda aquí pase lo que pase."
           />
         </div>
+      )}
+
+      {hojaGuardar && (
+        <Hoja titulo="¿Cómo la llamamos?" sub="Para pedirla otra vez, igual o cambiándola." onCerrar={() => setHojaGuardar(false)}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (nombreLista.trim()) guardarListaActual(nombreLista);
+            }}
+            style={{ display: "grid", gap: 12, paddingBottom: 8 }}
+          >
+            <input
+              autoFocus
+              aria-label="Nombre de la lista"
+              value={nombreLista}
+              onChange={(e) => setNombreLista(e.target.value)}
+              placeholder="Compra semanal"
+              maxLength={40}
+              className="sc-campo"
+              style={{ font: "inherit", fontSize: 17, padding: "13px 14px", borderRadius: 14, border: `2px solid ${color.tinta}`, background: color.blanco }}
+            />
+            <Boton variante="lleno" disabled={!nombreLista.trim()} style={{ width: "100%" }}>
+              Guardar
+            </Boton>
+          </form>
+        </Hoja>
       )}
 
       {hojaPago && (
@@ -2392,6 +2558,7 @@ export default function App() {
           onResponder={(c) => responderCantidad(itemHoja.ingrediente, c)}
           onCerrar={cerrarHoja}
           paso={pasoCola}
+          nota={propuestaDe(itemHoja)?.explicacion ?? (itemHoja.envasePedido ? `pediste ${itemHoja.envasePedido}` : undefined)}
         />
       )}
 

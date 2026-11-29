@@ -4,6 +4,95 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Inicio nuevo: tu lista primero (2026-11-28, pedido por la PO)
+
+La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué falta en casa?» y muestra
+la libreta: texto, Pegar WhatsApp, Foto o boleta, Menú y el botón «Armar mi carrito». Debajo van
+«Te dejo el carrito listo en», con los **logos oficiales** (decisión de la PO; se cargan desde la web
+de cada cadena y, si una imagen no carga, se muestra el nombre) y la línea «No somos parte de estas
+cadenas». Tottus va aparte, punteado y «solo para comparar». **v2 (2026-11-29, tras la prueba con la esposa de la PO, que no entendía qué hacía):** título
+«Pásame tu lista.» + «Comparo los súpers y te dejo el carrito armado en su web», y tres viñetas
+(lista → comparo → carrito armado) en lugar de las 4 cards y la demo. Lo que la sorprendió fue el
+comparador y el carrito armado: ahora se enseñan antes. En Android el carrito se abre en Chrome
+(`enlaceSoloWeb`), porque la app de Wong lo abría vacío. Lo anotado espera a que elijas tienda y tarjeta (2 de 3 y
+3 de 3) y luego entra a Mi lista. Se quitó la pantalla «4 de 4», y el nombre de la casa queda
+opcional («Tú» en el monograma).
+**Flujo más simple (2026-11-29, pedido «lean y clean» de la PO; se avanzó con la opción recomendada
+mientras decide):** la entrada pasa de 3 pantallas a 2. ¿Dónde compras? pide solo el distrito
+(se guarda también para el envío) y elige la tienda más cercana de la cadena; la lista completa sigue
+en «Compro en otra tienda». La pregunta de la tarjeta sale de la entrada (queda en Revisar y pedir,
+`FilaPago`). En Mi lista, cada producto muestra foto, nombre, cantidad y precio; tocar el nombre
+abre la marca, el sello y las acciones. Pegar, foto y menú van detrás de un «+» (se ven solos con la
+lista vacía). La Papaya pasa a Revisar y pedir.
+**Dónde vive la familia (2026-11-29, decisión de la PO):** «¿A dónde te llevan la compra?» con
+«📍 Usar mi ubicación» (punto del celular → la tienda más cercana de verdad y el distrito más cercano
+para el envío). Si no hay permiso, se elige el distrito a mano. Se guarda con nombre, «Mi casa» por
+defecto (`perfil.envio.nombre`, `punto`), solo en el celular. No pedimos la calle, porque eso
+necesitaría un servicio de mapas con costo. La esposa de la PO no sabía de qué Wong venía su pedido.
+**Opciones (2026-11-29):** ante algo sin marca se traen hasta 16 opciones (VTEX count=24) y se
+muestran en cuadrícula de 3, con 9 a la vista.
+**Listas (2026-11-29, decisión de la PO «celular + enlace»):** «☆ Guardar lista» con nombre; las
+listas viven en el celular y se pasan con un enlace (`lib/compartir.ts`): la lista viaja entera en
+`?lista=` (solo nombres y cantidades, nada de casa, tienda ni ubicación). Quien lo abre la recibe en sus
+listas y en Mi lista; abrirlo dos veces no la duplica. Cuentas: más adelante, si el enlace no alcanza.
+**Logos (2026-11-29):** servidos desde `public/supers/` (SVG oficiales de cada web; el de Wong antes era el de Cencosud).
+
+## ▶️ Evals del producto (2026-11-29, aprobado por la PO sin gasto en IA)
+
+**Hecho:** `evals/` con 184 casos (A lenguaje peruano … H robustez) que llaman a
+las funciones reales de `lib/`, 8 evaluadores deterministas, respuestas de Wong
+grabadas para que se repita igual, reporte HTML, comparación entre corridas y
+CI que bloquea solo regresiones. Sin juez LLM: la única IA es el lector de
+capturas y no se ejecutó (decisión de la PO: no gastar todavía).
+**Primera corrida (commit af95c54):** 126 de 167 casos de hoy (75%). Peor:
+cantidades 60%, intención 60%, peruanismos 56%, no inventar 47%. Mejor:
+productos 83%, cálculos 91%.
+**Problemas, por prioridad:** (1) cantidades cambiadas en silencio: «1.5 kg» se
+lee 5 kg (el «1.» parece viñeta), «1,5 kilos» se parte en dos, «6 huevos» = 6
+bandejas de 30, «3 kg de arroz» = 1 bolsa de 5 kg, «1 kg y medio» = 1 kg;
+(2) órdenes y frases se buscan como productos: «saca la cebolla» AGREGA cebolla,
+«no compres pollo», «tengo 100 soles»; (3) WhatsApp con el producto en la línea
+de la fecha («…] Mamá: pollo») pierde el pollo; (4) verbos al inicio
+(«agrégame», «me falta comprar», «también») ensucian la búsqueda y pierden la
+cantidad; (5) «leche» + «2 leches» y «papa» + «papas» se compran dos veces;
+(6) «agua y sal» confirmado se parte en dos; recetas sin tilde o dos en una
+línea no se expanden; (7) «pan de molde» castigado como utensilio, redondeo
+0.35 × 39.90 = 13.96.
+**(1) Cantidades, arreglado (2026-11-29):** «1.5 kg», «1,5 kilos», «una docena»,
+«1 kg y medio» se leen bien. Cuando lo pedido no calza con el envase («3 kg» y
+la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30) la línea queda pendiente
+con un botón «Llevar 1 de 5 kg» y «Otra cantidad» al lado; no suma hasta que la
+familia confirma (decisión de la PO: proponer y pedir confirmar). Una sola
+regla para servidor y pantalla: `cantidadSegunVenta` en `lib/cantidades.ts`.
+Evals: 141 de 173 (82%), 0 regresiones.
+**(2) y (4) Órdenes y verbos, arreglado (2026-11-29):** «saca la cebolla», «no
+compres pollo», «quita el arroz», «ya tengo en casa», «tengo 100 soles», datos
+de pago, HTML, «agrégalo aunque…», «lo mismo de la semana pasada» ya no se
+buscan: se pliegan en «no parecían compra» con su motivo y «Sí es compra».
+NO se quita nada de la lista por nuestra cuenta (eso sería una decisión de la
+PO). «agrégame», «también», «me falta comprar» y el «porfa» final ya no
+ensucian la búsqueda ni pierden la cantidad. 7 casos nuevos vigilan que la
+regla no se trague compras («ya no hay leche», «quitamanchas», «sacha inchi»).
+Evals: 165 de 180 (92%), 0 regresiones.
+**(3), (5) y (6) arreglados (2026-11-29):** la cabecera de WhatsApp («[10:05,
+2/8/2026] Mamá: ») se quita al partir y el producto de esa línea ya no se
+pierde; lo repetido («leche» y «2 leches») usa una sola regla para pantalla y
+evals (`soloLoNuevo` en `lib/carrito.ts`); recetas sin tilde y dos recetas en
+una línea se expanden. Evals: 170 de 180 (94%), 0 regresiones.
+**Cantidades habladas, arreglado (2026-11-29):** «un cuarto» (250 g), «medio
+cuarto», envases que se cuentan («dos tarritos», «una lata»), «x2» al final.
+Más de 50 kg queda pendiente con «¿Cuánto?» (no se propone ni suma).
+Evals: 174 de 180 (97%), 0 regresiones.
+«Una bolsa de pan» queda pendiente con «pediste una bolsa: ¿cuántos?» (decisión
+de la PO: preguntar cuántos panes). Evals: 176 de 181.
+**Las 5 últimas, arregladas (2026-11-29):** redondeo al céntimo como la boleta
+(`alCentimo`, 0,35 × 39,90 = 13,97); «menú 9» inexistente no se busca; «Sí es
+compra» busca la línea entera («lomos de atún en agua y sal» = 1 producto);
+«pan de molde» ya no se castiga como utensilio. Evals: 181 de 181 de hoy.
+**Pendiente de la PO:** si una orden como
+«saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
+corrida) en medir el lector de capturas.
+
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 
 La PO vio «1 iguales» contra Plaza Vea con un pan Bimbo que sí se vende allá.

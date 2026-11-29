@@ -11,6 +11,7 @@
 // completo de cantidades, y no está abierto.
 
 import type { UnidadVenta } from "@/lib/catalog";
+import { tamanoTotal } from "@/lib/homologar";
 
 // 0.25 -> "250 g" · 1 -> "1 kg" · 1.5 -> "1,5 kg" · 3 (un) -> "3"
 export function formatearCantidad(cantidad: number, unidad: UnidadVenta): string {
@@ -46,4 +47,62 @@ export function opcionesDeCantidad(cantidadMinima?: number, unidad?: UnidadVenta
   // Un mínimo grande (p. ej. 1 kg) dejaría la lista casi vacía: al menos dos.
   if (opciones.length < 2) return [redondear(min), redondear(min * 2)];
   return [...new Set(opciones)];
+}
+
+// --- Cuando lo pedido no calza con cómo se vende ------------------------------
+//
+// «6 huevos» y la tienda vende bandejas de 30; «3 kg de arroz» y vende bolsas de
+// 5 kg. Hasta el 2026-11-29 la primera salía como 6 BANDEJAS (180 huevos) y la
+// segunda dependía de la pantalla. Lo midieron los evals (C-022, C-023).
+//
+// Decisión de la PO (2026-11-29, «Proponer y pedir confirmar»): si la cuenta es
+// exacta (30 huevos → 1 bandeja; 2 kg → 2 bolsas de 1 kg) se usa y se ve en la
+// línea; si no, se PROPONE el envase más cercano por arriba y la línea queda
+// pendiente —no suma— hasta que la familia toque. Nunca en silencio, y siempre
+// con salida abierta: otra cantidad u otro producto.
+
+export type SegunVenta = {
+  cantidad?: number; // lo que se compra, si la cuenta es exacta
+  propuesta?: { cantidad: number; boton: string; explicacion: string };
+};
+
+const kilos = (g: number) => (g >= 1000 ? `${String(redondear(g / 1000)).replace(".", ",")} kg` : `${Math.round(g)} g`);
+
+// cantidad × precio, al céntimo y con medio céntimo hacia arriba, como en la
+// boleta. Sin el paso por 6 decimales, 0,35 × 39,90 daba 13,96: en binario
+// 13,965 es 13,96499… (evals F-007, 2026-11-29).
+export function alCentimo(cantidad: number, precio: number): number {
+  return Math.round(Math.round(cantidad * precio * 1e6) / 1e4) / 100;
+}
+
+// Más que esto no es una compra del hogar (evals C-029, 2026-11-29).
+export const TOPE_KG = 50;
+
+export function cantidadSegunVenta(
+  producto: { nombre?: string; presentacion?: string; unidadVenta?: UnidadVenta },
+  pedida: number,
+  unidadPedida: "kg" | "un"
+): SegunVenta {
+  const venta = producto.unidadVenta ?? "un";
+  // «1000 kg de arroz» no es una compra del hogar: se conserva lo escrito y
+  // la línea queda pendiente con «¿Cuánto?», sin proponer ni sumar.
+  if (unidadPedida === "kg" && pedida > TOPE_KG) return {};
+  if (unidadPedida === venta && venta === "kg") return { cantidad: pedida };
+  if (venta === "kg") return {}; // «3 pollos» y se vende al peso: ¿cuántos kilos? se pregunta
+
+  const tam = tamanoTotal(producto.presentacion ?? producto.nombre ?? "");
+  const proponer = (n: number, envase: string, dijo: string): SegunVenta => {
+    const exacto = Math.abs(n - Math.round(n)) < 0.001 && Math.round(n) >= 1;
+    if (exacto) return { cantidad: Math.round(n) };
+    const c = Math.max(1, Math.ceil(n - 0.001));
+    return { propuesta: { cantidad: c, boton: `Llevar ${c} de ${envase}`, explicacion: `pediste ${dijo}; viene de ${envase}` } };
+  };
+
+  if (unidadPedida === "kg") {
+    if (tam?.unidad !== "g" || tam.valor <= 0) return {};
+    return proponer((pedida * 1000) / tam.valor, kilos(tam.valor), `${String(pedida).replace(".", ",")} kg`);
+  }
+  // Piezas contra un envase de varias piezas: «6 huevos» y la bandeja trae 30.
+  if (tam?.unidad === "un" && tam.valor > 1) return proponer(pedida / tam.valor, `${tam.valor}`, `${pedida}`);
+  return { cantidad: pedida };
 }

@@ -295,7 +295,7 @@ export function TuTienda({
       )}
       {conEnvio && envio.tipo === "listo" && franja(envio.desde, envio.hasta) && (
         <p style={{ ...lapiz, margin: "0 0 2px" }}>
-          Llega {franja(envio.desde, envio.hasta)} · tarifa de {cadena} para el distrito
+          Primer horario: {franja(envio.desde, envio.hasta)}. El horario que prefieras lo eliges en {cadena} al pagar.
         </p>
       )}
       {envio.tipo === "no-llega" && distrito !== OTRO_DISTRITO && (
@@ -370,7 +370,7 @@ export function OtraTienda({
         <Punto on={false} />
         <span className={estado.tipo === "cargando" ? "sc-pulso" : undefined} style={lapiz}>
           {estado.tipo === "cargando"
-            ? "Comparando con el otro súper…"
+            ? "Comparando con el otro supermercado…"
             : "Ahora no pude comparar: una de las tiendas no contestó."}
         </span>
       </div>

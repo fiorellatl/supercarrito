@@ -24,3 +24,7 @@ data/capturas-prueba/*.pdf
 # data/medicion_c4_raw.json (ciclo 4).
 data/comparacion_extractores.json
 data/comparacion_extractores.md
+
+# Resultados de los evals: salidas de un instrumento, no se versionan.
+# Sí se versionan los casos, las grabaciones de la tienda y evals/linea-base.json.
+evals/resultados/
