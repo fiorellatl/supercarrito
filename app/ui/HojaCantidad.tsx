@@ -27,12 +27,16 @@ export default function HojaCantidad({
   onResponder,
   onCerrar,
   paso: etapa,
+  nota,
 }: {
   ingrediente: string;
   producto: ProductoWong;
   onResponder: (cantidad: number) => void;
   onCerrar: () => void;
   paso?: string;
+  // Por qué se pregunta, cuando lo pedido no calza con el envase
+  // («pediste 3 kg; viene de 5 kg»).
+  nota?: string;
 }) {
   const [abierta, setAbierta] = useState(false);
   const [texto, setTexto] = useState("");
@@ -58,7 +62,7 @@ export default function HojaCantidad({
       titulo={producto.nombre ?? ingrediente}
       sub={`${
         producto.precio != null ? soles(producto.precio) : "—"
-      }${etiquetaUnitaria(unidad)}${paso}`}
+      }${etiquetaUnitaria(unidad)}${paso}${nota ? ` · ${nota}` : ""}`}
       onCerrar={onCerrar}
       paso={etapa}
       pie={

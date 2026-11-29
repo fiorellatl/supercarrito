@@ -25,8 +25,15 @@ cantidad; (5) «leche» + «2 leches» y «papa» + «papas» se compran dos vec
 (6) «agua y sal» confirmado se parte en dos; recetas sin tilde o dos en una
 línea no se expanden; (7) «pan de molde» castigado como utensilio, redondeo
 0.35 × 39.90 = 13.96.
-**Pendiente de la PO:** qué arreglar primero, y si se gasta (~US$ 1 por corrida)
-en medir el lector de capturas.
+**(1) Cantidades, arreglado (2026-11-29):** «1.5 kg», «1,5 kilos», «una docena»,
+«1 kg y medio» se leen bien. Cuando lo pedido no calza con el envase («3 kg» y
+la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30) la línea queda pendiente
+con un botón «Llevar 1 de 5 kg» y «Otra cantidad» al lado; no suma hasta que la
+familia confirma (decisión de la PO: proponer y pedir confirmar). Una sola
+regla para servidor y pantalla: `cantidadSegunVenta` en `lib/cantidades.ts`.
+Evals: 141 de 173 (82%), 0 regresiones.
+**Pendiente de la PO:** qué arreglar después (sugerido: (2) órdenes buscadas
+como productos), y si se gasta (~US$ 1 por corrida) en medir el lector de capturas.
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 

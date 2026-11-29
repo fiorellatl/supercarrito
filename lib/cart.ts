@@ -3,6 +3,7 @@ import path from "path";
 import { buscarEnWong, type ProductoWong } from "@/lib/wong";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
+import { cantidadSegunVenta } from "@/lib/cantidades";
 
 type Menus = Record<string, { nombre: string; platos: string[] }>;
 type Recipes = Record<string, string[]>;
@@ -163,7 +164,8 @@ export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"
 // Un producto por pieza sin cantidad explícita es 1: no hay nada que preguntar.
 function cantidadAplicable(p: ProductoWong, pedido: Pedido): number | undefined {
   const unidad = p.unidadVenta ?? "un";
-  if (pedido.cantidad && pedido.unidad === unidad) return pedido.cantidad;
+  // Pedido con su unidad: la misma regla que la pantalla (lib/cantidades.ts).
+  if (pedido.cantidad && pedido.unidad) return cantidadSegunVenta(p, pedido.cantidad, pedido.unidad).cantidad;
   return unidad === "un" ? (pedido.cantidad && !pedido.unidad ? pedido.cantidad : 1) : undefined;
 }
 

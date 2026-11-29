@@ -31,7 +31,11 @@ export default function Sello({ tono, children }: { tono: Tono; children: React.
         borderRadius: 999,
         background: t.fondo,
         color: t.texto,
-        whiteSpace: "nowrap",
+        // Un sello largo («pediste 3 kg; viene de 5 kg») baja de línea en vez
+        // de meterse debajo del botón de la derecha.
+        display: "inline-block",
+        maxWidth: "100%",
+        lineHeight: 1.35,
       }}
     >
       {children}

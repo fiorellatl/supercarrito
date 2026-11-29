@@ -42,7 +42,7 @@ import {
   type Perfil,
   type Preferencia,
 } from "@/lib/preferencias";
-import { etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
+import { cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
 import {
   repositorioCarrito,
   repositorioCompras,
@@ -212,23 +212,13 @@ function tarjetaDeLaFamilia(p: ProductoWong | undefined, perfil: Perfil): ConTar
 function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   const unidad = it.elegido?.unidadVenta ?? "un";
   if (it.cantidadElegida != null) return it.cantidadElegida;
-  if (it.cantidadPedida != null && it.unidadPedida === unidad) return it.cantidadPedida;
-  // La familia pidió en otra unidad que la de venta: «2 kg de papa» y Wong la
-  // vende en bolsas de 1 kg. Si la cuenta es exacta (2 bolsas) se usa, y se ve
-  // en la línea como «2 × S/ 3.20 · 1 kg». Si no es exacta, NO se redondea ni
-  // se cae a «1» en silencio: queda pendiente y la familia decide.
-  // (Encontrado en la prueba de punta a punta, 2026-11-26.)
-  if (it.cantidadPedida != null && it.unidadPedida && it.unidadPedida !== unidad) {
-    if (it.unidadPedida === "kg" && unidad === "un") {
-      const m = (it.elegido?.presentacion ?? it.elegido?.nombre ?? "").match(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i);
-      if (m) {
-        const pesoKg = Number(m[1].replace(",", ".")) / (m[2].toLowerCase() === "g" ? 1000 : 1);
-        const n = it.cantidadPedida / pesoKg;
-        if (pesoKg > 0 && Math.abs(n - Math.round(n)) < 0.001 && Math.round(n) >= 1) return Math.round(n);
-      }
-    }
-    return undefined;
-  }
+  // Lo pedido se cruza con cómo se vende (lib/cantidades.ts, la misma regla
+  // que usa el servidor). «2 kg de papa» y la bolsa es de 1 kg: 2 bolsas. Si
+  // no calza («3 kg» y la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30)
+  // NO se redondea en silencio: queda pendiente con una propuesta que la
+  // familia confirma de un toque (decisión de la PO, 2026-11-29).
+  if (it.cantidadPedida != null && it.unidadPedida)
+    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida).cantidad;
 
   const pref = preferenciaDe(perfil, it.ingrediente);
   const habitual = pref?.cantidadHabitual;
@@ -243,6 +233,13 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
 
   if (unidad === "un") return Number.isInteger(habitual) && habitual! >= 1 ? habitual : 1;
   return habitual;
+}
+
+// Lo que se propone cuando lo pedido no calza con el envase. Solo mientras la
+// familia no haya elegido una cantidad.
+function propuestaDe(it: ItemResuelto) {
+  if (it.cantidadElegida != null || it.cantidadPedida == null || !it.unidadPedida || !it.elegido) return undefined;
+  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida).propuesta;
 }
 
 function subtotalDe(it: ItemResuelto, perfil: Perfil): number | undefined {
@@ -311,7 +308,7 @@ function confianzaDe(
     };
   if (estado === "pendiente" && it.porElegir)
     return { tono: "pendiente", texto: "la primera vez eliges tú" };
-  if (estado === "pendiente") return { tono: "pendiente", texto: "pendiente de confirmar" };
+  if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? "pendiente de confirmar" };
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
   if (it.recienElegido) return { tono: "confirmado", texto: "lo acabas de elegir" };
@@ -1419,12 +1416,18 @@ export default function App() {
 
     const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado);
     const acciones: { texto: string; onClick: () => void }[] = [];
+    const propuesta = estado === "pendiente" && !it.fuera ? propuestaDe(it) : undefined;
+    // Toda pregunta cerrada tiene salida abierta: la propuesta no obliga.
+    if (propuesta)
+      acciones.push({ texto: "Otra cantidad", onClick: () => setHoja({ tipo: "cantidad", ingrediente: it.ingrediente }) });
     // La única decisión que la línea espera, en su cartelito amarillo.
     const decision =
       it.fuera
         ? undefined
         : estado === "pendiente" && it.porElegir
           ? { texto: "Elegir", onClick: () => setHoja({ tipo: "opciones" as const, ingrediente: it.ingrediente }) }
+        : estado === "pendiente" && propuesta
+          ? { texto: propuesta.boton, onClick: () => responderCantidad(it.ingrediente, propuesta.cantidad) }
         : estado === "pendiente"
           ? { texto: "¿Cuánto?", onClick: () => setHoja({ tipo: "cantidad" as const, ingrediente: it.ingrediente }) }
           : estado === "agotado"
@@ -2392,6 +2395,7 @@ export default function App() {
           onResponder={(c) => responderCantidad(itemHoja.ingrediente, c)}
           onCerrar={cerrarHoja}
           paso={pasoCola}
+          nota={propuestaDe(itemHoja)?.explicacion}
         />
       )}
 

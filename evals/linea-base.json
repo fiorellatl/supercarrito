@@ -1,5 +1,5 @@
 {
- "commit": "20174ac",
+ "commit": "86ed5ba",
  "fecha": "2026-11-29",
  "casos": {
   "A-001": "PASS",
@@ -79,10 +79,10 @@
   "C-017": "PASS",
   "C-018": "PASS",
   "C-019": "PASS",
-  "C-020": "FAIL",
+  "C-020": "PASS",
   "C-021": "PASS",
-  "C-022": "FAIL",
-  "C-023": "FAIL",
+  "C-022": "PASS",
+  "C-023": "PASS",
   "C-024": "PASS",
   "C-025": "PASS",
   "C-026": "PASS",
