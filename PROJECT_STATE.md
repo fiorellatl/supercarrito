@@ -41,9 +41,14 @@ PO). «agrégame», «también», «me falta comprar» y el «porfa» final ya n
 ensucian la búsqueda ni pierden la cantidad. 7 casos nuevos vigilan que la
 regla no se trague compras («ya no hay leche», «quitamanchas», «sacha inchi»).
 Evals: 165 de 180 (92%), 0 regresiones.
-**Pendiente de la PO:** qué arreglar después (quedan: duplicados «leche»/«2
-leches», WhatsApp con producto en la línea de la fecha, recetas sin tilde,
-cantidades habladas «un cuarto», «dos tarritos», «x2»), si una orden como
+**(3), (5) y (6) arreglados (2026-11-29):** la cabecera de WhatsApp («[10:05,
+2/8/2026] Mamá: ») se quita al partir y el producto de esa línea ya no se
+pierde; lo repetido («leche» y «2 leches») usa una sola regla para pantalla y
+evals (`soloLoNuevo` en `lib/carrito.ts`); recetas sin tilde y dos recetas en
+una línea se expanden. Evals: 170 de 180 (94%), 0 regresiones.
+**Pendiente de la PO:** qué arreglar después (quedan: cantidades habladas «un
+cuarto», «dos tarritos», «x2», «una bolsa de pan»; «1000 kg» sin preguntar;
+«menú 9» inexistente se busca; «agua y sal» se parte; redondeo 13.96), si una orden como
 «saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
 corrida) en medir el lector de capturas.
 

@@ -71,3 +71,17 @@ export function conservarIdentidad(
   const antes = new Map(previos.map((it) => [clave(it.ingrediente), it]));
   return frescos.map((f) => antes.get(clave(f.ingrediente)) ?? f);
 }
+
+// Lo mismo dos veces (un «arroz» suelto y el arroz de un menú, «leche» y
+// «2 leches») es memoria repetida, no dos compras: se queda lo que ya estaba.
+// Mismo ingrediente escrito igual, o el mismo producto de la tienda. Lo usan la
+// pantalla y los evals: una sola regla.
+export function soloLoNuevo<T extends { ingrediente: string; elegido?: { sku?: string } | null }>(
+  yaEstan: T[],
+  nuevos: T[]
+): T[] {
+  const igual = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const nombres = new Set(yaEstan.map((x) => igual(x.ingrediente)));
+  const skus = new Set(yaEstan.map((x) => x.elegido?.sku).filter(Boolean));
+  return nuevos.filter((n) => !nombres.has(igual(n.ingrediente)) && !(n.elegido?.sku && skus.has(n.elegido.sku)));
+}

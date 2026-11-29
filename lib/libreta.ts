@@ -49,8 +49,22 @@ const nuevoId = () => `l${Date.now().toString(36)}${(contador++).toString(36)}`;
 // Dos trampas medidas por los evals (2026-11-29): la coma decimal («1,5 kilos
 // de pollo») no separa, y «1.5 kg» no es la viñeta «1.» de una lista
 // numerada: la viñeta siempre va seguida de un espacio.
+// La cabecera que WhatsApp pone a cada mensaje no es de la familia: es la hora,
+// la fecha y quién lo mandó. Se quita antes de partir, y lo que venía detrás
+// queda como su propia línea. Antes «[10:05, 2/8/2026] Mamá: arroz» se leía
+// entera como «la fecha del mensaje» y el arroz se perdía (evals, 2026-11-29).
+// iPhone: «[10:05, 2/8/2026] Mamá: » o «[2/8/26, 10:05:12 a. m.] Mamá: ».
+// Android (exportado): «2/8/26, 10:05 - Mamá: ».
+const HORA_WA = String.raw`\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?\s*m\.?)?`;
+const FECHA_WA = String.raw`\d{1,2}\/\d{1,2}\/\d{2,4}`;
+const CABECERA_WA = new RegExp(
+  String.raw`(?:\[\s*(?:${HORA_WA},?\s*${FECHA_WA}|${FECHA_WA},?\s*${HORA_WA})\s*\]|(?:^|(?<=\n))\s*${FECHA_WA},?\s+${HORA_WA}\s*[-–])\s*[^:\n\]]{1,40}:[ \t]*`,
+  "gi"
+);
+
 export function partir(texto: string): string[] {
   return (texto ?? "")
+    .replace(CABECERA_WA, "\n")
     .split(/[\n;]+|,(?!(?<=\d,)\d)(?![^(]*\))/g)
     .map((t) => t.replace(/^\s*(?:[-–—*•]|\d+[.)](?=\s))\s*/, "").trim())
     .filter(Boolean);

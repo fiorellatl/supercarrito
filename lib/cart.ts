@@ -98,16 +98,22 @@ export async function normalizarIntencion(mensaje: string): Promise<Intencion | 
   if (menu) return { ...menu, titulo: menu.menu };
 
   // 2) Receta por nombre (coincidencia flexible con data/recipes.json).
+  // Sin tildes ni mayúsculas («aji de gallina»), y varias en una línea
+  // («lomo saltado y ají de gallina»): solo si TODAS las partes son recetas;
+  // «pan y leche» sigue siendo lista libre (evals, 2026-11-29).
   const { recipes } = await cargarDatos();
-  const clave = Object.keys(recipes).find(
-    (n) => n.toLowerCase() === texto.toLowerCase()
-  );
-  if (clave) {
+  const igual = (s: string) => s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const receta = (parte: string) => Object.keys(recipes).find((n) => igual(n) === igual(parte));
+  const partes = texto.split(/\s*(?:,|\by\b|\+)\s*/i).filter(Boolean);
+  const platos = partes.map(receta);
+  if (platos.length > 0 && platos.every(Boolean)) {
+    const nombres = [...new Set(platos as string[])];
+    const titulo = nombres.join(" y ");
     return {
-      menu: clave,
-      titulo: clave,
-      platos: [clave],
-      ingredientes: [...new Set(recipes[clave] ?? [])],
+      menu: titulo,
+      titulo,
+      platos: nombres,
+      ingredientes: [...new Set(nombres.flatMap((n) => recipes[n] ?? []))],
     };
   }
 

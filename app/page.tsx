@@ -53,7 +53,7 @@ import {
   type CompraCerrada,
   type ListaGuardada,
 } from "@/lib/perfil-store";
-import type { ItemResuelto } from "@/lib/carrito";
+import { soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
   anotar,
@@ -1001,13 +1001,8 @@ export default function App() {
       }
       setItems((xs) => {
         const otros = (xs ?? []).filter((x) => x.lineaId !== l.id);
-        // Lo mismo dos veces (un «arroz» suelto y el arroz de un menú) es
-        // memoria repetida, no dos compras: se queda el que ya estaba.
-        const ya = new Set(otros.map((x) => clave(x.ingrediente)));
-        const skus = new Set(otros.map((x) => x.elegido?.sku).filter(Boolean));
-        const propios = nuevos.filter(
-          (n) => !ya.has(clave(n.ingrediente)) && !(n.elegido?.sku && skus.has(n.elegido.sku))
-        );
+        // Lo mismo dos veces es memoria repetida, no dos compras (lib/carrito.ts).
+        const propios = soloLoNuevo(otros, nuevos);
         // Si TODO lo de esta línea ya estaba, se dice: la línea se leyó y no
         // trae nada nuevo. Nunca se compra dos veces lo mismo por accidente.
         return [

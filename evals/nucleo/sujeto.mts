@@ -16,6 +16,7 @@ import {
   resolverCompra,
   type Libreta,
 } from "../../lib/libreta.ts";
+import { soloLoNuevo } from "../../lib/carrito.ts";
 import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
 import { formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
@@ -73,12 +74,17 @@ function observarItem(it: ItemCarrito) {
   };
 }
 
+const conSku = (it: { ingrediente: string; sku?: string }) => ({ ingrediente: it.ingrediente, elegido: { sku: it.sku } });
+
 async function armar(libreta: Libreta, cadena: unknown) {
   const carrito = await comprarLibreta(aPedidos(libreta), cadenaDe(cadena));
   if (!carrito) return { carrito: null };
   return {
     carrito: {
-      items: carrito.items.map(observarItem),
+      // Como en la pantalla: lo repetido no entra dos veces (soloLoNuevo).
+      items: carrito.items
+        .reduce((ya: typeof carrito.items, it) => [...ya, ...soloLoNuevo(ya.map(conSku), [conSku(it)]).map(() => it)], [])
+        .map(observarItem),
       total: carrito.total,
       pendientes: carrito.pendientes,
       faltantes: carrito.faltantes,
