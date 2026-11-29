@@ -185,13 +185,15 @@ function Muestra() {
 // muestran como referencia de dónde te dejamos el carrito, con la aclaración de
 // que no somos parte de ninguna cadena. Vienen de la web de cada tienda; si una
 // imagen no carga, queda el nombre en nuestra letra: nunca un hueco.
-type Super = { nombre: string; logo: string; soloComparar?: boolean };
+// `oscuro`: el logo que la cadena publica es claro (está hecho para su cabecera
+// de color), así que sobre blanco no se ve. Va sobre fondo oscuro.
+type Super = { nombre: string; logo: string; soloComparar?: boolean; oscuro?: boolean };
 const SUPERS: Super[] = [
-  { nombre: "Wong", logo: "https://wongio.vtexassets.com/assets/vtex/assets-builder/wongio.store-theme/7.0.474/svg/logo-cenco___99a985eecb92c4d6323d0fb548d6cfd4.svg" },
+  { nombre: "Wong", logo: "https://wongio.vtexassets.com/assets/vtex/assets-builder/wongio.store-theme/7.0.474/svg/logo-cenco___99a985eecb92c4d6323d0fb548d6cfd4.svg", oscuro: true },
   { nombre: "Metro", logo: "https://metroio.vtexassets.com/assets/vtex/assets-builder/metroio.store-theme/13.0.300/svg/logo-metro___19ecf64e9f98f0564f96d3856f640d6c.svg" },
-  { nombre: "Plaza Vea", logo: "https://plazavea.vteximg.com.br/arquivos/LogoPlazaVea.svg?v=638558150445000000" },
+  { nombre: "Plaza Vea", logo: "https://plazavea.vteximg.com.br/arquivos/LogoPlazaVea.svg?v=638558150445000000", oscuro: true },
   { nombre: "Makro", logo: "https://plazavea.vteximg.com.br/arquivos/logo-makro-desktop.svg?v=638645396636530000" },
-  { nombre: "Flora y Fauna", logo: "https://florayfauna.vtexassets.com/arquivos/logo.svg" },
+  { nombre: "Flora y Fauna", logo: "https://florayfauna.vtexassets.com/arquivos/logo.svg", oscuro: true },
   {
     nombre: "Tottus",
     logo: "https://images.falabella.com/v3/assets/blt422ac29cebae1d64/blt662e0623f1ca5f16/66bf846499b2ac306590ee62/tottus-standalone-logo.svg",
@@ -206,8 +208,8 @@ function Letrero({ s }: { s: Super }) {
       style={{
         borderRadius: 14,
         overflow: "hidden",
-        background: color.blanco,
-        border: s.soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${color.renglon}`,
+        background: s.oscuro ? color.noche : color.blanco,
+        border: s.soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${s.oscuro ? color.noche : color.renglon}`,
         minWidth: 0,
         display: "grid",
         gridTemplateRows: "auto 1fr auto",
@@ -224,7 +226,7 @@ function Letrero({ s }: { s: Super }) {
       />
       <div style={{ height: 52, display: "grid", placeItems: "center", padding: "4px 10px" }}>
         {sinLogo ? (
-          <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, textAlign: "center", lineHeight: 1.1 }}>
+          <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: s.oscuro ? "#fff" : color.tinta, textAlign: "center", lineHeight: 1.1 }}>
             {s.nombre}
           </span>
         ) : (

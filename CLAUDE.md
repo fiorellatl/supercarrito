@@ -118,7 +118,8 @@ Reglas permanentes:
 - **Canal de venta de wong.pe = `sc=70`.** Precios y stock por tienda con
   `orderForms/simulation?sc=70`; el carrito se entrega por deep link con
   `sc=70&qcart=1` (`qcart` evita la app en iPhone; en Android la app se come el
-  enlace → «Copiar el enlace»).
+  enlace → se abre con `intent://…;package=com.android.chrome` para forzar la web,
+  `lib/entrega.ts` enlaceSoloWeb; queda «Copiar el enlace» de respaldo).
 - **Cinco cadenas: Wong, Metro, Plaza Vea, Makro y Flora y Fauna** (2026-11-27), como configuración en
   `lib/cadenas.ts` (dirección, canal, seller, cómo ubica la tienda, tarjetas).
   Metro: `sc=1`; Plaza Vea: `sc=1`; Makro: `sc=9` (mismo dueño y reglas que

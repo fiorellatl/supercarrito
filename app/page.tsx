@@ -70,7 +70,7 @@ import {
 import type { LineaExtraida } from "@/lib/evidencia";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
-import { entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
+import { enlaceSoloWeb, entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { LineaAValorar, Tienda } from "@/lib/tienda";
 
@@ -1920,7 +1920,14 @@ export default function App() {
                   href={entrega.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={entregar}
+                  onClick={(e) => {
+                    entregar();
+                    const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
+                    if (web !== entrega.url) {
+                      e.preventDefault();
+                      window.location.href = web;
+                    }
+                  }}
                   style={{ textDecoration: "none", display: "block" }}
                 >
                   <Boton variante="lleno" style={{ width: "100%" }}>
