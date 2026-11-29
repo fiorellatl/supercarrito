@@ -171,7 +171,8 @@ export function aPedidos(libreta: Libreta) {
       // La cantidad se lee sin el encabezado: «mami compra 2 kg de pollo».
       const leida =
         l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(sinEncabezado(l.texto) || l.texto);
-      return { texto: l.texto, ...(leida ?? {}) };
+      const envase = l.cantidad == null ? envaseSinCuenta(sinEncabezado(l.texto) || l.texto) : undefined;
+      return { texto: l.texto, ...(leida ?? {}), ...(envase ? { envase } : {}) };
     });
 }
 
@@ -205,10 +206,20 @@ const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, u
 
 // Lo que se busca en la tienda, sin la cantidad del principio.
 export function quitarCantidadInicial(texto: string): string {
-  return texto.replace(PREFIJO, "").replace(SUFIJO_X, "");
+  return texto.replace(BOLSA, "").replace(PREFIJO, "").replace(SUFIJO_X, "");
+}
+
+// «una bolsa de pan francés»: la familia dijo cuánto, pero en una medida que no
+// se puede contar (¿cuántos panes trae una bolsa?). No se convierte en «1 pan»:
+// la línea queda pendiente preguntando cuántos (decisión de la PO, 2026-11-29:
+// «Preguntar cuántos panes»).
+const BOLSA = /^\s*((?:una|un|dos|tres|\d+)\s+(?:bolsas?|bolsitas?))\s+(?:de\s+)?(?=\S)/i;
+export function envaseSinCuenta(texto: string): string | undefined {
+  return texto.trim().match(BOLSA)?.[1].toLowerCase();
 }
 
 export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" } | undefined {
+  if (envaseSinCuenta(texto)) return undefined;
   const m = texto.trim().toLowerCase().match(PREFIJO);
   if (!m) {
     const x = texto.trim().match(SUFIJO_X);

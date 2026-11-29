@@ -159,10 +159,13 @@ export type ItemCarrito = ProductoWong & {
   // producto va al peso.
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un";
+  envasePedido?: string; // «una bolsa»: se pregunta cuántos
 };
 
 // Una intención de compra: qué producto y, si se sabe, cuánto.
-export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un" };
+// `envase`: «una bolsa», una medida que no se puede contar. La línea queda sin
+// cantidad y se pregunta cuántos.
+export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string };
 
 // La cantidad que traía la evidencia solo sirve si habla la misma unidad que el
 // producto. La captura dice "Queso Edam · 1 un" pero Wong lo vende al peso: esa
@@ -170,6 +173,7 @@ export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"
 // Un producto por pieza sin cantidad explícita es 1: no hay nada que preguntar.
 function cantidadAplicable(p: ProductoWong, pedido: Pedido): number | undefined {
   const unidad = p.unidadVenta ?? "un";
+  if (pedido.envase) return undefined;
   // Pedido con su unidad: la misma regla que la pantalla (lib/cantidades.ts).
   if (pedido.cantidad && pedido.unidad) return cantidadSegunVenta(p, pedido.cantidad, pedido.unidad).cantidad;
   return unidad === "un" ? (pedido.cantidad && !pedido.unidad ? pedido.cantidad : 1) : undefined;
@@ -419,6 +423,7 @@ async function buscarConAlternativa(
       cantidad: cantidadAplicable(exacto, pedido),
       cantidadPedida: pedido.cantidad,
       unidadPedida: pedido.unidad,
+      envasePedido: pedido.envase,
     };
   }
 
@@ -441,6 +446,7 @@ async function buscarConAlternativa(
         cantidad: cantidadAplicable(alt, pedido),
         cantidadPedida: pedido.cantidad,
         unidadPedida: pedido.unidad,
+        envasePedido: pedido.envase,
       };
     }
   }
@@ -452,6 +458,7 @@ async function buscarConAlternativa(
     alternativa: false,
     cantidadPedida: pedido.cantidad,
     unidadPedida: pedido.unidad,
+    envasePedido: pedido.envase,
   };
 }
 
@@ -572,7 +579,7 @@ export async function comprarLista(
 // Una línea que ya trae cantidad (viene de una captura) no se vuelve a parsear:
 // esa cantidad es justo lo que permite explicar su monto después.
 
-export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un" };
+export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string };
 
 export async function comprarLibreta(
   lineas: LineaPedida[],
@@ -589,8 +596,12 @@ export async function comprarLibreta(
       const base = await normalizarIntencion(texto);
       // Una línea que no entendemos no rompe la compra ni se inventa: se busca
       // tal como se escribió, y si no existe aparecerá entre los faltantes.
-      if (!base) return [{ producto: texto }];
-      return base.ingredientes.map((producto) => ({ producto }));
+      const envase = typeof l.envase === "string" ? l.envase.slice(0, 30) : undefined;
+      if (!base) return [{ producto: texto, envase }];
+      // «bolsa de pan francés» → el ingrediente es «pan francés»; la bolsa
+      // viaja aparte como la pregunta.
+      const sinBolsa = (x: string) => (envase ? x.replace(/^(?:\S+\s+)?(?:bolsas?|bolsitas?)\s+(?:de\s+)?/i, "") || x : x);
+      return base.ingredientes.map((producto) => ({ producto: sinBolsa(producto), envase }));
     })
   );
 

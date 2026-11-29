@@ -122,6 +122,7 @@ type Item = ProductoWong & {
   terminoUsado: string;
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un";
+  envasePedido?: string;
 };
 
 type CarritoApi = {
@@ -183,6 +184,7 @@ function resolver(data: CarritoApi, perfil: Perfil) {
       porElegir,
       cantidadPedida: it.cantidadPedida,
       unidadPedida: it.unidadPedida,
+      envasePedido: it.envasePedido,
     };
   });
 
@@ -217,6 +219,8 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   // no calza («3 kg» y la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30)
   // NO se redondea en silencio: queda pendiente con una propuesta que la
   // familia confirma de un toque (decisión de la PO, 2026-11-29).
+  // «una bolsa de pan»: no sabemos cuántos trae. Se pregunta; ni 1 ni lo de siempre.
+  if (it.envasePedido) return undefined;
   if (it.cantidadPedida != null && it.unidadPedida)
     return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida).cantidad;
 
@@ -308,7 +312,7 @@ function confianzaDe(
     };
   if (estado === "pendiente" && it.porElegir)
     return { tono: "pendiente", texto: "la primera vez eliges tú" };
-  if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? "pendiente de confirmar" };
+  if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? (it.envasePedido ? `pediste ${it.envasePedido}: ¿cuántos?` : "pendiente de confirmar") };
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
   if (it.recienElegido) return { tono: "confirmado", texto: "lo acabas de elegir" };
@@ -2390,7 +2394,7 @@ export default function App() {
           onResponder={(c) => responderCantidad(itemHoja.ingrediente, c)}
           onCerrar={cerrarHoja}
           paso={pasoCola}
-          nota={propuestaDe(itemHoja)?.explicacion}
+          nota={propuestaDe(itemHoja)?.explicacion ?? (itemHoja.envasePedido ? `pediste ${itemHoja.envasePedido}` : undefined)}
         />
       )}
 

@@ -50,8 +50,9 @@ una línea se expanden. Evals: 170 de 180 (94%), 0 regresiones.
 cuarto», envases que se cuentan («dos tarritos», «una lata»), «x2» al final.
 Más de 50 kg queda pendiente con «¿Cuánto?» (no se propone ni suma).
 Evals: 174 de 180 (97%), 0 regresiones.
-**Quedan (6):** «una bolsa de pan» se vuelve 1 pan (hace falta decidir qué
-preguntar: ¿cuántos panes trae una bolsa?); «menú 9» inexistente se busca;
+«Una bolsa de pan» queda pendiente con «pediste una bolsa: ¿cuántos?» (decisión
+de la PO: preguntar cuántos panes). Evals: 176 de 181.
+**Quedan (5):** «menú 9» inexistente se busca;
 «lomos de atún en agua y sal» confirmado se parte en dos; «pan integral» en el
 catálogo ficticio; redondeo 0.35 × 39.90 = 13.96.
 **Pendiente de la PO:** si una orden como

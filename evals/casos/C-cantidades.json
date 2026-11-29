@@ -756,6 +756,32 @@
      }
     ]
    }
+  },
+  {
+   "id": "C-036",
+   "titulo": "«una bolsa de pan francés» no pone 1 pan en el carrito",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "una bolsa de pan francés"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "pan frances"
+     }
+    ],
+    "items": [
+     {
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Una bolsa no dice cuántos panes: se pregunta (decisión de la PO, 2026-11-29)."
   }
  ]
 }

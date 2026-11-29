@@ -43,6 +43,7 @@ export type ItemResuelto = {
   recienElegido?: boolean; // la familia lo eligió en esta lista: «lo acabas de elegir»
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un";
+  envasePedido?: string; // «una bolsa de pan»: no se cuenta, se pregunta
   cantidadElegida?: number;
   fuera?: boolean; // "dejarlo anotado": sigue a la vista y no compra
   // De qué línea de la lista salió. Desde el rediseño (2026-11-26) la lista y el
