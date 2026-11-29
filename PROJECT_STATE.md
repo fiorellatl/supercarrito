@@ -24,6 +24,13 @@ en «Compro en otra tienda». La pregunta de la tarjeta sale de la entrada (qued
 `FilaPago`). En Mi lista, cada producto muestra foto, nombre, cantidad y precio; tocar el nombre
 abre la marca, el sello y las acciones. Pegar, foto y menú van detrás de un «+» (se ven solos con la
 lista vacía). La Papaya pasa a Revisar y pedir.
+**Dónde vive la familia (2026-11-29, decisión de la PO):** «¿A dónde te llevan la compra?» con
+«📍 Usar mi ubicación» (punto del celular → la tienda más cercana de verdad y el distrito más cercano
+para el envío). Si no hay permiso, se elige el distrito a mano. Se guarda con nombre, «Mi casa» por
+defecto (`perfil.envio.nombre`, `punto`), solo en el celular. No pedimos la calle, porque eso
+necesitaría un servicio de mapas con costo. La esposa de la PO no sabía de qué Wong venía su pedido.
+**Opciones (2026-11-29):** ante algo sin marca se traen hasta 16 opciones (VTEX count=24) y se
+muestran en cuadrícula de 3, con 9 a la vista.
 **Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)

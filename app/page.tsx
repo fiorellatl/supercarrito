@@ -1528,7 +1528,7 @@ export default function App() {
         <EligeTienda
           tiendas={tiendas}
           onElegir={(t) => tomarTienda(t)}
-          onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
+          onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
           onReintentar={() => {
             setTiendas(null);
             void (async () => {

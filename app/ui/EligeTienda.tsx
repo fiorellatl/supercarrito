@@ -174,15 +174,38 @@ export default function EligeTienda({
 }: {
   tiendas: Tienda[] | null;
   onElegir: (t: Tienda) => void;
-  onDistrito?: (distrito: string) => void;
+  onDistrito?: (distrito: string, extra: { nombre: string; punto?: { lat: number; lon: number } }) => void;
   onReintentar: () => void;
   onSeguirSin: () => void;
 }) {
   const [distrito, setDistrito] = useState("");
+  const [nombre, setNombre] = useState("Mi casa");
+  const [punto, setPunto] = useState<{ lat: number; lon: number } | null>(null);
+  const [ubicando, setUbicando] = useState<"no" | "buscando" | "sin-permiso">("no");
+
+  // «Usar mi ubicación» (decisión de la PO, 2026-11-29): el punto exacto elige
+  // la tienda más cercana de verdad, y el distrito más cercano queda para el
+  // envío. Si no hay permiso, el distrito a mano sigue ahí.
+  function usarUbicacion() {
+    if (!navigator.geolocation) return setUbicando("sin-permiso");
+    setUbicando("buscando");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        setPunto(p);
+        let mejor = distritos[0];
+        for (const d of distritos) if (km(p, d) < km(p, mejor)) mejor = d;
+        setDistrito(mejor.nombre);
+        setUbicando("no");
+      },
+      () => setUbicando("sin-permiso"),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
+    );
+  }
   const [cadena, setCadena] = useState<string>("wong");
   const [verTodas, setVerTodas] = useState(false);
   const cadenas = useMemo(() => [...new Set((tiendas ?? []).map((t) => t.cadena ?? "wong"))], [tiendas]);
-  const lugar = distritos.find((d) => d.nombre === distrito);
+  const lugar = punto ?? distritos.find((d) => d.nombre === distrito);
   const cercana = useMemo(() => {
     if (!lugar || !tiendas) return null;
     const suyas = tiendas.filter((t) => (t.cadena ?? "wong") === cadena);
@@ -225,7 +248,7 @@ export default function EligeTienda({
               margin: "22px 0 0",
             }}
           >
-            ¿Dónde compras?
+            ¿A dónde te llevan la compra?
           </h1>
         </div>
         <div className="sc-toldo" aria-hidden />
@@ -269,20 +292,45 @@ export default function EligeTienda({
           </>
         ) : (
           <>
-            <label style={{ display: "grid", gap: 8 }}>
-              <span style={{ fontSize: 17, fontWeight: 800, color: color.tinta }}>Tu distrito</span>
+            <button
+              type="button"
+              onClick={usarUbicacion}
+              className="sc-boton"
+              style={{
+                border: `2px solid ${color.tinta}`,
+                borderRadius: 999,
+                background: punto ? color.papel2 : color.blanco,
+                color: color.tinta,
+                fontFamily: fuente,
+                fontWeight: 800,
+                fontSize: 16,
+                padding: "14px 18px",
+                cursor: "pointer",
+              }}
+            >
+              {ubicando === "buscando" ? "Buscando dónde estás…" : punto ? `📍 Ubicado · ${distrito}` : "📍 Usar mi ubicación"}
+            </button>
+            {ubicando === "sin-permiso" && (
+              <p style={{ ...lapiz, margin: "-8px 0 0", fontSize: 13 }}>No pude ver tu ubicación. Elige tu distrito abajo.</p>
+            )}
+
+            <label style={{ display: "grid", gap: 6 }}>
+              <span style={{ ...lapiz, fontSize: 13 }}>o elige tu distrito</span>
               <select
                 value={distrito}
-                onChange={(e) => setDistrito(e.target.value)}
+                onChange={(e) => {
+                  setPunto(null);
+                  setDistrito(e.target.value);
+                }}
                 className="sc-campo"
                 style={{
                   fontFamily: fuente,
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: 600,
                   color: distrito ? color.tinta : color.lapiz,
-                  border: `2px solid ${color.tinta}`,
+                  border: `2px solid ${color.renglon}`,
                   borderRadius: 14,
-                  padding: "13px 14px",
+                  padding: "12px 14px",
                   background: color.blanco,
                 }}
               >
@@ -295,6 +343,26 @@ export default function EligeTienda({
                   </option>
                 ))}
               </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 6 }}>
+              <span style={{ ...lapiz, fontSize: 13 }}>Guárdala como</span>
+              <input
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                className="sc-campo"
+                placeholder="Mi casa"
+                style={{
+                  fontFamily: fuente,
+                  fontSize: 16,
+                  fontWeight: 600,
+                  color: color.tinta,
+                  border: `2px solid ${color.renglon}`,
+                  borderRadius: 14,
+                  padding: "12px 14px",
+                  background: color.blanco,
+                }}
+              />
             </label>
 
             {cadenas.length > 1 && (
@@ -314,7 +382,7 @@ export default function EligeTienda({
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: "block", fontSize: 16, fontWeight: 800, color: color.tinta }}>{cercana.t.nombre}</span>
-                  <span style={{ ...lapiz, fontSize: 13 }}>la más cerca, a {cercana.d < 1 ? "menos de 1" : Math.round(cercana.d)} km</span>
+                  <span style={{ ...lapiz, fontSize: 13 }}>la más cerca de {nombre.trim() || "tu casa"}, a {cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`}</span>
                 </span>
               </div>
             )}
@@ -324,7 +392,7 @@ export default function EligeTienda({
               disabled={!cercana}
               onClick={() => {
                 if (!cercana) return;
-                onDistrito?.(distrito);
+                onDistrito?.(distrito, { nombre: nombre.trim() || "Mi casa", ...(punto ? { punto } : {}) });
                 onElegir(cercana.t);
               }}
               className="sc-boton"

@@ -75,9 +75,11 @@ export type Perfil = {
   preferencias: Record<string, Preferencia>;
   metricas: Metricas;
   tienda?: TiendaPreferida;
-  // Dónde le llevan la compra. Solo el distrito, nunca la dirección. "Otro"
-  // es una respuesta válida: la salida abierta de la pregunta.
-  envio?: { distrito: string; elegido: string };
+  // Dónde le llevan la compra. "Otro" es una respuesta válida: la salida
+  // abierta de la pregunta. Desde 2026-11-29 puede llevar un nombre («Mi casa»)
+  // y el punto que dio el celular si la familia lo permitió: nunca la calle,
+  // y solo vive en este celular.
+  envio?: { distrito: string; elegido: string; nombre?: string; punto?: { lat: number; lon: number } };
   // Con qué paga, tal como lo dijo la familia (2026-11-27). Se guarda para
   // aprender, y NO toca ningún monto: el descuento con tarjeta solo lo aplica
   // la tienda al pagar y no lo podemos comprobar desde fuera.
@@ -99,8 +101,17 @@ export function elegirTienda(perfil: Perfil, tienda: Omit<TiendaPreferida, "eleg
   return { ...perfil, tienda: { ...tienda, elegida: new Date().toISOString() } };
 }
 
-export function elegirDistrito(perfil: Perfil, distrito: string): Perfil {
-  return { ...perfil, envio: { distrito, elegido: new Date().toISOString() } };
+export function elegirDistrito(
+  perfil: Perfil,
+  distrito: string,
+  extra?: { nombre?: string; punto?: { lat: number; lon: number } }
+): Perfil {
+  // Cambiar el distrito a mano (en Revisar) no borra el nombre del lugar.
+  const nombre = extra?.nombre ?? perfil.envio?.nombre;
+  return {
+    ...perfil,
+    envio: { distrito, elegido: new Date().toISOString(), ...(nombre ? { nombre } : {}), ...(extra?.punto ? { punto: extra.punto } : {}) },
+  };
 }
 
 export function responderPago(perfil: Perfil, tarjetas: string[], otra?: string): Perfil {
