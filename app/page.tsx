@@ -86,7 +86,9 @@ import Navegacion from "@/app/ui/Navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
-import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
+import HojaCuenta from "@/app/ui/HojaCuenta";
+import { alCambiarSesion, cuentaDisponible, salir, type Sesion } from "@/lib/cuenta";
+import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
@@ -412,6 +414,10 @@ export default function App() {
   // La lista guardada que está ahora en Mi lista, si vino de una o se guardó.
   const [listaActualId, setListaActualId] = useState<string | null>(null);
   const [hojaGuardar, setHojaGuardar] = useState(false);
+  // La cuenta (opcional): quién entró y si está abierta la hoja para entrar.
+  const [sesion, setSesion] = useState<Sesion | null>(null);
+  const [hojaCuenta, setHojaCuenta] = useState(false);
+  const sesionSincronizada = useRef<string | null>(null);
   const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
@@ -453,9 +459,7 @@ export default function App() {
       if (valor) window.history.replaceState(null, "", window.location.pathname);
       if (!recibida) return setListas(ls);
       // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
-      const huella = (l: Pick<ListaGuardada, "nombre" | "lineas">) =>
-        JSON.stringify([l.nombre, l.lineas.map((x) => [x.nombre, x.cantidad, x.unidad])]);
-      const ya = ls.find((l) => huella(l) === huella(recibida));
+      const ya = ls.find((l) => huellaDeLista(l) === huellaDeLista(recibida));
       if (ya) {
         setListas(ls);
         return setListaRecibida(ya);
@@ -1151,6 +1155,39 @@ export default function App() {
     ir("lista");
   }
 
+  // Al entrar a la cuenta (o abrir la app con sesión), las listas del celular y
+  // las de la cuenta se juntan una vez por persona. Renovar la sesión no vuelve
+  // a sincronizar.
+  useEffect(
+    () =>
+      alCambiarSesion((s) => {
+        setSesion(s);
+        if (!s) {
+          sesionSincronizada.current = null;
+          return;
+        }
+        if (sesionSincronizada.current === s.id) return;
+        sesionSincronizada.current = s.id;
+        void repositorioListas.sincronizar().then((ls) => {
+          if (ls) setListas(ls);
+        });
+      }),
+    []
+  );
+
+  // Se ofrece sola UNA vez, justo después de guardar una lista, que es cuando
+  // se entiende para qué sirve. Después queda en Mis compras.
+  function ofrecerCuenta() {
+    if (!cuentaDisponible || sesion) return;
+    try {
+      if (window.localStorage.getItem("listaza.cuenta.ofrecida")) return;
+      window.localStorage.setItem("listaza.cuenta.ofrecida", "1");
+    } catch {
+      return;
+    }
+    setHojaCuenta(true);
+  }
+
   function cambiarListas(f: (ls: ListaGuardada[]) => ListaGuardada[]) {
     setListas((ls) => {
       const nuevas = f(ls);
@@ -1170,6 +1207,7 @@ export default function App() {
     cambiarListas((ls) => [lista, ...ls.filter((l) => l.id !== lista.id)]);
     setCompraRecien(null);
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
+    ofrecerCuenta();
   }
 
   // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
@@ -1198,6 +1236,7 @@ export default function App() {
     setListaActualId(lista.id);
     setHojaGuardar(false);
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Mis compras.` });
+    ofrecerCuenta();
   }
 
   function responderCantidad(ingrediente: string, cantidad: number) {
@@ -2179,6 +2218,40 @@ export default function App() {
                   </>
                 )}
 
+                {cuentaDisponible && (
+                  <>
+                    <Seccion>Tu cuenta</Seccion>
+                    {sesion ? (
+                      <Fila
+                        titulo={sesion.correo ?? "Entraste con tu cuenta"}
+                        nota="Tus listas se guardan también en tu cuenta"
+                        derecha={
+                          <Boton
+                            variante="fantasma"
+                            chico
+                            onClick={() => {
+                              void salir();
+                              setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
+                            }}
+                          >
+                            Salir
+                          </Boton>
+                        }
+                      />
+                    ) : (
+                      <Fila
+                        titulo="Ten tus listas en cualquier celular"
+                        nota="Con Google o con tu correo, sin contraseñas"
+                        derecha={
+                          <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
+                            Entrar
+                          </Boton>
+                        }
+                      />
+                    )}
+                  </>
+                )}
+
                 {compras.length > 0 && (
                   <>
                     <Seccion>Tus compras</Seccion>
@@ -2457,6 +2530,16 @@ export default function App() {
             </Boton>
           </form>
         </Hoja>
+      )}
+
+      {hojaCuenta && (
+        <HojaCuenta
+          onCerrar={() => setHojaCuenta(false)}
+          onEntrar={() => {
+            setHojaCuenta(false);
+            setAviso({ texto: "Listo, entraste. Tus listas ya están en tu cuenta." });
+          }}
+        />
       )}
 
       {hojaPago && (

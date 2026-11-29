@@ -10,6 +10,7 @@
 // aquí para que no vuelva.
 
 import { naturalezaDe } from "../lib/contexto.ts";
+import { fusionarListas } from "../lib/compartir.ts";
 
 let fallos = 0;
 const esperar = (cond: boolean, mensaje: string) => {
@@ -48,6 +49,22 @@ for (const l of CONVERSACION)
 console.log("Contexto: las compras sí se buscan");
 for (const l of COMPRAS)
   esperar(naturalezaDe(l).naturaleza === "compra", `«${l}» dejaría de buscarse`);
+
+// La cuenta: subir las listas del celular no pierde ninguna ni duplica.
+console.log("Cuenta: juntar las listas del celular con las de la cuenta");
+{
+  const l = (id: string, nombre: string, creada: number, cosas: string[]) => ({
+    id, nombre, creada, lineas: cosas.map((nombre) => ({ nombre, activa: true })),
+  });
+  const celular = [l("a", "Semanal", 3, ["arroz", "pollo"]), l("b", "Lonchera", 2, ["pan"]), l("x", "Domingo", 1, ["papa"])];
+  const cuenta = [l("a", "Semanal", 3, ["arroz", "pollo", "leche"]), l("c", "Domingo", 5, ["papa"])];
+  const juntas = fusionarListas(celular, cuenta);
+  esperar(juntas.length === 3, `quedaron ${juntas.length} listas, se esperaban 3`);
+  esperar(juntas.find((x) => x.id === "a")?.lineas.length === 3, "con el mismo id no ganó la de la cuenta");
+  esperar(juntas.some((x) => x.id === "b"), "se perdió una lista que solo estaba en el celular");
+  esperar(!juntas.some((x) => x.id === "x"), "se duplicó una lista idéntica con otro id");
+  esperar(fusionarListas([], []).length === 0, "sin listas no sale ninguna");
+}
 
 const base = process.env.SUPERCARRITO_URL;
 if (base) {
