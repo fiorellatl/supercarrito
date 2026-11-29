@@ -3,361 +3,432 @@
 // La entrada al producto. La primera pantalla que ve alguien que nunca ha oído
 // hablar de SuperCarrito.
 //
-// Decisión de la PO (2026-08-02): el producto necesita una puerta con identidad.
-// Revierte "ninguna pantalla aparece antes de la libreta", y se acepta porque el
-// folio en blanco no explicaba nada a quien llega de cero.
-//
 // Tiene que contestar tres cosas en cinco segundos, y ni una más:
-//   1. ¿Qué es esto?        → el nombre y una frase, sin jerga.
-//   2. ¿Qué puedo hacer?    → las cuatro capacidades, dichas en voz alta.
-//   3. ¿Cómo empiezo?       → un campo, un botón, y se acabó.
+//   1. ¿Qué es esto?        → el logo grande y una frase, sin jerga.
+//   2. ¿Cómo empiezo?       → la boleta en blanco y un botón.
+//   3. ¿Qué pasa después?   → tres escenas que se cuentan al bajar.
+//
+// 2026-11-29 — «Kiosko y boleta» (PO, tras probarlo con una familia: «no es
+// memorable» y no se entendía qué hacía). El mostrador es papel kraft; arriba,
+// fijo, el toldo del kiosko con un letrero colgado que cuenta lo que va a tu
+// carrito. Lo que SuperCarrito imprime es una boleta. Al bajar, la historia se
+// cuenta sola: la ticketera imprime tu lista, dos boletas se comparan y la que
+// gana se lleva el sello, y al final ves la web del supermercado con tu carrito
+// llenándose. Ese último paso es la propuesta de valor y la PO pidió que se vea
+// tal cual pasa allá.
 //
 // Lo que NO tiene, a propósito: contraseña, correo, permisos, términos,
-// carrusel, tour, ni un segundo paso. Pedir una cuenta antes de demostrar valor
-// es cobrar antes de servir.
-//
-// 2026-08-03 — Segunda pasada, de experiencia. Lo que había contestaba las tres
-// preguntas y aun así se leía como un formulario con una lista encima. Tres
-// cosas cambiaron:
-//
-//   · **Se enseña el producto antes de pedir nada.** Una nota manuscrita se
-//     convierte en un producto de Wong con su precio, delante de sus ojos, en
-//     el momento en que la pantalla aparece. Es la promesa entera en dos
-//     líneas, y no hay forma más corta de contarla que hacerla.
-//   · **Entra en orden, no de golpe.** Cada bloque llega escalonado. La pantalla
-//     se escribe sola, como se escribe una lista.
-//   · **El nombre de la casa deja de ser un campo de registro.** Es la última
-//     frase de una conversación, no el primer paso de un alta.
+// carrusel ni tour. Pedir una cuenta antes de demostrar valor es cobrar antes
+// de servir. Todo lo que se ve abajo es un ejemplo y lo dice.
 
 import { useEffect, useRef, useState } from "react";
-import Boton from "@/app/ui/Boton";
-import Logo, { Carrito, MarcaCarrito } from "@/app/ui/Logo";
-import Papa from "@/app/ui/Papa";
-import { DibujoPapaya } from "@/app/ui/Papaya";
-import { Yuca } from "@/app/ui/Elenco";
-import { color, fuente, lapiz, plata, soles } from "@/app/ui/sistema";
+import { MarcaCarrito } from "@/app/ui/Logo";
+import { color, fuente, soles } from "@/app/ui/sistema";
 
-// Cuatro formas equivalentes de empezar. Ninguna va primera por ser mejor: van
-// en el orden en que se le ocurren a una persona, y las cuatro terminan en el
-// mismo sitio.
-// Cards, no pasos (PO, 2026-11-27): son caminos paralelos. Cada una con un
-// ejemplo real, porque se entiende antes viendo qué escribir. Informativas: en
-// la bienvenida no hay lista todavía, así que no se tocan ni lo aparentan.
-const CAPACIDADES = [
-  { icono: "✎", texto: "Escríbelo como te salga", ejemplo: "«pan, leche, 2 kg de pollo»" },
-  { icono: "⌘", texto: "Pega un WhatsApp", ejemplo: "«Mami compra huevos y…», tal cual" },
-  { icono: "◫", texto: "Importa una compra", ejemplo: "foto de la boleta o captura del carrito" },
-  { icono: "☰", texto: "Carga el menú de la semana", ejemplo: "«lunes: ají de gallina»" },
-];
-
-// La demostración. Es la aplicación de verdad, en pequeño: la frase de la
-// familia se escribe sola, la flecha hace de verbo y los productos caen al
-// carrito uno por uno, con su multiplicación y su total. Rota entre tres
-// encargos típicos (pedido de la PO, 2026-11-26: «más personalidad»).
-//
-// Los productos y precios son de Wong real, consultados el 2026-11-26: una
-// demostración con cifras inventadas es la primera mentira del producto.
-const EJEMPLOS: { frase: string; productos: { n: string; c: string; m: number }[] }[] = [
-  {
-    frase: "mami compra 2 kg de pollo y leche",
-    productos: [
-      { n: "Pollo Entero Fresco x kg", c: "2 kg × S/ 11.90/kg", m: 23.8 },
-      { n: "Leche Gloria Entera 400 g", c: "1 × S/ 4.50 c/u", m: 4.5 },
-    ],
-  },
-  {
-    frase: "papa 2 kg, aceite primor y huevos 🥚",
-    productos: [
-      { n: "Papa Negra Comcen 2 kg", c: "1 × S/ 11.00 c/u", m: 11 },
-      { n: "Aceite Vegetal Primor 1.8 L", c: "1 × S/ 17.10 c/u", m: 17.1 },
-      { n: "Huevos Pardos La Calera 14 un", c: "1 × S/ 18.20 c/u", m: 18.2 },
-    ],
-  },
-  {
-    frase: "medio kilo de cebolla pls",
-    productos: [{ n: "Cebolla Blanca x kg", c: "0.5 kg × S/ 5.29/kg", m: 2.65 }],
-  },
-];
-
-function Muestra() {
-  const [n, setN] = useState(0);
-  const [letras, setLetras] = useState(0);
-  const quieto = useRef(false);
-  const ej = EJEMPLOS[n];
-  const escrita = letras >= ej.frase.length;
-
-  useEffect(() => {
-    quieto.current = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    if (quieto.current) setLetras(EJEMPLOS[0].frase.length);
-  }, []);
-
-  useEffect(() => {
-    if (quieto.current) return;
-    if (!escrita) {
-      const t = setTimeout(() => setLetras((x) => x + 1), 38 + Math.random() * 40);
-      return () => clearTimeout(t);
-    }
-    // Escrita: caen los productos y se queda a la vista un rato antes de
-    // pasar al siguiente encargo.
-    const t = setTimeout(() => {
-      setN((x) => (x + 1) % EJEMPLOS.length);
-      setLetras(0);
-    }, 3600 + ej.productos.length * 260);
-    return () => clearTimeout(t);
-  }, [letras, escrita, ej.productos.length]);
-
-  const total = ej.productos.reduce((a, p) => a + p.m, 0);
-
-  // Cada producto que cae a la lista cae también al carrito: su número sube
-  // y el carrito da un saltito, al compás de las tarjetas.
-  const [caidos, setCaidos] = useState(0);
-  useEffect(() => {
-    setCaidos(0);
-    if (!escrita) return;
-    const ts = ej.productos.map((_, i) => setTimeout(() => setCaidos(i + 1), 120 + i * 260 + 320));
-    return () => ts.forEach(clearTimeout);
-  }, [escrita, n, ej.productos]);
-
-  return (
-    <div
-      className="sc-entra"
-      aria-label={`Ejemplo: «${ej.frase}» se convierte en ${ej.productos.length} productos de Wong`}
-      style={{ animationDelay: "90ms", borderRadius: 20, background: color.papel2, padding: "16px 16px 14px", minHeight: 318 }}
-    >
-      <div style={{ fontSize: 17, fontWeight: 600, color: color.tinta, lineHeight: 1.35, minHeight: 46 }}>
-        &ldquo;{ej.frase.slice(0, letras)}
-        {!escrita && <span className="sc-cursor" aria-hidden />}
-        {escrita && <>&rdquo;</>}
-      </div>
-
-      <div aria-hidden style={{ display: "flex", alignItems: "center", gap: 10, margin: "12px 0 12px" }}>
-        <span style={{ height: 1, flex: 1, background: color.renglon }} />
-<Carrito px={26} cuenta={caidos || undefined} />
-        <span style={{ height: 1, flex: 1, background: color.renglon }} />
-      </div>
-
-      <div style={{ display: "grid", gap: 8 }}>
-        {escrita &&
-          ej.productos.map((p, i) => (
-            <div
-              key={`${n}-${p.n}`}
-              className="sc-cae-carrito"
-              style={{
-                animationDelay: `${120 + i * 260}ms`,
-                display: "flex",
-                alignItems: "baseline",
-                gap: 10,
-                background: color.blanco,
-                borderRadius: 14,
-                padding: "10px 12px",
-              }}
-            >
-              <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: color.tinta, lineHeight: 1.3 }}>
-                {p.n}
-                <span style={{ ...lapiz, fontSize: 11, display: "block", marginTop: 1 }}>{p.c}</span>
-              </span>
-              <span style={{ ...plata, fontSize: 15, fontWeight: 800, flex: "0 0 auto" }}>{soles(p.m)}</span>
-            </div>
-          ))}
-        {escrita && (
-          <div
-            className="sc-cae-carrito"
-            style={{
-              animationDelay: `${120 + ej.productos.length * 260}ms`,
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "2px 12px 0",
-              fontSize: 13,
-              fontWeight: 800,
-              color: color.pino,
-            }}
-          >
-            <span>Tu carrito de Wong</span>
-            <span style={{ fontVariantNumeric: "tabular-nums" }}>{soles(total)}</span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// Con quién trabajamos (decisión de la PO, 2026-11-28: logos oficiales). Se
-// muestran como referencia de dónde te dejamos el carrito, con la aclaración de
-// que no somos parte de ninguna cadena. Son los SVG de la web de cada tienda,
-// servidos desde public/supers/ (no del CDN de la cadena). Si una
-// imagen no carga, queda el nombre en nuestra letra: nunca un hueco.
-// `fondo`: el logo de Plaza Vea es blanco (hecho para su cabecera roja), así que
-// va sobre su propio rojo. Los demás, sobre blanco (la PO no quiere fondo verde).
-type Super = { nombre: string; logo: string; soloComparar?: boolean; fondo?: string };
+// Con quién trabajamos (PO, 2026-11-28: logos oficiales). SVG de la web de cada
+// tienda, servidos desde public/supers/. Si una imagen no carga, queda el nombre
+// en nuestra letra: nunca un hueco. `fondo`: los logos blancos van sobre un
+// fondo que los deja ver (Wong sobre carbón, Plaza Vea sobre su rojo).
+type Super = {
+  nombre: string;
+  logo: string;
+  soloComparar?: boolean;
+  fondo?: string;
+};
 const SUPERS: Super[] = [
-  { nombre: "Wong", logo: "/supers/wong.svg" },
+  { nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
   { nombre: "Metro", logo: "/supers/metro.svg" },
   { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
   { nombre: "Makro", logo: "/supers/makro.svg" },
   { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
-  {
-    nombre: "Tottus",
-    logo: "/supers/tottus.svg",
-    soloComparar: true,
-  },
+  { nombre: "Tottus", logo: "/supers/tottus.svg", soloComparar: true },
 ];
 
 function Letrero({ s }: { s: Super }) {
   const [sinLogo, setSinLogo] = useState(false);
   return (
     <li
+      className={`sc-k-tienda${s.soloComparar ? " sc-k-solo" : ""}`}
       style={{
-        borderRadius: 14,
-        overflow: "hidden",
-        background: s.fondo ?? color.blanco,
-        border: s.soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${s.fondo ?? color.renglon}`,
-        minWidth: 0,
-        display: "grid",
-        gridTemplateRows: "auto 1fr auto",
+        background: s.soloComparar ? "transparent" : (s.fondo ?? color.boleta),
       }}
     >
-      <div
-        aria-hidden
-        style={{
-          height: 7,
-          background: s.soloComparar
-            ? "transparent"
-            : `repeating-linear-gradient(90deg, ${color.papaya} 0 10px, #fff 10px 20px)`,
-        }}
-      />
-      <div style={{ height: 52, display: "grid", placeItems: "center", padding: "4px 10px" }}>
-        {sinLogo ? (
-          <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: s.fondo ? "#fff" : color.tinta, textAlign: "center", lineHeight: 1.1 }}>
-            {s.nombre}
-          </span>
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={s.logo}
-            alt={s.nombre}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setSinLogo(true)}
-            style={{ maxWidth: "100%", maxHeight: 34, objectFit: "contain", display: "block" }}
-          />
-        )}
-      </div>
-      {s.soloComparar && (
-        <div style={{ ...lapiz, fontSize: 11, textAlign: "center", padding: "0 6px 7px", lineHeight: 1.2 }}>solo para comparar</div>
-      )}
-    </li>
-  );
-}
-
-const PASOS: { titulo: string; texto: string; dibujo: React.ReactNode }[] = [
-  { titulo: "Anota como te salga", texto: "Escribe, pega el WhatsApp de la familia o sube la foto de tu boleta.", dibujo: <Papa px={64} momento="reposo" /> },
-  { titulo: "Elige tu supermercado", texto: "Busco cada cosa en tu tienda, con los precios de hoy.", dibujo: <DibujoPapaya pepas={4} px={62} /> },
-  { titulo: "La 1.ª vez eliges marcas", texto: "Después me acuerdo y ya no te pregunto.", dibujo: <Yuca px={66} /> },
-  { titulo: "Pagas en el supermercado", texto: "Te dejo el carrito armado en su web. Solo te falta pagar.", dibujo: <MarcaCarrito px={58} id="paso" /> },
-];
-
-
-// La historia en tres viñetas: tu lista → comparo → carrito armado en la web
-// del súper. Es un ejemplo y lo dice: Wong suma los precios reales de la
-// demostración anterior; Metro, la diferencia típica medida (~10%). El envío va
-// aparte y se dice (el ahorro es realista).
-function Vineta({ n, titulo, children }: { n: number; titulo: string; children: React.ReactNode }) {
-  return (
-    <li style={{ display: "grid", gap: 10, background: color.papel2, borderRadius: 20, padding: 14, minWidth: 0, alignContent: "start" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      {sinLogo ? (
         <span
-          aria-hidden
-          style={{ width: 26, height: 26, borderRadius: 999, background: color.papaya, color: "#fff", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 800, flex: "0 0 auto" }}
+          style={{
+            fontSize: 15,
+            fontWeight: 800,
+            letterSpacing: "-0.02em",
+            color: s.fondo ? "#fff" : color.carbon,
+            textAlign: "center",
+            lineHeight: 1.1,
+          }}
         >
-          {n}
+          {s.nombre}
         </span>
-        <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, lineHeight: 1.15 }}>{titulo}</span>
-      </div>
-      {children}
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={s.logo}
+          alt={s.nombre}
+          loading="lazy"
+          onError={() => setSinLogo(true)}
+          style={{
+            maxWidth: "100%",
+            maxHeight: s.soloComparar ? 24 : 38,
+            objectFit: "contain",
+            display: "block",
+          }}
+        />
+      )}
+      {s.soloComparar && <small>solo para comparar</small>}
     </li>
   );
 }
 
-function Historia() {
-  const fila = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: color.blanco, borderRadius: 12, padding: "8px 10px" } as const;
-  return (
+// El ejemplo de las tres escenas. Precios de Metro consultados para la
+// demostración; el total de Wong es la diferencia típica medida (~10 %). Es un
+// ejemplo y la pantalla lo dice.
+const RENGLONES: {
+  n: string;
+  c: string;
+  m: number;
+  dibujo: keyof typeof DIBUJOS;
+}[] = [
+  { n: "Pan francés", c: "6 × S/ 0.30", m: 1.8, dibujo: "pan" },
+  { n: "Leche Gloria 400 g", c: "2 × S/ 4.20", m: 8.4, dibujo: "leche" },
+  { n: "Papa amarilla", c: "2 kg × S/ 4.90", m: 9.8, dibujo: "papa" },
+  { n: "Huevos", c: "15 × S/ 0.55", m: 8.25, dibujo: "huevo" },
+  { n: "Palta fuerte", c: "3 × S/ 2.10", m: 6.3, dibujo: "palta" },
+  { n: "Tomate italiano", c: "1 kg × S/ 3.80", m: 3.8, dibujo: "tomate" },
+];
+const PRODUCTOS = 14;
+const TOTAL_METRO = 42.1;
+const TOTAL_WONG = 46.3;
+
+const DIBUJOS = {
+  tomate: (
     <>
-      <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", color: color.tinta, margin: "0 0 12px", lineHeight: 1.1 }}>
-        De tu lista al carrito del supermercado
-      </h2>
-      <ol className="sc-in-cards" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
-        <Vineta n={1} titulo="Me pasas tu lista">
-          <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
+      <circle cx="20" cy="22" r="14" fill="#E23B2A" />
+      <path
+        d="M20 9l3 4 5-1-3 4M20 9l-3 4-5-1 3 4"
+        stroke="#1F8A4C"
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </>
+  ),
+  palta: (
+    <>
+      <path
+        d="M20 4c8 0 12 12 12 21a12 12 0 0 1-24 0C8 16 12 4 20 4z"
+        fill="#1F8A4C"
+      />
+      <path
+        d="M20 10c5 0 8 8 8 15a8 8 0 0 1-16 0c0-7 3-15 8-15z"
+        fill="#CFE58A"
+      />
+      <circle cx="20" cy="26" r="5" fill="#8A5A2B" />
+    </>
+  ),
+  leche: (
+    <>
+      <path d="M13 12h14v24H13z" fill="#fff" stroke="#ccc" />
+      <path d="M13 12l4-6h6l4 6z" fill="#ddd" />
+      <rect x="13" y="19" width="14" height="8" fill="#E23B2A" />
+    </>
+  ),
+  pan: (
+    <>
+      <ellipse cx="20" cy="24" rx="15" ry="10" fill="#D48A3A" />
+      <path
+        d="M12 22l4-4M19 22l4-4M26 23l3-3"
+        stroke="#A5611F"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  huevo: <ellipse cx="20" cy="22" rx="10" ry="13" fill="#F1DCBC" />,
+  papa: (
+    <>
+      <path
+        d="M6 24c-2-9 6-15 15-15 8 0 14 5 13 13-1 8-8 11-15 11S8 31 6 24z"
+        fill="#D9A35B"
+      />
+      <circle cx="14" cy="20" r="1.5" fill="#9B6229" />
+      <circle cx="24" cy="26" r="1.5" fill="#9B6229" />
+    </>
+  ),
+};
+
+// Cuánto de una escena ya pasó al bajar: 0 al llegar, 1 al irse.
+function avance(el: HTMLElement | null): number {
+  if (!el) return 0;
+  const r = el.getBoundingClientRect();
+  const recorrido = r.height - window.innerHeight;
+  return Math.min(1, Math.max(0, -r.top / (recorrido || 1)));
+}
+
+// Las tres escenas: se quedan fijas mientras bajas y avanzan con el dedo.
+// Quien pidió menos movimiento las ve terminadas desde el principio.
+function useEscenas() {
+  const refs = [
+    useRef<HTMLElement>(null),
+    useRef<HTMLElement>(null),
+    useRef<HTMLElement>(null),
+  ] as const;
+  const [p, setP] = useState<[number, number, number]>([0, 0, 0]);
+  useEffect(() => {
+    const quieto =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    if (quieto) {
+      setP([1, 1, 1]);
+      return;
+    }
+    let pedido = 0;
+    const medir = () => {
+      pedido = 0;
+      setP([
+        avance(refs[0].current),
+        avance(refs[1].current),
+        avance(refs[2].current),
+      ]);
+    };
+    const alBajar = () => {
+      if (!pedido) pedido = requestAnimationFrame(medir);
+    };
+    medir();
+    window.addEventListener("scroll", alBajar, { passive: true });
+    window.addEventListener("resize", alBajar);
+    return () => {
+      window.removeEventListener("scroll", alBajar);
+      window.removeEventListener("resize", alBajar);
+      if (pedido) cancelAnimationFrame(pedido);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return { refs, p };
+}
+
+// El letrero colgado del toldo: se mece cada vez que cambia el número.
+function LetreroCarrito({ n }: { n: number }) {
+  const [vez, setVez] = useState(0);
+  const antes = useRef(n);
+  useEffect(() => {
+    if (antes.current !== n) {
+      antes.current = n;
+      setVez((v) => v + 1);
+    }
+  }, [n]);
+  return (
+    <div
+      key={vez}
+      className={`sc-k-letrero${vez ? " sc-k-mece" : ""}`}
+      aria-live="polite"
+    >
+      <b>{n}</b>
+      <small>en tu carrito</small>
+    </div>
+  );
+}
+
+function Escena1({ p }: { p: number }) {
+  const hasta = Math.min(1, p / 0.85);
+  return (
+    <div className="sc-k-ticketera">
+      <div className="sc-k-ranura" aria-hidden />
+      <div
+        className="sc-k-rollo"
+        style={{ clipPath: `inset(0 0 ${Math.round((1 - hasta) * 100)}% 0)` }}
+      >
+        <div className="sc-k-boleta">
+          {RENGLONES.map((r, i) => (
             <div
+              key={r.n}
+              className="sc-k-renglon"
               style={{
-                flex: 1,
-                background: "#FFFBEA",
-                borderRadius: 4,
-                padding: "8px 12px",
-                transform: "rotate(-1.5deg)",
-                boxShadow: "0 1px 0 #E9E1C4",
-                backgroundImage: `repeating-linear-gradient(#FFFBEA 0 23px, #EFE6C8 23px 24px)`,
-                fontSize: 15,
-                fontWeight: 600,
-                lineHeight: "24px",
-                color: color.tinta,
+                opacity: hasta > (i + 0.6) / (RENGLONES.length + 1) ? 1 : 0,
               }}
             >
-              pan, leche gloria
-              <br />2 kg de papa
-              <br />huevos 🥚
+              <span>{r.n}</span>
+              <span>{r.c}</span>
             </div>
-            <span style={{ ...lapiz, fontSize: 12.5, maxWidth: "11ch", lineHeight: 1.3 }}>escrita, de WhatsApp o foto</span>
+          ))}
+          <div
+            className="sc-k-renglon"
+            style={{ opacity: hasta > 0.95 ? 1 : 0 }}
+          >
+            <span>… y {PRODUCTOS - RENGLONES.length} más</span>
           </div>
-        </Vineta>
-        <Vineta n={2} titulo="Comparo los supermercados">
-          <div style={{ display: "grid", gap: 6 }}>
-            <span style={{ ...lapiz, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em" }}>Ejemplo</span>
-            <div style={{ ...fila, outline: `2px solid ${color.pino}` }}>
-              <span style={{ fontWeight: 800, color: color.tinta, fontSize: 15 }}>Metro</span>
-              <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ background: color.pino, color: "#fff", borderRadius: 999, fontSize: 11.5, fontWeight: 800, padding: "3px 8px" }}>S/ 4.20 menos</span>
-                <span style={{ ...plata, fontWeight: 800, fontSize: 15 }}>{soles(42.1)}</span>
-              </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Escena2({ p }: { p: number }) {
+  const e = Math.min(1, p / 0.7);
+  const boleta = (
+    nombre: string,
+    otro: string,
+    total: number,
+    giro: string,
+  ) => (
+    <div>
+      <div className="sc-k-cadena">{nombre}</div>
+      <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
+        <div className="sc-k-renglon">
+          <span>{PRODUCTOS} productos</span>
+        </div>
+        <div className="sc-k-renglon">
+          <span>Mismos que {otro}</span>
+        </div>
+        <div className="sc-k-total">
+          <span>TOTAL</span>
+          <span>{soles(total * e)}</span>
+        </div>
+      </div>
+    </div>
+  );
+  return (
+    <>
+      <div style={{ position: "relative" }}>
+        <div className="sc-k-par">
+          {boleta("Metro", "Wong", TOTAL_METRO, "rotate(-1.5deg)")}
+          {boleta(
+            "Wong",
+            "Metro",
+            TOTAL_WONG,
+            "rotate(1.5deg) translateY(10px)",
+          )}
+        </div>
+        <div
+          className={`sc-k-sello${p > 0.78 ? " sc-k-ve" : ""}`}
+          style={{ left: "27%", top: "calc(100% + 44px)" }}
+        >
+          {soles(TOTAL_WONG - TOTAL_METRO)}
+          <br />
+          MENOS EN
+          <br />
+          METRO
+        </div>
+      </div>
+      <p className="sc-k-nota" style={{ marginTop: 100 }}>
+        Precios de tu tienda. El envío va aparte y se ve. Es un ejemplo.
+      </p>
+    </>
+  );
+}
+
+// La web del supermercado, tal como la vas a ver: tu carrito se llena solo.
+function Escena3({ p }: { p: number }) {
+  const k = Math.max(0, Math.min(1, (p - 0.15) / 0.55));
+  const visibles = RENGLONES.filter(
+    (_, i) => k > (i + 0.5) / (RENGLONES.length + 1),
+  );
+  const completo = k >= 0.99;
+  const enCarrito = completo ? PRODUCTOS : visibles.length * 2;
+  const subtotal = completo
+    ? TOTAL_METRO
+    : visibles.reduce((a, r) => a + r.m, 0);
+  return (
+    <>
+      <div style={{ position: "relative" }}>
+        <div
+          className="sc-k-web"
+          aria-label="Así se ve tu carrito en la web de Metro"
+        >
+          <div className="sc-k-barra">
+            <div className="sc-k-url">
+              <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden>
+                <rect x="1" y="5.5" width="9" height="7" rx="1.5" fill="#555" />
+                <path
+                  d="M3 5.5V4a2.5 2.5 0 0 1 5 0v1.5"
+                  stroke="#555"
+                  strokeWidth="1.5"
+                  fill="none"
+                />
+              </svg>
+              <b>metro.pe</b>/checkout/#/cart
             </div>
-            <div style={fila}>
-              <span style={{ fontWeight: 700, color: color.tinta2, fontSize: 15 }}>Wong</span>
-              <span style={{ ...plata, fontWeight: 700, fontSize: 15, color: color.tinta2 }}>{soles(46.3)}</span>
-            </div>
-            <span style={{ ...lapiz, fontSize: 12 }}>Mismos productos, precios de tu tienda. El envío lo ves aparte.</span>
           </div>
-        </Vineta>
-        <Vineta n={3} titulo="Te dejo el carrito armado">
-          <div style={{ background: color.blanco, borderRadius: 12, overflow: "hidden", border: `1.5px solid ${color.renglon}` }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", background: color.renglon }}>
-              <span style={{ width: 7, height: 7, borderRadius: 9, background: color.papaya }} />
-              <span style={{ width: 7, height: 7, borderRadius: 9, background: color.aji }} />
-              <span style={{ ...lapiz, fontSize: 11.5, marginLeft: 6, background: color.blanco, borderRadius: 999, padding: "1px 10px" }}>metro.pe/carrito</span>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px" }}>
-              <MarcaCarrito px={44} id="historia" />
-              <span style={{ display: "grid", gap: 2 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: color.tinta }}>4 productos ya en tu carrito</span>
-                <span style={{ ...lapiz, fontSize: 12.5 }}>Entras, revisas y pagas allá.</span>
-              </span>
-            </div>
+          <div
+            className="sc-k-carga"
+            style={{
+              width: `${Math.min(100, (p / 0.15) * 100)}%`,
+              opacity: p > 0.17 ? 0 : 1,
+            }}
+          />
+          <div className="sc-k-metro">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/supers/metro.svg" alt="Metro" />
+            <span>Mi carrito · {enCarrito}</span>
           </div>
-        </Vineta>
-      </ol>
+          <div className="sc-k-web-cuerpo">
+            <h4>Mi carrito</h4>
+            {RENGLONES.map((r) => {
+              const ve = visibles.includes(r);
+              return (
+                <div key={r.n} className={`sc-k-item${ve ? " sc-k-ve" : ""}`}>
+                  <svg viewBox="0 0 40 40" aria-hidden>
+                    {DIBUJOS[r.dibujo]}
+                  </svg>
+                  <span>
+                    {r.n} × {r.c.split(" × ")[0]}
+                  </span>
+                  <em>{soles(r.m)}</em>
+                </div>
+              );
+            })}
+            <div
+              className={`sc-k-item${completo ? " sc-k-ve" : ""}`}
+              style={{ border: 0, color: "#666" }}
+            >
+              <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
+            </div>
+            <div className="sc-k-subtotal">
+              <span>Subtotal</span>
+              <span>{soles(subtotal)}</span>
+            </div>
+            <div className="sc-k-pagar">Finalizar compra</div>
+          </div>
+        </div>
+        <div className={`sc-k-pegatina${p > 0.75 ? " sc-k-ve" : ""}`}>
+          ARMADO POR
+          <br />
+          SUPERCARRITO
+        </div>
+      </div>
+      <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
+        Revisas, pagas en Metro y listo.
+      </p>
+      <p className="sc-k-nota">
+        Así se ve tu carrito en la web del supermercado. Es un ejemplo.
+      </p>
     </>
   );
 }
 
 // Las tres puertas de la lista llegan aquí antes de que exista la casa: el
 // texto se guarda tal cual y se anota en Mi lista cuando ya hay tienda.
-export type Entrada = { tipo: "texto"; texto: string; pegada?: boolean } | { tipo: "foto"; archivo: File } | { tipo: "menu" };
+export type Entrada =
+  | { tipo: "texto"; texto: string; pegada?: boolean }
+  | { tipo: "foto"; archivo: File }
+  | { tipo: "menu" };
 
-export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) => void }) {
+export default function Bienvenida({
+  onEntrar,
+}: {
+  onEntrar: (entrada: Entrada) => void;
+}) {
   const [lista, setLista] = useState("");
   const [pista, setPista] = useState("");
   const [pegada, setPegada] = useState(false);
   const campoRef = useRef<HTMLTextAreaElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
+  const { refs, p } = useEscenas();
 
   // «Pegar WhatsApp» pega de verdad en la libreta. Si el navegador no deja
   // leer el portapapeles, deja la caja lista para pegar a mano.
@@ -372,88 +443,70 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
       setLista((l) => (l.trim() ? `${l.trimEnd()}\n${texto}` : texto));
       setPista("");
       setPegada(true);
-    } else setPista("Mantén presionada la caja y elige «Pegar». Yo separo lo que es compra.");
+    } else
+      setPista(
+        "Mantén presionada la caja y elige «Pegar». Yo separo lo que es compra.",
+      );
     campoRef.current?.focus();
   }
 
+  // El letrero cuenta lo que escribes (cada renglón o coma es una cosa) y,
+  // al bajar, lo que el ejemplo va metiendo al carrito.
+  const escritas = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
+  const delEjemplo =
+    p[2] > 0.15 || p[1] > 0
+      ? PRODUCTOS
+      : p[0] >= 0.85
+        ? PRODUCTOS
+        : RENGLONES.filter(
+            (_, i) =>
+              Math.min(1, p[0] / 0.85) > (i + 0.6) / (RENGLONES.length + 1),
+          ).length;
+  const enCarrito = Math.max(escritas, delEjemplo);
+
   const atajo = (texto: string, onClick: () => void) => (
-    <button
-      type="button"
-      onClick={onClick}
-      className="sc-boton"
-      style={{
-        flex: "0 0 auto",
-        whiteSpace: "nowrap",
-        minHeight: 38,
-        padding: "0 14px",
-        borderRadius: 999,
-        border: 0,
-        background: color.papel2,
-        color: color.tinta,
-        fontFamily: fuente,
-        fontSize: 14,
-        fontWeight: 700,
-        cursor: "pointer",
-      }}
-    >
+    <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
       {texto}
     </button>
   );
 
   return (
-    <div className="sc-bienvenida sc-inicio" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
-      {/* El letrero: la pregunta va arriba, porque lo primero es tu lista. */}
-      <div className="sc-bv-letrero" style={{ margin: "0 -22px" }}>
-        <div
-          className="sc-entra"
-          style={{ background: color.papaya, color: "#fff", padding: "calc(20px + env(safe-area-inset-top, 0px)) 22px 18px" }}
-        >
-          <div className="sc-in-letrero" style={{ position: "relative" }}>
-            <span className="sc-in-papa" aria-hidden style={{ position: "absolute", right: -6, top: -6 }}>
-              <Papa px={70} momento="reposo" />
-            </span>
-            <Logo claro animado tamano="chico" />
-            <h1
-              style={{
-                fontFamily: fuente,
-                fontSize: "clamp(34px, 6vw, 60px)",
-                fontWeight: 800,
-                letterSpacing: "-0.045em",
-                lineHeight: 1,
-                margin: "20px 0 8px",
-                textWrap: "balance",
-              }}
-            >
-              Pásame tu lista.
-            </h1>
-            <p style={{ fontSize: 17, lineHeight: 1.4, margin: 0, maxWidth: "30ch", fontWeight: 600 }}>
-              Comparo los supermercados y te dejo el carrito armado en su web. Tú solo pagas.
-            </p>
-          </div>
+    <div className="sc-kiosko">
+      <header className="sc-k-toldo">
+        <div className="sc-k-franjas" aria-hidden />
+        <div className="sc-k-ondas" aria-hidden />
+        <div className="sc-k-toldo-in">
+          <span className="sc-k-logo">
+            <MarcaCarrito px={26} id="toldo" />
+            supercarrito
+          </span>
+          <LetreroCarrito n={enCarrito} />
         </div>
-        <div className="sc-toldo" aria-hidden />
-      </div>
+      </header>
 
-      <div className="sc-in-cuerpo" style={{ display: "grid", gap: 28, padding: "18px 0 calc(28px + var(--abajo))" }}>
-        {/* 1. La libreta: lo principal de la pantalla. */}
+      <section className="sc-k-hero">
+        <div className="sc-k-marca" aria-label="supercarrito">
+          <MarcaCarrito px={96} momento="entra" id="inicio" />
+          <span>supercarrito</span>
+        </div>
+        <h1>
+          Pásame
+          <br />
+          tu lista.
+        </h1>
+        <p className="sc-k-bajada">
+          Comparo los supermercados y te dejo el carrito armado en su web. Tú
+          solo pagas.
+        </p>
+
         <form
-          className="sc-entra sc-in-libreta"
-          style={{ animationDelay: "90ms" }}
           onSubmit={(e) => {
             e.preventDefault();
             if (lista.trim()) onEntrar({ tipo: "texto", texto: lista, pegada });
           }}
         >
-          <div
-            style={{
-              borderRadius: 22,
-              border: `2px solid ${color.tinta}`,
-              background: color.blanco,
-              padding: 14,
-              display: "grid",
-              gap: 12,
-            }}
-          >
+          <div className="sc-k-boleta sc-k-libreta">
+            <div className="sc-k-cab">LO QUE FALTA EN CASA</div>
             <textarea
               ref={campoRef}
               aria-label="Lo que falta en casa"
@@ -461,23 +514,10 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
               value={lista}
               onChange={(e) => setLista(e.target.value)}
               onPaste={() => setPegada(true)}
-              placeholder={"pan, leche, 2 kg de papa,\naceite primor, huevos…"}
+              placeholder={"pan, leche gloria, 2 kg de papa,\nhuevos…"}
               rows={4}
-              style={{
-                width: "100%",
-                resize: "none",
-                border: 0,
-                outline: "none",
-                fontFamily: fuente,
-                fontSize: 18,
-                fontWeight: 600,
-                lineHeight: 1.45,
-                color: color.tinta,
-                background: "transparent",
-                boxSizing: "border-box",
-              }}
             />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+            <div className="sc-k-atajos">
               {atajo("Pegar WhatsApp", () => void pegar())}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}
               {atajo("Menú de la semana", () => onEntrar({ tipo: "menu" }))}
@@ -492,41 +532,89 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
                 }}
               />
             </div>
-            <Boton variante="lleno" type="submit" disabled={!lista.trim()} style={{ width: "100%" }}>
+            <button
+              type="submit"
+              className="sc-boton sc-k-armar"
+              disabled={!lista.trim()}
+            >
               Armar mi carrito
-            </Boton>
+            </button>
           </div>
-          {pista && <p style={{ ...lapiz, fontSize: 13, margin: "10px 0 0", color: color.tinta }}>{pista}</p>}
-          <p style={{ ...lapiz, fontSize: 12.5, margin: "10px 0 0", textAlign: "center" }}>
+          {pista && (
+            <p
+              className="sc-k-nota"
+              style={{ marginTop: 10, color: color.carbon }}
+            >
+              {pista}
+            </p>
+          )}
+          <p
+            className="sc-k-nota"
+            style={{ marginTop: 12, textAlign: "center" }}
+          >
             Sin cuenta ni correo. Tu lista se queda en tu celular.
           </p>
         </form>
+      </section>
 
-        {/* 3. Lo que pasa con tu lista: el comparador y el carrito armado son
-            lo que sorprende, así que se enseñan antes de usarlos. */}
-        <section className="sc-entra sc-in-pasos" style={{ animationDelay: "270ms" }}>
-          <Historia />
-        </section>
+      <section className="sc-k-supers">
+        <span className="sc-k-paso">Trabajamos con estos supermercados</span>
+        <h2>Te dejo el carrito listo en:</h2>
+        <ul>
+          {SUPERS.map((s) => (
+            <Letrero key={s.nombre} s={s} />
+          ))}
+        </ul>
+      </section>
 
-        {/* 2. Dónde te lo dejo listo. */}
-        <section className="sc-entra sc-in-supers" style={{ animationDelay: "180ms" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
-            Te dejo el carrito listo en
-          </h2>
-          <ul className="sc-in-logos" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
-            {SUPERS.map((s) => (
-              <Letrero key={s.nombre} s={s} />
-            ))}
-          </ul>
-          <p style={{ ...lapiz, fontSize: 12, margin: "8px 0 0" }}>
-            No somos parte de estas cadenas.
-          </p>
-        </section>
+      <section
+        ref={refs[0]}
+        className="sc-k-escena"
+        style={{ height: "300vh" }}
+      >
+        <div className="sc-k-fija">
+          <span className="sc-k-paso">1 de 3</span>
+          <h2>Me pasas tu lista.</h2>
+          <Escena1 p={p[0]} />
+        </div>
+      </section>
+      <section
+        ref={refs[1]}
+        className="sc-k-escena"
+        style={{ height: "240vh" }}
+      >
+        <div className="sc-k-fija">
+          <span className="sc-k-paso">2 de 3</span>
+          <h2>Comparo los supermercados.</h2>
+          <Escena2 p={p[1]} />
+        </div>
+      </section>
+      <section
+        ref={refs[2]}
+        className="sc-k-escena"
+        style={{ height: "280vh" }}
+      >
+        <div className="sc-k-fija">
+          <span className="sc-k-paso">3 de 3</span>
+          <h2>Te dejo el carrito armado.</h2>
+          <Escena3 p={p[2]} />
+        </div>
+      </section>
 
-        <p className="sc-in-firma" style={{ margin: 0, textAlign: "center", fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", color: color.papaya }}>
-          Más papaya.
-        </p>
-      </div>
+      <section className="sc-k-cierre">
+        <h2>Más papaya.</h2>
+        <button
+          type="button"
+          className="sc-boton sc-k-armar"
+          style={{ fontFamily: fuente }}
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            campoRef.current?.focus({ preventScroll: true });
+          }}
+        >
+          Pasar mi lista
+        </button>
+      </section>
     </div>
   );
 }

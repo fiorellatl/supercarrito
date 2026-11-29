@@ -444,3 +444,105 @@ nav,
   .sc-inicio .sc-in-firma { grid-area: firma; }
   .sc-elige-rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
+
+/* ── Inicio «kiosko y boleta» (PO, 2026-11-29) ──────────────────────────────
+   Mostrador de papel kraft a lo ancho de la ventana; arriba, fijo, el toldo
+   con el letrero «N en tu carrito». Todo lo que imprime SuperCarrito es una
+   boleta con borde dentado. Las tres escenas se quedan fijas mientras bajas. */
+.sc-kiosko {
+  --kraft: #D6B78C; --boleta: #FFFDF6; --carbon: #1B1712; --rojo: #E23B2A; --crema: #FFF3E0;
+  margin: 0 -22px; padding: 0 22px calc(40px + var(--abajo));
+  background: var(--kraft);
+  background-image: radial-gradient(rgba(80,50,20,.10) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+  box-shadow: 0 0 0 100vmax var(--kraft); clip-path: inset(0 -100vmax);
+  color: var(--carbon); min-height: 100dvh;
+}
+.sc-kiosko h1, .sc-kiosko h2 { font-weight: 800; letter-spacing: -0.045em; line-height: .9; margin: 0; text-wrap: balance; }
+.sc-kiosko > section { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+.sc-k-toldo { position: sticky; top: 0; z-index: 30; margin: 0 calc(50% - 50vw); pointer-events: none; }
+.sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 34px, var(--crema) 34px 68px); height: calc(58px + env(safe-area-inset-top, 0px)); box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); }
+.sc-k-ondas { height: 18px; background: radial-gradient(circle at 17px 0, var(--rojo) 16.5px, transparent 17px) 0 0 / 68px 18px repeat-x, radial-gradient(circle at 51px 0, var(--crema) 16.5px, transparent 17px) 0 0 / 68px 18px repeat-x; filter: drop-shadow(0 4px 2px rgba(0,0,0,.15)); }
+.sc-k-toldo-in { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 58px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+.sc-k-logo { pointer-events: auto; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; background: var(--boleta); padding: 5px 12px 5px 8px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.sc-k-letrero { pointer-events: auto; position: relative; background: var(--carbon); color: var(--boleta); border-radius: 6px; padding: 6px 12px; font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 15px; display: flex; align-items: baseline; gap: 6px; transform-origin: 50% -14px; margin-top: 22px; font-variant-numeric: tabular-nums; }
+.sc-k-letrero::before, .sc-k-letrero::after { content: ""; position: absolute; top: -14px; width: 2px; height: 14px; background: var(--carbon); }
+.sc-k-letrero::before { left: 14px; } .sc-k-letrero::after { right: 14px; }
+.sc-k-letrero small { font-size: 11px; opacity: .8; }
+.sc-k-mece { animation: sc-k-mece .7s ease-out; }
+@keyframes sc-k-mece { 20% { transform: rotate(-7deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } 100% { transform: none; } }
+
+.sc-k-hero { padding: 26px 0 48px; display: grid; gap: 14px; }
+.sc-k-marca { display: flex; align-items: center; gap: 4px; }
+.sc-k-marca span { font-weight: 800; font-size: clamp(34px, 10vw, 52px); letter-spacing: -0.05em; line-height: 1; }
+.sc-k-hero h1 { font-size: clamp(60px, 19vw, 112px); }
+.sc-k-bajada { font-size: 19px; line-height: 1.3; font-weight: 600; max-width: 30ch; margin: 0; }
+.sc-k-nota { font-size: 13px; line-height: 1.4; color: #4A3B28; margin: 0; }
+
+.sc-k-boleta {
+  background: var(--boleta); font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.5;
+  padding: 16px 16px 26px; position: relative; box-shadow: 0 10px 18px -8px rgba(60,35,10,.35);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.sc-k-libreta { margin-top: 12px; display: grid; gap: 12px; }
+.sc-k-cab { text-align: center; border-bottom: 1.5px dashed #B9B2A4; padding-bottom: 8px; font-size: 12px; letter-spacing: 1px; }
+.sc-k-libreta textarea { width: 100%; box-sizing: border-box; border: 0; outline: none; resize: none; padding: 0; background: repeating-linear-gradient(transparent 0 25px, #E7E0D1 25px 26px); font: 400 16px/26px 'Space Mono', ui-monospace, Menlo, monospace; color: var(--carbon); min-height: 104px; }
+.sc-k-libreta textarea::placeholder { color: #9C9384; }
+.sc-k-atajos { display: flex; flex-wrap: wrap; gap: 8px; }
+.sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 6px; padding: 7px 10px; font: 700 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; min-height: 36px; }
+.sc-k-armar { width: 100%; background: var(--carbon); color: var(--boleta); border: 0; border-radius: 10px; padding: 16px; font: 800 20px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 5px 0 var(--rojo); }
+.sc-k-armar:disabled { opacity: 1; background: #4A4238; cursor: default; }
+.sc-k-armar:focus-visible, .sc-k-atajo:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+
+.sc-k-paso { display: block; margin-bottom: 10px; font: 400 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: 1.4px; text-transform: uppercase; color: #5D4A32; }
+.sc-k-supers { padding-bottom: 48px; }
+.sc-k-supers h2 { font-size: clamp(34px, 9.5vw, 52px); margin-bottom: 16px; }
+.sc-k-supers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sc-k-tienda { border-radius: 10px; height: 78px; display: grid; place-items: center; padding: 12px; box-sizing: border-box; box-shadow: 0 4px 0 rgba(60,35,10,.25); min-width: 0; }
+.sc-k-solo { border: 2px dashed var(--carbon); box-shadow: none; align-content: center; gap: 4px; }
+.sc-k-solo small { font: 700 10px 'Space Mono', ui-monospace, Menlo, monospace; text-transform: uppercase; text-align: center; letter-spacing: .5px; }
+
+.sc-k-fija { position: sticky; top: 76px; height: calc(100svh - 76px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.sc-k-escena h2 { font-size: clamp(42px, 12vw, 72px); margin-bottom: 18px; }
+.sc-k-ranura { height: 16px; border-radius: 8px; background: var(--carbon); margin: 0 -6px; position: relative; z-index: 2; }
+.sc-k-rollo { margin: -8px 6px 0; transition: clip-path .2s linear; }
+.sc-k-rollo .sc-k-boleta { padding-top: 20px; }
+.sc-k-renglon { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; transition: opacity .2s; }
+.sc-k-renglon span:last-child { white-space: nowrap; }
+.sc-k-total { display: flex; justify-content: space-between; border-top: 1.5px dashed #B9B2A4; margin-top: 8px; padding-top: 8px; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sc-k-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.sc-k-chica { font-size: 12px; padding: 12px 10px 24px; }
+.sc-k-cadena { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-align: center; margin-bottom: 6px; }
+.sc-k-sello { position: absolute; border: 4px solid var(--rojo); color: var(--rojo); font: 700 16px/1.05 'Space Mono', ui-monospace, Menlo, monospace; text-align: center; padding: 8px 12px; border-radius: 8px; background: rgba(255,253,246,.85); transform: translate(-50%, -50%) rotate(-10deg) scale(2.4); opacity: 0; transition: transform .3s cubic-bezier(.5,1.6,.5,1), opacity .15s; pointer-events: none; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+.sc-k-sello.sc-k-ve { transform: translate(-50%, -50%) rotate(-10deg) scale(1); opacity: 1; }
+
+.sc-k-web { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 30px -12px rgba(60,35,10,.45); border: 1px solid rgba(0,0,0,.08); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #222; }
+.sc-k-barra { background: #F1F1F1; padding: 8px 10px; }
+.sc-k-url { background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; display: flex; gap: 6px; align-items: center; color: #333; overflow: hidden; white-space: nowrap; }
+.sc-k-url b { font-weight: 600; }
+.sc-k-carga { height: 3px; background: #FFD100; }
+.sc-k-metro { background: #FFD100; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+.sc-k-metro img { height: 34px; display: block; }
+.sc-k-metro span { font-size: 13px; font-weight: 700; background: #fff; border-radius: 99px; padding: 5px 10px; font-variant-numeric: tabular-nums; }
+.sc-k-web-cuerpo { padding: 10px 12px 12px; }
+.sc-k-web-cuerpo h4 { margin: 0 0 6px; font-size: 16px; }
+.sc-k-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #EEE; font-size: 13px; opacity: 0; transform: translateX(30px); transition: opacity .25s, transform .35s cubic-bezier(.3,1.4,.5,1); }
+.sc-k-item.sc-k-ve { opacity: 1; transform: none; }
+.sc-k-item svg { width: 30px; height: 30px; flex: 0 0 auto; background: #F6F6F6; border-radius: 6px; padding: 2px; box-sizing: border-box; }
+.sc-k-item span { flex: 1; min-width: 0; }
+.sc-k-item em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-k-subtotal { display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.sc-k-pagar { margin-top: 10px; background: #E30613; color: #fff; text-align: center; border-radius: 6px; padding: 11px; font-weight: 700; font-size: 15px; }
+.sc-k-pegatina { position: absolute; right: -6px; top: -18px; background: var(--carbon); color: var(--boleta); font: 700 11px/1.15 'Space Mono', ui-monospace, Menlo, monospace; padding: 7px 9px; border-radius: 8px; transform: rotate(6deg) scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); letter-spacing: .4px; }
+.sc-k-pegatina.sc-k-ve { transform: rotate(6deg) scale(1); }
+.sc-k-pagas { margin: 16px 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; opacity: 0; transition: opacity .4s; }
+.sc-k-pagas.sc-k-ve { opacity: 1; }
+
+.sc-k-cierre { padding: 40px 0 8px; display: grid; gap: 18px; }
+.sc-k-cierre h2 { font-size: clamp(56px, 17vw, 104px); color: var(--rojo); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-k-mece { animation: none; }
+}

@@ -29,6 +29,11 @@ export const color = {
   ladrillo: "#B8321F", // agotado y error
   aji: "#FFD23F", // lo que espera una decisión de la familia
   noche: "#15301F", // la hoja oscura y el cartelito de «Elige»
+  // Kiosko y boleta (PO, 2026-11-29): el mostrador es papel kraft y lo que
+  // imprime SuperCarrito es una boleta. El rojo del toldo sigue siendo `papaya`.
+  kraft: "#D6B78C",
+  boleta: "#FFFDF6",
+  carbon: "#1B1712", // tinta de ticketera: el letrero, la ranura, el botón
 } as const;
 
 // Una sola familia, sin serif (decisión de la PO): Bricolage Grotesque, la del
@@ -36,6 +41,10 @@ export const color = {
 // del sistema si no llega.
 export const fuente =
   "'Bricolage Grotesque', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif";
+
+// La letra de la boleta: monoespaciada, como la ticketera del supermercado.
+// Solo para renglones de boleta y sellos; nunca para lo que escribe la familia.
+export const fuenteBoleta = "'Space Mono', ui-monospace, Menlo, monospace";
 
 // La marca, y solo la marca: «SUPER / CARRITO» apilado en Lilita One, gordita
 // y de cartel (decisión de la PO, 2026-11-26, junto con la papa).
