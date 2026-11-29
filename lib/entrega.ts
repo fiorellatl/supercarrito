@@ -28,6 +28,7 @@
 
 import type { ProductoWong, UnidadVenta } from "@/lib/catalog";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
+import { alCentimo } from "@/lib/cantidades";
 
 // Dirección, canal y seller vienen de la cadena (lib/cadenas.ts). Lo de abajo
 // es la historia de cómo se averiguaron los de Wong; vale igual para Metro.
@@ -145,7 +146,7 @@ export function entregaPorEnlace(cadena: Cadena): EntregaEnTienda {
         precio: producto.precio,
         subtotalQueCruza:
           producto.precio != null
-            ? Math.round(producto.precio * cruza * 100) / 100
+            ? alCentimo(cruza, producto.precio)
             : undefined,
       });
 

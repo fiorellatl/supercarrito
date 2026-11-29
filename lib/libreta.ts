@@ -172,7 +172,11 @@ export function aPedidos(libreta: Libreta) {
       const leida =
         l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(sinEncabezado(l.texto) || l.texto);
       const envase = l.cantidad == null ? envaseSinCuenta(sinEncabezado(l.texto) || l.texto) : undefined;
-      return { texto: l.texto, ...(leida ?? {}), ...(envase ? { envase } : {}) };
+      // «Sí es compra» sobre una línea dudosa: la familia confirmó ESA línea
+      // como una compra. Se busca entera, sin partirla por la «y» («lomos de
+      // atún en agua y sal» es un producto, no dos). Evals E-017, 2026-11-29.
+      const entera = l.esCompra === true ? { entera: true } : {};
+      return { texto: l.texto, ...(leida ?? {}), ...(envase ? { envase } : {}), ...entera };
     });
 }
 

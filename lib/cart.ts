@@ -3,7 +3,7 @@ import path from "path";
 import { buscarEnWong, type ProductoWong } from "@/lib/wong";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
-import { cantidadSegunVenta } from "@/lib/cantidades";
+import { alCentimo, cantidadSegunVenta } from "@/lib/cantidades";
 
 type Menus = Record<string, { nombre: string; platos: string[] }>;
 type Recipes = Record<string, string[]>;
@@ -283,7 +283,10 @@ function puntuarCandidato(consulta: string, p: ProductoWong): number {
 
   // 2. Un utensilio se va al fondo. No se borra: sigue siendo una alternativa,
   //    y quizá era justo lo que quería — pero nunca es la apuesta por defecto.
-  if (UTENSILIO.test(nombre)) punto -= 1;
+  //    «Pan de Molde» es pan, no un molde; y si la familia pidió el utensilio
+  //    («molde para torta»), no se castiga (evals B-026/B-033, 2026-11-29).
+  const sinPanDeMolde = nombre.replace(/\bpan(?:es)? de molde\b/g, "pan");
+  if (UTENSILIO.test(sinPanDeMolde) && !UTENSILIO.test(limpiar(consulta))) punto -= 1;
 
   // 3. Desempate: en español el sustantivo principal del producto va primero.
   if (claves.length > 0 && nombre.startsWith(claves[0])) punto += 0.3;
@@ -480,7 +483,7 @@ export type Carrito = ResultadoMenu & {
 export function subtotalDe(it: ItemCarrito): number | undefined {
   if (!it.encontrado || it.disponible === false) return 0;
   if (it.cantidad == null || it.precio == null) return undefined;
-  return Math.round(it.precio * it.cantidad * 100) / 100;
+  return alCentimo(it.cantidad, it.precio);
 }
 
 // Corazón compartido: de una intención ya normalizada al carrito con productos.
@@ -579,7 +582,7 @@ export async function comprarLista(
 // Una línea que ya trae cantidad (viene de una captura) no se vuelve a parsear:
 // esa cantidad es justo lo que permite explicar su monto después.
 
-export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string };
+export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string; entera?: boolean };
 
 export async function comprarLibreta(
   lineas: LineaPedida[],
@@ -593,6 +596,12 @@ export async function comprarLibreta(
       const texto = l.texto.trim();
       // Ya normalizada por el extractor: se respeta tal cual, con su cantidad.
       if (l.cantidad != null) return [{ producto: texto, cantidad: l.cantidad, unidad: l.unidad }];
+      // Confirmada por la familia como UNA compra: no se parte.
+      if (l.entera === true) return [{ producto: texto }];
+      // «menú 9» cuando ese menú no existe: no es un producto, no se busca
+      // (la pantalla dice «no lo entendí»). Evals D-008, 2026-11-29.
+      const numero = extraerNumeroMenu(texto);
+      if (numero && !(await cargarDatos()).menus[numero] && /^\s*men[uú](?![a-zñ])/i.test(texto)) return [];
       const base = await normalizarIntencion(texto);
       // Una línea que no entendemos no rompe la compra ni se inventa: se busca
       // tal como se escribió, y si no existe aparecerá entre los faltantes.

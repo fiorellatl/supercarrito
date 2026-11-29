@@ -68,6 +68,13 @@ export type SegunVenta = {
 
 const kilos = (g: number) => (g >= 1000 ? `${String(redondear(g / 1000)).replace(".", ",")} kg` : `${Math.round(g)} g`);
 
+// cantidad × precio, al céntimo y con medio céntimo hacia arriba, como en la
+// boleta. Sin el paso por 6 decimales, 0,35 × 39,90 daba 13,96: en binario
+// 13,965 es 13,96499… (evals F-007, 2026-11-29).
+export function alCentimo(cantidad: number, precio: number): number {
+  return Math.round(Math.round(cantidad * precio * 1e6) / 1e4) / 100;
+}
+
 // Más que esto no es una compra del hogar (evals C-029, 2026-11-29).
 export const TOPE_KG = 50;
 
