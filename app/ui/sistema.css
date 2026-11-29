@@ -551,6 +551,23 @@ nav,
 .sc-k-pagas.sc-k-ve { opacity: 1; }
 
 .sc-k-cierre { padding: 40px 0 8px; display: grid; gap: 18px; }
+/* «Una lista bien lista.»: seis cards de papel de boleta; en el celular, una por fila con el dibujo al costado. */
+.sc-k-ventajas { padding: 48px 0 8px; display: grid; gap: 18px; }
+.sc-k-ventajas h2 { font-size: clamp(40px, 11vw, 72px); margin: 0 0 6px; }
+.sc-k-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.sc-k-ventaja { position: relative; background: var(--boleta); border-radius: 10px; padding: 14px; box-shadow: 0 2px 0 rgba(27,23,18,.18); display: flex; gap: 12px; align-items: flex-start; }
+.sc-k-ventaja svg { width: 34px; height: 34px; flex: 0 0 auto; }
+.sc-k-ventaja div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sc-k-ventaja h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; padding-right: 56px; }
+.sc-k-ventaja p { margin: 0; font: 400 12.5px/1.45 'Space Mono', ui-monospace, Menlo, monospace; color: #4A3B28; }
+.sc-k-pronto { position: absolute; top: 12px; right: 12px; font: 700 11px/1 'Space Mono', ui-monospace, Menlo, monospace; background: #FFB000; color: var(--carbon); border: 1.5px solid var(--carbon); border-radius: 999px; padding: 3px 8px; }
+@media (min-width: 900px) {
+  .sc-k-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sc-k-ventaja { flex-direction: column; gap: 8px; padding: 18px 18px 20px; }
+  .sc-k-ventaja svg { width: 40px; height: 40px; }
+  .sc-k-ventaja h3 { font-size: 19px; padding-right: 0; margin-top: 4px; }
+  .sc-k-ventaja p { font-size: 13px; }
+}
 .sc-k-cierre h2 { font-size: clamp(44px, 13vw, 80px); }
 .sc-k-resumen { list-style: none; margin: 0; display: grid; gap: 0; padding: 8px 16px 26px; }
 .sc-k-resumen li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1.5px dashed #B9B2A4; }
