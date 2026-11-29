@@ -19,7 +19,9 @@ import {
 import { soloLoNuevo } from "../../lib/carrito.ts";
 import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
-import { formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
+import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
+import { cuentaDe, faltaEnReceta, planificar, pedidoLegible, porcionesDe, type Plato, type Receta } from "../../lib/semana.ts";
+import { readFileSync } from "node:fs";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
@@ -102,12 +104,12 @@ function libretaDeTexto(entrada: Record<string, unknown>): Libreta {
 
 // Una sesión de varios pasos sobre la misma libreta, como en la pantalla.
 type Paso =
-  | { anotar: string; origen?: string; cantidad?: number; unidad?: "kg" | "un" }
+  | { anotar: string; origen?: string; cantidad?: number; unidad?: "kg" | "un" | "l" }
   | { quitar: string }
   | { editar: { de: string; a: string } }
   | { marcar: { texto: string; compra: boolean } }
   | { comprar: string[] }
-  | { repetir: { texto: string; cantidad?: number; unidad?: "kg" | "un" }[] };
+  | { repetir: { texto: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] };
 
 const buscarLinea = (libreta: Libreta, texto: string) => {
   const l = libreta.lineas.find((x) => x.texto.trim().toLowerCase() === texto.trim().toLowerCase());
@@ -131,6 +133,19 @@ function aplicar(libreta: Libreta, paso: Paso): Libreta {
     );
   throw new Error(`paso desconocido: ${JSON.stringify(paso)}`);
 }
+
+const recetasDelProducto = (): Receta[] =>
+  JSON.parse(readFileSync(new URL("../../data/recetas.json", import.meta.url), "utf8")).recetas;
+
+// Lo que la pantalla pone por defecto, para escribir casos cortos.
+const conDefectos = (p: Partial<Plato> & { recetaId: string }, i: number): Plato => ({
+  id: `p${i}`,
+  adultos: 0,
+  ninos: 0,
+  factorNino: 0.5,
+  dias: [0],
+  ...p,
+});
 
 export async function observar(capa: string, entrada: Record<string, unknown>, quiereCarrito: boolean): Promise<Observado> {
   if (capa === "lectura") {
@@ -175,6 +190,30 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         return { encontrado: p.encontrado, precio: p.precio ?? null, unidadVenta: p.unidadVenta ?? null, cantidadMinima: p.cantidadMinima ?? null, conTarjeta: p.conTarjeta ?? null };
       },
       parentesco: (a, b) => parentesco(a, b),
+      cantidadSegunVenta,
+      porcionesDe,
+      faltaEnReceta,
+      // La semana entera, como la ve la familia: producto → lo que se pide.
+      // Sin recetas en el caso, usa las del producto (data/recetas.json).
+      semana: (platos: Plato[], recetas?: Receta[]) => {
+        const s = planificar(platos.map(conDefectos), recetas ?? recetasDelProducto());
+        return {
+          lista: Object.fromEntries(s.necesidades.map((n) => [n.producto, pedidoLegible(n.pedido)])),
+          despensa: s.despensa,
+          porciones: s.porciones,
+        };
+      },
+      // Un solo producto de la semana, con su cuenta a la vista.
+      necesidad: (platos: Plato[], producto: string, recetas?: Receta[]) => {
+        const n = planificar(platos.map(conDefectos), recetas ?? recetasDelProducto()).necesidades.find((x) => x.producto === producto);
+        if (!n) return null;
+        return {
+          pedido: pedidoLegible(n.pedido),
+          cuentas: n.partes.map(cuentaDe),
+          ...(n.redondeo ? { redondeo: n.redondeo } : {}),
+          ...(n.conversion ? { conversion: n.conversion } : {}),
+        };
+      },
     };
     if (!tabla[f]) throw new Error(`función desconocida en el caso: ${f}`);
     return { obtenido: { valor: tabla[f](...args) }, herramientas: [`${f}`] };
