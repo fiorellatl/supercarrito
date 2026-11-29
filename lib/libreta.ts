@@ -188,7 +188,15 @@ export function aPedidos(libreta: Libreta) {
 // busca (`quitarCantidadInicial`, que usa lib/cart.ts): si fueran dos, un día
 // se leería una cantidad y se buscaría otra.
 const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis`;
-const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?`;
+// «un cuarto» es un cuarto de kilo, como se pide en el mercado. Los envases
+// que se cuentan («dos tarritos», «una lata») son piezas. «una bolsa» NO está:
+// una bolsa de pan no dice cuántos panes, y eso se pregunta.
+const ENVASE = String.raw`tarritos?|tarros?|latas?|latitas?|botellas?|frascos?|potes?|cajas?|cajitas?|paquetes?|sobres?|unidades?|unid|und`;
+const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${ENVASE}`;
+// «leche gloria x2», como se escribe en WhatsApp. Solo números chicos: «x24»
+// suele ser el pack, no cuántos.
+const SUFIJO_X = /\s+x\s*([1-9]|1[0-2])\s*$/i;
+
 const PREFIJO = new RegExp(
   String.raw`^\s*(?:(${NUMERO})\s*(${UNIDAD})?|(kilo|docena))(\s+y\s+medio)?\.?\s+(?:de\s+)?(?=\S)`,
   "i"
@@ -197,12 +205,15 @@ const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, u
 
 // Lo que se busca en la tienda, sin la cantidad del principio.
 export function quitarCantidadInicial(texto: string): string {
-  return texto.replace(PREFIJO, "");
+  return texto.replace(PREFIJO, "").replace(SUFIJO_X, "");
 }
 
 export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" } | undefined {
   const m = texto.trim().toLowerCase().match(PREFIJO);
-  if (!m) return undefined;
+  if (!m) {
+    const x = texto.trim().match(SUFIJO_X);
+    return x ? { cantidad: Number(x[1]), unidad: "un" } : undefined;
+  }
   // Litros y mililitros no son ni kilos ni piezas: mejor preguntar que adivinar.
   if (/^\S+\s*(?:l|lt|lts|litros?|ml)\b/i.test(texto.trim())) return undefined;
   const [, num, unidadEscrita, sola, yMedio] = m;
@@ -211,6 +222,11 @@ export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg"
   if (!Number.isFinite(n) || n <= 0) return undefined;
   const extra = yMedio ? 0.5 : 0;
   if (u && /^docena/.test(u)) return { cantidad: (n + extra) * 12, unidad: "un" };
+  if (u && /^cuarto/.test(u)) return { cantidad: (n + extra) * 0.25, unidad: "kg" };
+  if (u && new RegExp(`^(?:${ENVASE})$`).test(u)) {
+    if (yMedio || !Number.isInteger(n) || n > 60) return undefined;
+    return { cantidad: n, unidad: "un" };
+  }
   if (!u) {
     // «medio pollo», «un pan»: sin unidad no sabemos si es kilo o pieza.
     if (num === "medio" || num === "media" || yMedio || !Number.isInteger(n) || n > 60) return undefined;

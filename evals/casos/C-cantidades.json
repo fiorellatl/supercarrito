@@ -600,7 +600,7 @@
   {
    "id": "C-029",
    "titulo": "Cantidad absurda: «1000 kg de arroz» se pregunta",
-   "capa": "lectura",
+   "capa": "carrito",
    "alcance": "hoy",
    "dimensiones": [
     "cantidades",
@@ -612,12 +612,17 @@
    "esperado": {
     "pedidos": [
      {
-      "busca": "arroz",
+      "busca": "arroz"
+     }
+    ],
+    "items": [
+     {
       "cantidad": null
      }
     ]
    },
-   "revisar": "¿Cuál es el tope razonable para una compra del hogar?"
+   "revisar": "¿Cuál es el tope razonable para una compra del hogar?",
+   "por_que": "Se mide en el carrito (lo que ve la familia): lo escrito se conserva, pero la línea queda pendiente y no suma. Tope: 50 kg (lib/cantidades.ts)."
   },
   {
    "id": "C-030",

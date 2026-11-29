@@ -46,9 +46,15 @@ Evals: 165 de 180 (92%), 0 regresiones.
 pierde; lo repetido («leche» y «2 leches») usa una sola regla para pantalla y
 evals (`soloLoNuevo` en `lib/carrito.ts`); recetas sin tilde y dos recetas en
 una línea se expanden. Evals: 170 de 180 (94%), 0 regresiones.
-**Pendiente de la PO:** qué arreglar después (quedan: cantidades habladas «un
-cuarto», «dos tarritos», «x2», «una bolsa de pan»; «1000 kg» sin preguntar;
-«menú 9» inexistente se busca; «agua y sal» se parte; redondeo 13.96), si una orden como
+**Cantidades habladas, arreglado (2026-11-29):** «un cuarto» (250 g), «medio
+cuarto», envases que se cuentan («dos tarritos», «una lata»), «x2» al final.
+Más de 50 kg queda pendiente con «¿Cuánto?» (no se propone ni suma).
+Evals: 174 de 180 (97%), 0 regresiones.
+**Quedan (6):** «una bolsa de pan» se vuelve 1 pan (hace falta decidir qué
+preguntar: ¿cuántos panes trae una bolsa?); «menú 9» inexistente se busca;
+«lomos de atún en agua y sal» confirmado se parte en dos; «pan integral» en el
+catálogo ficticio; redondeo 0.35 × 39.90 = 13.96.
+**Pendiente de la PO:** si una orden como
 «saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
 corrida) en medir el lector de capturas.
 

@@ -68,12 +68,18 @@ export type SegunVenta = {
 
 const kilos = (g: number) => (g >= 1000 ? `${String(redondear(g / 1000)).replace(".", ",")} kg` : `${Math.round(g)} g`);
 
+// Más que esto no es una compra del hogar (evals C-029, 2026-11-29).
+export const TOPE_KG = 50;
+
 export function cantidadSegunVenta(
   producto: { nombre?: string; presentacion?: string; unidadVenta?: UnidadVenta },
   pedida: number,
   unidadPedida: "kg" | "un"
 ): SegunVenta {
   const venta = producto.unidadVenta ?? "un";
+  // «1000 kg de arroz» no es una compra del hogar: se conserva lo escrito y
+  // la línea queda pendiente con «¿Cuánto?», sin proponer ni sumar.
+  if (unidadPedida === "kg" && pedida > TOPE_KG) return {};
   if (unidadPedida === venta && venta === "kg") return { cantidad: pedida };
   if (venta === "kg") return {}; // «3 pollos» y se vende al peso: ¿cuántos kilos? se pregunta
 
