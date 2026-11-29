@@ -1947,7 +1947,7 @@ export default function App() {
                 {/* En Android la app de Wong se come el enlace: la copia es el
                     único camino, y tiene que estar ANTES del salto. */}
                 <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                  Pagas en {tuCadena} con tu cuenta
+                  En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
                   {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
                   {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
                   <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
@@ -1976,8 +1976,8 @@ export default function App() {
           }.`}
           texto={
             (ultimaCompra?.quedaron ?? 0) > 0
-              ? "Termina el pago allá. Lo que no cruzó sigue anotado aquí para la próxima."
-              : "Solo te falta pagar allá. Tu lista quedó limpia."
+              ? "Allá eliges el horario de entrega y pagas. Lo que no cruzó sigue anotado aquí para la próxima."
+              : "Allá eliges el horario de entrega y pagas. Tu lista quedó limpia."
           }
           accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
         >
