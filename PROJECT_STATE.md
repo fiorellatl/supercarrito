@@ -17,6 +17,13 @@ comparador y el carrito armado: ahora se enseñan antes. En Android el carrito s
 (`enlaceSoloWeb`), porque la app de Wong lo abría vacío. Lo anotado espera a que elijas tienda y tarjeta (2 de 3 y
 3 de 3) y luego entra a Mi lista. Se quitó la pantalla «4 de 4», y el nombre de la casa queda
 opcional («Tú» en el monograma).
+**Flujo más simple (2026-11-29, pedido «lean y clean» de la PO; se avanzó con la opción recomendada
+mientras decide):** la entrada pasa de 3 pantallas a 2. ¿Dónde compras? pide solo el distrito
+(se guarda también para el envío) y elige la tienda más cercana de la cadena; la lista completa sigue
+en «Compro en otra tienda». La pregunta de la tarjeta sale de la entrada (queda en Revisar y pedir,
+`FilaPago`). En Mi lista, cada producto muestra foto, nombre, cantidad y precio; tocar el nombre
+abre la marca, el sello y las acciones. Pegar, foto y menú van detrás de un «+» (se ven solos con la
+lista vacía). La Papaya pasa a Revisar y pedir.
 **Pendiente:** guardar los logos en `public/`, porque desde el sandbox no se pueden descargar.
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)

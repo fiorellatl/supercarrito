@@ -25,7 +25,7 @@ export default function Aviso({
         left: 16,
         right: 16,
         // Por encima de la barra de navegación, y de la del teléfono debajo.
-        bottom: "calc(96px + var(--abajo))",
+        bottom: "calc(176px + var(--abajo))",
         maxWidth: 488,
         margin: "0 auto",
         display: "flex",

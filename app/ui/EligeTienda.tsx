@@ -11,6 +11,7 @@
 import { useMemo, useState } from "react";
 import Logo from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
+import distritos from "@/data/distritos.json";
 import type { Tienda } from "@/lib/tienda";
 
 import { CADENAS, type CadenaId } from "@/lib/cadenas";
@@ -154,23 +155,66 @@ export function ListaTiendas({
   );
 }
 
+// Más simple (pedido de la PO, 2026-11-29): primero el distrito, y la tienda
+// más cercana de la cadena se elige sola. La lista entera queda a un toque,
+// para quien compra en otra. El distrito sirve además para el envío.
+function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+  const r = Math.PI / 180;
+  const x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r);
+  const y = (b.lat - a.lat) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+}
+
 export default function EligeTienda({
   tiendas,
   onElegir,
+  onDistrito,
   onReintentar,
   onSeguirSin,
 }: {
   tiendas: Tienda[] | null;
   onElegir: (t: Tienda) => void;
+  onDistrito?: (distrito: string) => void;
   onReintentar: () => void;
   onSeguirSin: () => void;
 }) {
+  const [distrito, setDistrito] = useState("");
+  const [cadena, setCadena] = useState<string>("wong");
+  const [verTodas, setVerTodas] = useState(false);
+  const cadenas = useMemo(() => [...new Set((tiendas ?? []).map((t) => t.cadena ?? "wong"))], [tiendas]);
+  const lugar = distritos.find((d) => d.nombre === distrito);
+  const cercana = useMemo(() => {
+    if (!lugar || !tiendas) return null;
+    const suyas = tiendas.filter((t) => (t.cadena ?? "wong") === cadena);
+    let mejor: { t: Tienda; d: number } | null = null;
+    for (const t of suyas) {
+      const d = km(lugar, t);
+      if (!mejor || d < mejor.d) mejor = { t, d };
+    }
+    return mejor;
+  }, [lugar, tiendas, cadena]);
+
+  const chip = (on: boolean) =>
+    ({
+      flex: "0 0 auto",
+      whiteSpace: "nowrap",
+      minHeight: 38,
+      padding: "0 14px",
+      borderRadius: 999,
+      border: `2px solid ${on ? color.tinta : color.renglon}`,
+      background: on ? color.tinta : color.blanco,
+      color: on ? "#fff" : color.tinta,
+      fontFamily: fuente,
+      fontSize: 14,
+      fontWeight: 700,
+      cursor: "pointer",
+    }) as const;
+
   return (
     <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <div className="sc-bv-letrero" style={{ margin: "0 -22px" }}>
         <div style={{ background: color.papaya, color: "#fff", padding: "calc(22px + env(safe-area-inset-top, 0px)) 22px 20px" }}>
           <Logo tamano="chico" claro />
-          <div style={{ marginTop: 18, fontSize: 13, fontWeight: 800, opacity: 0.9 }}>2 de 3</div>
           <h1
             style={{
               fontFamily: fuente,
@@ -178,43 +222,28 @@ export default function EligeTienda({
               fontWeight: 800,
               letterSpacing: "-0.045em",
               lineHeight: 1,
-              margin: "4px 0 10px",
+              margin: "22px 0 0",
             }}
           >
             ¿Dónde compras?
           </h1>
-          <p style={{ fontSize: 15, lineHeight: 1.45, margin: 0, maxWidth: "36ch", opacity: 0.95 }}>
-            Cada tienda tiene sus precios y sus productos. Con la tuya, ves los precios de hoy de tu tienda.
-          </p>
         </div>
         <div className="sc-toldo" aria-hidden />
       </div>
 
-      <div style={{ padding: "20px 0 calc(28px + var(--abajo))", maxWidth: 560, width: "100%", margin: "0 auto" }}>
+      <div style={{ padding: "20px 0 calc(28px + var(--abajo))", maxWidth: 520, width: "100%", margin: "0 auto", display: "grid", gap: 18 }}>
         {tiendas === null ? (
           <p className="sc-pulso" style={{ ...lapiz, fontSize: 15 }}>
             Buscando las tiendas…
           </p>
         ) : tiendas.length === 0 ? (
           <div style={{ display: "grid", gap: 12 }}>
-            <p style={{ fontSize: 16, fontWeight: 600, color: color.tinta, margin: 0 }}>
-              No me llegó la lista de tiendas.
-            </p>
+            <p style={{ fontSize: 16, fontWeight: 600, color: color.tinta, margin: 0 }}>No me llegó la lista de tiendas.</p>
             <button
               type="button"
               onClick={onReintentar}
               className="sc-boton"
-              style={{
-                border: 0,
-                borderRadius: 999,
-                background: color.pino,
-                color: "#fff",
-                fontFamily: fuente,
-                fontWeight: 800,
-                fontSize: 15.5,
-                padding: "14px 22px",
-                cursor: "pointer",
-              }}
+              style={{ border: 0, borderRadius: 999, background: color.pino, color: "#fff", fontFamily: fuente, fontWeight: 800, fontSize: 15.5, padding: "14px 22px", cursor: "pointer" }}
             >
               Intentar de nuevo
             </button>
@@ -227,12 +256,99 @@ export default function EligeTienda({
               Seguir sin tienda (precios aproximados)
             </button>
           </div>
-        ) : (
+        ) : verTodas ? (
           <>
             <ListaTiendas tiendas={tiendas} onElegir={onElegir} />
-            <p style={{ ...lapiz, marginTop: 14 }}>
-              No me conecto a tu cuenta ni veo tus datos. Es solo saber dónde compras. La puedes cambiar cuando quieras.
-            </p>
+            <button
+              type="button"
+              onClick={() => setVerTodas(false)}
+              style={{ border: 0, background: "none", color: color.tinta, fontFamily: fuente, fontSize: 14, textDecoration: "underline", cursor: "pointer", minHeight: 40 }}
+            >
+              Volver
+            </button>
+          </>
+        ) : (
+          <>
+            <label style={{ display: "grid", gap: 8 }}>
+              <span style={{ fontSize: 17, fontWeight: 800, color: color.tinta }}>Tu distrito</span>
+              <select
+                value={distrito}
+                onChange={(e) => setDistrito(e.target.value)}
+                className="sc-campo"
+                style={{
+                  fontFamily: fuente,
+                  fontSize: 17,
+                  fontWeight: 600,
+                  color: distrito ? color.tinta : color.lapiz,
+                  border: `2px solid ${color.tinta}`,
+                  borderRadius: 14,
+                  padding: "13px 14px",
+                  background: color.blanco,
+                }}
+              >
+                <option value="" disabled>
+                  Elige tu distrito
+                </option>
+                {distritos.map((d) => (
+                  <option key={d.nombre} value={d.nombre}>
+                    {d.nombre}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {cadenas.length > 1 && (
+              <div className="sc-scroll" style={{ display: "flex", gap: 7, overflowX: "auto", margin: "0 -22px", padding: "0 22px" }}>
+                {cadenas.map((c) => (
+                  <button key={c} type="button" className="sc-boton" style={chip(c === cadena)} onClick={() => setCadena(c)}>
+                    {NOMBRE_CADENA[c] ?? c}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {cercana && (
+              <div style={{ display: "flex", alignItems: "center", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
+                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.pino, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800 }}>
+                  ✓
+                </span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: "block", fontSize: 16, fontWeight: 800, color: color.tinta }}>{cercana.t.nombre}</span>
+                  <span style={{ ...lapiz, fontSize: 13 }}>la más cerca, a {cercana.d < 1 ? "menos de 1" : Math.round(cercana.d)} km</span>
+                </span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={!cercana}
+              onClick={() => {
+                if (!cercana) return;
+                onDistrito?.(distrito);
+                onElegir(cercana.t);
+              }}
+              className="sc-boton"
+              style={{
+                border: 0,
+                borderRadius: 999,
+                background: cercana ? color.pino : "#A5D6B0",
+                color: "#fff",
+                fontFamily: fuente,
+                fontWeight: 800,
+                fontSize: 16,
+                padding: "15px 22px",
+                cursor: cercana ? "pointer" : "default",
+              }}
+            >
+              Ver mi lista
+            </button>
+            <button
+              type="button"
+              onClick={() => setVerTodas(true)}
+              style={{ border: 0, background: "none", color: color.tinta, fontFamily: fuente, fontSize: 14, textDecoration: "underline", cursor: "pointer", minHeight: 40 }}
+            >
+              Compro en otra tienda
+            </button>
           </>
         )}
       </div>

@@ -89,7 +89,6 @@ import Hoja from "@/app/ui/Hoja";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
-import EligePago from "@/app/ui/EligePago";
 import { Compositor } from "@/app/ui/Libreta";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
 import { Pantalla, Seccion, Vacio } from "@/app/ui/Pantalla";
@@ -407,7 +406,7 @@ export default function App() {
   // «Así funciona»: solo justo después de elegir la tienda por primera vez.
   // Lo que la familia anotó en el inicio, esperando a que elija tienda.
   const [pendiente, setPendiente] = useState<Entrada | null>(null);
-  const [verPago, setVerPago] = useState(false);
+  const [verAtajos, setVerAtajos] = useState(false);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
   // `total` es cuántas había al empezar, para decir «2 de 3».
@@ -824,7 +823,7 @@ export default function App() {
   // Lo anotado en el inicio entra a Mi lista recién cuando ya hay tienda (o la
   // familia decidió seguir sin ella): antes no hay precios que buscar.
   useEffect(() => {
-    if (!pendiente || !perfilListo || pideTienda || verPago) return;
+    if (!pendiente || !perfilListo || pideTienda) return;
     const entrada = pendiente;
     setPendiente(null);
     if (entrada.tipo === "texto") {
@@ -834,7 +833,7 @@ export default function App() {
     else if (entrada.tipo === "foto") void subirCaptura(entrada.archivo);
     else setHojaMenus(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendiente, perfilListo, pideTienda, verPago]);
+  }, [pendiente, perfilListo, pideTienda]);
 
   // --- Las cuatro puertas ----------------------------------------------------
 
@@ -1528,10 +1527,8 @@ export default function App() {
       <main className="sc-papel sc-marco" style={marco}>
         <EligeTienda
           tiendas={tiendas}
-          onElegir={(t) => {
-            tomarTienda(t);
-            setVerPago(true);
-          }}
+          onElegir={(t) => tomarTienda(t)}
+          onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
           onReintentar={() => {
             setTiendas(null);
             void (async () => {
@@ -1544,21 +1541,6 @@ export default function App() {
             })();
           }}
           onSeguirSin={() => setSinTiendaPorAhora(true)}
-        />
-      </main>
-    );
-
-  if (verPago)
-    return (
-      <main className="sc-papel sc-marco" style={marco}>
-        <EligePago
-          cadena={tuCadena}
-          pago={perfil.pago}
-          onElegir={(t, otra) => {
-            actualizarPerfil((p) => responderPago(p, t, otra));
-            setVerPago(false);
-          }}
-          onSaltar={() => setVerPago(false)}
         />
       </main>
     );
@@ -1624,20 +1606,47 @@ export default function App() {
                   }}
                   onPegar={alPegar}
                 />
-                <Boton
-                  variante="lleno"
-                  chico
-                  disabled={!borrador.trim()}
-                  onClick={() => {
-                    if (anotarTexto(borrador)) setBorrador("");
-                    compRef.current?.focus();
-                  }}
-                >
-                  Buscar
-                </Boton>
+                {borrador.trim() ? (
+                  <Boton
+                    variante="lleno"
+                    chico
+                    onClick={() => {
+                      if (anotarTexto(borrador)) setBorrador("");
+                      compRef.current?.focus();
+                    }}
+                  >
+                    Buscar
+                  </Boton>
+                ) : (
+                  // Lista limpia (PO, 2026-11-29): pegar, foto y menú van detrás
+                  // de un solo «+», no en una fila siempre a la vista.
+                  <button
+                    type="button"
+                    aria-label="Más formas de agregar"
+                    aria-expanded={verAtajos}
+                    onClick={() => setVerAtajos((v) => !v)}
+                    className="sc-boton"
+                    style={{
+                      flex: "0 0 auto",
+                      width: 40,
+                      height: 40,
+                      borderRadius: 999,
+                      border: 0,
+                      background: verAtajos ? color.tinta : color.papel2,
+                      color: verAtajos ? "#fff" : color.tinta,
+                      fontSize: 24,
+                      lineHeight: 1,
+                      cursor: "pointer",
+                      transform: verAtajos ? "rotate(45deg)" : "none",
+                      transition: "transform 180ms",
+                    }}
+                  >
+                    +
+                  </button>
+                )}
               </div>
 
-              <Atajos
+              {(verAtajos || vacia) && <Atajos
                 atajos={[
                   {
                     clave: "pegar",
@@ -1656,7 +1665,7 @@ export default function App() {
                       ]
                     : []),
                 ]}
-              />
+              />}
 
               {vacia && (
                 <p style={{ ...lapiz, margin: "18px 0 0", maxWidth: "34ch" }}>
@@ -1754,7 +1763,6 @@ export default function App() {
           pie={
             vivos.length > 0 ? (
               <>
-                {opinaPapaya && <Papaya pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
                 {perfil.tienda && preciosDeTienda === false && (
                   <div style={{ ...lapiz, marginBottom: 8 }}>
                     {perfil.tienda.nombre} no me contestó: estos precios son
@@ -1916,6 +1924,8 @@ export default function App() {
           pie={
             entrega.url ? (
               <>
+                {/* La Papaya opina aquí, al final, no mientras armas la lista. */}
+                {opinaPapaya && <Papaya pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
                 <a
                   href={entrega.url}
                   target="_blank"
