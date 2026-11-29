@@ -186,15 +186,15 @@ function Muestra() {
 // que no somos parte de ninguna cadena. Son los SVG de la web de cada tienda,
 // servidos desde public/supers/ (no del CDN de la cadena). Si una
 // imagen no carga, queda el nombre en nuestra letra: nunca un hueco.
-// `oscuro`: el logo que la cadena publica es claro (está hecho para su cabecera
-// de color), así que sobre blanco no se ve. Va sobre fondo oscuro.
-type Super = { nombre: string; logo: string; soloComparar?: boolean; oscuro?: boolean };
+// `fondo`: el logo de Plaza Vea es blanco (hecho para su cabecera roja), así que
+// va sobre su propio rojo. Los demás, sobre blanco (la PO no quiere fondo verde).
+type Super = { nombre: string; logo: string; soloComparar?: boolean; fondo?: string };
 const SUPERS: Super[] = [
-  { nombre: "Wong", logo: "/supers/wong.svg", oscuro: true },
+  { nombre: "Wong", logo: "/supers/wong.svg" },
   { nombre: "Metro", logo: "/supers/metro.svg" },
-  { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", oscuro: true },
+  { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
   { nombre: "Makro", logo: "/supers/makro.svg" },
-  { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg", oscuro: true },
+  { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
   {
     nombre: "Tottus",
     logo: "/supers/tottus.svg",
@@ -209,8 +209,8 @@ function Letrero({ s }: { s: Super }) {
       style={{
         borderRadius: 14,
         overflow: "hidden",
-        background: s.oscuro ? color.noche : color.blanco,
-        border: s.soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${s.oscuro ? color.noche : color.renglon}`,
+        background: s.fondo ?? color.blanco,
+        border: s.soloComparar ? `2px dashed ${color.lapiz2}` : `2px solid ${s.fondo ?? color.renglon}`,
         minWidth: 0,
         display: "grid",
         gridTemplateRows: "auto 1fr auto",
@@ -227,7 +227,7 @@ function Letrero({ s }: { s: Super }) {
       />
       <div style={{ height: 52, display: "grid", placeItems: "center", padding: "4px 10px" }}>
         {sinLogo ? (
-          <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: s.oscuro ? "#fff" : color.tinta, textAlign: "center", lineHeight: 1.1 }}>
+          <span style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.02em", color: s.fondo ? "#fff" : color.tinta, textAlign: "center", lineHeight: 1.1 }}>
             {s.nombre}
           </span>
         ) : (
