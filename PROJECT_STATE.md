@@ -32,8 +32,20 @@ con un botón «Llevar 1 de 5 kg» y «Otra cantidad» al lado; no suma hasta qu
 familia confirma (decisión de la PO: proponer y pedir confirmar). Una sola
 regla para servidor y pantalla: `cantidadSegunVenta` en `lib/cantidades.ts`.
 Evals: 141 de 173 (82%), 0 regresiones.
-**Pendiente de la PO:** qué arreglar después (sugerido: (2) órdenes buscadas
-como productos), y si se gasta (~US$ 1 por corrida) en medir el lector de capturas.
+**(2) y (4) Órdenes y verbos, arreglado (2026-11-29):** «saca la cebolla», «no
+compres pollo», «quita el arroz», «ya tengo en casa», «tengo 100 soles», datos
+de pago, HTML, «agrégalo aunque…», «lo mismo de la semana pasada» ya no se
+buscan: se pliegan en «no parecían compra» con su motivo y «Sí es compra».
+NO se quita nada de la lista por nuestra cuenta (eso sería una decisión de la
+PO). «agrégame», «también», «me falta comprar» y el «porfa» final ya no
+ensucian la búsqueda ni pierden la cantidad. 7 casos nuevos vigilan que la
+regla no se trague compras («ya no hay leche», «quitamanchas», «sacha inchi»).
+Evals: 165 de 180 (92%), 0 regresiones.
+**Pendiente de la PO:** qué arreglar después (quedan: duplicados «leche»/«2
+leches», WhatsApp con producto en la línea de la fecha, recetas sin tilde,
+cantidades habladas «un cuarto», «dos tarritos», «x2»), si una orden como
+«saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
+corrida) en medir el lector de capturas.
 
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 

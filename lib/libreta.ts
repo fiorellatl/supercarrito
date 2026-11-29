@@ -11,7 +11,7 @@
 //   · Al comprar la libreta no se vacía: se RESUELVE. Lo comprado se va; lo que
 //     no, se queda con la marca de por qué sigue ahí.
 
-import { naturalezaDe, type Lectura } from "@/lib/contexto";
+import { naturalezaDe, sinEncabezado, type Lectura } from "@/lib/contexto";
 
 export type OrigenLinea = "escrita" | "pegada" | "captura" | "menu" | "repetida";
 
@@ -154,7 +154,9 @@ export function aPedidos(libreta: Libreta) {
   return libreta.lineas
     .filter((l) => lecturaDe(l).naturaleza === "compra")
     .map((l) => {
-      const leida = l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(l.texto);
+      // La cantidad se lee sin el encabezado: «mami compra 2 kg de pollo».
+      const leida =
+        l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(sinEncabezado(l.texto) || l.texto);
       return { texto: l.texto, ...(leida ?? {}) };
     });
 }
