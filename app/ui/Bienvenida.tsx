@@ -255,6 +255,98 @@ const PASOS: { titulo: string; texto: string; dibujo: React.ReactNode }[] = [
   { titulo: "Pagas en el súper", texto: "Te dejo el carrito armado en su web. Solo te falta pagar.", dibujo: <MarcaCarrito px={58} id="paso" /> },
 ];
 
+
+// La historia en tres viñetas: tu lista → comparo → carrito armado en la web
+// del súper. Es un ejemplo y lo dice: Wong suma los precios reales de la
+// demostración anterior; Metro, la diferencia típica medida (~10%). El envío va
+// aparte y se dice (el ahorro es realista).
+function Vineta({ n, titulo, children }: { n: number; titulo: string; children: React.ReactNode }) {
+  return (
+    <li style={{ display: "grid", gap: 10, background: color.papel2, borderRadius: 20, padding: 14, minWidth: 0, alignContent: "start" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <span
+          aria-hidden
+          style={{ width: 26, height: 26, borderRadius: 999, background: color.papaya, color: "#fff", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 800, flex: "0 0 auto" }}
+        >
+          {n}
+        </span>
+        <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, lineHeight: 1.15 }}>{titulo}</span>
+      </div>
+      {children}
+    </li>
+  );
+}
+
+function Historia() {
+  const fila = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, background: color.blanco, borderRadius: 12, padding: "8px 10px" } as const;
+  return (
+    <>
+      <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", color: color.tinta, margin: "0 0 12px", lineHeight: 1.1 }}>
+        De tu lista al carrito del súper
+      </h2>
+      <ol className="sc-in-cards" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
+        <Vineta n={1} titulo="Me pasas tu lista">
+          <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
+            <div
+              style={{
+                flex: 1,
+                background: "#FFFBEA",
+                borderRadius: 4,
+                padding: "8px 12px",
+                transform: "rotate(-1.5deg)",
+                boxShadow: "0 1px 0 #E9E1C4",
+                backgroundImage: `repeating-linear-gradient(#FFFBEA 0 23px, #EFE6C8 23px 24px)`,
+                fontSize: 15,
+                fontWeight: 600,
+                lineHeight: "24px",
+                color: color.tinta,
+              }}
+            >
+              pan, leche gloria
+              <br />2 kg de papa
+              <br />huevos 🥚
+            </div>
+            <span style={{ ...lapiz, fontSize: 12.5, maxWidth: "11ch", lineHeight: 1.3 }}>escrita, de WhatsApp o foto</span>
+          </div>
+        </Vineta>
+        <Vineta n={2} titulo="Comparo los súpers">
+          <div style={{ display: "grid", gap: 6 }}>
+            <span style={{ ...lapiz, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".06em" }}>Ejemplo</span>
+            <div style={{ ...fila, outline: `2px solid ${color.pino}` }}>
+              <span style={{ fontWeight: 800, color: color.tinta, fontSize: 15 }}>Metro</span>
+              <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ background: color.pino, color: "#fff", borderRadius: 999, fontSize: 11.5, fontWeight: 800, padding: "3px 8px" }}>S/ 4.20 menos</span>
+                <span style={{ ...plata, fontWeight: 800, fontSize: 15 }}>{soles(42.1)}</span>
+              </span>
+            </div>
+            <div style={fila}>
+              <span style={{ fontWeight: 700, color: color.tinta2, fontSize: 15 }}>Wong</span>
+              <span style={{ ...plata, fontWeight: 700, fontSize: 15, color: color.tinta2 }}>{soles(46.3)}</span>
+            </div>
+            <span style={{ ...lapiz, fontSize: 12 }}>Mismos productos, precios de tu tienda. El envío lo ves aparte.</span>
+          </div>
+        </Vineta>
+        <Vineta n={3} titulo="Te dejo el carrito armado">
+          <div style={{ background: color.blanco, borderRadius: 12, overflow: "hidden", border: `1.5px solid ${color.renglon}` }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", background: color.renglon }}>
+              <span style={{ width: 7, height: 7, borderRadius: 9, background: color.papaya }} />
+              <span style={{ width: 7, height: 7, borderRadius: 9, background: color.aji }} />
+              <span style={{ ...lapiz, fontSize: 11.5, marginLeft: 6, background: color.blanco, borderRadius: 999, padding: "1px 10px" }}>metro.pe/carrito</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px" }}>
+              <MarcaCarrito px={44} id="historia" />
+              <span style={{ display: "grid", gap: 2 }}>
+                <span style={{ fontSize: 15, fontWeight: 800, color: color.tinta }}>4 productos ya en tu carrito</span>
+                <span style={{ ...lapiz, fontSize: 12.5 }}>Entras, revisas y pagas allá.</span>
+              </span>
+            </div>
+          </div>
+        </Vineta>
+      </ol>
+    </>
+  );
+}
+
 // Las tres puertas de la lista llegan aquí antes de que exista la casa: el
 // texto se guarda tal cual y se anota en Mi lista cuando ya hay tienda.
 export type Entrada = { tipo: "texto"; texto: string; pegada?: boolean } | { tipo: "foto"; archivo: File } | { tipo: "menu" };
@@ -315,7 +407,10 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
           className="sc-entra"
           style={{ background: color.papaya, color: "#fff", padding: "calc(20px + env(safe-area-inset-top, 0px)) 22px 18px" }}
         >
-          <div className="sc-in-letrero">
+          <div className="sc-in-letrero" style={{ position: "relative" }}>
+            <span className="sc-in-papa" aria-hidden style={{ position: "absolute", right: -6, top: -6 }}>
+              <Papa px={70} momento="reposo" />
+            </span>
             <Logo claro animado tamano="chico" />
             <h1
               style={{
@@ -328,10 +423,10 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
                 textWrap: "balance",
               }}
             >
-              ¿Qué falta en casa?
+              Pásame tu lista.
             </h1>
-            <p style={{ fontSize: 16, lineHeight: 1.45, margin: 0, maxWidth: "36ch", opacity: 0.95 }}>
-              Anótalo como te salga. Yo te armo el carrito del súper con los precios de tu tienda.
+            <p style={{ fontSize: 17, lineHeight: 1.4, margin: 0, maxWidth: "30ch", fontWeight: 600 }}>
+              Comparo los súpers y te dejo el carrito armado en su web. Tú solo pagas.
             </p>
           </div>
         </div>
@@ -406,6 +501,12 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
           </p>
         </form>
 
+        {/* 3. Lo que pasa con tu lista: el comparador y el carrito armado son
+            lo que sorprende, así que se enseñan antes de usarlos. */}
+        <section className="sc-entra sc-in-pasos" style={{ animationDelay: "270ms" }}>
+          <Historia />
+        </section>
+
         {/* 2. Dónde te lo dejo listo. */}
         <section className="sc-entra sc-in-supers" style={{ animationDelay: "180ms" }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
@@ -419,39 +520,6 @@ export default function Bienvenida({ onEntrar }: { onEntrar: (entrada: Entrada) 
           <p style={{ ...lapiz, fontSize: 12, margin: "8px 0 0" }}>
             No somos parte de estas cadenas. Sus logos y marcas son de sus dueños.
           </p>
-        </section>
-
-        {/* 3. Así funciona, en cards. */}
-        <section className="sc-entra sc-in-pasos" style={{ animationDelay: "270ms" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
-            Así funciona
-          </h2>
-          <ol className="sc-in-cards" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-            {PASOS.map((p, i) => (
-              <li
-                key={p.titulo}
-                style={{ position: "relative", display: "grid", gap: 6, alignContent: "start", padding: "12px 12px 14px", borderRadius: 18, background: color.papel2, minWidth: 0 }}
-              >
-                <span
-                  aria-hidden
-                  style={{ position: "absolute", top: 10, left: 10, width: 24, height: 24, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontSize: 12.5, fontWeight: 800 }}
-                >
-                  {i + 1}
-                </span>
-                <div style={{ height: 70, display: "grid", placeItems: "center" }}>{p.dibujo}</div>
-                <span style={{ fontSize: 15, fontWeight: 800, color: color.tinta, lineHeight: 1.2 }}>{p.titulo}</span>
-                <span style={{ ...lapiz, fontSize: 13, lineHeight: 1.35 }}>{p.texto}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 4. La demostración, para quien todavía duda. */}
-        <section className="sc-entra sc-in-muestra" style={{ animationDelay: "360ms" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, margin: "0 0 10px" }}>
-            Mira cómo queda
-          </h2>
-          <Muestra />
         </section>
 
         <p className="sc-in-firma" style={{ margin: 0, textAlign: "center", fontSize: 22, fontWeight: 800, letterSpacing: "-0.04em", color: color.papaya }}>
