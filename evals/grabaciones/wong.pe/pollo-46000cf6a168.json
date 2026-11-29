@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pollo&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:33.339Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "3844",
+    "productName": "Pollo Entero con Menudencia x kg",
+    "brand": "Genérico",
+    "linkText": "pollo-entero-con-menudencia-x-kg-227460-2",
+    "link": "/pollo-entero-con-menudencia-x-kg-227460-2/p",
+    "productReference": "227460",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "3846",
+      "name": "Pollo Entero con Menudencia x kg",
+      "measurementUnit": "kg",
+      "ean": "2504310000005",
+      "unitMultiplier": 2.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537740/Pollo-Entero-con-Menudencia-x-kg-2-6627.jpg?v=637853931717670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3847",
+    "productName": "Filete de Pechuga de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-de-pollo-x-kg-227882-2",
+    "link": "/filete-de-pechuga-de-pollo-x-kg-227882-2/p",
+    "productReference": "227882",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3849",
+      "name": "Filete de Pechuga de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504380000004",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535986/227882-01-2619.jpg?v=637847130423530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.7,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049047",
+    "productName": "Pollo con Menudencia Redondos x kg",
+    "brand": "Redondos",
+    "linkText": "pollo-con-menudencia-redondos-x-kg-1007298",
+    "link": "/pollo-con-menudencia-redondos-x-kg-1007298/p",
+    "productReference": "1007298",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "39284679",
+      "name": "Pollo con Menudencia Redondos x kg",
+      "measurementUnit": "kg",
+      "ean": "2555110000009",
+      "unitMultiplier": 1.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/806304/Pollo-con-Menudencia-Redondos-x-kg-1-351673740.jpg?v=639195727835330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046027",
+    "productName": "Pollo Fresco con Menudencia San Fernando x Kg",
+    "brand": "San Fernando",
+    "linkText": "pollo-fresco-con-menudencia-san-fernando-x-kg-1013433",
+    "link": "/pollo-fresco-con-menudencia-san-fernando-x-kg-1013433/p",
+    "productReference": "1013433",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "39281666",
+      "name": "Pollo Fresco con Menudencia San Fernando x Kg",
+      "measurementUnit": "kg",
+      "ean": "2560080000003",
+      "unitMultiplier": 1.9,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711762/Pollo-Fresco-con-Menudencia-San-Fernando-x-Kg-1-351671307.jpg?v=638539510164570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.2,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33631",
+    "productName": "Filete de Pechuga Importado x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-importado-x-kg-542955",
+    "link": "/filete-de-pechuga-importado-x-kg-542955/p",
+    "productReference": "542955",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "33667",
+      "name": "Filete de Pechuga Importado x kg",
+      "measurementUnit": "kg",
+      "ean": "2506230000004",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537809/Filete-de-Pechuga-Importado-x-kg-2-182113.jpg?v=637853935649200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.79,
+         "ListPrice": 18.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3856",
+    "productName": "Filete Parrillero de Pierna de Pollo con Piel x kg",
+    "brand": "Genérico",
+    "linkText": "filete-parrillero-de-pierna-de-pollo-con-piel-x-kg-227918",
+    "link": "/filete-parrillero-de-pierna-de-pollo-con-piel-x-kg-227918/p",
+    "productReference": "227918",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3858",
+      "name": "Filete Parrillero de Pierna de Pollo con Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "2504470000006",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535987/227918-01-7129.jpg?v=637847130427270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "573800",
+    "productName": "Pollo Fresco Sin Menudencia Artisan Libre de Antibióticos x kg",
+    "brand": "Artisan",
+    "linkText": "pollo-fresco-sin-menudencia-artisan-libre-de-antibioticos-x-kg-2-2",
+    "link": "/pollo-fresco-sin-menudencia-artisan-libre-de-antibioticos-x-kg-2-2/p",
+    "productReference": "903179",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "39171581",
+      "name": "Pollo Fresco Sin Menudencia Artisan Libre de Antibióticos x kg",
+      "measurementUnit": "kg",
+      "ean": "2050043845739",
+      "unitMultiplier": 1.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/846424/Pollo-Fresco-Sin-Menudencia-Artisan-Libre-de-Antibi-ticos-x-kg-1-184429617.jpg?v=639227794188770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029264",
+    "productName": "Filete de Pechuga de Pollo San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "filete-de-pechuga-de-pollo-san-fernando-x-kg-987004",
+    "link": "/filete-de-pechuga-de-pollo-san-fernando-x-kg-987004/p",
+    "productReference": "987004",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265022",
+      "name": "Filete de Pechuga de Pollo San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2578970000002",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623911/Filete-de-Pechuga-de-Pollo-Congelada-San-Fernando-x-kg-1-351645422.jpg?v=638151252140700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.7,
+         "ListPrice": 26.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3845",
+    "productName": "Pollo Entero sin Menudencia x kg",
+    "brand": "Genérico",
+    "linkText": "pollo-entero-sin-menudencia-x-kg-227834",
+    "link": "/pollo-entero-sin-menudencia-x-kg-227834/p",
+    "productReference": "227834",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "3847",
+      "name": "Pollo Entero sin Menudencia x kg",
+      "measurementUnit": "kg",
+      "ean": "2504320000002",
+      "unitMultiplier": 2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/533864/227834-01-7125.jpg?v=637837835488200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.7,
+         "ListPrice": 11.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3852",
+    "productName": "Pierna con Encuentro de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "pierna-con-encuentro-de-pollo-x-kg-227891",
+    "link": "/pierna-con-encuentro-de-pollo-x-kg-227891/p",
+    "productReference": "227891",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3854",
+      "name": "Pierna con Encuentro de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504430000008",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535983/227891-01-2615.jpg?v=637847128606470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

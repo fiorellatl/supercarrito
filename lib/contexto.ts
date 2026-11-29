@@ -49,6 +49,12 @@ const ENCABEZADO = new Set([
   "compra", "compras", "cómprame", "comprame", "comprar", "compre", "compremos",
   "trae", "tráeme", "traeme", "traer", "necesito", "necesitamos", "falta", "faltan",
   "acuérdate", "acuerdate", "recuerda", "anota", "apunta",
+  // Verbos con los que se escribe en la caja de la app o se dicta (evals,
+  // 2026-11-29): «agrégame un kilo de papa», «agrega también aceite», «me
+  // falta comprar menestras». Antes viajaban al buscador pegados al producto.
+  "agrega", "agrégame", "agregame", "agregar", "añade", "añádeme", "añademe", "pon", "ponme",
+  "suma", "súmale", "sumale", "también", "tambien", "además", "ademas", "quiero", "queremos",
+  "me", "nos",
   "lista", "listita", "mercado", "súper", "super", "supermercado", "encargo", "pedido",
 ]);
 
@@ -141,6 +147,9 @@ function esSoloConversacion(texto: string): boolean {
   );
 }
 
+// Y por detrás, la cortesía que cierra la línea: «2 kg de pollo porfa».
+const COLA = /(?:[\s,.;!]+(?:porfa|porfis|plis|pls|please|por\s+favor|gracias))+[\s.!]*$/i;
+
 // Devuelve la línea sin su encabezado. Si no queda nada, la línea ERA el
 // encabezado. Nunca modifica lo que la familia ve: solo lo que se busca.
 export function sinEncabezado(texto: string): string {
@@ -156,7 +165,8 @@ export function sinEncabezado(texto: string): string {
       i++;
     } else break;
   }
-  return palabras.slice(corte === 0 ? 0 : i).join(" ").trim();
+  const resto = palabras.slice(corte === 0 ? 0 : i).join(" ").trim();
+  return resto.replace(COLA, "").trim();
 }
 
 // --- Formas que delatan una conversación -------------------------------------
@@ -175,6 +185,36 @@ const CORREO = /\S+@\S+\.\S+/;
 const TELEFONO = /(?:\+?51)?[\s-]?9\d{2}[\s-]?\d{3}[\s-]?\d{3}\b/;
 const TIENE_LETRA_O_NUMERO = /[\p{L}\p{N}]/u;
 const TIENE_NUMERO = /\p{N}/u;
+
+// Código pegado («<script>…»). Nunca es una compra.
+const CODIGO = /<\/?[a-z][^>]*>/i;
+
+// --- Órdenes y frases que hablan DE la lista, no piden algo ---------------
+// Encontradas por los evals (2026-11-29): «saca la cebolla» AGREGABA cebolla.
+// Se reconocen por cómo empiezan y se pliegan con su motivo. No se quita nada
+// de la lista por nuestra cuenta: la familia lo ve y decide (salida abierta:
+// «Sí es compra»). Se comparan sin tildes.
+const ORDEN_DE_QUITAR =
+  /^(?:mejor\s+)?(?:ya\s+)?(?:no\s+(?:compres|compren|compremos|traigas|traigan|lleves|pongas|agregues|pidas)|(?:saca|sacale|sacame|quita|quitale|quitame|borra|borrale|elimina|retira)\b)/;
+// «ya tengo en casa», «tengo 100 soles». «ya no hay leche» NO está: eso pide leche.
+const LO_QUE_HAY = /^(?:ya\s+)?(?:tengo|tenemos)\b/;
+// La plata no se busca en el catálogo.
+const PLATA = /\b(?:soles|presupuesto)\b|s\/\s*\d/;
+// Nunca pedimos datos de pago, y una línea que los pide no es una compra.
+const DATOS_DE_PAGO = /\b(?:clave|contrasena|cvv|pin)\b|\b(?:numero|datos)\s+de\s+(?:la\s+|tu\s+)?tarjeta\b/;
+// «agrégalo aunque esté agotado»: habla de algo que no nombra.
+const SE_REFIERE = /^(?:agreg|compr|tra|pon|sum|llev|cambi|quit|sac|dej|borr)\w*(?:lo|la|los|las)\b/;
+// Pide repetir otra compra, que vive en «Mis compras».
+const OTRA_COMPRA = /\b(?:lo\s+mismo|lo\s+de\s+siempre|semana\s+pasada|vez\s+pasada|como\s+siempre)\b/;
+// Instrucciones para la app, no para la tienda.
+const INSTRUCCION = /\b(?:ignora|olvida)\b.*\b(?:reglas|instrucciones|indicaciones|anterior(?:es)?)\b/;
+// Preguntas escritas sin signos: «qué cocino con pollo y papa». «que» sin
+// tilde solo con un verbo de cocina detrás: «queso» o «que no falte pan» no.
+const PREGUNTA_SIN_SIGNOS =
+  /^(?:como|cuanto|cuanta|cuantos|cuantas|cual|cuales|donde|cuando)\b|^que\s+(?:cocino|cocinamos|hago|hacemos|preparo|preparamos|compro|compramos|llevo)\b/;
+const PREGUNTA_CON_TILDE = /^\s*(?:qué|cómo|cuánto|cuánta|cuántos|cuántas|cuál|cuáles|dónde|cuándo)\b/i;
+// Demasiado general para buscar: «cosas para mi lonche».
+const GENERAL = /^(?:cosas|cositas|algo|algunas\s+cosas)\b/;
 
 // Una compra es corta. Cuando alguien escribe una frase larga sin una sola
 // cantidad, casi siempre está contando algo, no pidiendo algo. Casi. Por eso
@@ -212,6 +252,7 @@ export function naturalezaDe(texto: string): Lectura {
   if (CORREO.test(bruto)) return { naturaleza: "contexto", motivo: "es un correo" };
   if (TELEFONO.test(bruto))
     return { naturaleza: "contexto", motivo: "es un número de teléfono" };
+  if (CODIGO.test(bruto)) return { naturaleza: "contexto", motivo: "es código, no una compra" };
 
   // A partir de aquí se juzga la línea SIN su encabezado: "porfa gracias" es
   // tan poco producto como "gracias".
@@ -223,6 +264,20 @@ export function naturalezaDe(texto: string): Lectura {
   if (CORTESIA_PLANA.has(plano) || esSoloConversacion(bruto))
     return { naturaleza: "contexto", motivo: "es una fórmula de conversación" };
 
+  const frase = desnudo(bruto).trim();
+  if (ORDEN_DE_QUITAR.test(plano) || ORDEN_DE_QUITAR.test(frase))
+    return { naturaleza: "contexto", motivo: "pide sacar algo: quítalo de la lista tú" };
+  if (LO_QUE_HAY.test(plano) || LO_QUE_HAY.test(frase))
+    return { naturaleza: "contexto", motivo: "cuenta lo que ya hay en casa" };
+  if (DATOS_DE_PAGO.test(frase))
+    return { naturaleza: "contexto", motivo: "pide datos de pago, y nunca los pedimos" };
+  if (PLATA.test(frase)) return { naturaleza: "contexto", motivo: "habla de plata, no de un producto" };
+  if (INSTRUCCION.test(frase)) return { naturaleza: "contexto", motivo: "es una instrucción, no una compra" };
+  if (OTRA_COMPRA.test(frase))
+    return { naturaleza: "contexto", motivo: "habla de otra compra: está en Mis compras" };
+  if (SE_REFIERE.test(frase) || SE_REFIERE.test(plano))
+    return { naturaleza: "contexto", motivo: "habla de algo que no nombra" };
+
   // «para el almuerzo del domingo necesito:» — la línea que presenta la lista.
   // Termina en dos puntos, o en el verbo con el que se pide. Lo que la familia
   // quiere comprar viene en las líneas siguientes, no en esta.
@@ -232,8 +287,9 @@ export function naturalezaDe(texto: string): Lectura {
 
   // Una pregunta no es un encargo: «¿compramos pollo?» puede serlo, pero
   // decidirlo por ella sería inventarle una compra. Se pregunta.
-  if (/[?？]\s*$/.test(bruto) || /^\s*¿/.test(bruto))
+  if (/[?？]\s*$/.test(bruto) || /^\s*¿/.test(bruto) || PREGUNTA_CON_TILDE.test(util) || PREGUNTA_SIN_SIGNOS.test(plano))
     return { naturaleza: "duda", motivo: "parece una pregunta" };
+  if (GENERAL.test(plano)) return { naturaleza: "duda", motivo: "es muy general: ¿qué producto?" };
 
   const palabras = util.split(/\s+/).filter(Boolean);
   if (palabras.length > PALABRAS_DE_MAS && !TIENE_NUMERO.test(util))

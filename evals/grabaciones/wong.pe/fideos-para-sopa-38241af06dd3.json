@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=fideos%20para%20sopa&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:30.284Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1560",
+    "productName": "Sopa de Oriental con Fideos Ajinomen Sobre 80g",
+    "brand": "Ajinomen",
+    "linkText": "sopa-de-oriental-con-fideos-ajinomen-sobre-80g-70983003",
+    "link": "/sopa-de-oriental-con-fideos-ajinomen-sobre-80g-70983003/p",
+    "productReference": "70983003",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "1560",
+      "name": "Sopa de Oriental con Fideos Ajinomen Sobre 80 g",
+      "measurementUnit": "un",
+      "ean": "7754487000819",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/343648/70983003-1.jpg?v=637152302714600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1558",
+    "productName": "Sopa de Gallina Criolla con Fideos Ajinomen Sobre 80 g",
+    "brand": "Ajinomen",
+    "linkText": "sopa-de-gallina-criolla-con-fideos-ajinomen-sobre-80-g-187432006",
+    "link": "/sopa-de-gallina-criolla-con-fideos-ajinomen-sobre-80-g-187432006/p",
+    "productReference": "187432006",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "1558",
+      "name": "Sopa de Gallina Criolla con Fideos Ajinomen Sobre 80 g",
+      "measurementUnit": "un",
+      "ean": "7754487000499",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/343654/187432006-1.jpg?v=637152305000900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9392",
+    "productName": "Sopa Instantánea Maggi Sabor Pollo con Fideos 57g",
+    "brand": "Maggi",
+    "linkText": "sopa-instant-nea-maggi-sabor-pollo-con-fideos-57g-545091",
+    "link": "/sopa-instant-nea-maggi-sabor-pollo-con-fideos-57g-545091/p",
+    "productReference": "545091",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "9404",
+      "name": "Sopa Instantánea Maggi Sabor Pollo con Fideos 57g",
+      "measurementUnit": "un",
+      "ean": "7613035396203",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/701376/545091-01-25147.jpg?v=638495878405700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.7,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043488",
+    "productName": "Sopa con Fideos Instantánea Ajinomen Sabor Gallina Light 80g",
+    "brand": "Ajinomen",
+    "linkText": "sopa-con-fideos-instant-nea-ajinomen-sabor-gallina-light-80g-187432009",
+    "link": "/sopa-con-fideos-instant-nea-ajinomen-sabor-gallina-light-80g-187432009/p",
+    "productReference": "187432009",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39279144",
+      "name": "Sopa con Fideos Instantánea Ajinomen Sabor Gallina Light 80g",
+      "measurementUnit": "un",
+      "ean": "7754487002707",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/709166/Sopa-con-Fideos-Instant-nea-Ajinomen-Sabor-Gallina-Light-80g-1-351667284.jpg?v=638520178817770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576867",
+    "productName": "Sopa Instantánea Fideos Bowl 111 g",
+    "brand": "Grues Udon Bowl",
+    "linkText": "sopa-instantanea-fideos-bowl-111-g-2",
+    "link": "/sopa-instantanea-fideos-bowl-111-g-2/p",
+    "productReference": "341116",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39174580",
+      "name": "Sopa Instantánea Fideos Bowl 111 g",
+      "measurementUnit": "un",
+      "ean": "8801043032308",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/493596/SOPA-INST-C-FIDEOS-GRUES-UDON-BOWL-X111G-SOPAC-FIDEOS-UDON-1-242774.jpg?v=637719908855030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032792",
+    "productName": "Sopa Instantánea Maggi Sopa Criolla Sabor Gallina con Fideos 60g",
+    "brand": "Maggi",
+    "linkText": "sopa-instant-nea-maggi-sopa-criolla-sabor-gallina-con-fideos-60g-996081",
+    "link": "/sopa-instant-nea-maggi-sopa-criolla-sabor-gallina-con-fideos-60g-996081/p",
+    "productReference": "996081",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39268572",
+      "name": "Sopa Instantánea Maggi Sopa Criolla Sabor Gallina con Fideos 60g",
+      "measurementUnit": "un",
+      "ean": "88169093767",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/701448/Sopa-Instant-nea-Maggi-Sopa-Criolla-Sabor-Gallina-con-Fideos-60g-1-351653833.jpg?v=638495878650570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060679",
+    "productName": "Fideos Instantáneos Shin Ramyun Stir Fry con Queso 136g",
+    "brand": "NongShim",
+    "linkText": "fideos-instantaneos-shin-ramyun-stir-fry-con-queso-136g-1024533",
+    "link": "/fideos-instantaneos-shin-ramyun-stir-fry-con-queso-136g-1024533/p",
+    "productReference": "1024533",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39297146",
+      "name": "Fideos Instantáneos Shin Ramyun Stir Fry con Queso 136g",
+      "measurementUnit": "un",
+      "ean": "8801043068741",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/735878/SHIN-RAMYUN-STIR-FRY-WTH-CHEES-X136-GR-1-351679069.jpg?v=638669759568700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15846",
+    "productName": "Sopa con Fideos Instantánea NongShim Picante 86g",
+    "brand": "NongShim",
+    "linkText": "sopa-con-fideos-instantanea-nongshim-picante-86g-48423001",
+    "link": "/sopa-con-fideos-instantanea-nongshim-picante-86g-48423001/p",
+    "productReference": "48423001",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "26159",
+      "name": "Sopa con Fideos Instantánea NongShim Picante 86g",
+      "measurementUnit": "un",
+      "ean": "31146250103",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696498/Sopa-con-Fideos-Instant-nea-NongShim-Picante-86g-1-112082.jpg?v=638472009839330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109613",
+    "productName": "Sopa Instantánea con Fideos Shin Ramyun Zoey Burger Hero Vaso 68g",
+    "brand": "NongShim",
+    "linkText": "sopa-instant-nea-con-fideos-shin-ramyun-zoey-burger-hero-vaso-68g-1068081",
+    "link": "/sopa-instant-nea-con-fideos-shin-ramyun-zoey-burger-hero-vaso-68g-1068081/p",
+    "productReference": "1068081",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39345167",
+      "name": "Sopa Instantánea con Fideos Shin Ramyun Zoey Burger Hero Vaso 68g",
+      "measurementUnit": "un",
+      "ean": "8801043057387",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832668/SHIN-RAMYUN-HAMBURGER-ZOEY-CUP-X-68G-1-351723621.jpg?v=639154245866830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107934",
+    "productName": "Sopa de Pollo y Fideos Concentrada Campbell's 305g",
+    "brand": "Campbell' s",
+    "linkText": "sopa-de-pollo-y-fideos-concentrada-campbell-s-305g-1056546",
+    "link": "/sopa-de-pollo-y-fideos-concentrada-campbell-s-305g-1056546/p",
+    "productReference": "1056546",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Condimentos y Sazonadores/"
+    ],
+    "items": [
+     {
+      "itemId": "39343479",
+      "name": "Sopa de Pollo y Fideos Concentrada Campbell's 305g",
+      "measurementUnit": "un",
+      "ean": "51000012517",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/838775/SOPA-DE-POLLO-Y-FIDEOS-CAMPBELLS-305G-1-351724736.jpg?v=639178545676430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=papel%20toalla&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:31.039Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1030654",
+    "productName": "Papel Toalla Nova Clásica Megarrollo 6un",
+    "brand": "Nova",
+    "linkText": "papel-toalla-nova-cl-sica-megarrollo-6un-990942",
+    "link": "/papel-toalla-nova-cl-sica-megarrollo-6un-990942/p",
+    "productReference": "990942",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39266394",
+      "name": "Papel Toalla Nova Clásica Megarrollo 6un",
+      "measurementUnit": "un",
+      "ean": "7759185012249",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/789368/Papel-Toalla-Nova-Cl-sica-Megarrollo-6un-1-351649265.jpg?v=639087810157630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "16427",
+    "productName": "Papel Toalla Reutilizable Scott Duramax 3 Rollos",
+    "brand": "Scott",
+    "linkText": "papel-toalla-reutilizable-scott-duramax-3-rollos-524333",
+    "link": "/papel-toalla-reutilizable-scott-duramax-3-rollos-524333/p",
+    "productReference": "524333",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "14854",
+      "name": "Papel Toalla Reutilizable Scott Duramax 3 Rollos",
+      "measurementUnit": "un",
+      "ean": "7702425548527",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807623/524333-01-73447.jpg?v=639016114673030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 25.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043824",
+    "productName": "Twopack Papel Toalla Doble Hoja Home Care 2un",
+    "brand": "Home Care",
+    "linkText": "twopack-papel-toalla-doble-hoja-home-care-2un-1009680",
+    "link": "/twopack-papel-toalla-doble-hoja-home-care-2un-1009680/p",
+    "productReference": "1009680",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39279476",
+      "name": "Twopack Papel Toalla Doble Hoja Home Care 2un",
+      "measurementUnit": "un",
+      "ean": "2050044294550",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/688056/Twopack-Papel-Toalla-Doble-Hoja-Home-Care-2un-1-351667441.jpg?v=638422869676730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.4,
+         "ListPrice": 14.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "976718",
+    "productName": "Fourpack Papel Toalla Scott Premium Absorb 4 Rollos",
+    "brand": "Scott",
+    "linkText": "fourpack-papel-toalla-scott-premium-absorb-4-rollos-974390",
+    "link": "/fourpack-papel-toalla-scott-premium-absorb-4-rollos-974390/p",
+    "productReference": "974390",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39213620",
+      "name": "Fourpack Papel Toalla Scott Premium Absorb 4 Rollos",
+      "measurementUnit": "un",
+      "ean": "7751493010641",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807650/Papel-Toalla-Scott-Premium-Absorb-4-Rollos-1-345331867.jpg?v=639016114785970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9656",
+    "productName": "Papel Toalla Scott Multiusos 2 Rollos",
+    "brand": "Scott",
+    "linkText": "papel-toalla-scott-multiusos-2-rollos-436067",
+    "link": "/papel-toalla-scott-multiusos-2-rollos-436067/p",
+    "productReference": "436067",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "9668",
+      "name": "Papel Toalla Scott Multiusos 2 Rollos",
+      "measurementUnit": "un",
+      "ean": "7751493004824",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807624/436067-01-25755.jpg?v=639016114676770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "550304",
+    "productName": "Papel Toalla Nova Clásica Megarollo 4un",
+    "brand": "Nova",
+    "linkText": "papel-toalla-nova-clasica-megarollo-4un-760010-2",
+    "link": "/papel-toalla-nova-clasica-megarollo-4un-760010-2/p",
+    "productReference": "760010",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39148103",
+      "name": "Papel Toalla Nova Clásica Megarollo 4un",
+      "measurementUnit": "un",
+      "ean": "7759185012232",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/786136/Papel-Toalla-Nova-Cl-sica-Megarollo-4un-1-60490971.jpg?v=639084342380070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11776",
+    "productName": "Papel Toalla Elite Doblado. Paquete 120 Unid",
+    "brand": "Elite",
+    "linkText": "papel-toalla-elite-doblado-paquete-120-unid-509641",
+    "link": "/papel-toalla-elite-doblado-paquete-120-unid-509641/p",
+    "productReference": "509641",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "11788",
+      "name": "Papel Toalla Elite Doblado. Paquete 120 Unid",
+      "measurementUnit": "un",
+      "ean": "7759185004596",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/307005/509641-01-40758.jpg?v=636985513124630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1082553",
+    "productName": "Papel Toalla Nova Ultra 6un",
+    "brand": "Nova",
+    "linkText": "papel-toalla-nova-ultra-6un-1040986",
+    "link": "/papel-toalla-nova-ultra-6un-1040986/p",
+    "productReference": "1040986",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39318102",
+      "name": "Papel Toalla Nova Ultra 6un",
+      "measurementUnit": "un",
+      "ean": "7759185011952",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833330/Papel-Toalla-Nova-Ultra-6un-1-351697313.jpg?v=639155867247570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1051426",
+    "productName": "Papel Toalla Elite Triple Absorción 4un",
+    "brand": "Elite",
+    "linkText": "papel-toalla-elite-triple-absorcion-4un-1016915",
+    "link": "/papel-toalla-elite-triple-absorcion-4un-1016915/p",
+    "productReference": "1016915",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39287111",
+      "name": "Papel Toalla Elite Triple Absorción 4un",
+      "measurementUnit": "un",
+      "ean": "7759185013130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717722/Papel-Toalla-Elite-Triple-Absorci-n-4un-1-351674843.jpg?v=638576446429070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1106428",
+    "productName": "Papel Toalla Elite Triple Absorción 6un",
+    "brand": "Elite",
+    "linkText": "papel-toalla-elite-triple-absorci-n-6un-1064786",
+    "link": "/papel-toalla-elite-triple-absorci-n-6un-1064786/p",
+    "productReference": "1064786",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Toalla/"
+    ],
+    "items": [
+     {
+      "itemId": "39341985",
+      "name": "Papel Toalla Elite Triple Absorción 6un",
+      "measurementUnit": "un",
+      "ean": "7759185013239",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/822418/PT-ELITE-TRIPLE-ABSORCI-N-X6-1-351720550.jpg?v=639093009917900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -11,7 +11,7 @@
 //   · Al comprar la libreta no se vacía: se RESUELVE. Lo comprado se va; lo que
 //     no, se queda con la marca de por qué sigue ahí.
 
-import { naturalezaDe, type Lectura } from "@/lib/contexto";
+import { naturalezaDe, sinEncabezado, type Lectura } from "@/lib/contexto";
 
 export type OrigenLinea = "escrita" | "pegada" | "captura" | "menu" | "repetida";
 
@@ -45,10 +45,28 @@ const nuevoId = () => `l${Date.now().toString(36)}${(contador++).toString(36)}`;
 // Lo que NO se toca, a propósito: mayúsculas, tildes, faltas, emojis y el
 // «mami» del principio. Su desorden es suyo y sobrevive tal cual hasta el
 // momento de comprar.
+//
+// Dos trampas medidas por los evals (2026-11-29): la coma decimal («1,5 kilos
+// de pollo») no separa, y «1.5 kg» no es la viñeta «1.» de una lista
+// numerada: la viñeta siempre va seguida de un espacio.
+// La cabecera que WhatsApp pone a cada mensaje no es de la familia: es la hora,
+// la fecha y quién lo mandó. Se quita antes de partir, y lo que venía detrás
+// queda como su propia línea. Antes «[10:05, 2/8/2026] Mamá: arroz» se leía
+// entera como «la fecha del mensaje» y el arroz se perdía (evals, 2026-11-29).
+// iPhone: «[10:05, 2/8/2026] Mamá: » o «[2/8/26, 10:05:12 a. m.] Mamá: ».
+// Android (exportado): «2/8/26, 10:05 - Mamá: ».
+const HORA_WA = String.raw`\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]\.?\s*m\.?)?`;
+const FECHA_WA = String.raw`\d{1,2}\/\d{1,2}\/\d{2,4}`;
+const CABECERA_WA = new RegExp(
+  String.raw`(?:\[\s*(?:${HORA_WA},?\s*${FECHA_WA}|${FECHA_WA},?\s*${HORA_WA})\s*\]|(?:^|(?<=\n))\s*${FECHA_WA},?\s+${HORA_WA}\s*[-–])\s*[^:\n\]]{1,40}:[ \t]*`,
+  "gi"
+);
+
 export function partir(texto: string): string[] {
   return (texto ?? "")
-    .split(/[\n;]+|,(?![^(]*\))/g)
-    .map((t) => t.replace(/^\s*(?:[-–—*•]|\d+[.)])\s*/, "").trim())
+    .replace(CABECERA_WA, "\n")
+    .split(/[\n;]+|,(?!(?<=\d,)\d)(?![^(]*\))/g)
+    .map((t) => t.replace(/^\s*(?:[-–—*•]|\d+[.)](?=\s))\s*/, "").trim())
     .filter(Boolean);
 }
 
@@ -150,8 +168,11 @@ export function aPedidos(libreta: Libreta) {
   return libreta.lineas
     .filter((l) => lecturaDe(l).naturaleza === "compra")
     .map((l) => {
-      const leida = l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(l.texto);
-      return { texto: l.texto, ...(leida ?? {}) };
+      // La cantidad se lee sin el encabezado: «mami compra 2 kg de pollo».
+      const leida =
+        l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad } : cantidadEscrita(sinEncabezado(l.texto) || l.texto);
+      const envase = l.cantidad == null ? envaseSinCuenta(sinEncabezado(l.texto) || l.texto) : undefined;
+      return { texto: l.texto, ...(leida ?? {}), ...(envase ? { envase } : {}) };
     });
 }
 
@@ -159,25 +180,70 @@ export function aPedidos(libreta: Libreta) {
 // «500 g de carne», «3 leches». Antes se ignoraba y «2 kg de papa» salía como
 // una bolsa de 1 kg sin avisar (prueba de punta a punta, 2026-11-26). El texto
 // no se toca: solo se lee. Lo que no encaja en estas formas no se adivina.
+//
+// Formas habladas añadidas tras los evals (2026-11-29): «una docena» (12),
+// «media docena» (6), «1 kg y medio» y «kilo y medio» (1,5 kg). Antes «una
+// docena de huevos» era UN huevo y «1 kg y medio» era 1 kg, sin avisar.
+//
+// Una sola gramática para leer la cantidad (aquí) y para quitarla de lo que se
+// busca (`quitarCantidadInicial`, que usa lib/cart.ts): si fueran dos, un día
+// se leería una cantidad y se buscaría otra.
+const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis`;
+// «un cuarto» es un cuarto de kilo, como se pide en el mercado. Los envases
+// que se cuentan («dos tarritos», «una lata») son piezas. «una bolsa» NO está:
+// una bolsa de pan no dice cuántos panes, y eso se pregunta.
+const ENVASE = String.raw`tarritos?|tarros?|latas?|latitas?|botellas?|frascos?|potes?|cajas?|cajitas?|paquetes?|sobres?|unidades?|unid|und`;
+const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${ENVASE}`;
+// «leche gloria x2», como se escribe en WhatsApp. Solo números chicos: «x24»
+// suele ser el pack, no cuántos.
+const SUFIJO_X = /\s+x\s*([1-9]|1[0-2])\s*$/i;
+
+const PREFIJO = new RegExp(
+  String.raw`^\s*(?:(${NUMERO})\s*(${UNIDAD})?|(kilo|docena))(\s+y\s+medio)?\.?\s+(?:de\s+)?(?=\S)`,
+  "i"
+);
+const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
+
+// Lo que se busca en la tienda, sin la cantidad del principio.
+export function quitarCantidadInicial(texto: string): string {
+  return texto.replace(BOLSA, "").replace(PREFIJO, "").replace(SUFIJO_X, "");
+}
+
+// «una bolsa de pan francés»: la familia dijo cuánto, pero en una medida que no
+// se puede contar (¿cuántos panes trae una bolsa?). No se convierte en «1 pan»:
+// la línea queda pendiente preguntando cuántos (decisión de la PO, 2026-11-29:
+// «Preguntar cuántos panes»).
+const BOLSA = /^\s*((?:una|un|dos|tres|\d+)\s+(?:bolsas?|bolsitas?))\s+(?:de\s+)?(?=\S)/i;
+export function envaseSinCuenta(texto: string): string | undefined {
+  return texto.trim().match(BOLSA)?.[1].toLowerCase();
+}
+
 export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" } | undefined {
-  const m = texto
-    .trim()
-    .toLowerCase()
-    .replace(/^1\/2\b/, "medio")
-    .match(/^(\d+(?:[.,]\d+)?|medio|un|una|dos|tres|cuatro|cinco|seis)\s*(kg|kgs|kilos?|k|g|gr|grs|gramos)?\.?\s+(?:de\s+)?\S/);
-  if (!m) return undefined;
+  if (envaseSinCuenta(texto)) return undefined;
+  const m = texto.trim().toLowerCase().match(PREFIJO);
+  if (!m) {
+    const x = texto.trim().match(SUFIJO_X);
+    return x ? { cantidad: Number(x[1]), unidad: "un" } : undefined;
+  }
   // Litros y mililitros no son ni kilos ni piezas: mejor preguntar que adivinar.
   if (/^\S+\s*(?:l|lt|lts|litros?|ml)\b/i.test(texto.trim())) return undefined;
-  const palabras: Record<string, number> = { medio: 0.5, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
-  const n = palabras[m[1]] ?? Number(m[1].replace(",", "."));
+  const [, num, unidadEscrita, sola, yMedio] = m;
+  const n = num ? (PALABRAS[num] ?? Number(num.replace(",", "."))) : 1;
+  const u = unidadEscrita ?? sola;
   if (!Number.isFinite(n) || n <= 0) return undefined;
-  const u = m[2];
-  if (!u) {
-    // «medio pollo», «un pan»: sin unidad no sabemos si es kilo o pieza.
-    if (m[1] === "medio" || !Number.isInteger(n) || n > 60) return undefined;
+  const extra = yMedio ? 0.5 : 0;
+  if (u && /^docena/.test(u)) return { cantidad: (n + extra) * 12, unidad: "un" };
+  if (u && /^cuarto/.test(u)) return { cantidad: (n + extra) * 0.25, unidad: "kg" };
+  if (u && new RegExp(`^(?:${ENVASE})$`).test(u)) {
+    if (yMedio || !Number.isInteger(n) || n > 60) return undefined;
     return { cantidad: n, unidad: "un" };
   }
-  return { cantidad: /^g/.test(u) ? n / 1000 : n, unidad: "kg" };
+  if (!u) {
+    // «medio pollo», «un pan»: sin unidad no sabemos si es kilo o pieza.
+    if (num === "medio" || num === "media" || yMedio || !Number.isInteger(n) || n > 60) return undefined;
+    return { cantidad: n, unidad: "un" };
+  }
+  return { cantidad: (/^g/.test(u) ? n / 1000 : n) + extra, unidad: "kg" };
 }
 
 export function origenLegible(origen: OrigenLinea): string {

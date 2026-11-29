@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=menestras&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:29.813Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "603",
+    "productName": "Lenteja Bebé Tesoro Del Campo Bolsa 500 g",
+    "brand": "Tesoro del Campo",
+    "linkText": "lenteja-bebe-tesoro-del-campo-bolsa-500-g",
+    "link": "/lenteja-bebe-tesoro-del-campo-bolsa-500-g/p",
+    "productReference": "198917",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "603",
+      "name": "Lenteja Bebé Tesoro Del Campo Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "7751130000035",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/283573/198917-1.jpg?v=636893039482030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "54892",
+    "productName": "Quinua Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "quinua-cuisine-co-500g-753561",
+    "link": "/quinua-cuisine-co-500g-753561/p",
+    "productReference": "753561",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "39136908",
+      "name": "Quinua Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7751130000714",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377015/Quinua-Cuisine-Co-Bolsa-500-gr-1-37777160.jpg?v=637342020735870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53742",
+    "productName": "Lenteja Bebé Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "lenteja-bebe-cuisine-co-500g-753565",
+    "link": "/lenteja-bebe-cuisine-co-500g-753565/p",
+    "productReference": "753565",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "39135972",
+      "name": "Lenteja Bebé Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7751130000646",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377021/Lenteja-Beb-Cuisine-Co-Bolsa-500-gr-1-37777164.jpg?v=637342020753300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574",
+    "productName": "Lenteja Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "lenteja-coste-o-500g-30037",
+    "link": "/lenteja-coste-o-500g-30037/p",
+    "productReference": "30037",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "574",
+      "name": "Lenteja Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003000161",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660917/frontal-4416.jpg?v=638312817711370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "573",
+    "productName": "Frijol Canario Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "frijol-canario-coste-o-500g-30036",
+    "link": "/frijol-canario-coste-o-500g-30036/p",
+    "productReference": "30036",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "573",
+      "name": "Frijol Canario Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7755139542183",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660918/frontal-4417.jpg?v=638312817715200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "580",
+    "productName": "Quinua Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "quinua-coste-o-500g-33535",
+    "link": "/quinua-coste-o-500g-33535/p",
+    "productReference": "33535",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "580",
+      "name": "Quinua Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7755139054594",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660923/33535-01-7504.jpg?v=638312817737100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "578",
+    "productName": "Maíz Pop Corn Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "ma-z-pop-corn-coste-o-500g-31882",
+    "link": "/ma-z-pop-corn-coste-o-500g-31882/p",
+    "productReference": "31882",
+    "categories": [
+     "/Abarrotes/Menestras/Maíz Pop Corn y Cancha/"
+    ],
+    "items": [
+     {
+      "itemId": "578",
+      "name": "Maíz Pop Corn Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003370127",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660913/frontal-4412.jpg?v=638312817696670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53741",
+    "productName": "Frijol Canario Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-canario-cuisine-co-500g-2",
+    "link": "/frijol-canario-cuisine-co-500g-2/p",
+    "productReference": "753568",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39135971",
+      "name": "Frijol Canario Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7751130000615",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377023/Frijol-Canario-Cuisine-Co-Bolsa-500-gr-1-37777167.jpg?v=637342020756570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "577",
+    "productName": "Garbanzo Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "garbanzo-coste-o-500g-31881",
+    "link": "/garbanzo-coste-o-500g-31881/p",
+    "productReference": "31881",
+    "categories": [
+     "/Abarrotes/Menestras/Lentejas, Pallares y Garbanzos/"
+    ],
+    "items": [
+     {
+      "itemId": "577",
+      "name": "Garbanzo Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003370110",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660914/frontal-4413.jpg?v=638312817700200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576",
+    "productName": "Arveja Partida Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "arveja-partida-coste-o-500g-30039",
+    "link": "/arveja-partida-coste-o-500g-30039/p",
+    "productReference": "30039",
+    "categories": [
+     "/Abarrotes/Menestras/Arveja y Papa Seca/"
+    ],
+    "items": [
+     {
+      "itemId": "576",
+      "name": "Arveja Partida Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003087193",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660915/frontal-4414.jpg?v=638312817704570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

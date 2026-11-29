@@ -37,6 +37,61 @@ listas viven en el celular y se pasan con un enlace (`lib/compartir.ts`): la lis
 listas y en Mi lista; abrirlo dos veces no la duplica. Cuentas: más adelante, si el enlace no alcanza.
 **Logos (2026-11-29):** servidos desde `public/supers/` (SVG oficiales de cada web; el de Wong antes era el de Cencosud).
 
+## ▶️ Evals del producto (2026-11-29, aprobado por la PO sin gasto en IA)
+
+**Hecho:** `evals/` con 184 casos (A lenguaje peruano … H robustez) que llaman a
+las funciones reales de `lib/`, 8 evaluadores deterministas, respuestas de Wong
+grabadas para que se repita igual, reporte HTML, comparación entre corridas y
+CI que bloquea solo regresiones. Sin juez LLM: la única IA es el lector de
+capturas y no se ejecutó (decisión de la PO: no gastar todavía).
+**Primera corrida (commit af95c54):** 126 de 167 casos de hoy (75%). Peor:
+cantidades 60%, intención 60%, peruanismos 56%, no inventar 47%. Mejor:
+productos 83%, cálculos 91%.
+**Problemas, por prioridad:** (1) cantidades cambiadas en silencio: «1.5 kg» se
+lee 5 kg (el «1.» parece viñeta), «1,5 kilos» se parte en dos, «6 huevos» = 6
+bandejas de 30, «3 kg de arroz» = 1 bolsa de 5 kg, «1 kg y medio» = 1 kg;
+(2) órdenes y frases se buscan como productos: «saca la cebolla» AGREGA cebolla,
+«no compres pollo», «tengo 100 soles»; (3) WhatsApp con el producto en la línea
+de la fecha («…] Mamá: pollo») pierde el pollo; (4) verbos al inicio
+(«agrégame», «me falta comprar», «también») ensucian la búsqueda y pierden la
+cantidad; (5) «leche» + «2 leches» y «papa» + «papas» se compran dos veces;
+(6) «agua y sal» confirmado se parte en dos; recetas sin tilde o dos en una
+línea no se expanden; (7) «pan de molde» castigado como utensilio, redondeo
+0.35 × 39.90 = 13.96.
+**(1) Cantidades, arreglado (2026-11-29):** «1.5 kg», «1,5 kilos», «una docena»,
+«1 kg y medio» se leen bien. Cuando lo pedido no calza con el envase («3 kg» y
+la bolsa es de 5 kg, «6 huevos» y la bandeja trae 30) la línea queda pendiente
+con un botón «Llevar 1 de 5 kg» y «Otra cantidad» al lado; no suma hasta que la
+familia confirma (decisión de la PO: proponer y pedir confirmar). Una sola
+regla para servidor y pantalla: `cantidadSegunVenta` en `lib/cantidades.ts`.
+Evals: 141 de 173 (82%), 0 regresiones.
+**(2) y (4) Órdenes y verbos, arreglado (2026-11-29):** «saca la cebolla», «no
+compres pollo», «quita el arroz», «ya tengo en casa», «tengo 100 soles», datos
+de pago, HTML, «agrégalo aunque…», «lo mismo de la semana pasada» ya no se
+buscan: se pliegan en «no parecían compra» con su motivo y «Sí es compra».
+NO se quita nada de la lista por nuestra cuenta (eso sería una decisión de la
+PO). «agrégame», «también», «me falta comprar» y el «porfa» final ya no
+ensucian la búsqueda ni pierden la cantidad. 7 casos nuevos vigilan que la
+regla no se trague compras («ya no hay leche», «quitamanchas», «sacha inchi»).
+Evals: 165 de 180 (92%), 0 regresiones.
+**(3), (5) y (6) arreglados (2026-11-29):** la cabecera de WhatsApp («[10:05,
+2/8/2026] Mamá: ») se quita al partir y el producto de esa línea ya no se
+pierde; lo repetido («leche» y «2 leches») usa una sola regla para pantalla y
+evals (`soloLoNuevo` en `lib/carrito.ts`); recetas sin tilde y dos recetas en
+una línea se expanden. Evals: 170 de 180 (94%), 0 regresiones.
+**Cantidades habladas, arreglado (2026-11-29):** «un cuarto» (250 g), «medio
+cuarto», envases que se cuentan («dos tarritos», «una lata»), «x2» al final.
+Más de 50 kg queda pendiente con «¿Cuánto?» (no se propone ni suma).
+Evals: 174 de 180 (97%), 0 regresiones.
+«Una bolsa de pan» queda pendiente con «pediste una bolsa: ¿cuántos?» (decisión
+de la PO: preguntar cuántos panes). Evals: 176 de 181.
+**Quedan (5):** «menú 9» inexistente se busca;
+«lomos de atún en agua y sal» confirmado se parte en dos; «pan integral» en el
+catálogo ficticio; redondeo 0.35 × 39.90 = 13.96.
+**Pendiente de la PO:** si una orden como
+«saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
+corrida) en medir el lector de capturas.
+
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 
 La PO vio «1 iguales» contra Plaza Vea con un pan Bimbo que sí se vende allá.
