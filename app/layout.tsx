@@ -16,7 +16,7 @@ const DESCRIPCION =
   "Anota lo que falta en casa como te salga. Yo lo convierto en tu carrito de Wong, Metro, Plaza Vea y más, con los precios de tu tienda.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://supercarrito.netlify.app"),
+  metadataBase: new URL("https://listaza.netlify.app"),
   title: {
     default: "Listaza",
     // Dentro de la aplicación la pestaña dice dónde estás. Con la aplicación
