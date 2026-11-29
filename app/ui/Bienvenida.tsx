@@ -103,6 +103,20 @@ const RENGLONES: {
   { n: "Tomate italiano", c: "1 kg × S/ 3.80", m: 3.8, dibujo: "tomate" },
 ];
 const PRODUCTOS = 14;
+
+// El paso a paso del final (PO, 2026-11-29: reemplaza «Más papaya»).
+const RESUMEN = [
+  { t: "Pasa tu lista", d: "Escrita, de WhatsApp o en foto." },
+  {
+    t: "Elige tu supermercado",
+    d: "Busco cada cosa con los precios de tu tienda.",
+  },
+  {
+    t: "Compara",
+    d: "Mismos productos en otro supermercado, con el envío aparte.",
+  },
+  { t: "Paga en su web", d: "Te dejo el carrito armado. Tú solo pagas." },
+];
 const TOTAL_METRO = 42.1;
 const TOTAL_WONG = 46.3;
 
@@ -485,19 +499,21 @@ export default function Bienvenida({
       </header>
 
       <section className="sc-k-hero">
-        <div className="sc-k-marca" aria-label="supercarrito">
-          <MarcaCarrito px={96} momento="entra" id="inicio" />
-          <span>supercarrito</span>
+        <div className="sc-k-hero-texto">
+          <div className="sc-k-marca" aria-label="supercarrito">
+            <MarcaCarrito px={96} momento="entra" id="inicio" />
+            <span>supercarrito</span>
+          </div>
+          <h1>
+            Pásame
+            <br />
+            tu lista.
+          </h1>
+          <p className="sc-k-bajada">
+            Comparo los supermercados y te dejo el carrito armado en su web. Tú
+            solo pagas.
+          </p>
         </div>
-        <h1>
-          Pásame
-          <br />
-          tu lista.
-        </h1>
-        <p className="sc-k-bajada">
-          Comparo los supermercados y te dejo el carrito armado en su web. Tú
-          solo pagas.
-        </p>
 
         <form
           onSubmit={(e) => {
@@ -573,9 +589,13 @@ export default function Bienvenida({
         style={{ height: "300vh" }}
       >
         <div className="sc-k-fija">
-          <span className="sc-k-paso">1 de 3</span>
-          <h2>Me pasas tu lista.</h2>
-          <Escena1 p={p[0]} />
+          <div className="sc-k-titulo">
+            <span className="sc-k-paso">1 de 3</span>
+            <h2>Me pasas tu lista.</h2>
+          </div>
+          <div className="sc-k-visual">
+            <Escena1 p={p[0]} />
+          </div>
         </div>
       </section>
       <section
@@ -584,9 +604,13 @@ export default function Bienvenida({
         style={{ height: "240vh" }}
       >
         <div className="sc-k-fija">
-          <span className="sc-k-paso">2 de 3</span>
-          <h2>Comparo los supermercados.</h2>
-          <Escena2 p={p[1]} />
+          <div className="sc-k-titulo">
+            <span className="sc-k-paso">2 de 3</span>
+            <h2>Comparo los supermercados.</h2>
+          </div>
+          <div className="sc-k-visual">
+            <Escena2 p={p[1]} />
+          </div>
         </div>
       </section>
       <section
@@ -595,25 +619,49 @@ export default function Bienvenida({
         style={{ height: "280vh" }}
       >
         <div className="sc-k-fija">
-          <span className="sc-k-paso">3 de 3</span>
-          <h2>Te dejo el carrito armado.</h2>
-          <Escena3 p={p[2]} />
+          <div className="sc-k-titulo">
+            <span className="sc-k-paso">3 de 3</span>
+            <h2>Te dejo el carrito armado.</h2>
+          </div>
+          <div className="sc-k-visual">
+            <Escena3 p={p[2]} />
+          </div>
         </div>
       </section>
 
       <section className="sc-k-cierre">
-        <h2>Más papaya.</h2>
-        <button
-          type="button"
-          className="sc-boton sc-k-armar"
-          style={{ fontFamily: fuente }}
-          onClick={() => {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            campoRef.current?.focus({ preventScroll: true });
-          }}
-        >
-          Pasar mi lista
-        </button>
+        <div className="sc-k-titulo">
+          <span className="sc-k-paso">En resumen</span>
+          <h2>Así de fácil.</h2>
+        </div>
+        <div>
+          <ol className="sc-k-boleta sc-k-resumen">
+            {RESUMEN.map((r, i) => (
+              <li key={r.t}>
+                <b>{i + 1}</b>
+                <span>
+                  <strong>{r.t}</strong>
+                  {r.d}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            className="sc-boton sc-k-armar sc-k-empezar"
+            style={{ fontFamily: fuente }}
+            onClick={() => {
+              if (lista.trim()) {
+                onEntrar({ tipo: "texto", texto: lista, pegada });
+                return;
+              }
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              campoRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            Empezar
+          </button>
+        </div>
       </section>
     </div>
   );
