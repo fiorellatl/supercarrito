@@ -260,7 +260,7 @@ function useEscenas() {
       pedido = 0;
       const m = meta();
       const sig = actual.map((a, i) =>
-        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.22,
+        cerca(a, m[i]) ? m[i] : a + (m[i] - a) * 0.3,
       ) as [number, number, number];
       if (sig.some((v, i) => v !== actual[i])) {
         actual = sig;
@@ -313,7 +313,7 @@ function LetreroCarrito({ n }: { n: number }) {
 }
 
 function Escena1({ p }: { p: number }) {
-  const hasta = Math.min(1, p / 0.85);
+  const hasta = Math.min(1, p / 0.7);
   return (
     <div className="sc-k-ticketera">
       <div className="sc-k-ranura" aria-hidden />
@@ -350,101 +350,19 @@ function Escena1({ p }: { p: number }) {
   );
 }
 
-// El sello de goma que cae sobre la boleta más barata: tinta roja gastada,
-// anillo con el texto alrededor y el monto al centro.
-function SelloBarato({ monto, ve }: { monto: number; ve: boolean }) {
+// La etiqueta de la boleta más barata: chica, arriba de la boleta y sin tapar
+// ningún número (PO, 2026-11-29: el sello encima «se veía feo y no se leía»).
+function EtiquetaBarato({ monto, ve }: { monto: number; ve: boolean }) {
   return (
-    <div className={`sc-k-sello${ve ? " sc-k-ve" : ""}`} aria-hidden={!ve}>
-      <svg
-        viewBox="0 0 160 160"
-        role="img"
-        aria-label={`${soles(monto)} menos en Metro`}
-      >
-        <defs>
-          <filter id="sc-tinta" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.9"
-              numOctaves="2"
-              seed="7"
-              result="ruido"
-            />
-            <feColorMatrix
-              in="ruido"
-              type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45"
-              result="huecos"
-            />
-            <feComposite
-              in="SourceGraphic"
-              in2="huecos"
-              operator="in"
-              result="gastado"
-            />
-            <feTurbulence
-              type="turbulence"
-              baseFrequency="0.05"
-              numOctaves="1"
-              seed="3"
-              result="onda"
-            />
-            <feDisplacementMap in="gastado" in2="onda" scale="1.6" />
-          </filter>
-          <path
-            id="sc-anillo"
-            d="M80 80 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"
-          />
-        </defs>
-        <g filter="url(#sc-tinta)" fill="var(--rojo)" stroke="var(--rojo)">
-          <circle cx="80" cy="80" r="74" fill="none" strokeWidth="5" />
-          <circle cx="80" cy="80" r="66" fill="none" strokeWidth="1.5" />
-          <circle cx="80" cy="80" r="45" stroke="none" />
-          <text
-            fontFamily="'Space Mono', monospace"
-            fontWeight="700"
-            fontSize="12.5"
-            letterSpacing="1.3"
-            stroke="none"
-          >
-            <textPath href="#sc-anillo">
-              MÁS BARATO AQUÍ ★ MÁS BARATO AQUÍ ★
-            </textPath>
-          </text>
-          <text
-            x="80"
-            y="82"
-            textAnchor="middle"
-            fill="var(--boleta)"
-            fontFamily="'Bricolage Grotesque', sans-serif"
-            fontWeight="800"
-            fontSize="26"
-            letterSpacing="-1"
-            stroke="none"
-          >
-            {soles(monto)}
-          </text>
-          <text
-            x="80"
-            y="101"
-            textAnchor="middle"
-            fill="var(--boleta)"
-            fontFamily="'Space Mono', monospace"
-            fontWeight="700"
-            fontSize="12"
-            letterSpacing="2"
-            stroke="none"
-          >
-            MENOS
-          </text>
-        </g>
-      </svg>
-      <span className="sc-k-pum">¡pum!</span>
-    </div>
+    <span className={`sc-k-etiqueta${ve ? " sc-k-ve" : ""}`} aria-hidden={!ve}>
+      <b>★ Más barato</b>
+      <span>{soles(monto)} menos</span>
+    </span>
   );
 }
 
 function Escena2({ p }: { p: number }) {
-  const e = Math.min(1, p / 0.72);
+  const e = Math.min(1, p / 0.62);
   // Cada renglón entra a la vez en las dos boletas y el total lo va sumando.
   const filas = RENGLONES.length + 1;
   const entra = (i: number) => tramo(e, (i + 0.3) / (filas + 0.3), 0.07);
@@ -455,6 +373,7 @@ function Escena2({ p }: { p: number }) {
     total: number,
     giro: string,
     gana: boolean,
+    ve: boolean,
   ) => {
     const visto = items.reduce(
       (a, it, i) => a + (entra(i) > 0.5 ? it.monto : 0),
@@ -466,6 +385,9 @@ function Escena2({ p }: { p: number }) {
     return (
       <div className={gana ? "sc-k-gana" : "sc-k-pierde"}>
         <div className="sc-k-cadena">{nombre}</div>
+        <div className="sc-k-etiqueta-sitio">
+          {gana && <EtiquetaBarato monto={TOTAL_WONG - TOTAL_METRO} ve={ve} />}
+        </div>
         <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
           {items.map((it, i) => {
             const o = entra(i);
@@ -498,10 +420,10 @@ function Escena2({ p }: { p: number }) {
       </div>
     );
   };
-  const ve = p > 0.8;
+  const ve = p > 0.7;
   return (
     <>
-      <div className={`sc-k-comparo${ve ? " sc-k-golpe" : ""}`}>
+      <div className={`sc-k-comparo${ve ? " sc-k-elegida" : ""}`}>
         <div className="sc-k-par">
           {boleta(
             "Metro",
@@ -513,6 +435,7 @@ function Escena2({ p }: { p: number }) {
             TOTAL_METRO,
             "rotate(-1.5deg)",
             true,
+            ve,
           )}
           {boleta(
             "Wong",
@@ -520,9 +443,9 @@ function Escena2({ p }: { p: number }) {
             TOTAL_WONG,
             "rotate(1.5deg) translateY(10px)",
             false,
+            ve,
           )}
         </div>
-        <SelloBarato monto={TOTAL_WONG - TOTAL_METRO} ve={ve} />
       </div>
       <p className="sc-k-nota" style={{ marginTop: 18 }}>
         Mismos productos, precios de tu tienda. El envío va aparte y se ve.
@@ -665,11 +588,11 @@ export default function Bienvenida({
   const delEjemplo =
     p[2] > 0.15 || p[1] > 0
       ? PRODUCTOS
-      : p[0] >= 0.85
+      : p[0] >= 0.7
         ? PRODUCTOS
         : RENGLONES.filter(
             (_, i) =>
-              Math.min(1, p[0] / 0.85) > (i + 0.6) / (RENGLONES.length + 1),
+              Math.min(1, p[0] / 0.7) > (i + 0.6) / (RENGLONES.length + 1),
           ).length;
   const enCarrito = Math.max(escritas, delEjemplo);
 
@@ -781,7 +704,7 @@ export default function Bienvenida({
       <section
         ref={refs[0]}
         className="sc-k-escena"
-        style={{ height: "300vh" }}
+        style={{ height: "180vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -796,7 +719,7 @@ export default function Bienvenida({
       <section
         ref={refs[1]}
         className="sc-k-escena"
-        style={{ height: "240vh" }}
+        style={{ height: "190vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -811,7 +734,7 @@ export default function Bienvenida({
       <section
         ref={refs[2]}
         className="sc-k-escena"
-        style={{ height: "280vh" }}
+        style={{ height: "210vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
