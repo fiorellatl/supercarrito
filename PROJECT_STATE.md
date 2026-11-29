@@ -4,6 +4,30 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Evals del producto (2026-11-29, aprobado por la PO sin gasto en IA)
+
+**Hecho:** `evals/` con 184 casos (A lenguaje peruano … H robustez) que llaman a
+las funciones reales de `lib/`, 8 evaluadores deterministas, respuestas de Wong
+grabadas para que se repita igual, reporte HTML, comparación entre corridas y
+CI que bloquea solo regresiones. Sin juez LLM: la única IA es el lector de
+capturas y no se ejecutó (decisión de la PO: no gastar todavía).
+**Primera corrida (commit af95c54):** 126 de 167 casos de hoy (75%). Peor:
+cantidades 60%, intención 60%, peruanismos 56%, no inventar 47%. Mejor:
+productos 83%, cálculos 91%.
+**Problemas, por prioridad:** (1) cantidades cambiadas en silencio: «1.5 kg» se
+lee 5 kg (el «1.» parece viñeta), «1,5 kilos» se parte en dos, «6 huevos» = 6
+bandejas de 30, «3 kg de arroz» = 1 bolsa de 5 kg, «1 kg y medio» = 1 kg;
+(2) órdenes y frases se buscan como productos: «saca la cebolla» AGREGA cebolla,
+«no compres pollo», «tengo 100 soles»; (3) WhatsApp con el producto en la línea
+de la fecha («…] Mamá: pollo») pierde el pollo; (4) verbos al inicio
+(«agrégame», «me falta comprar», «también») ensucian la búsqueda y pierden la
+cantidad; (5) «leche» + «2 leches» y «papa» + «papas» se compran dos veces;
+(6) «agua y sal» confirmado se parte en dos; recetas sin tilde o dos en una
+línea no se expanden; (7) «pan de molde» castigado como utensilio, redondeo
+0.35 × 39.90 = 13.96.
+**Pendiente de la PO:** qué arreglar primero, y si se gasta (~US$ 1 por corrida)
+en medir el lector de capturas.
+
 ## ▶️ Homologar productos entre cadenas (2026-11-28, pedido por la PO)
 
 La PO vio «1 iguales» contra Plaza Vea con un pan Bimbo que sí se vende allá.

@@ -6,7 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "humo": "node --experimental-strip-types --no-warnings scripts/humo.mts"
+    "humo": "node --experimental-strip-types --no-warnings scripts/humo.mts",
+    "evals": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts",
+    "evals:smoke": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --smoke",
+    "evals:lista": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --categoria E,G",
+    "evals:recetas": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --categoria D",
+    "evals:precios": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --categoria F",
+    "evals:productos": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --categoria B",
+    "evals:grabar": "NODE_USE_ENV_PROXY=1 node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --capa tienda --grabar",
+    "evals:compare": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/comparar.mts",
+    "evals:reporte": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/reporte.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

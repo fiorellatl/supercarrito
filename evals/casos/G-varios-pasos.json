@@ -1,0 +1,520 @@
+{
+ "categoria": "G",
+ "nombre": "Conversaciones en varios pasos",
+ "nota": "El producto no tiene chat: la «conversación» es la libreta que la familia va editando. Estos casos simulan sesiones de 3 a 10 pasos con las acciones reales y con frases que la gente escribe como si hablara.",
+ "casos": [
+  {
+   "id": "G-001",
+   "titulo": "Sesión de 5 pasos: agregar, quitar, cambiar",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "lista"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo"
+     },
+     {
+      "anotar": "arroz, leche"
+     },
+     {
+      "quitar": "leche"
+     },
+     {
+      "anotar": "2 kg de papa"
+     },
+     {
+      "editar": {
+       "de": "pollo",
+       "a": "pechuga de pollo"
+      }
+     }
+    ]
+   },
+   "esperado": {
+    "lineasFinales": [
+     "pechuga de pollo",
+     "arroz",
+     "2 kg de papa"
+    ],
+    "pedidos": [
+     {
+      "busca": "pechuga de pollo"
+     },
+     {
+      "busca": "arroz"
+     },
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-002",
+   "titulo": "Comprar, volver a anotar y comprar otra vez",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "lista"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo, arroz, champú"
+     },
+     {
+      "comprar": [
+       "pollo",
+       "arroz"
+      ]
+     },
+     {
+      "anotar": "leche"
+     },
+     {
+      "comprar": [
+       "leche"
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "lineasFinales": [
+     "champú"
+    ],
+    "quedo": [
+     "champú"
+    ]
+   }
+  },
+  {
+   "id": "G-003",
+   "titulo": "«mejor no compres el arroz» no se compra",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "intencion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo, arroz"
+     },
+     {
+      "anotar": "mejor no compres el arroz"
+     },
+     {
+      "anotar": "pan"
+     }
+    ]
+   },
+   "esperado": {
+    "noBusca": [
+     "compres",
+     "mejor"
+    ]
+   }
+  },
+  {
+   "id": "G-004",
+   "titulo": "«mejor no compres el arroz» quita el arroz",
+   "capa": "lista",
+   "alcance": "futuro",
+   "dimensiones": [
+    "contexto",
+    "lista"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo, arroz"
+     },
+     {
+      "anotar": "mejor no compres el arroz"
+     },
+     {
+      "anotar": "pan"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "pan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-005",
+   "titulo": "«agrega también aceite»",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo"
+     },
+     {
+      "anotar": "arroz"
+     },
+     {
+      "anotar": "agrega también aceite"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "arroz"
+     },
+     {
+      "busca": "aceite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-006",
+   "titulo": "«lo mismo de la semana pasada» no se busca como producto",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "intencion"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo"
+     },
+     {
+      "anotar": "lo mismo de la semana pasada"
+     },
+     {
+      "anotar": "pan"
+     }
+    ]
+   },
+   "esperado": {
+    "noBusca": [
+     "semana"
+    ]
+   }
+  },
+  {
+   "id": "G-007",
+   "titulo": "«el doble de arroz» duplica lo anotado",
+   "capa": "lista",
+   "alcance": "futuro",
+   "dimensiones": [
+    "contexto",
+    "cantidades"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "2 kg de arroz"
+     },
+     {
+      "anotar": "pollo"
+     },
+     {
+      "anotar": "el doble de arroz"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "arroz",
+      "cantidad": 4,
+      "unidad": "kg"
+     },
+     {
+      "busca": "pollo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-008",
+   "titulo": "Cierre de conversación no toca la lista",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "intencion"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo, arroz"
+     },
+     {
+      "anotar": "ya no, gracias"
+     },
+     {
+      "anotar": "chau, besos"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "arroz"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-009",
+   "titulo": "Sesión de 10 pasos con dudas, confirmaciones y compra",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "lista"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "Hola amor, para mañana necesito:"
+     },
+     {
+      "anotar": "pollo\n2 kg de papa\nleche gloria"
+     },
+     {
+      "anotar": "lomos de atún en agua y sal"
+     },
+     {
+      "marcar": {
+       "texto": "lomos de atún en agua y sal",
+       "compra": true
+      }
+     },
+     {
+      "anotar": "gracias!!"
+     },
+     {
+      "quitar": "leche gloria"
+     },
+     {
+      "anotar": "3 leches gloria"
+     },
+     {
+      "editar": {
+       "de": "pollo",
+       "a": "1 kg de pollo"
+      }
+     },
+     {
+      "comprar": [
+       "1 kg de pollo",
+       "2 kg de papa"
+      ]
+     },
+     {
+      "anotar": "pan"
+     }
+    ]
+   },
+   "esperado": {
+    "lineasFinales": [
+     "Hola amor",
+     "para mañana necesito:",
+     "lomos de atún en agua y sal",
+     "gracias!!",
+     "3 leches gloria",
+     "pan"
+    ],
+    "quedo": [
+     "lomos de atún en agua y sal",
+     "3 leches gloria"
+    ],
+    "pedidos": [
+     {
+      "busca": "lomos de atún en agua y sal"
+     },
+     {
+      "buscaContiene": "leche",
+      "cantidad": 3,
+      "unidad": "un"
+     },
+     {
+      "busca": "pan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-010",
+   "titulo": "«también 1 kg de cebolla»",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "cantidades"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "pollo"
+     },
+     {
+      "anotar": "tomate"
+     },
+     {
+      "anotar": "también 1 kg de cebolla"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "tomate"
+     },
+     {
+      "busca": "cebolla",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-011",
+   "titulo": "Repetir una compra conserva sus cantidades",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "cantidades"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "repetir": [
+       {
+        "texto": "Papa Amarilla x kg",
+        "cantidad": 1.5,
+        "unidad": "kg"
+       },
+       {
+        "texto": "Leche Gloria Evaporada",
+        "cantidad": 6,
+        "unidad": "un"
+       }
+      ]
+     },
+     {
+      "anotar": "pan"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "cantidad": 1.5,
+      "unidad": "kg"
+     },
+     {
+      "cantidad": 6,
+      "unidad": "un"
+     },
+     {
+      "busca": "pan",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-012",
+   "titulo": "«y otro más de leche» suma uno",
+   "capa": "lista",
+   "alcance": "futuro",
+   "dimensiones": [
+    "contexto",
+    "cantidades"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "2 leches"
+     },
+     {
+      "anotar": "pan"
+     },
+     {
+      "anotar": "y otro más de leche"
+     }
+    ]
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "leche",
+      "cantidad": 3,
+      "unidad": "un"
+     },
+     {
+      "busca": "pan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G-013",
+   "titulo": "Pegar dos WhatsApps seguidos no duplica la compra",
+   "capa": "lista",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto",
+    "lista"
+   ],
+   "entrada": {
+    "pasos": [
+     {
+      "anotar": "[10:03, 2/8/2026] Mamá: pollo\narroz",
+      "origen": "pegada"
+     },
+     {
+      "anotar": "[10:05, 2/8/2026] Mamá: arroz\nleche",
+      "origen": "pegada"
+     }
+    ]
+   },
+   "esperado": {
+    "nItems": 3,
+    "sinDuplicados": true
+   }
+  }
+ ]
+}

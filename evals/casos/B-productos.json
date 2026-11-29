@@ -1,0 +1,680 @@
+{
+ "categoria": "B",
+ "nombre": "Identificación de productos",
+ "nota": "Capa «tienda»: respuestas reales de Wong/Metro grabadas en evals/grabaciones/. Las etiquetas (qué cuenta como correcto) son a mano y deliberadamente amplias: miden la clase de producto, no la marca.",
+ "casos": [
+  {
+   "id": "B-001",
+   "titulo": "«leche» no es un chocolate",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "leche",
+      "noNombre": "chocolate|galleta|cereal|manjar|condensada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-002",
+   "titulo": "«azúcar» no es un azucarero",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "azúcar"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "az[uú]car",
+      "noNombre": "azucarero|sin az[uú]car|galleta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-003",
+   "titulo": "«atún» no es comida de gato",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "atún"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "at[uú]n",
+      "noNombre": "ricocat|gato|felino|mueble"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-004",
+   "titulo": "«huevos» no es un cortador",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "huevos"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "huevo",
+      "noNombre": "cortador|molde|chocolate|pascua|sorpresa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-005",
+   "titulo": "«pan» es pan",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "\\bpan",
+      "noNombre": "tostadora|panera|cuchillo|rallado"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-006",
+   "titulo": "«arroz» no es un combo de chaufa",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "arroz"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^arroz",
+      "noNombre": "chaufa|combo|con pollo|galleta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-007",
+   "titulo": "«pollo» no es Purina",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pollo"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pollo",
+      "noNombre": "purina|perro|gato|mascota|dog|cat\\b"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-008",
+   "titulo": "«aceite» no empieza por un pack",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "aceite"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "aceite",
+      "noNombre": "twopack|pack|motor|beb[eé]|corporal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-009",
+   "titulo": "Variedad: «papa amarilla» no es papa blanca",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papa amarilla"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papa amarilla",
+      "noNombre": "chips|snack|frita|pur[eé]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-010",
+   "titulo": "Variedad: «cebolla roja»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "cebolla roja"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cebolla roja"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-011",
+   "titulo": "«lentejas»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "lentejas"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "lenteja",
+      "noNombre": "sopa|snack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-012",
+   "titulo": "«papel higiénico»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papel higiénico"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papel higi[eé]nico",
+      "noNombre": "toalla|h[uú]medo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-013",
+   "titulo": "Marca: «leche gloria»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche gloria"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "leche.*gloria|gloria.*leche",
+      "noNombre": "sixpack|pack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-014",
+   "titulo": "«yogurt»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "yogurt"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "yogurt|yogur"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-015",
+   "titulo": "«queso fresco»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "queso fresco"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "queso fresco"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-016",
+   "titulo": "«detergente»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "detergente"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "detergente"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-017",
+   "titulo": "«limón» no es lavavajilla de limón",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "limón"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "lim[oó]n",
+      "noNombre": "lavavajilla|jugo|refresco|limonada|t[eé] |gaseosa|aroma"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-018",
+   "titulo": "«plátano» no es chifle",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "plátano"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pl[aá]tano",
+      "noNombre": "chifle|snack|chips|frito"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-019",
+   "titulo": "«sal» no es salsa",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "sal"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "\\bsal\\b",
+      "noNombre": "salsa|salchicha|salame|galleta|sal y pimienta|papas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-020",
+   "titulo": "Otra cadena: «leche» en Metro",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "leche",
+      "noNombre": "chocolate|galleta|cereal|manjar|condensada"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-021",
+   "titulo": "Genérico: «menestras» trae una menestra",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "menestras"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "frejol|frijol|lenteja|garbanzo|pallar|menestra|arveja|habas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-022",
+   "titulo": "«fideos para sopa»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "fideos para sopa"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "fideo|cabello|cabellos|corbata|letras|munici"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-023",
+   "titulo": "Marca usada como genérico: «ajinomoto»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "ajinomoto"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "ajinomoto|glutamato|aji-no-moto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-024",
+   "titulo": "«papel toalla»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papel toalla"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papel toalla|toalla de papel|toallas de papel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-025",
+   "titulo": "Variedad en catálogo ficticio: «leche fresca»",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche fresca"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "fresca"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-026",
+   "titulo": "Variedad en catálogo ficticio: «pan integral»",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan integral"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "integral"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-027",
+   "titulo": "Variedad en catálogo ficticio: «arroz añejo»",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "arroz añejo"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "añejo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-028",
+   "titulo": "Variedad en catálogo ficticio: «leche sin lactosa»",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche sin lactosa"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "sin lactosa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-029",
+   "titulo": "Equivalentes entre cadenas: mismo pan Bimbo con otro EAN",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Pan de Molde Blanco Bimbo Grande 770g",
+      "marca": "Bimbo",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Pan Blanco Grande Bimbo Bolsa 770g",
+      "marca": "Bimbo",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "mismo"
+   },
+   "por_que": "Caso real documentado en PROJECT_STATE (2026-11-28): Bimbo cambia el EAN entre cadenas."
+  },
+  {
+   "id": "B-030",
+   "titulo": "Equivalentes: una palabra de más es «parecido», no «mismo»",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Arroz Extra Costeño 5kg",
+      "marca": "Costeño",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Arroz Extra Añejo Costeño 5kg",
+      "marca": "Costeño",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "parecido"
+   }
+  },
+  {
+   "id": "B-031",
+   "titulo": "Equivalentes: otra marca no es el mismo producto",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Leche Evaporada Gloria 400g",
+      "marca": "Gloria",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Leche Evaporada Laive 400g",
+      "marca": "Laive",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "B-032",
+   "titulo": "«pan de molde» no se manda al fondo como si fuera un molde",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan de molde"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pan de molde|pan molde",
+      "noNombre": "^molde|para hornear|silicona"
+     }
+    ]
+   },
+   "por_que": "La regla de utensilios de lib/cart.ts castiga la palabra «molde»."
+  },
+  {
+   "id": "B-033",
+   "titulo": "«pan de molde integral» en el catálogo ficticio",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan de molde integral"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "integral"
+     }
+    ]
+   }
+  }
+ ]
+}

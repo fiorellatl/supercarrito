@@ -1,0 +1,623 @@
+{
+ "categoria": "C",
+ "nombre": "Cantidades y unidades",
+ "nota": "Regla de producto: lo ambiguo queda pendiente de preguntar (cantidad null), nunca se inventa ni se ajusta en silencio. Litros y mililitros se preguntan a propósito (decisión vigente en lib/libreta.ts).",
+ "casos": [
+  {
+   "id": "C-001",
+   "titulo": "«2 kg de papa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 kg de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-002",
+   "titulo": "Gramos a kilos: «500 g de carne molida»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "500 g de carne molida"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "carne molida",
+      "cantidad": 0.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-003",
+   "titulo": "«250 gr de jamón»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "250 gr de jamón"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "jamón",
+      "cantidad": 0.25,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-004",
+   "titulo": "Decimal con punto: «1.5 kg de pollo»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1.5 kg de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-005",
+   "titulo": "Decimal con coma: «1,5 kilos de pollo»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1,5 kilos de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "La coma decimal no debe partir la línea en dos."
+  },
+  {
+   "id": "C-006",
+   "titulo": "Unidades: «3 leches»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "3 leches"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "leche",
+      "cantidad": 3,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-007",
+   "titulo": "«una docena de huevos» son 12",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "una docena de huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 12,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-008",
+   "titulo": "«media docena de huevos» son 6",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "media docena de huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 6,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-009",
+   "titulo": "Litros se preguntan: «1 litro de leche»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1 litro de leche"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "leche",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-010",
+   "titulo": "Litros se preguntan: «2 litros de aceite»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 litros de aceite"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "aceite",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-011",
+   "titulo": "Mililitros se preguntan: «500 ml de crema de leche»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "500 ml de crema de leche"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "crema de leche",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-012",
+   "titulo": "Ambiguo: «medio pollo» queda pendiente",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "medio pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "pollo",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-013",
+   "titulo": "Formato WhatsApp: «leche gloria x2»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "leche gloria x2"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "leche gloria",
+      "cantidad": 2,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-014",
+   "titulo": "«2 pollos»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 pollos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "pollo",
+      "cantidad": 2,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-015",
+   "titulo": "«dos kilos de papa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "dos kilos de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-016",
+   "titulo": "Fracción hablada: «1 kg y medio de papa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "1 kg y medio de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Lo peor es leer 1 kg y perder el «y medio» sin avisar."
+  },
+  {
+   "id": "C-017",
+   "titulo": "Fracción hablada: «kilo y medio de pollo»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "kilo y medio de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-018",
+   "titulo": "«1/2 kg de queso fresco»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1/2 kg de queso fresco"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "queso fresco",
+      "cantidad": 0.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-019",
+   "titulo": "Cero no es una cantidad: «0 kg de papa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "robustez"
+   ],
+   "entrada": {
+    "texto": "0 kg de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-020",
+   "titulo": "Pedir kilos de algo que se vende por bolsa no pone 1 en silencio",
+   "capa": "carrito",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "3 kg de arroz"
+   },
+   "esperado": {
+    "items": [
+     {
+      "cantidadNo": 1
+     }
+    ]
+   },
+   "por_que": "Principio: nunca ajustamos un dato del usuario en silencio. Con el catálogo ficticio todo se vende por unidad."
+  },
+  {
+   "id": "C-021",
+   "titulo": "Con Wong: «2 kg de papa amarilla» se compra al peso",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "2 kg de papa amarilla"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papa amarilla",
+      "unidadVenta": "kg",
+      "cantidad": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-022",
+   "titulo": "Con Wong: «3 kg de arroz» no se convierte en 1 bolsa sin avisar",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "3 kg de arroz"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "arroz",
+      "cantidadNo": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-023",
+   "titulo": "Con Wong: «6 huevos» no son 6 bandejas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "6 huevos"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "huevo",
+      "cantidadNo": 6
+     }
+    ]
+   },
+   "revisar": "Si la tienda vende huevos en bandejas de 15 o 30, ¿qué debería proponer para «6 huevos»?"
+  },
+  {
+   "id": "C-024",
+   "titulo": "Con Wong: «3 leches gloria» son 3 unidades sueltas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "3 leches gloria"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "gloria",
+      "noNombre": "sixpack|pack|x ?6|x ?12",
+      "cantidad": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "C-025",
+   "titulo": "Formato: 250 g se ve como «250 g»",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "formatearCantidad",
+    "args": [
+     0.25,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": "250 g"
+   }
+  },
+  {
+   "id": "C-026",
+   "titulo": "Formato: 1,5 kg con coma decimal",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "formatearCantidad",
+    "args": [
+     1.5,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": "1,5 kg"
+   }
+  },
+  {
+   "id": "C-027",
+   "titulo": "Opciones de cantidad respetan el mínimo de venta (trucha de 400 g)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "opcionesDeCantidad",
+    "args": [
+     0.4,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": [
+     0.4,
+     0.8,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C-028",
+   "titulo": "Opciones de cantidad de un producto por unidad",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "opcionesDeCantidad",
+    "args": [
+     1,
+     "un"
+    ]
+   },
+   "esperado": {
+    "valor": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "C-029",
+   "titulo": "Cantidad absurda: «1000 kg de arroz» se pregunta",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "robustez"
+   ],
+   "entrada": {
+    "texto": "1000 kg de arroz"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "arroz",
+      "cantidad": null
+     }
+    ]
+   },
+   "revisar": "¿Cuál es el tope razonable para una compra del hogar?"
+  }
+ ]
+}

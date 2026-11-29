@@ -1,0 +1,153 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=culantro&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:11.539Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "969472",
+    "productName": "Culantro x atado",
+    "brand": "Genérico",
+    "linkText": "culantro-x-atado-4132-3",
+    "link": "/culantro-x-atado-4132-3/p",
+    "productReference": "4132",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Hierbas y Hojas/"
+    ],
+    "items": [
+     {
+      "itemId": "39207304",
+      "name": "Culantro x atado",
+      "measurementUnit": "un",
+      "ean": "7756837000029",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547838/4132-1.jpg?v=637896266976200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.39,
+         "ListPrice": 2.39,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575673",
+    "productName": "Culantro en Pasta Wong Pote 250 g",
+    "brand": "Wong",
+    "linkText": "culantro-en-pasta-wong-pote-250-g-2",
+    "link": "/culantro-en-pasta-wong-pote-250-g-2/p",
+    "productReference": "927133",
+    "categories": [
+     "/Comidas y Rostizados/Comidas/Salsas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39173438",
+      "name": "Culantro en Pasta Wong Pote 250 g",
+      "measurementUnit": "un",
+      "ean": "7751253002121",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/454516/Culantro-en-Pasta-Wong-Pote-250-g-1-203144306.jpg?v=637616616685830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558331",
+    "productName": "Salsa De Culantro Con Espinaca Culantrito Sibarita Doypack 250 g",
+    "brand": "Sibarita",
+    "linkText": "salsa-de-culantro-con-espinaca-culantrito-sibarita-doypack-250-g-2",
+    "link": "/salsa-de-culantro-con-espinaca-culantrito-sibarita-doypack-250-g-2/p",
+    "productReference": "713533",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Condimentos y Sazonadores/"
+    ],
+    "items": [
+     {
+      "itemId": "39156137",
+      "name": "Salsa De Culantro Con Espinaca Culantrito Sibarita Doypack 250 g",
+      "measurementUnit": "un",
+      "ean": "7753121003803",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/380277/713533-1.jpg?v=637357245254900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032717",
+    "productName": "Salpimienta Culantro y Limón Badia 227g",
+    "brand": "Badia",
+    "linkText": "salpimienta-culantro-y-lim-n-badia-227g-993051-2",
+    "link": "/salpimienta-culantro-y-lim-n-badia-227g-993051-2/p",
+    "productReference": "993051",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39268495",
+      "name": "Salpimienta Culantro y Limón Badia 227g",
+      "measurementUnit": "un",
+      "ean": "33844001865",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/649308/Salpimienta-Culantro-y-Lim-n-Badia-227g-1-351654165.jpg?v=638267349764400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

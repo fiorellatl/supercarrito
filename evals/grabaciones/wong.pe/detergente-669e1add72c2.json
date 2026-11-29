@@ -1,0 +1,391 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=detergente&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:26.752Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "42906",
+    "productName": "Detergente Líquido Skip Bio Enzimas 3L",
+    "brand": "Skip",
+    "linkText": "detergente-l-quido-skip-bio-enzimas-3l-733603",
+    "link": "/detergente-l-quido-skip-bio-enzimas-3l-733603/p",
+    "productReference": "733603",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "42788",
+      "name": "Detergente Líquido Skip Bio Enzimas 3L",
+      "measurementUnit": "un",
+      "ean": "7791290790872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791284/Detergente-L-quido-Skip-Bio-Enzimas-Doypack-3L-1-17191107.jpg?v=639080224506000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.7,
+         "ListPrice": 51.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "559986",
+    "productName": "Twopack Detergente Líquido Concentrado Ariel Doble Poder 3.7L",
+    "brand": "Ariel",
+    "linkText": "twopack-detergente-liquido-concentrado-ariel-doble-poder-3-7l-900202",
+    "link": "/twopack-detergente-liquido-concentrado-ariel-doble-poder-3-7l-900202/p",
+    "productReference": "900202",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39157811",
+      "name": "Twopack Detergente Líquido Concentrado Ariel Doble Poder 3.7L",
+      "measurementUnit": "un",
+      "ean": "2050043804057",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/774340/Twopack-Detergente-L-quido-Concentrado-Ariel-Doble-Poder-3-7L-1-178713346.jpg?v=638851305803500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 112.6,
+         "ListPrice": 160.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049878",
+    "productName": "Detergente en Polvo Bolívar Cuidado Total 4kg",
+    "brand": "Bolívar",
+    "linkText": "detergente-en-polvo-bol-var-cuidado-total-4kg-1016190",
+    "link": "/detergente-en-polvo-bol-var-cuidado-total-4kg-1016190/p",
+    "productReference": "1016190",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente en Polvo/"
+    ],
+    "items": [
+     {
+      "itemId": "39285479",
+      "name": "Detergente en Polvo Bolívar Cuidado Total 4kg",
+      "measurementUnit": "un",
+      "ean": "7750243078962",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/757831/Detergente-en-Polvo-Bol-var-Cuidado-Total-4kg-1-351674193.jpg?v=638768147471670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 48.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "750",
+    "productName": "Detergente Líquido La Oca Jabón Natural 5L",
+    "brand": "La Oca",
+    "linkText": "detergente-liquido-la-oca-jabon-natural-5l-185981",
+    "link": "/detergente-liquido-la-oca-jabon-natural-5l-185981/p",
+    "productReference": "185981",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "750",
+      "name": "Detergente Líquido La Oca Jabón Natural 5L",
+      "measurementUnit": "un",
+      "ean": "8410630022075",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/822397/185981-01-4280.jpg?v=639093009814670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 90.2,
+         "ListPrice": 90.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558474",
+    "productName": "Detergente Líquido Bolívar Active Care 3L",
+    "brand": "Bolívar",
+    "linkText": "detergente-liquido-bolivar-active-care-3l-888203",
+    "link": "/detergente-liquido-bolivar-active-care-3l-888203/p",
+    "productReference": "888203",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39156280",
+      "name": "Detergente Líquido Bolívar Active Care 3L",
+      "measurementUnit": "un",
+      "ean": "7750243079532",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/757813/Detergente-L-quido-Bol-var-Active-Care-3L-1-163629889.jpg?v=638768147403170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 50.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x78.90|Tag - Wong Detergentes Bolívar del 23al29 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "39156280"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "3945"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548937",
+    "productName": "Detergente Líquido La Oca Bebé Hipoalergénico 5L",
+    "brand": "La Oca",
+    "linkText": "detergente-liquido-la-oca-bebe-hipoalergenico-5l-756281",
+    "link": "/detergente-liquido-la-oca-bebe-hipoalergenico-5l-756281/p",
+    "productReference": "756281",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39146983",
+      "name": "Detergente Líquido La Oca Bebé Hipoalergénico 5L",
+      "measurementUnit": "un",
+      "ean": "8410630003074",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821980/Detergente-L-quido-La-Oca-Beb-5L-1-45790677.jpg?v=639088473811330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 90.2,
+         "ListPrice": 90.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047192",
+    "productName": "Detergente Líquido Home Care Limón 5L",
+    "brand": "Home Care",
+    "linkText": "detergente-liquido-home-care-limon-5l-989960",
+    "link": "/detergente-liquido-home-care-limon-5l-989960/p",
+    "productReference": "989960",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39282820",
+      "name": "Detergente Líquido Home Care Limón 5L",
+      "measurementUnit": "un",
+      "ean": "2050044228807",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/695870/Detergente-L-quido-Home-Care-Lim-n-5L-1-351672280.jpg?v=638466828365370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.9,
+         "ListPrice": 53.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29883",
+    "productName": "Detergente en Polvo Caricia Calma & Suavidad 2.1kg",
+    "brand": "Caricia",
+    "linkText": "detergente-en-polvo-caricia-calma-suavidad-2-1kg-574668",
+    "link": "/detergente-en-polvo-caricia-calma-suavidad-2-1kg-574668/p",
+    "productReference": "574668",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente en Polvo/"
+    ],
+    "items": [
+     {
+      "itemId": "29182",
+      "name": "Detergente en Polvo Caricia Calma & Suavidad 2.1kg",
+      "measurementUnit": "un",
+      "ean": "7709143381726",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845524/574668-01-119767.jpg?v=639221638354100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 61.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24792",
+    "productName": "Detergente Líquido Ariel Limpieza Profunda 1.2L",
+    "brand": "Ariel",
+    "linkText": "detergente-l-quido-ariel-limpieza-profunda-1-2l-569437",
+    "link": "/detergente-l-quido-ariel-limpieza-profunda-1-2l-569437/p",
+    "productReference": "569437",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "23713",
+      "name": "Detergente Líquido Ariel Limpieza Profunda 1.2L",
+      "measurementUnit": "un",
+      "ean": "7500435122016",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832905/569437-01-130537.jpg?v=639161119529270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.7,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1021458",
+    "productName": "Detergente Líquido Ariel Limpieza Profunda 3.7L",
+    "brand": "Ariel",
+    "linkText": "detergente-l-quido-ariel-limpieza-profunda-3-7l-983702",
+    "link": "/detergente-l-quido-ariel-limpieza-profunda-3-7l-983702/p",
+    "productReference": "983702",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39257260",
+      "name": "Detergente Líquido Ariel Limpieza Profunda 3.7L",
+      "measurementUnit": "un",
+      "ean": "7500435160599",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832924/Detergente-L-quido-Ariel-Limpieza-Profunda-3-7L-1-351642160.jpg?v=639161120603930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 55.9,
+         "ListPrice": 80.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

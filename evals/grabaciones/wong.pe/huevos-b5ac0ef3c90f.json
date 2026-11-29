@@ -1,0 +1,369 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=huevos&count=10&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-29T08:18:31.923Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1075870",
+    "productName": "Huevos Pardos Wong 30un",
+    "brand": "Wong",
+    "linkText": "huevos-pardos-wong-30un-1035228",
+    "link": "/huevos-pardos-wong-30un-1035228/p",
+    "productReference": "1035228",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39311408",
+      "name": "Huevos Pardos Wong 30un",
+      "measurementUnit": "un",
+      "ean": "7754470000963",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/757602/Huevos-Pardos-Wong-30un-1-351692021.jpg?v=638768037774270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.7,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "970543",
+    "productName": "Huevos Pardos Artisan 15un",
+    "brand": "Avinka",
+    "linkText": "huevos-pardos-artisan-15un-964245-2",
+    "link": "/huevos-pardos-artisan-15un-964245-2/p",
+    "productReference": "964245",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39208381",
+      "name": "Huevos Pardos Artisan 15un",
+      "measurementUnit": "un",
+      "ean": "7758872000958",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/794011/964245-1.jpg?v=638959899509830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "35918",
+    "productName": "Huevos Clásicos Pardos La Calera 30un",
+    "brand": "La Calera",
+    "linkText": "huevos-clasicos-pardos-la-calera-30un-2-2",
+    "link": "/huevos-clasicos-pardos-la-calera-30un-2-2/p",
+    "productReference": "542956",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "35778",
+      "name": "Huevos Clásicos Pardos La Calera 30un",
+      "measurementUnit": "un",
+      "ean": "7754470000024",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/842099/542956-01-218806.jpg?v=639203602139300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "38194",
+    "productName": "Huevos Pardos Wong Bandeja 15 Unid",
+    "brand": "Wong",
+    "linkText": "huevos-pardos-wong-bandeja-15-unid-2-2",
+    "link": "/huevos-pardos-wong-bandeja-15-unid-2-2/p",
+    "productReference": "723464",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "37949",
+      "name": "Huevos Pardos Wong Bandeja 15 Unid",
+      "measurementUnit": "un",
+      "ean": "7754470000581",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/231013/Huevos-Pardos-Wong-Bandeja-15-Unid-1-9885192.jpg?v=636667670228500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.7,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "973034",
+    "productName": "Huevos Gallinas Libres 12un",
+    "brand": "La Calera",
+    "linkText": "huevos-gallinas-libres-12un-2-2",
+    "link": "/huevos-gallinas-libres-12un-2-2/p",
+    "productReference": "969114",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39209964",
+      "name": "Huevos Gallinas Libres 12un",
+      "measurementUnit": "un",
+      "ean": "7758981000023",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/842103/Huevos-Gallinas-Libres-12un-1-325112891.jpg?v=639203602157130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "35767",
+    "productName": "Huevos de Corral Wong Bandeja 12 Unid",
+    "brand": "Wong",
+    "linkText": "huevos-de-corral-wong-bandeja-12-unid-2-2",
+    "link": "/huevos-de-corral-wong-bandeja-12-unid-2-2/p",
+    "productReference": "713788",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "35697",
+      "name": "Huevos de Corral Wong Bandeja 12 Unid",
+      "measurementUnit": "un",
+      "ean": "7754470000598",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/496394/713788-01-182593.jpg?v=637726919109070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "966089",
+    "productName": "Huevo de Corral La Calera 12un.",
+    "brand": "La Calera",
+    "linkText": "huevo-de-corral-la-calera-12un",
+    "link": "/huevo-de-corral-la-calera-12un/p",
+    "productReference": "959869",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39203582",
+      "name": "Huevo de Corral La Calera 12un.",
+      "measurementUnit": "un",
+      "ean": "7754470000185",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/842102/Huevo-de-Corral-La-Calera-12un-1-294362427.jpg?v=639203602152900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1033680",
+    "productName": "Huevos Orgánicos Pachacamac 12un",
+    "brand": "Genérico",
+    "linkText": "huevos-org-nicos-pachacamac-12un-987749",
+    "link": "/huevos-org-nicos-pachacamac-12un-987749/p",
+    "productReference": "987749",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269449",
+      "name": "Huevos Orgánicos Pachacamac 12un",
+      "measurementUnit": "un",
+      "ean": "7757669000010",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/652087/Huevos-Org-nicos-Pachacamac-12un-1-351645949.jpg?v=638284199640900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.5,
+         "ListPrice": 17.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3474",
+    "productName": "Huevos de Codorniz  Wong Bandeja 18 Unid",
+    "brand": "Wong",
+    "linkText": "huevos-de-codorniz-wong-bandeja-18-unid-491243-2",
+    "link": "/huevos-de-codorniz-wong-bandeja-18-unid-491243-2/p",
+    "productReference": "491243",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "3476",
+      "name": "Huevos de Codorniz  Wong Bandeja 18 Unid",
+      "measurementUnit": "un",
+      "ean": "7754470000352",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/270961/frontal-5611.jpg?v=636840361256900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1087676",
+    "productName": "Huevos Pardos Orgánicos Vida Orgánica 12un",
+    "brand": "Genérico",
+    "linkText": "huevos-pardos-org-nicos-vida-org-nica-12un-1046119",
+    "link": "/huevos-pardos-org-nicos-vida-org-nica-12un-1046119/p",
+    "productReference": "1046119",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Huevos/"
+    ],
+    "items": [
+     {
+      "itemId": "39323224",
+      "name": "Huevos Pardos Orgánicos Vida Orgánica 12un",
+      "measurementUnit": "un",
+      "ean": "7757669000041",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781216/Huevos-Pardos-Org-nicos-Vida-Org-nica-12un-1-351702343.jpg?v=638896669766100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

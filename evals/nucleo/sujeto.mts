@@ -1,0 +1,178 @@
+// El sujeto de los evals: SuperCarrito tal cual, sin copias de su lógica.
+//
+// Cada capa es una función pequeña que llama a las mismas funciones que usan
+// la pantalla y /api/chat, y devuelve lo observado en una forma estable para
+// los evaluadores. Si aquí hubiera una regla de negocio, sería un error: los
+// evals medirían esta copia y no el producto.
+
+import {
+  anotar,
+  aPedidos,
+  editar,
+  lecturaDe,
+  libretaVacia,
+  marcarCompra,
+  quitar,
+  resolverCompra,
+  type Libreta,
+} from "../../lib/libreta.ts";
+import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
+import { cadenaDe } from "../../lib/cadenas.ts";
+import { formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
+import { preciosConTarjeta } from "../../lib/tarjetas.ts";
+import { primeEnEnvio } from "../../lib/prime.ts";
+import { mapear } from "../../lib/wongvtex.ts";
+import { parentesco } from "../../lib/homologar.ts";
+
+export type Observado = {
+  obtenido: Record<string, unknown>;
+  herramientas: string[];
+  historial?: unknown[];
+};
+
+const HERRAMIENTAS_LECTURA = [
+  "libreta.partir",
+  "contexto.naturalezaDe",
+  "libreta.cantidadEscrita",
+  "cart.terminoDeBusqueda",
+];
+
+function observarLibreta(libreta: Libreta) {
+  return {
+    lineas: libreta.lineas.map((l) => {
+      const lectura = lecturaDe(l);
+      return { texto: l.texto, naturaleza: lectura.naturaleza, motivo: lectura.motivo, quedo: !!l.quedo };
+    }),
+    pedidos: aPedidos(libreta).map((p) => ({
+      texto: p.texto,
+      busca: terminoDeBusqueda(p.texto),
+      cantidad: p.cantidad ?? null,
+      unidad: p.unidad ?? null,
+      menu: extraerNumeroMenu(p.texto),
+    })),
+  };
+}
+
+function observarItem(it: ItemCarrito) {
+  return {
+    ingrediente: it.ingrediente,
+    terminoUsado: it.terminoUsado,
+    encontrado: !!it.encontrado,
+    degradado: !!it.degradado,
+    disponible: it.disponible !== false,
+    nombre: it.nombre ?? null,
+    sku: it.sku ?? null,
+    categoria: it.categoriaRuta ?? it.categoria ?? null,
+    unidadVenta: it.unidadVenta ?? null,
+    precio: it.precio ?? null,
+    cantidad: it.cantidad ?? null,
+    cantidadPedida: it.cantidadPedida ?? null,
+    unidadPedida: it.unidadPedida ?? null,
+    subtotal: subtotalDe(it) ?? null,
+    alternativas: (it.alternativas ?? []).slice(0, 5).map((a) => a.nombre),
+  };
+}
+
+async function armar(libreta: Libreta, cadena: unknown) {
+  const carrito = await comprarLibreta(aPedidos(libreta), cadenaDe(cadena));
+  if (!carrito) return { carrito: null };
+  return {
+    carrito: {
+      items: carrito.items.map(observarItem),
+      total: carrito.total,
+      pendientes: carrito.pendientes,
+      faltantes: carrito.faltantes,
+      sinRespuesta: carrito.sinRespuesta,
+    },
+  };
+}
+
+// La entrada de un caso es lo que la familia escribe o pega, de una vez.
+function libretaDeTexto(entrada: Record<string, unknown>): Libreta {
+  const texto = String(entrada.texto ?? "");
+  const origen = (entrada.origen as Parameters<typeof anotar>[2]) ?? "pegada";
+  return anotar(libretaVacia(), texto, origen);
+}
+
+// Una sesión de varios pasos sobre la misma libreta, como en la pantalla.
+type Paso =
+  | { anotar: string; origen?: string; cantidad?: number; unidad?: "kg" | "un" }
+  | { quitar: string }
+  | { editar: { de: string; a: string } }
+  | { marcar: { texto: string; compra: boolean } }
+  | { comprar: string[] }
+  | { repetir: { texto: string; cantidad?: number; unidad?: "kg" | "un" }[] };
+
+const buscarLinea = (libreta: Libreta, texto: string) => {
+  const l = libreta.lineas.find((x) => x.texto.trim().toLowerCase() === texto.trim().toLowerCase());
+  if (!l) throw new Error(`el paso nombra una línea que no existe: «${texto}»`);
+  return l;
+};
+
+function aplicar(libreta: Libreta, paso: Paso): Libreta {
+  if ("anotar" in paso) {
+    const extra = paso.cantidad != null ? { cantidad: paso.cantidad, unidad: paso.unidad } : undefined;
+    return anotar(libreta, paso.anotar, (paso.origen as Parameters<typeof anotar>[2]) ?? "escrita", extra);
+  }
+  if ("quitar" in paso) return quitar(libreta, buscarLinea(libreta, paso.quitar).id);
+  if ("editar" in paso) return editar(libreta, buscarLinea(libreta, paso.editar.de).id, paso.editar.a);
+  if ("marcar" in paso) return marcarCompra(libreta, buscarLinea(libreta, paso.marcar.texto).id, paso.marcar.compra);
+  if ("comprar" in paso) return resolverCompra(libreta, paso.comprar);
+  if ("repetir" in paso)
+    return paso.repetir.reduce(
+      (lib, r) => anotar(lib, r.texto, "repetida", r.cantidad != null ? { cantidad: r.cantidad, unidad: r.unidad } : undefined),
+      libreta
+    );
+  throw new Error(`paso desconocido: ${JSON.stringify(paso)}`);
+}
+
+export async function observar(capa: string, entrada: Record<string, unknown>, quiereCarrito: boolean): Promise<Observado> {
+  if (capa === "lectura") {
+    return { obtenido: observarLibreta(libretaDeTexto(entrada)), herramientas: HERRAMIENTAS_LECTURA };
+  }
+
+  if (capa === "carrito" || capa === "tienda") {
+    const libreta = libretaDeTexto(entrada);
+    return {
+      obtenido: { ...observarLibreta(libreta), ...(await armar(libreta, entrada.cadena)) },
+      herramientas: [...HERRAMIENTAS_LECTURA, "cart.comprarLibreta", capa === "tienda" ? "wongvtex.buscarEnWongVtex" : "fakewong.buscarEnFakeWong"],
+    };
+  }
+
+  if (capa === "lista") {
+    let libreta = libretaVacia();
+    const historial: unknown[] = [];
+    for (const paso of (entrada.pasos as Paso[]) ?? []) {
+      libreta = aplicar(libreta, paso);
+      historial.push({ paso, lineas: libreta.lineas.map((l) => l.texto) });
+    }
+    const obtenido: Record<string, unknown> = observarLibreta(libreta);
+    if (quiereCarrito) Object.assign(obtenido, await armar(libreta, entrada.cadena));
+    return {
+      obtenido,
+      historial,
+      herramientas: ["libreta.anotar", "libreta.quitar", "libreta.editar", "libreta.marcarCompra", "libreta.resolverCompra", ...HERRAMIENTAS_LECTURA, ...(quiereCarrito ? ["cart.comprarLibreta"] : [])],
+    };
+  }
+
+  if (capa === "funciones") {
+    const args = (entrada.args as unknown[]) ?? [];
+    const f = String(entrada.funcion);
+    const tabla: Record<string, (...a: any[]) => unknown> = {
+      subtotalDe: (it) => subtotalDe(it) ?? null,
+      formatearCantidad,
+      opcionesDeCantidad,
+      preciosConTarjeta,
+      primeEnEnvio: (...a) => primeEnEnvio(...(a as Parameters<typeof primeEnEnvio>)) ?? null,
+      mapear: (ing, producto, cadena) => {
+        const p = mapear(ing, producto, cadenaDe(cadena)) as Record<string, unknown>;
+        return { encontrado: p.encontrado, precio: p.precio ?? null, unidadVenta: p.unidadVenta ?? null, cantidadMinima: p.cantidadMinima ?? null, conTarjeta: p.conTarjeta ?? null };
+      },
+      parentesco: (a, b) => parentesco(a, b),
+    };
+    if (!tabla[f]) throw new Error(`función desconocida en el caso: ${f}`);
+    return { obtenido: { valor: tabla[f](...args) }, herramientas: [`${f}`] };
+  }
+
+  throw new Error(`capa desconocida: ${capa}`);
+}
