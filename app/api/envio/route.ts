@@ -8,12 +8,19 @@ import distritos from "@/data/distritos.json";
 // puerta de su casa.
 export async function POST(req: Request) {
   try {
-    const { tienda, lineas, distrito } = (await req.json()) as {
+    const { tienda, lineas, distrito, punto } = (await req.json()) as {
       tienda?: Tienda;
       lineas?: LineaAValorar[];
       distrito?: string;
+      punto?: { lat: number; lon: number }; // «Mi casa», si la familia dio su ubicación
     };
-    const lugar = distritos.find((d) => d.nombre === distrito);
+    const delDistrito = distritos.find((d) => d.nombre === distrito);
+    // Con la ubicación de la familia, el envío y la tienda se calculan para su
+    // casa; el código postal sigue siendo el del distrito (Plaza Vea lo pide).
+    const lugar =
+      delDistrito && punto && Number.isFinite(punto.lat) && Number.isFinite(punto.lon)
+        ? { ...delDistrito, lat: punto.lat, lon: punto.lon }
+        : delDistrito;
     if (!lugar || !Array.isArray(lineas)) {
       return NextResponse.json({ ok: false, motivo: "falta el distrito o las líneas" });
     }

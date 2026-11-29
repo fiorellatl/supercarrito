@@ -8,11 +8,12 @@ import distritos from "@/data/distritos.json";
 // producto, y los dos totales los da cada tienda.
 export async function POST(req: Request) {
   try {
-    const { tienda, lineas, distrito, destino: idDestino } = (await req.json()) as {
+    const { tienda, lineas, distrito, punto, destino: idDestino } = (await req.json()) as {
       destino?: string; // cuál de las otras cadenas; sin él, la primera
       tienda?: Tienda;
       lineas?: LineaAComparar[];
       distrito?: string;
+      punto?: { lat: number; lon: number }; // «Mi casa», si la familia dio su ubicación
     };
     if (!tienda?.lon || !tienda?.lat || !Array.isArray(lineas) || lineas.length === 0) {
       return NextResponse.json({ ok: false, motivo: "faltan la tienda o las líneas" });
@@ -21,7 +22,13 @@ export async function POST(req: Request) {
     const otras = cadenasDisponibles().filter((c) => c.id !== origen.id);
     const destino = otras.find((c) => c.id === idDestino) ?? otras[0];
     if (!destino) return NextResponse.json({ ok: false, motivo: "no hay otra cadena" });
-    const lugar = distritos.find((d) => d.nombre === distrito);
+    const delDistrito = distritos.find((d) => d.nombre === distrito);
+    // Con la ubicación de la familia, el envío y la tienda se calculan para su
+    // casa; el código postal sigue siendo el del distrito (Plaza Vea lo pide).
+    const lugar =
+      delDistrito && punto && Number.isFinite(punto.lat) && Number.isFinite(punto.lon)
+        ? { ...delDistrito, lat: punto.lat, lon: punto.lon }
+        : delDistrito;
     const r = await comparar(
       lineas.filter((l) => l?.sku && l.unidades > 0),
       { tienda, cadena: origen },

@@ -592,7 +592,7 @@ export default function App() {
       fetch("/api/comparar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, destino: c.id }),
+        body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, punto: perfil.envio?.punto, destino: c.id }),
       })
         .then((r) => r.json())
         .then((d) => poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" }))
@@ -602,7 +602,7 @@ export default function App() {
       vivo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, firmaComparar, idTienda, perfil.envio?.distrito, hayOtraCadena]);
+  }, [ruta, firmaComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
 
   // El envío, preguntado a la tienda solo en «Revisar y pedir» y solo con lo
   // que de verdad va a viajar. Es SU tarifa para el distrito: no se calcula.
@@ -623,7 +623,7 @@ export default function App() {
     fetch("/api/envio", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tienda: perfil.tienda, lineas: aCobrar, distrito: distritoEnvio }),
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: aCobrar, distrito: distritoEnvio, punto: perfil.envio?.punto }),
     })
       .then((r) => r.json())
       .then((d) => {
@@ -644,7 +644,7 @@ export default function App() {
       vivo = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, distritoEnvio, firmaEnvio, idTienda]);
+  }, [ruta, distritoEnvio, firmaEnvio, idTienda, perfil.envio?.punto?.lat]);
 
   useEffect(() => {
     if (!perfil.tienda || firmaValorar === "") return;
