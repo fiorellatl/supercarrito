@@ -516,8 +516,25 @@ nav,
 .sc-k-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .sc-k-chica { font-size: 12px; padding: 12px 10px 24px; }
 .sc-k-cadena { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-align: center; margin-bottom: 6px; }
-.sc-k-sello { position: absolute; border: 4px solid var(--rojo); color: var(--rojo); font: 700 16px/1.05 'Space Mono', ui-monospace, Menlo, monospace; text-align: center; padding: 8px 12px; border-radius: 8px; background: rgba(255,253,246,.85); transform: translate(-50%, -50%) rotate(-10deg) scale(2.4); opacity: 0; transition: transform .3s cubic-bezier(.5,1.6,.5,1), opacity .15s; pointer-events: none; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-.sc-k-sello.sc-k-ve { transform: translate(-50%, -50%) rotate(-10deg) scale(1); opacity: 1; }
+.sc-k-comparo { position: relative; }
+.sc-k-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; padding: 3px 0; line-height: 1.25; }
+.sc-k-fila span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-k-fila b { font-variant-numeric: tabular-nums; }
+.sc-k-fila small { grid-column: 1 / -1; font-size: 10px; color: #8A8072; }
+.sc-k-suma { display: inline-block; animation: sc-k-suma .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes sc-k-suma { 0% { transform: translateY(-5px) scale(1.12); color: var(--rojo); } 100% { transform: none; } }
+.sc-k-pierde { transition: opacity .4s .2s, filter .4s .2s; }
+.sc-k-golpe .sc-k-pierde { opacity: .55; filter: grayscale(.5); }
+.sc-k-golpe .sc-k-par { animation: sc-k-golpe .32s .16s ease-out; }
+@keyframes sc-k-golpe { 35% { transform: translateY(4px) scaleY(.985); } 70% { transform: translateY(-1px); } }
+/* El sello de goma: cae desde arriba sobre la boleta más barata y la sacude. */
+.sc-k-sello { position: absolute; left: 25%; top: 30%; width: 150px; aspect-ratio: 1; translate: -50% 0; opacity: 0; pointer-events: none; mix-blend-mode: multiply; transform: rotate(-4deg) scale(2.6); }
+.sc-k-sello svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.sc-k-sello.sc-k-ve { animation: sc-k-sello .38s cubic-bezier(.6,0,.9,.5) both; }
+.sc-k-pum { position: absolute; right: -40px; top: -18px; font: 800 24px 'Bricolage Grotesque', system-ui, sans-serif; color: var(--rojo); -webkit-text-stroke: 5px var(--boleta); paint-order: stroke fill; rotate: 14deg; opacity: 0; mix-blend-mode: normal; }
+.sc-k-ve .sc-k-pum { animation: sc-k-pum .5s .3s cubic-bezier(.3,1.8,.5,1) both; }
+@keyframes sc-k-pum { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes sc-k-sello { 0% { opacity: 0; transform: rotate(-4deg) scale(2.6); } 55% { opacity: .95; transform: rotate(-13deg) scale(.9); } 75% { transform: rotate(-11deg) scale(1.04); } 100% { opacity: .92; transform: rotate(-12deg) scale(1); } }
 
 .sc-k-web { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 30px -12px rgba(60,35,10,.45); border: 1px solid rgba(0,0,0,.08); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #222; }
 .sc-k-barra { background: #F1F1F1; padding: 8px 10px; }

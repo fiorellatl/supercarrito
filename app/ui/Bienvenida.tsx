@@ -19,7 +19,7 @@
 //
 // Lo que NO tiene, a propósito: contraseña, correo, permisos, términos,
 // carrusel ni tour. Pedir una cuenta antes de demostrar valor es cobrar antes
-// de servir. Todo lo que se ve abajo es un ejemplo y lo dice.
+// de servir. Lo de abajo es una demostración (PO, 2026-11-29: sin «Es un ejemplo»).
 
 import { useEffect, useRef, useState } from "react";
 import { MarcaCarrito } from "@/app/ui/Logo";
@@ -88,19 +88,63 @@ function Letrero({ s }: { s: Super }) {
 
 // El ejemplo de las tres escenas. Precios de Metro consultados para la
 // demostración; el total de Wong es la diferencia típica medida (~10 %). Es un
-// ejemplo y la pantalla lo dice.
+// ejemplo; la PO pidió no rotularlo en pantalla (2026-11-29).
 const RENGLONES: {
   n: string;
   c: string;
   m: number;
+  cw: string; // lo mismo en Wong, para la escena de comparar
+  w: number;
   dibujo: keyof typeof DIBUJOS;
 }[] = [
-  { n: "Pan francés", c: "6 × S/ 0.30", m: 1.8, dibujo: "pan" },
-  { n: "Leche Gloria 400 g", c: "2 × S/ 4.20", m: 8.4, dibujo: "leche" },
-  { n: "Papa amarilla", c: "2 kg × S/ 4.90", m: 9.8, dibujo: "papa" },
-  { n: "Huevos", c: "15 × S/ 0.55", m: 8.25, dibujo: "huevo" },
-  { n: "Palta fuerte", c: "3 × S/ 2.10", m: 6.3, dibujo: "palta" },
-  { n: "Tomate italiano", c: "1 kg × S/ 3.80", m: 3.8, dibujo: "tomate" },
+  {
+    n: "Pan francés",
+    c: "6 × S/ 0.30",
+    m: 1.8,
+    cw: "6 × 0.35",
+    w: 2.1,
+    dibujo: "pan",
+  },
+  {
+    n: "Leche Gloria 400 g",
+    c: "2 × S/ 4.20",
+    m: 8.4,
+    cw: "2 × 4.50",
+    w: 9,
+    dibujo: "leche",
+  },
+  {
+    n: "Papa amarilla",
+    c: "2 kg × S/ 4.90",
+    m: 9.8,
+    cw: "2 kg × 5.20",
+    w: 10.4,
+    dibujo: "papa",
+  },
+  {
+    n: "Huevos",
+    c: "15 × S/ 0.55",
+    m: 8.25,
+    cw: "15 × 0.60",
+    w: 9,
+    dibujo: "huevo",
+  },
+  {
+    n: "Palta fuerte",
+    c: "3 × S/ 2.10",
+    m: 6.3,
+    cw: "3 × 2.30",
+    w: 6.9,
+    dibujo: "palta",
+  },
+  {
+    n: "Tomate italiano",
+    c: "1 kg × S/ 3.80",
+    m: 3.8,
+    cw: "1 kg × 4.20",
+    w: 4.2,
+    dibujo: "tomate",
+  },
 ];
 const PRODUCTOS = 14;
 
@@ -306,55 +350,182 @@ function Escena1({ p }: { p: number }) {
   );
 }
 
-function Escena2({ p }: { p: number }) {
-  const e = Math.min(1, p / 0.7);
-  const boleta = (
-    nombre: string,
-    otro: string,
-    total: number,
-    giro: string,
-  ) => (
-    <div>
-      <div className="sc-k-cadena">{nombre}</div>
-      <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
-        <div className="sc-k-renglon">
-          <span>{PRODUCTOS} productos</span>
-        </div>
-        <div className="sc-k-renglon">
-          <span>Mismos que {otro}</span>
-        </div>
-        <div className="sc-k-total">
-          <span>TOTAL</span>
-          <span>{soles(total * e)}</span>
-        </div>
-      </div>
+// El sello de goma que cae sobre la boleta más barata: tinta roja gastada,
+// anillo con el texto alrededor y el monto al centro.
+function SelloBarato({ monto, ve }: { monto: number; ve: boolean }) {
+  return (
+    <div className={`sc-k-sello${ve ? " sc-k-ve" : ""}`} aria-hidden={!ve}>
+      <svg
+        viewBox="0 0 160 160"
+        role="img"
+        aria-label={`${soles(monto)} menos en Metro`}
+      >
+        <defs>
+          <filter id="sc-tinta" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.9"
+              numOctaves="2"
+              seed="7"
+              result="ruido"
+            />
+            <feColorMatrix
+              in="ruido"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45"
+              result="huecos"
+            />
+            <feComposite
+              in="SourceGraphic"
+              in2="huecos"
+              operator="in"
+              result="gastado"
+            />
+            <feTurbulence
+              type="turbulence"
+              baseFrequency="0.05"
+              numOctaves="1"
+              seed="3"
+              result="onda"
+            />
+            <feDisplacementMap in="gastado" in2="onda" scale="1.6" />
+          </filter>
+          <path
+            id="sc-anillo"
+            d="M80 80 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"
+          />
+        </defs>
+        <g filter="url(#sc-tinta)" fill="var(--rojo)" stroke="var(--rojo)">
+          <circle cx="80" cy="80" r="74" fill="none" strokeWidth="5" />
+          <circle cx="80" cy="80" r="66" fill="none" strokeWidth="1.5" />
+          <circle cx="80" cy="80" r="45" stroke="none" />
+          <text
+            fontFamily="'Space Mono', monospace"
+            fontWeight="700"
+            fontSize="12.5"
+            letterSpacing="1.3"
+            stroke="none"
+          >
+            <textPath href="#sc-anillo">
+              MÁS BARATO AQUÍ ★ MÁS BARATO AQUÍ ★
+            </textPath>
+          </text>
+          <text
+            x="80"
+            y="82"
+            textAnchor="middle"
+            fill="var(--boleta)"
+            fontFamily="'Bricolage Grotesque', sans-serif"
+            fontWeight="800"
+            fontSize="26"
+            letterSpacing="-1"
+            stroke="none"
+          >
+            {soles(monto)}
+          </text>
+          <text
+            x="80"
+            y="101"
+            textAnchor="middle"
+            fill="var(--boleta)"
+            fontFamily="'Space Mono', monospace"
+            fontWeight="700"
+            fontSize="12"
+            letterSpacing="2"
+            stroke="none"
+          >
+            MENOS
+          </text>
+        </g>
+      </svg>
+      <span className="sc-k-pum">¡pum!</span>
     </div>
   );
-  return (
-    <>
-      <div style={{ position: "relative" }}>
-        <div className="sc-k-par">
-          {boleta("Metro", "Wong", TOTAL_METRO, "rotate(-1.5deg)")}
-          {boleta(
-            "Wong",
-            "Metro",
-            TOTAL_WONG,
-            "rotate(1.5deg) translateY(10px)",
-          )}
-        </div>
-        <div
-          className={`sc-k-sello${p > 0.78 ? " sc-k-ve" : ""}`}
-          style={{ left: "27%", top: "calc(100% + 44px)" }}
-        >
-          {soles(TOTAL_WONG - TOTAL_METRO)}
-          <br />
-          MENOS EN
-          <br />
-          METRO
+}
+
+function Escena2({ p }: { p: number }) {
+  const e = Math.min(1, p / 0.72);
+  // Cada renglón entra a la vez en las dos boletas y el total lo va sumando.
+  const filas = RENGLONES.length + 1;
+  const entra = (i: number) => tramo(e, (i + 0.3) / (filas + 0.3), 0.07);
+  const resto = entra(RENGLONES.length);
+  const boleta = (
+    nombre: string,
+    items: { n: string; c: string; monto: number }[],
+    total: number,
+    giro: string,
+    gana: boolean,
+  ) => {
+    const visto = items.reduce(
+      (a, it, i) => a + (entra(i) > 0.5 ? it.monto : 0),
+      0,
+    );
+    const suma = resto > 0.5 ? total : visto;
+    const cuantos =
+      items.filter((_, i) => entra(i) > 0.5).length + (resto > 0.5 ? 1 : 0);
+    return (
+      <div className={gana ? "sc-k-gana" : "sc-k-pierde"}>
+        <div className="sc-k-cadena">{nombre}</div>
+        <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
+          {items.map((it, i) => {
+            const o = entra(i);
+            return (
+              <div
+                key={it.n}
+                className="sc-k-fila"
+                style={{
+                  opacity: o,
+                  transform: `translateY(${((1 - o) * 5).toFixed(1)}px)`,
+                }}
+              >
+                <span>{it.n}</span>
+                <b>{soles(it.monto)}</b>
+                <small>{it.c}</small>
+              </div>
+            );
+          })}
+          <div className="sc-k-fila" style={{ opacity: resto }}>
+            <span>+ {PRODUCTOS - RENGLONES.length} más</span>
+            <b>{soles(total - items.reduce((a, it) => a + it.monto, 0))}</b>
+          </div>
+          <div className="sc-k-total">
+            <span>TOTAL</span>
+            <span key={cuantos} className={cuantos ? "sc-k-suma" : undefined}>
+              {soles(suma)}
+            </span>
+          </div>
         </div>
       </div>
-      <p className="sc-k-nota" style={{ marginTop: 100 }}>
-        Precios de tu tienda. El envío va aparte y se ve. Es un ejemplo.
+    );
+  };
+  const ve = p > 0.8;
+  return (
+    <>
+      <div className={`sc-k-comparo${ve ? " sc-k-golpe" : ""}`}>
+        <div className="sc-k-par">
+          {boleta(
+            "Metro",
+            RENGLONES.map((r) => ({
+              n: r.n,
+              c: r.c.replace("S/ ", ""),
+              monto: r.m,
+            })),
+            TOTAL_METRO,
+            "rotate(-1.5deg)",
+            true,
+          )}
+          {boleta(
+            "Wong",
+            RENGLONES.map((r) => ({ n: r.n, c: r.cw, monto: r.w })),
+            TOTAL_WONG,
+            "rotate(1.5deg) translateY(10px)",
+            false,
+          )}
+        </div>
+        <SelloBarato monto={TOTAL_WONG - TOTAL_METRO} ve={ve} />
+      </div>
+      <p className="sc-k-nota" style={{ marginTop: 18 }}>
+        Mismos productos, precios de tu tienda. El envío va aparte y se ve.
       </p>
     </>
   );
@@ -443,7 +614,7 @@ function Escena3({ p }: { p: number }) {
         Revisas, pagas en Metro y listo.
       </p>
       <p className="sc-k-nota">
-        Así se ve tu carrito en la web del supermercado. Es un ejemplo.
+        Así se ve tu carrito en la web del supermercado.
       </p>
     </>
   );
