@@ -6,7 +6,7 @@
 
 import type { ListaGuardada } from "@/lib/perfil-store";
 
-type Paquete = { n: string; l: [string, number?, ("kg" | "un")?][] };
+type Paquete = { n: string; l: [string, number?, ("kg" | "un" | "l")?][] };
 
 function aBase64Url(texto: string): string {
   const bytes = new TextEncoder().encode(texto);

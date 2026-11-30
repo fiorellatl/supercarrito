@@ -66,6 +66,7 @@ export type SegunVenta = {
   propuesta?: { cantidad: number; boton: string; explicacion: string };
 };
 
+const mililitros = (ml: number) => (ml >= 1000 ? `${String(redondear(ml / 1000)).replace(".", ",")} L` : `${Math.round(ml)} ml`);
 const kilos = (g: number) => (g >= 1000 ? `${String(redondear(g / 1000)).replace(".", ",")} kg` : `${Math.round(g)} g`);
 
 // cantidad × precio, al céntimo y con medio céntimo hacia arriba, como en la
@@ -81,7 +82,7 @@ export const TOPE_KG = 50;
 export function cantidadSegunVenta(
   producto: { nombre?: string; presentacion?: string; unidadVenta?: UnidadVenta },
   pedida: number,
-  unidadPedida: "kg" | "un"
+  unidadPedida: "kg" | "un" | "l"
 ): SegunVenta {
   const venta = producto.unidadVenta ?? "un";
   // «1000 kg de arroz» no es una compra del hogar: se conserva lo escrito y
@@ -98,6 +99,12 @@ export function cantidadSegunVenta(
     return { propuesta: { cantidad: c, boton: `Llevar ${c} de ${envase}`, explicacion: `pediste ${dijo}; viene de ${envase}` } };
   };
 
+  // Litros (del planificador: «1 L de leche fresca») contra un envase en ml.
+  // Sin contenido en ml no sabemos cuántos: se pregunta.
+  if (unidadPedida === "l") {
+    if (tam?.unidad !== "ml" || tam.valor <= 0) return {};
+    return proponer((pedida * 1000) / tam.valor, mililitros(tam.valor), mililitros(pedida * 1000));
+  }
   if (unidadPedida === "kg") {
     if (tam?.unidad !== "g" || tam.valor <= 0) return {};
     return proponer((pedida * 1000) / tam.valor, kilos(tam.valor), `${String(pedida).replace(".", ",")} kg`);

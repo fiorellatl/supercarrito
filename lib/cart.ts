@@ -158,14 +158,14 @@ export type ItemCarrito = ProductoWong & {
   // sustituto venderse en otra unidad: "1 un" no significa nada si el nuevo
   // producto va al peso.
   cantidadPedida?: number;
-  unidadPedida?: "kg" | "un";
+  unidadPedida?: "kg" | "un" | "l";
   envasePedido?: string; // «una bolsa»: se pregunta cuántos
 };
 
 // Una intención de compra: qué producto y, si se sabe, cuánto.
 // `envase`: «una bolsa», una medida que no se puede contar. La línea queda sin
 // cantidad y se pregunta cuántos.
-export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string };
+export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un" | "l"; envase?: string };
 
 // La cantidad que traía la evidencia solo sirve si habla la misma unidad que el
 // producto. La captura dice "Queso Edam · 1 un" pero Wong lo vende al peso: esa
@@ -582,7 +582,7 @@ export async function comprarLista(
 // Una línea que ya trae cantidad (viene de una captura) no se vuelve a parsear:
 // esa cantidad es justo lo que permite explicar su monto después.
 
-export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un"; envase?: string; entera?: boolean };
+export type LineaPedida = { texto: string; cantidad?: number; unidad?: "kg" | "un" | "l"; envase?: string; entera?: boolean };
 
 export async function comprarLibreta(
   lineas: LineaPedida[],

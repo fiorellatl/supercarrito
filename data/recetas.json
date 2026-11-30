@@ -1,0 +1,297 @@
+{
+  "_nota": "Cantidades de la receta ENTERA; `rinde` = porciones de adulto que salen. Por porción = cantidad / rinde. unidad: g (se compra por kilo), ml (por litro), un (por pieza). `pesoUnidad`: gramos por pieza cuando la pieza se vende al peso (limón, ají, palta). `despensa`: lo que casi toda casa ya tiene; no se suma solo. Propuesta inicial, la PO las revisa (2026-11-29).",
+  "recetas": [
+    {
+      "id": "avena-con-leche",
+      "nombre": "Avena con leche y pan",
+      "momento": "desayuno",
+      "emoji": "🥣",
+      "minutos": 15,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "avena", "cantidad": 160, "unidad": "g" },
+        { "producto": "leche fresca", "cantidad": 1000, "unidad": "ml" },
+        { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "azúcar", "despensa": true },
+        { "producto": "canela", "despensa": true }
+      ]
+    },
+    {
+      "id": "pan-con-palta-y-huevo",
+      "nombre": "Pan con palta y huevo",
+      "momento": "desayuno",
+      "emoji": "🥑",
+      "minutos": 10,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "palta", "cantidad": 2, "unidad": "un", "pesoUnidad": 250 },
+        { "producto": "huevos", "cantidad": 4, "unidad": "un" },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "quinua-con-manzana",
+      "nombre": "Quinua con manzana",
+      "momento": "desayuno",
+      "emoji": "🍎",
+      "minutos": 30,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "quinua", "cantidad": 160, "unidad": "g" },
+        { "producto": "manzana", "cantidad": 4, "unidad": "un", "pesoUnidad": 150 },
+        { "producto": "azúcar", "despensa": true },
+        { "producto": "canela", "despensa": true },
+        { "producto": "clavo de olor", "despensa": true }
+      ]
+    },
+    {
+      "id": "pan-con-chicharron",
+      "nombre": "Pan con chicharrón",
+      "momento": "desayuno",
+      "emoji": "🥪",
+      "minutos": 90,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "panceta de cerdo", "cantidad": 600, "unidad": "g" },
+        { "producto": "camote", "cantidad": 400, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 200, "unidad": "g" },
+        { "producto": "limón", "cantidad": 4, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "sal", "despensa": true },
+        { "producto": "aceite", "despensa": true }
+      ]
+    },
+    {
+      "id": "lomo-saltado",
+      "nombre": "Lomo saltado",
+      "momento": "almuerzo",
+      "emoji": "🥩",
+      "minutos": 40,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "carne de res para saltado", "cantidad": 600, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 300, "unidad": "g" },
+        { "producto": "tomate", "cantidad": 300, "unidad": "g" },
+        { "producto": "ají amarillo", "cantidad": 2, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "papa amarilla", "cantidad": 600, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "culantro", "cantidad": 1, "unidad": "un" },
+        { "producto": "sillao", "despensa": true },
+        { "producto": "vinagre", "despensa": true },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "aji-de-gallina",
+      "nombre": "Ají de gallina",
+      "momento": "almuerzo",
+      "emoji": "🍛",
+      "minutos": 60,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "pechuga de pollo", "cantidad": 600, "unidad": "g" },
+        { "producto": "ají amarillo", "cantidad": 4, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "cebolla roja", "cantidad": 200, "unidad": "g" },
+        { "producto": "pan francés", "cantidad": 2, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "leche evaporada", "cantidad": 1, "unidad": "un" },
+        { "producto": "queso parmesano", "cantidad": 40, "unidad": "g" },
+        { "producto": "papa amarilla", "cantidad": 600, "unidad": "g" },
+        { "producto": "huevos", "cantidad": 2, "unidad": "un" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "arroz-con-pollo",
+      "nombre": "Arroz con pollo",
+      "momento": "almuerzo",
+      "emoji": "🍗",
+      "minutos": 60,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "pierna de pollo", "cantidad": 1000, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "culantro", "cantidad": 1, "unidad": "un" },
+        { "producto": "arveja", "cantidad": 200, "unidad": "g" },
+        { "producto": "zanahoria", "cantidad": 150, "unidad": "g" },
+        { "producto": "pimiento", "cantidad": 1, "unidad": "un", "pesoUnidad": 150 },
+        { "producto": "cebolla roja", "cantidad": 150, "unidad": "g" },
+        { "producto": "ají amarillo", "cantidad": 1, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "tallarin-rojo",
+      "nombre": "Tallarín rojo con pollo",
+      "momento": "almuerzo",
+      "emoji": "🍝",
+      "minutos": 45,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "fideos spaghetti", "cantidad": 500, "unidad": "g" },
+        { "producto": "pierna de pollo", "cantidad": 800, "unidad": "g" },
+        { "producto": "tomate", "cantidad": 500, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 150, "unidad": "g" },
+        { "producto": "zanahoria", "cantidad": 100, "unidad": "g" },
+        { "producto": "queso parmesano", "cantidad": 40, "unidad": "g" },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "orégano", "despensa": true },
+        { "producto": "laurel", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "seco-con-frejoles",
+      "nombre": "Seco de res con frejoles",
+      "momento": "almuerzo",
+      "emoji": "🫘",
+      "minutos": 120,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "carne de res para guiso", "cantidad": 800, "unidad": "g" },
+        { "producto": "culantro", "cantidad": 2, "unidad": "un" },
+        { "producto": "cebolla roja", "cantidad": 200, "unidad": "g" },
+        { "producto": "arveja", "cantidad": 150, "unidad": "g" },
+        { "producto": "zanahoria", "cantidad": 150, "unidad": "g" },
+        { "producto": "frejol canario", "cantidad": 250, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "ají amarillo", "cantidad": 1, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "estofado-de-pollo",
+      "nombre": "Estofado de pollo",
+      "momento": "almuerzo",
+      "emoji": "🥘",
+      "minutos": 50,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "pierna de pollo", "cantidad": 1000, "unidad": "g" },
+        { "producto": "papa blanca", "cantidad": 600, "unidad": "g" },
+        { "producto": "zanahoria", "cantidad": 200, "unidad": "g" },
+        { "producto": "arveja", "cantidad": 150, "unidad": "g" },
+        { "producto": "tomate", "cantidad": 300, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 200, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "laurel", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "causa-limena",
+      "nombre": "Causa limeña de atún",
+      "momento": "almuerzo",
+      "emoji": "🥔",
+      "minutos": 45,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "papa amarilla", "cantidad": 1000, "unidad": "g" },
+        { "producto": "limón", "cantidad": 6, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "ají amarillo", "cantidad": 2, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "atún en conserva", "cantidad": 2, "unidad": "un" },
+        { "producto": "palta", "cantidad": 1, "unidad": "un", "pesoUnidad": 250 },
+        { "producto": "huevos", "cantidad": 2, "unidad": "un" },
+        { "producto": "mayonesa", "despensa": true },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "sudado-de-pescado",
+      "nombre": "Sudado de pescado",
+      "momento": "almuerzo",
+      "emoji": "🐟",
+      "minutos": 40,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "filete de pescado", "cantidad": 800, "unidad": "g" },
+        { "producto": "tomate", "cantidad": 300, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 300, "unidad": "g" },
+        { "producto": "ají amarillo", "cantidad": 1, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "culantro", "cantidad": 1, "unidad": "un" },
+        { "producto": "yuca", "cantidad": 600, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "lentejas-con-arroz",
+      "nombre": "Lentejas con arroz y huevo",
+      "momento": "almuerzo",
+      "emoji": "🍳",
+      "minutos": 50,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "lentejas", "cantidad": 250, "unidad": "g" },
+        { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "cebolla roja", "cantidad": 100, "unidad": "g" },
+        { "producto": "tomate", "cantidad": 100, "unidad": "g" },
+        { "producto": "zanahoria", "cantidad": 100, "unidad": "g" },
+        { "producto": "huevos", "cantidad": 4, "unidad": "un" },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "sandwich-de-pollo",
+      "nombre": "Sándwich de pollo",
+      "momento": "lonchera",
+      "emoji": "🥖",
+      "minutos": 30,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "pan francés", "cantidad": 4, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "pechuga de pollo", "cantidad": 250, "unidad": "g" },
+        { "producto": "lechuga", "cantidad": 1, "unidad": "un" },
+        { "producto": "mayonesa", "despensa": true },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "choclo-con-queso",
+      "nombre": "Choclo con queso",
+      "momento": "lonchera",
+      "emoji": "🌽",
+      "minutos": 25,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "choclo", "cantidad": 4, "unidad": "un" },
+        { "producto": "queso fresco", "cantidad": 200, "unidad": "g" },
+        { "producto": "sal", "despensa": true }
+      ]
+    },
+    {
+      "id": "ensalada-de-frutas",
+      "nombre": "Ensalada de frutas",
+      "momento": "lonchera",
+      "emoji": "🍓",
+      "minutos": 15,
+      "rinde": 4,
+      "ingredientes": [
+        { "producto": "plátano de seda", "cantidad": 2, "unidad": "un", "pesoUnidad": 150 },
+        { "producto": "manzana", "cantidad": 2, "unidad": "un", "pesoUnidad": 150 },
+        { "producto": "papaya", "cantidad": 600, "unidad": "g" },
+        { "producto": "fresa", "cantidad": 200, "unidad": "g" }
+      ]
+    }
+  ]
+}

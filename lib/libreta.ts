@@ -23,7 +23,7 @@ export type Linea = {
   // Solo la trae lo leído de una captura: es lo que permite explicar su monto
   // sin preguntar nada. El texto libre nunca sabe cuánto.
   cantidad?: number;
-  unidad?: "kg" | "un";
+  unidad?: "kg" | "un" | "l";
   // Sobrevivió a una compra anterior. Se dice en lápiz, sin fecha y sin reproche.
   quedo?: boolean;
   // El veredicto de la familia sobre una línea dudosa. `undefined` = todavía no
@@ -106,7 +106,7 @@ export function anotar(
   libreta: Libreta,
   texto: string,
   origen: OrigenLinea = "escrita",
-  extra?: { cantidad?: number; unidad?: "kg" | "un" }
+  extra?: { cantidad?: number; unidad?: "kg" | "un" | "l" }
 ): Libreta {
   const nuevas = partir(texto).map((t) => ({
     id: nuevoId(),

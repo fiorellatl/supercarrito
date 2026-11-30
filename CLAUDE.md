@@ -137,6 +137,10 @@ Reglas permanentes:
   catálogo. Se enseña por producto a quien tiene la tarjeta; no se resta del total
   (`lib/tarjetas.ts`).
 - Menús/recetas: JSON estático en `data/`; `/editar` solo persiste en local.
+  Planificador (`lib/semana.ts`, `data/recetas.json`): cantidades de la receta
+  entera ÷ `rinde`; porciones = (adultos + niños × factor) × días; niño = ½
+  (lonchera = 1); piezas hacia arriba y dicho; despensa no se suma sola.
+  Recetas propias y semana en el celular (`lib/recetas-store.ts`).
 - Extracción desde imagen: modelo multimodal, no OCR (`claude-sonnet-5`, estrategia
   `completar`; override `EXTRACTOR_MODELO` / `EXTRACTOR_ESTRATEGIA`). La IA solo
   se usa cuando evita código frágil sin ventaja competitiva.
@@ -158,7 +162,7 @@ DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`.
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 197 casos contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 232 casos (categoría I = porciones y semana) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke` y bloquea solo regresiones
 frente a `evals/linea-base.json`. Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
