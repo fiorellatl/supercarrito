@@ -32,5 +32,5 @@ create policy "cada quien cambia sus listas" on public.listas_de_usuario
 --    Netlify, NEXT_PUBLIC_CUENTA_GOOGLE=1 para mostrar el botón.
 -- 3. Authentication → URL Configuration: Site URL https://listaza.netlify.app y,
 --    en Redirect URLs, https://listaza.netlify.app y https://deploy-preview-*--listaza.netlify.app
--- 4. En Netlify: NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_KEY (la
---    «publishable key»). Sin ellas, Listaza funciona igual y no ofrece cuenta.
+-- 4. NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_KEY (la «publishable key»)
+--    van en netlify.toml. Sin ellas, Listaza funciona igual y no ofrece cuenta.

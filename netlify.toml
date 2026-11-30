@@ -12,6 +12,11 @@
 
 [build.environment]
   CATALOG_PROVIDER = "wong"
+  # La cuenta (Supabase, proyecto «listaza»). La clave «publishable» es pública
+  # por diseño: va al navegador y lo que protege los datos son las reglas de la
+  # tabla (supabase/esquema.sql). La clave secreta NUNCA va aquí.
+  NEXT_PUBLIC_SUPABASE_URL = "https://tczltaxzyiuheqlpsyev.supabase.co"
+  NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_JYuqWQhZ5PPF1Gce6uscMA_YVZHsyxE"
 
 # La clave de Anthropic NO se pone aquí: es un secreto y vive solo en las
 # variables de entorno del panel de Netlify. Sin ella, la lectura de capturas
