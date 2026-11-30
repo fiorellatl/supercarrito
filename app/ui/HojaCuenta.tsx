@@ -8,7 +8,7 @@ import { useState } from "react";
 import Hoja from "@/app/ui/Hoja";
 import Boton from "@/app/ui/Boton";
 import { color, lapiz } from "@/app/ui/sistema";
-import { entrarConGoogle, googleDisponible, pedirCodigo, verificarCodigo } from "@/lib/cuenta";
+import { correoDisponible, entrarConGoogle, googleDisponible, pedirCodigo, verificarCodigo } from "@/lib/cuenta";
 
 const campo = {
   font: "inherit",
@@ -57,7 +57,7 @@ export default function HojaCuenta({
       sub={
         paso === "codigo"
           ? `Te mandé un código de 6 números a ${correo.trim()}.`
-          : "Guardo tus listas en tu cuenta. Sin contraseñas."
+          : "Guardo tus listas en tu cuenta. Sin contraseñas nuevas."
       }
       onCerrar={onCerrar}
     >
@@ -74,13 +74,15 @@ export default function HojaCuenta({
                 Seguir con Google
               </Boton>
             )}
-            <Boton
-              variante={googleDisponible ? "fantasma" : "lleno"}
-              style={{ width: "100%" }}
-              onClick={() => setPaso("correo")}
-            >
-              Entrar con mi correo
-            </Boton>
+            {correoDisponible && (
+              <Boton
+                variante={googleDisponible ? "fantasma" : "lleno"}
+                style={{ width: "100%" }}
+                onClick={() => setPaso("correo")}
+              >
+                Entrar con mi correo
+              </Boton>
+            )}
             {aviso}
             <Boton variante="suave" style={{ width: "100%" }} onClick={onCerrar}>
               Ahora no

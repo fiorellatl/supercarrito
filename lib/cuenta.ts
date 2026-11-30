@@ -29,11 +29,17 @@ function supabase(): SupabaseClient | null {
   return cliente;
 }
 
-export const cuentaDisponible = Boolean(URL_CUENTA && CLAVE_CUENTA);
-// Google se enciende aparte (NEXT_PUBLIC_CUENTA_GOOGLE=1), cuando ya está
-// configurado en Google Cloud y en Supabase: un botón que no funciona es peor
-// que no tenerlo.
+// Cada forma de entrar se enciende aparte, cuando ya está configurada: un botón
+// que no funciona es peor que no tenerlo.
+// - Google (NEXT_PUBLIC_CUENTA_GOOGLE=1): Google Cloud + proveedor en Supabase.
+// - Correo (NEXT_PUBLIC_CUENTA_CORREO=1): necesita un SMTP propio (Resend con
+//   dominio verificado). Sin él, Supabase solo entrega correos al equipo del
+//   proyecto y no deja editar la plantilla para mandar el código.
 export const googleDisponible = process.env.NEXT_PUBLIC_CUENTA_GOOGLE === "1";
+export const correoDisponible = process.env.NEXT_PUBLIC_CUENTA_CORREO === "1";
+export const cuentaDisponible = Boolean(
+  URL_CUENTA && CLAVE_CUENTA && (googleDisponible || correoDisponible)
+);
 
 // --- Entrar y salir ----------------------------------------------------------
 
@@ -64,7 +70,8 @@ export async function pedirCodigo(correo: string): Promise<string | null> {
   if (!correoValido(correo)) return "Revisa el correo: le falta algo.";
   const { error } = await sb.auth.signInWithOtp({
     email: correo.trim(),
-    options: { shouldCreateUser: true },
+    // Si la plantilla manda un enlace en vez del código, tocarlo también entra.
+    options: { shouldCreateUser: true, emailRedirectTo: window.location.origin },
   });
   if (!error) return null;
   return error.status === 429

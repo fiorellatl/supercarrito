@@ -87,7 +87,7 @@ import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
-import { alCambiarSesion, cuentaDisponible, googleDisponible, salir, type Sesion } from "@/lib/cuenta";
+import { alCambiarSesion, correoDisponible, cuentaDisponible, googleDisponible, salir, type Sesion } from "@/lib/cuenta";
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
@@ -2241,7 +2241,7 @@ export default function App() {
                     ) : (
                       <Fila
                         titulo="Ten tus listas en cualquier celular"
-                        nota={googleDisponible ? "Con Google o con tu correo, sin contraseñas" : "Con tu correo, sin contraseñas"}
+                        nota={googleDisponible && correoDisponible ? "Con Google o con tu correo" : googleDisponible ? "Con tu cuenta de Google" : "Con tu correo, sin contraseñas"}
                         derecha={
                           <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
                             Entrar

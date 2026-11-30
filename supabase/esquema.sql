@@ -23,13 +23,15 @@ create policy "cada quien cambia sus listas" on public.listas_de_usuario
   for update using (auth.uid() = usuario) with check (auth.uid() = usuario);
 
 -- Además, en el panel de Supabase:
--- 1. Authentication → Sign In / Providers → Email: activado.
+-- 1. (Cuando haya dominio y Resend) Authentication → SMTP: el de Resend, y
+--    luego NEXT_PUBLIC_CUENTA_CORREO=1 en netlify.toml. Sin SMTP propio Supabase
+--    no deja editar plantillas y solo manda correos al equipo del proyecto.
 --    Authentication → Emails → «Confirm signup» y «Magic Link»: el cuerpo de las dos debe incluir {{ .Token }}
 --    (el código de 6 dígitos), por ejemplo: «Tu código de Listaza es {{ .Token }}».
 --    Para mandar más de unos pocos correos por hora, conectar un SMTP (Resend).
 -- 2. Authentication → Sign In / Providers → Google: activado, con el Client ID y
 --    el Secret de Google Cloud (pantalla de consentimiento «Listaza»). Luego, en
---    Netlify, NEXT_PUBLIC_CUENTA_GOOGLE=1 para mostrar el botón.
+--    netlify.toml, NEXT_PUBLIC_CUENTA_GOOGLE=1 para mostrar el botón.
 -- 3. Authentication → URL Configuration: Site URL https://listaza.netlify.app y,
 --    en Redirect URLs, https://listaza.netlify.app y https://deploy-preview-*--listaza.netlify.app
 -- 4. NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_KEY (la «publishable key»)
