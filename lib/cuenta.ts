@@ -30,6 +30,10 @@ function supabase(): SupabaseClient | null {
 }
 
 export const cuentaDisponible = Boolean(URL_CUENTA && CLAVE_CUENTA);
+// Google se enciende aparte (NEXT_PUBLIC_CUENTA_GOOGLE=1), cuando ya está
+// configurado en Google Cloud y en Supabase: un botón que no funciona es peor
+// que no tenerlo.
+export const googleDisponible = process.env.NEXT_PUBLIC_CUENTA_GOOGLE === "1";
 
 // --- Entrar y salir ----------------------------------------------------------
 

@@ -8,7 +8,7 @@ import { useState } from "react";
 import Hoja from "@/app/ui/Hoja";
 import Boton from "@/app/ui/Boton";
 import { color, lapiz } from "@/app/ui/sistema";
-import { entrarConGoogle, pedirCodigo, verificarCodigo } from "@/lib/cuenta";
+import { entrarConGoogle, googleDisponible, pedirCodigo, verificarCodigo } from "@/lib/cuenta";
 
 const campo = {
   font: "inherit",
@@ -64,15 +64,21 @@ export default function HojaCuenta({
       <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
         {paso === "elegir" && (
           <>
+            {googleDisponible && (
+              <Boton
+                variante="lleno"
+                disabled={esperando}
+                style={{ width: "100%" }}
+                onClick={() => void intentar(entrarConGoogle)}
+              >
+                Seguir con Google
+              </Boton>
+            )}
             <Boton
-              variante="lleno"
-              disabled={esperando}
+              variante={googleDisponible ? "fantasma" : "lleno"}
               style={{ width: "100%" }}
-              onClick={() => void intentar(entrarConGoogle)}
+              onClick={() => setPaso("correo")}
             >
-              Seguir con Google
-            </Boton>
-            <Boton style={{ width: "100%" }} onClick={() => setPaso("correo")}>
               Entrar con mi correo
             </Boton>
             {aviso}
