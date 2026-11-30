@@ -10,7 +10,7 @@ export type Capa =
   | "tienda" // comprarLibreta contra respuestas de Wong/Metro GRABADAS (o caídas a propósito)
   | "capturas"; // el lector con IA. Decisión de la PO (2026-11-29): sin gasto, no se ejecuta
 
-export type Categoria = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
+export type Categoria = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J";
 
 export const CATEGORIAS: Record<Categoria, string> = {
   A: "Lenguaje peruano",
@@ -22,6 +22,7 @@ export const CATEGORIAS: Record<Categoria, string> = {
   G: "Conversaciones en varios pasos",
   H: "Seguridad y robustez",
   I: "Porciones y semana",
+  J: "Navegación",
 };
 
 export type Dimension =
@@ -36,7 +37,8 @@ export type Dimension =
   | "alucinacion"
   | "calidad"
   | "robustez"
-  | "peruanismos";
+  | "peruanismos"
+  | "navegacion";
 
 export const DIMENSIONES: Record<Dimension, string> = {
   intencion: "Intención (compra, contexto o duda)",
@@ -51,6 +53,7 @@ export const DIMENSIONES: Record<Dimension, string> = {
   calidad: "Calidad de la respuesta",
   robustez: "Seguridad y robustez",
   peruanismos: "Peruanismos",
+  navegacion: "Navegación (llegar sin pasos de más)",
 };
 
 // Dimensiones que hoy no tienen nada que medir, y por qué. Se muestran en el

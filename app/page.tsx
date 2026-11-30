@@ -82,7 +82,8 @@ import Aviso from "@/app/ui/Aviso";
 import EligeAqui from "@/app/ui/EligeAqui";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
-import Navegacion, { type Lugar } from "@/app/ui/Navegacion";
+import Navegacion from "@/app/ui/Navegacion";
+import { vistaDe, type Lugar } from "@/lib/navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
@@ -424,7 +425,14 @@ export default function App() {
   // excepción: Wong no devolvió sus tiendas y la familia eligió seguir sin ella.
   const [perfilListo, setPerfilListo] = useState(false);
   const [sinTiendaPorAhora, setSinTiendaPorAhora] = useState(false);
-  const pideTienda = perfilListo && !perfil.tienda && !sinTiendaPorAhora;
+  // La tienda solo se pregunta donde hace falta (lib/navegacion.ts): Semana,
+  // Recetas y Compras abren sin pedir dirección.
+  const lugarActual: Lugar = semanaAbierta
+    ? pestanaSemana === "mias" ? "recetas" : "semana"
+    : ruta === "casa" ? "casa" : "lista";
+  const pideTienda =
+    perfilListo &&
+    vistaDe({ conCasa: true, conTienda: !!perfil.tienda, sinTiendaPorAhora, lugar: lugarActual }) === "tienda";
   useEffect(() => {
     if (pideTienda && tiendas === null) void cargarTiendas();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1602,7 +1610,11 @@ export default function App() {
         <Bienvenida
           onEntrar={(entrada) => {
             const nueva = crearCasa("");
-            setPendiente(entrada);
+            // Planificar no necesita tienda: se abre ya.
+            if (entrada.tipo === "menu") {
+              setPestanaSemana("almuerzo");
+              setSemanaAbierta(true);
+            } else setPendiente(entrada);
             setCasa(nueva);
             void repositorioCasa.guardar(nueva);
             void cargarTiendas();
@@ -1614,12 +1626,9 @@ export default function App() {
           fija
           onIr={(l) => {
             // Desde el inicio, la barra también entra: crea la casa como
-            // «Empezar» y, si fue a Semana o Recetas, lo abre tras la tienda.
+            // «Empezar» y va directo al lugar. Solo Mi lista pide tienda.
             const nueva = crearCasa("");
-            if (l === "semana" || l === "recetas") {
-              setPestanaSemana(l === "recetas" ? "mias" : "almuerzo");
-              setPendiente({ tipo: "menu" });
-            } else ir(l === "lista" ? "lista" : "casa");
+            irA(l);
             setCasa(nueva);
             void repositorioCasa.guardar(nueva);
             void cargarTiendas();
