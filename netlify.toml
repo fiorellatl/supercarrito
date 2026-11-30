@@ -17,6 +17,8 @@
   # tabla (supabase/esquema.sql). La clave secreta NUNCA va aquí.
   NEXT_PUBLIC_SUPABASE_URL = "https://tczltaxzyiuheqlpsyev.supabase.co"
   NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_JYuqWQhZ5PPF1Gce6uscMA_YVZHsyxE"
+  # Formas de entrar encendidas (lib/cuenta.ts). El correo espera a tener SMTP propio.
+  NEXT_PUBLIC_CUENTA_GOOGLE = "1"
 
 # La clave de Anthropic NO se pone aquí: es un secreto y vive solo en las
 # variables de entorno del panel de Netlify. Sin ella, la lectura de capturas
