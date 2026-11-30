@@ -633,11 +633,13 @@ export type Entrada =
 export default function Bienvenida({
   onEntrar,
   onCuenta,
+  botonCuenta,
 }: {
   onEntrar: (entrada: Entrada) => void;
   // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
   // celular entra y recupera sus listas.
   onCuenta?: () => void;
+  botonCuenta?: React.ReactNode; // en el toldo, junto al letrero del carrito
 }) {
   const [lista, setLista] = useState("");
   const [pista, setPista] = useState("");
@@ -695,7 +697,10 @@ export default function Bienvenida({
           <span className="sc-k-logo">
             <Listaza px={20} />
           </span>
-          <LetreroCarrito n={enCarrito} />
+          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {botonCuenta}
+            <LetreroCarrito n={enCarrito} />
+          </span>
         </div>
       </header>
 

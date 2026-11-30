@@ -87,6 +87,7 @@ import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
+import BotonCuenta from "@/app/ui/BotonCuenta";
 import { alCambiarSesion, correoDisponible, cuentaDisponible, googleDisponible, salir, type Sesion } from "@/lib/cuenta";
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
@@ -420,6 +421,7 @@ export default function App() {
   // La cuenta (opcional): quién entró y si está abierta la hoja para entrar.
   const [sesion, setSesion] = useState<Sesion | null>(null);
   const [hojaCuenta, setHojaCuenta] = useState(false);
+  const [hojaMiCuenta, setHojaMiCuenta] = useState(false);
   const sesionSincronizada = useRef<string | null>(null);
   const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
@@ -1645,6 +1647,30 @@ export default function App() {
 
   // Antes de saber quién entra no se pinta nada. El papel ya está, así que no
   // hay parpadeo ni spinner: simplemente todavía no hay contenido.
+  // Tu cuenta, en la esquina del toldo de toda pantalla (PO, 2026-11-29).
+  const botonCuenta = cuentaDisponible ? (
+    <BotonCuenta sesion={sesion} onTocar={() => (sesion ? setHojaMiCuenta(true) : setHojaCuenta(true))} />
+  ) : undefined;
+  const hojaDeMiCuenta = hojaMiCuenta && sesion && (
+    <Hoja titulo="Tu cuenta" sub={sesion.correo ?? undefined} onCerrar={() => setHojaMiCuenta(false)}>
+      <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
+        <p style={{ margin: 0, color: color.lapiz }}>
+          Tus listas se guardan en tu cuenta. Entra con el mismo Google en otro celular y las encuentras ahí.
+        </p>
+        <Boton
+          style={{ width: "100%" }}
+          onClick={() => {
+            setHojaMiCuenta(false);
+            void salir();
+            setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
+          }}
+        >
+          Salir de mi cuenta
+        </Boton>
+      </div>
+    </Hoja>
+  );
+
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
@@ -1661,11 +1687,13 @@ export default function App() {
             // Sin foco automático: al entrar por primera vez, las cuatro formas
             // de empezar tienen que verse antes que un teclado abierto.
           }}
-          onCuenta={cuentaDisponible ? () => setHojaCuenta(true) : undefined}
+          onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
+          botonCuenta={botonCuenta}
         />
         {hojaCuenta && (
           <HojaCuenta titulo="Entra a tu cuenta" onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
         )}
+        {hojaDeMiCuenta}
         {!hojaCuenta && (
         <Navegacion
           fija
@@ -1714,9 +1742,11 @@ export default function App() {
       {ruta === "lista" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           encabezado={
             <Cabecera
               monograma={monograma(casa)}
+              botonCuenta={botonCuenta}
               nombre={casa.nombre}
               titulo={vacia ? "Arma tu lista" : saludo(casa) ? `Tu lista, ${saludo(casa)}` : "Tu lista"}
               cuenta={vivos.length || undefined}
@@ -2002,6 +2032,7 @@ export default function App() {
       {ruta === "pedir" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo="Revisar y pedir"
           onVolver={() => ir("lista")}
           cuerpo={
@@ -2205,6 +2236,7 @@ export default function App() {
       {ruta === "casa" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
           onVolver={() => ir("lista")}
           navegacion={
@@ -2343,6 +2375,7 @@ export default function App() {
       {ruta === "milista" && verLista && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={verLista.nombre}
           onVolver={() => ir("casa")}
           cuerpo={
@@ -2494,6 +2527,7 @@ export default function App() {
       {ruta === "boleta" && verCompra && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={cuando(verCompra.ts)}
           onVolver={() => ir("casa")}
           cuerpo={
@@ -2582,6 +2616,7 @@ export default function App() {
         </Hoja>
       )}
 
+      {hojaDeMiCuenta}
       {hojaCuenta && (
         <HojaCuenta
           onCerrar={() => setHojaCuenta(false)}
