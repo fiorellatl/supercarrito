@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=arroz&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:57.187Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "528",
+    "productName": "Arroz Gran Reserva Extra Valle Norte Bolsa 5 Kg",
+    "brand": "Valle Norte",
+    "linkText": "arroz-gran-reserva-extra-valle-norte-bolsa-5-kg",
+    "link": "/arroz-gran-reserva-extra-valle-norte-bolsa-5-kg/p",
+    "productReference": "107169",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "528",
+      "name": "Arroz Gran Reserva Extra Valle Norte Bolsa 5 Kg",
+      "measurementUnit": "un",
+      "ean": "7754725781616",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/837149/107169-1.jpg?v=639174068918270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.5,
+         "ListPrice": 26.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "521",
+    "productName": "Arroz Extra Costeño 5kg",
+    "brand": "Costeño",
+    "linkText": "arroz-extra-coste-o-5kg-14974",
+    "link": "/arroz-extra-coste-o-5kg-14974/p",
+    "productReference": "14974",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "521",
+      "name": "Arroz Extra Costeño 5kg",
+      "measurementUnit": "un",
+      "ean": "7755139246890",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/709198/14974-1.jpg?v=638520863569930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 25,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034959",
+    "productName": "Arroz Costeño Añejo Extra 5kg",
+    "brand": "Costeño",
+    "linkText": "arroz-coste-o-a-ejo-extra-5kg-1000184",
+    "link": "/arroz-coste-o-a-ejo-extra-5kg-1000184/p",
+    "productReference": "1000184",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "39270705",
+      "name": "Arroz Costeño Añejo Extra 5kg",
+      "measurementUnit": "un",
+      "ean": "7755139003363",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/836747/Arroz-Coste-o-A-ejo-Extra-5kg-1-351657569.jpg?v=639172281699570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 25,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "34075",
+    "productName": "Arroz Blanco Extra Añejo Faraón Naranja 5kg",
+    "brand": "Faraon",
+    "linkText": "arroz-blanco-extra-anejo-faraon-naranja-5kg-570522",
+    "link": "/arroz-blanco-extra-anejo-faraon-naranja-5kg-570522/p",
+    "productReference": "570522",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "34015",
+      "name": "Arroz Blanco Extra Añejo Faraón Naranja 5kg",
+      "measurementUnit": "un",
+      "ean": "7754294000095",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715189/Arroz-Faraon-Extra-A-ejo-Naranja-Bolsa-5-kg-1-183362.jpg?v=638563377735830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "520",
+    "productName": "Arroz Extra Costeño 750g",
+    "brand": "Costeño",
+    "linkText": "arroz-extra-coste-o-750g-11386",
+    "link": "/arroz-extra-coste-o-750g-11386/p",
+    "productReference": "11386",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "520",
+      "name": "Arroz Extra Costeño 750g",
+      "measurementUnit": "un",
+      "ean": "7758003161756",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660922/Arroz-Extra-Coste-o-Bolsa-750-g-1-4456.jpg?v=638312817732600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "538",
+    "productName": "Arroz Extra Wong Bolsa 5 Kg",
+    "brand": "Wong",
+    "linkText": "arroz-extra-wong-bolsa-5-kg",
+    "link": "/arroz-extra-wong-bolsa-5-kg/p",
+    "productReference": "369185",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "538",
+      "name": "Arroz Extra Wong Bolsa 5 Kg",
+      "measurementUnit": "un",
+      "ean": "7750039000306",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/180501/frontal-2.jpg?v=636452461723070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "527",
+    "productName": "Arroz Gran Reserva Extra Valle Norte Bolsa 750 g",
+    "brand": "Valle Norte",
+    "linkText": "arroz-gran-reserva-extra-valle-norte-bolsa-750-g",
+    "link": "/arroz-gran-reserva-extra-valle-norte-bolsa-750-g/p",
+    "productReference": "107167",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "527",
+      "name": "Arroz Gran Reserva Extra Valle Norte Bolsa 750 g",
+      "measurementUnit": "un",
+      "ean": "7754725057223",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/837148/107167-1.jpg?v=639174068490900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50174",
+    "productName": "Arroz Blanco Extra Añejo Faraón Naranja 750g",
+    "brand": "Faraon",
+    "linkText": "arroz-blanco-extra-anejo-faraon-naranja-750g-570523",
+    "link": "/arroz-blanco-extra-anejo-faraon-naranja-750g-570523/p",
+    "productReference": "570523",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "49586",
+      "name": "Arroz Blanco Extra Añejo Faraón Naranja 750g",
+      "measurementUnit": "un",
+      "ean": "7758950000313",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715191/Arroz-Fara-n-Extra-A-ejo-Naranja-Bolsa-750-g-1-239227.jpg?v=638563377742170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "536",
+    "productName": "Arroz Integral Costeño 750g",
+    "brand": "Costeño",
+    "linkText": "arroz-integral-costeno-750g-368383",
+    "link": "/arroz-integral-costeno-750g-368383/p",
+    "productReference": "368383",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Integral/"
+    ],
+    "items": [
+     {
+      "itemId": "536",
+      "name": "Arroz Integral Costeño 750g",
+      "measurementUnit": "un",
+      "ean": "7758003000284",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/709191/frontal-4440.jpg?v=638520179189070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24454",
+    "productName": "Arroz Extra Paisana Bolsa 5 kg",
+    "brand": "Paisana",
+    "linkText": "arroz-extra-paisana-bolsa-5-kg",
+    "link": "/arroz-extra-paisana-bolsa-5-kg/p",
+    "productReference": "576340",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "23361",
+      "name": "Arroz Extra Paisana Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "7755139002809",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/211690/576340-01-130524.jpg?v=636559452584330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.5,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "537",
+    "productName": "Arroz Extra Wong 750g",
+    "brand": "Wong",
+    "linkText": "arroz-extra-wong-750g-369184",
+    "link": "/arroz-extra-wong-750g-369184/p",
+    "productReference": "369184",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "537",
+      "name": "Arroz Extra Wong 750g",
+      "measurementUnit": "un",
+      "ean": "7750039000313",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159081/Arroz-Extra-Wong-Bolsa-750-g-369184.jpg?v=636089343613330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.6,
+         "ListPrice": 3.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24453",
+    "productName": "Arroz Superior Paisana 5kg",
+    "brand": "Paisana",
+    "linkText": "arroz-superior-paisana-5kg-576339",
+    "link": "/arroz-superior-paisana-5kg-576339/p",
+    "productReference": "576339",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "23360",
+      "name": "Arroz Superior Paisana 5kg",
+      "measurementUnit": "un",
+      "ean": "7755139002823",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/829292/576339-01-130523.jpg?v=639135345717130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20,
+         "ListPrice": 20,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558937",
+    "productName": "Arroz Extra Añejo Cuisine&Co Bolsa 5 kg",
+    "brand": "Cuisine & Co",
+    "linkText": "arroz-extra-anejo-cuisine-co-bolsa-5-kg-2",
+    "link": "/arroz-extra-anejo-cuisine-co-bolsa-5-kg-2/p",
+    "productReference": "789685",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "39156744",
+      "name": "Arroz Extra Añejo Cuisine&Co Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "2050043753911",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/713884/Arroz-Extra-A-ejo-Cuisine-Co-Bolsa-5-kg-1-145423328.jpg?v=638557329660300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24456",
+    "productName": "Arroz Extra Paisana Bolsa 1 kg",
+    "brand": "Paisana",
+    "linkText": "arroz-extra-paisana-bolsa-1-kg",
+    "link": "/arroz-extra-paisana-bolsa-1-kg/p",
+    "productReference": "576342",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "23363",
+      "name": "Arroz Extra Paisana Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "7755139002793",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/211692/576342-01-130526.jpg?v=636559452641470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.1,
+         "ListPrice": 5.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "555736",
+    "productName": "Arroz Extra Gran Chalán 5kg",
+    "brand": "Gran Chalan",
+    "linkText": "arroz-extra-gran-chal-n-5kg-792210-2",
+    "link": "/arroz-extra-gran-chal-n-5kg-792210-2/p",
+    "productReference": "792210",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "39153585",
+      "name": "Arroz Extra Gran Chalán 5kg",
+      "measurementUnit": "un",
+      "ean": "7757018000586",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/851108/Arroz-Extra-Gran-Chal-n-5kg-1-147924301.jpg?v=639262354532400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 25.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1017721",
+    "productName": "Arroz Integral Cuisine & Co 5kg",
+    "brand": "Cuisine & Co",
+    "linkText": "arroz-integral-cuisine-co-5kg-981438-2",
+    "link": "/arroz-integral-cuisine-co-5kg-981438-2/p",
+    "productReference": "981438",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Integral/"
+    ],
+    "items": [
+     {
+      "itemId": "39253493",
+      "name": "Arroz Integral Cuisine & Co 5kg",
+      "measurementUnit": "un",
+      "ean": "2050044195796",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/632776/ARROZ-INTEGRAL-X-5KG-CUISINE-CO-1-351639545.jpg?v=638195103702800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "518",
+    "productName": "Arroz Integral Molino Rojo Bolsa 1 Kg",
+    "brand": "Molino Rojo",
+    "linkText": "arroz-integral-molino-rojo-bolsa-1-kg",
+    "link": "/arroz-integral-molino-rojo-bolsa-1-kg/p",
+    "productReference": "3212",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Integral/"
+    ],
+    "items": [
+     {
+      "itemId": "518",
+      "name": "Arroz Integral Molino Rojo Bolsa 1 Kg",
+      "measurementUnit": "un",
+      "ean": "7751066008488",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/157073/Arroz-Integral-Molino-Rojo-Bolsa-1-Kg-3212.jpg?v=636088724932770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.3,
+         "ListPrice": 5.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "519",
+    "productName": "Arroz Superior Wong Bolsa 1 Kg",
+    "brand": "Wong",
+    "linkText": "arroz-superior-wong-bolsa-1-kg",
+    "link": "/arroz-superior-wong-bolsa-1-kg/p",
+    "productReference": "3213",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "519",
+      "name": "Arroz Superior Wong Bolsa 1 Kg",
+      "measurementUnit": "un",
+      "ean": "7751011000178",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/157074/Arroz-Superior-Wong-Bolsa-1-Kg-3213.jpg?v=636088724956270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24707",
+    "productName": "Arroz Integral Paisana Bolsa 1 kg",
+    "brand": "Paisana",
+    "linkText": "arroz-integral-paisana-bolsa-1-kg",
+    "link": "/arroz-integral-paisana-bolsa-1-kg/p",
+    "productReference": "576343",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Integral/"
+    ],
+    "items": [
+     {
+      "itemId": "23613",
+      "name": "Arroz Integral Paisana Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "7755139002830",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/211693/576343-01-130527.jpg?v=636559452644400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.6,
+         "ListPrice": 7.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032702",
+    "productName": "Arroz Integral Vallenorte 750g",
+    "brand": "Valle Norte",
+    "linkText": "arroz-integral-vallenorte-750g-995290-2",
+    "link": "/arroz-integral-vallenorte-750g-995290-2/p",
+    "productReference": "995290",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Integral/"
+    ],
+    "items": [
+     {
+      "itemId": "39268480",
+      "name": "Arroz Integral Vallenorte 750g",
+      "measurementUnit": "un",
+      "ean": "7754725000670",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/649206/Arroz-Integral-Vallenorte-750g-1-351653643.jpg?v=638267026189430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.8,
+         "ListPrice": 5.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "47807",
+    "productName": "Arroz Blanco Extra Añejo Faraón Naranja 10kg",
+    "brand": "Faraon",
+    "linkText": "arroz-blanco-extra-anejo-faraon-naranja-10kg-570569",
+    "link": "/arroz-blanco-extra-anejo-faraon-naranja-10kg-570569/p",
+    "productReference": "570569",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "47330",
+      "name": "Arroz Blanco Extra Añejo Faraón Naranja 10kg",
+      "measurementUnit": "un",
+      "ean": "7758950000146",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715190/Arroz-Faraon-Extra-A-ejo-Naranja-Bolsa-10-kg-1-2389692.jpg?v=638563377738930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "545",
+    "productName": "Arroz Extra Tesoro Del Campo Bolsa 5 Kg",
+    "brand": "Tesoro del Campo",
+    "linkText": "arroz-extra-tesoro-del-campo-bolsa-5-kg",
+    "link": "/arroz-extra-tesoro-del-campo-bolsa-5-kg/p",
+    "productReference": "452250",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "545",
+      "name": "Arroz Extra Tesoro Del Campo Bolsa 5 Kg",
+      "measurementUnit": "un",
+      "ean": "7751130000462",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/157582/Arroz-Extra-Tesoro-Del-Campo-Bolsa-5-Kg-452250.jpg?v=636088739833830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53120",
+    "productName": "Arroz Superior Añejo Faraón Rojo 5kg",
+    "brand": "Faraon",
+    "linkText": "arroz-superior-anejo-faraon-rojo-5kg-570525",
+    "link": "/arroz-superior-anejo-faraon-rojo-5kg-570525/p",
+    "productReference": "570525",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Extra y Superior/"
+    ],
+    "items": [
+     {
+      "itemId": "39135414",
+      "name": "Arroz Superior Añejo Faraón Rojo 5kg",
+      "measurementUnit": "un",
+      "ean": "7754294000101",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715192/Arroz-Faraon-Superior-A-ejo-Rojo-Bolsa-5-kg-1-2389691.jpg?v=638563377746100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "533",
+    "productName": "Arroz Glaseado Tesoro Del Campo Bolsa 1 Kg",
+    "brand": "Tesoro del Campo",
+    "linkText": "arroz-glaseado-tesoro-del-campo-bolsa-1-kg",
+    "link": "/arroz-glaseado-tesoro-del-campo-bolsa-1-kg/p",
+    "productReference": "225228",
+    "categories": [
+     "/Abarrotes/Arroz/Arroz Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "533",
+      "name": "Arroz Glaseado Tesoro Del Campo Bolsa 1 Kg",
+      "measurementUnit": "un",
+      "ean": "7751130000066",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159603/Arroz-Glaseado-Tesoro-Del-Campo-Bolsa-1-Kg-225228.jpg?v=636092781692930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.3,
+         "ListPrice": 8.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

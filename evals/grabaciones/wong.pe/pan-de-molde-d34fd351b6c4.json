@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:56.553Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "982559",
+    "productName": "Pan de Molde Wong Finas Hierbas 390g",
+    "brand": "Wong",
+    "linkText": "pan-de-molde-wong-finas-hierbas-390g-932908",
+    "link": "/pan-de-molde-wong-finas-hierbas-390g-932908/p",
+    "productReference": "932908",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39219413",
+      "name": "Pan de Molde Wong Finas Hierbas 390g",
+      "measurementUnit": "un",
+      "ean": "2050043983837",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672468/Pan-de-Molde-Wong-Finas-Hierbas-390g-1-210038531.jpg?v=638345434347370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104637",
+    "productName": "Pan de Molde Blanco Bimbo Extra Grande 770g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-extra-grande-770g-1061519",
+    "link": "/pan-de-molde-blanco-bimbo-extra-grande-770g-1061519/p",
+    "productReference": "1061519",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39340197",
+      "name": "Pan de Molde Blanco Bimbo Extra Grande 770g",
+      "measurementUnit": "un",
+      "ean": "7750727015056",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/818777/PAN-BLANCO-X770GR-XL-EXTRA-GRANDE-BIMBO-1-351718786.jpg?v=639068601824200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9314",
+    "productName": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-tipo-artesanal-bimbo-artesano-original-560g",
+    "link": "/pan-de-molde-tipo-artesanal-bimbo-artesano-original-560g/p",
+    "productReference": "535466",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "9326",
+      "name": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "measurementUnit": "un",
+      "ean": "7750727005491",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/635966/535466-01-25003.jpg?v=638212593897970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 13.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11699",
+    "productName": "Pan de Molde de Semillas Bimbo Vital Bolsa 600 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-de-semillas-bimbo-vital-bolsa-600-g",
+    "link": "/pan-de-molde-de-semillas-bimbo-vital-bolsa-600-g/p",
+    "productReference": "467490",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "11711",
+      "name": "Pan de Molde de Semillas Bimbo Vital Bolsa 600 g",
+      "measurementUnit": "un",
+      "ean": "7750727004692",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833263/467490-01-40654.jpg?v=639155866809730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11700",
+    "productName": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-multicereal-bimbo-vital-bolsa-600-g",
+    "link": "/pan-de-molde-multicereal-bimbo-vital-bolsa-600-g/p",
+    "productReference": "467491",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "11712",
+      "name": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+      "measurementUnit": "un",
+      "ean": "7750727004685",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717474/467491-01-40655.jpg?v=638576122559470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50667",
+    "productName": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-tipo-artesanal-bimbo-artesano-integral-560g-2",
+    "link": "/pan-de-molde-tipo-artesanal-bimbo-artesano-integral-560g-2/p",
+    "productReference": "741018",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "50022",
+      "name": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+      "measurementUnit": "un",
+      "ean": "7750727012697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/635972/Pan-de-Molde-Tipo-Artesanal-Bimbo-Artesano-Integral-560g-1-22926280.jpg?v=638212593927800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 14,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1098711",
+    "productName": "Pan de Molde Blanco Bimbo Sin Corteza 590g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-sin-corteza-590g-1057124",
+    "link": "/pan-de-molde-blanco-bimbo-sin-corteza-590g-1057124/p",
+    "productReference": "1057124",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39334272",
+      "name": "Pan de Molde Blanco Bimbo Sin Corteza 590g",
+      "measurementUnit": "un",
+      "ean": "7750727015001",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833333/Pan-de-Molde-Blanco-Bimbo-Sin-Corteza-590g-1-351712962.jpg?v=639155867261930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.3,
+         "ListPrice": 14.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104638",
+    "productName": "Pan de Molde Integral Bimbo Extra Grande 810g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-extra-grande-810g-1061520",
+    "link": "/pan-de-molde-integral-bimbo-extra-grande-810g-1061520/p",
+    "productReference": "1061520",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39340198",
+      "name": "Pan de Molde Integral Bimbo Extra Grande 810g",
+      "measurementUnit": "un",
+      "ean": "7750727015063",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/818778/PAN-INTEGRAL-X810GR-EXTRA-GRANDE-BIMBO-1-351718787.jpg?v=639068601828100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074013",
+    "productName": "Pan de Molde Blanco Bimbo 590g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-590g-1033020",
+    "link": "/pan-de-molde-blanco-bimbo-590g-1033020/p",
+    "productReference": "1033020",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39309553",
+      "name": "Pan de Molde Blanco Bimbo 590g",
+      "measurementUnit": "un",
+      "ean": "7750727014189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795266/Pan-de-Molde-Blanco-Bimbo-590g-1-351690273.jpg?v=638966325915930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1098710",
+    "productName": "Pan de Molde Integral Sin Corteza 610g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-sin-corteza-610g-1057125",
+    "link": "/pan-de-molde-integral-sin-corteza-610g-1057125/p",
+    "productReference": "1057125",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39334271",
+      "name": "Pan de Molde Integral Sin Corteza 610g",
+      "measurementUnit": "un",
+      "ean": "7750727015018",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833334/Pan-de-Molde-Integral-Sin-Corteza-610g-1-351712961.jpg?v=639155867265400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14,
+         "ListPrice": 14,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074014",
+    "productName": "Pan de Molde Integral Bimbo 620g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-620g-1033021",
+    "link": "/pan-de-molde-integral-bimbo-620g-1033021/p",
+    "productReference": "1033021",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39309554",
+      "name": "Pan de Molde Integral Bimbo 620g",
+      "measurementUnit": "un",
+      "ean": "7750727014196",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795267/Pan-de-Molde-Integral-Bimbo-620g-1-351690274.jpg?v=638966325918730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.3,
+         "ListPrice": 10.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074012",
+    "productName": "Pan de Molde Integral Bimbo Cero Cero 650g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-cero-cero-650g-1033019",
+    "link": "/pan-de-molde-integral-bimbo-cero-cero-650g-1033019/p",
+    "productReference": "1033019",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39309552",
+      "name": "Pan de Molde Integral Bimbo Cero Cero 650g",
+      "measurementUnit": "un",
+      "ean": "7750727014226",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795265/Pan-de-Molde-Integral-Bimbo-Cero-Cero-650g-1-351690272.jpg?v=638966325912630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1051005",
+    "productName": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357",
+    "link": "/pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357/p",
+    "productReference": "1016357",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39286648",
+      "name": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+      "measurementUnit": "un",
+      "ean": "7750727013779",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717579/Pan-de-Molde-Bimbo-Vital-Mix-de-Quinuas-600g-1-351674588.jpg?v=638576122960000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575264",
+    "productName": "Pan de Molde de Semillas Bimbo Vital Bolsa 360 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-de-semillas-bimbo-vital-bolsa-360-g",
+    "link": "/pan-de-molde-de-semillas-bimbo-vital-bolsa-360-g/p",
+    "productReference": "930951",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39173043",
+      "name": "Pan de Molde de Semillas Bimbo Vital Bolsa 360 g",
+      "measurementUnit": "un",
+      "ean": "7750727010952",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717500/Pan-de-Molde-de-Semillas-Bimbo-Vital-Bolsa-360-g-1-207431358.jpg?v=638576122668930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575263",
+    "productName": "Pan de Molde Multicereal Vital Bimbo Bolsa 360 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-multicereal-vital-bimbo-bolsa-360-g",
+    "link": "/pan-de-molde-multicereal-vital-bimbo-bolsa-360-g/p",
+    "productReference": "930950",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39173042",
+      "name": "Pan de Molde Multicereal Vital Bimbo Bolsa 360 g",
+      "measurementUnit": "un",
+      "ean": "7750727010969",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717499/Pan-de-Molde-Multicereal-Vital-Bimbo-Bolsa-360-g-1-207431357.jpg?v=638576122664870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "984861",
+    "productName": "Pan de Molde Integral 390g",
+    "brand": "Wong",
+    "linkText": "pan-de-molde-integral-390g-932909",
+    "link": "/pan-de-molde-integral-390g-932909/p",
+    "productReference": "932909",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39221713",
+      "name": "Pan de Molde Integral 390g",
+      "measurementUnit": "un",
+      "ean": "2050043983851",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694237/Pan-de-Molde-Integral-390g-1-235531710.jpg?v=638458617859770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12965",
+    "productName": "Pan de Molde Blanco Bimbo 480g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-480g",
+    "link": "/pan-de-molde-blanco-bimbo-480g/p",
+    "productReference": "141803",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "12977",
+      "name": "Pan de Molde Blanco Bimbo 480g",
+      "measurementUnit": "un",
+      "ean": "7750727110904",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/635696/141803-01-69799.jpg?v=638211621732300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1014314",
+    "productName": "Pan de Molde Blanco Bimbo Cero Cero 530g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-cero-cero-530g-979213-2",
+    "link": "/pan-de-molde-blanco-bimbo-cero-cero-530g-979213-2/p",
+    "productReference": "979213",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39250093",
+      "name": "Pan de Molde Blanco Bimbo Cero Cero 530g",
+      "measurementUnit": "un",
+      "ean": "7750727012864",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/636014/Pan-de-Molde-Blanco-Bimbo-Cero-Cero-530g-1-351636809.jpg?v=638212594074300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1005832",
+    "productName": "Pan de Molde Bimbo Multigrano Linaza 510g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-multigrano-linaza-510g",
+    "link": "/pan-de-molde-bimbo-multigrano-linaza-510g/p",
+    "productReference": "976612",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39242880",
+      "name": "Pan de Molde Bimbo Multigrano Linaza 510g",
+      "measurementUnit": "un",
+      "ean": "7750727012710",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/636010/Pan-de-Molde-Bimbo-Multigrano-Linaza-510g-1-351634387.jpg?v=638212594061800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8704",
+    "productName": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g/p",
+    "productReference": "286017",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8714",
+      "name": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000384",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/162150/PAN-DE-MOLDE-BLANCO-X560GR-DON-MAMINO-PAN-D-MOLDE-BLANC-1-9775.jpg?v=636387596116700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8706",
+    "productName": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-integral-don-mamino-bolsa-560-g",
+    "link": "/pan-de-molde-integral-don-mamino-bolsa-560-g/p",
+    "productReference": "286018",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8716",
+      "name": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000391",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480217/286018-01-9777.jpg?v=637695743023300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8707",
+    "productName": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-marmoleado-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-marmoleado-bolsa-560-g/p",
+    "productReference": "286019",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8717",
+      "name": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000407",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480218/286019-01-9778.jpg?v=637695743025800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14394",
+    "productName": "Pan De Molde Blanco Don Mamino 250 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-blanco-don-mamino-250-g",
+    "link": "/pan-de-molde-blanco-don-mamino-250-g/p",
+    "productReference": "473329",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "14406",
+      "name": "Pan De Molde Blanco Don Mamino 250 g",
+      "measurementUnit": "un",
+      "ean": "7752093000827",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480242/473329-01-85884.jpg?v=637695744992770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8705",
+    "productName": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g/p",
+    "productReference": "439684",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8715",
+      "name": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000414",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480236/439684-01-9776.jpg?v=637695744935270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

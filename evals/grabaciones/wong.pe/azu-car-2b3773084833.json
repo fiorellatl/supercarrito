@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=az%C3%BAcar&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:30.543Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "7084",
+    "productName": "Azúcar Rubia Wong Bolsa 5 kg",
+    "brand": "Wong",
+    "linkText": "azucar-rubia-wong-bolsa-5-kg",
+    "link": "/azucar-rubia-wong-bolsa-5-kg/p",
+    "productReference": "166858",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7086",
+      "name": "Azúcar Rubia Wong Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000081",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285488/frontal-834.jpg?v=636900948344100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.2,
+         "ListPrice": 17.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7080",
+    "productName": "Azúcar Rubia Wong 1kg",
+    "brand": "Wong",
+    "linkText": "az-car-rubia-wong-1kg-116641",
+    "link": "/az-car-rubia-wong-1kg-116641/p",
+    "productReference": "116641",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7082",
+      "name": "Azúcar Rubia Wong 1kg",
+      "measurementUnit": "un",
+      "ean": "7751160000012",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285492/116641-01-838.jpg?v=636900948358500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.2,
+         "ListPrice": 4.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7082",
+    "productName": "Azúcar Rubia Wong Bolsa 2 kg",
+    "brand": "Wong",
+    "linkText": "azucar-rubia-wong-bolsa-2-kg",
+    "link": "/azucar-rubia-wong-bolsa-2-kg/p",
+    "productReference": "116645",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7084",
+      "name": "Azúcar Rubia Wong Bolsa 2 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000029",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285490/frontal-836.jpg?v=636900948350200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7079",
+    "productName": "Azúcar Blanca Wong Bolsa 1 kg",
+    "brand": "Wong",
+    "linkText": "azucar-blanca-wong-bolsa-1-kg",
+    "link": "/azucar-blanca-wong-bolsa-1-kg/p",
+    "productReference": "116639",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7081",
+      "name": "Azúcar Blanca Wong Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000302",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285493/frontal-839.jpg?v=636900948360070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24769",
+    "productName": "Azúcar Rubia Paramonga Bolsa 5 kg",
+    "brand": "Paramonga",
+    "linkText": "azucar-rubia-paramonga-bolsa-5-kg",
+    "link": "/azucar-rubia-paramonga-bolsa-5-kg/p",
+    "productReference": "566556",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "23673",
+      "name": "Azúcar Rubia Paramonga Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472956/566556-01-85446.jpg?v=637677675143170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.5,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53352",
+    "productName": "Azúcar Rubia Dulfina Bolsa 5 kg",
+    "brand": "Dulfina",
+    "linkText": "azucar-rubia-dulfina-bolsa-5-kg-2",
+    "link": "/azucar-rubia-dulfina-bolsa-5-kg-2/p",
+    "productReference": "465118",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39135619",
+      "name": "Azúcar Rubia Dulfina Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000425",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647561/Az-car-Rubia-Dulfina-Bolsa-5-kg-1-237448.jpg?v=638255577830330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7081",
+    "productName": "Azúcar Blanca Wong Bolsa 2 kg",
+    "brand": "Wong",
+    "linkText": "azucar-blanca-wong-bolsa-2-kg",
+    "link": "/azucar-blanca-wong-bolsa-2-kg/p",
+    "productReference": "116643",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7083",
+      "name": "Azúcar Blanca Wong Bolsa 2 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000319",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285491/116643-01-837.jpg?v=636900948352100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7085",
+    "productName": "Azúcar Rubia Paramonga 1kg",
+    "brand": "Paramonga",
+    "linkText": "azucar-rubia-paramonga-1kg",
+    "link": "/azucar-rubia-paramonga-1kg/p",
+    "productReference": "178537",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7087",
+      "name": "Azúcar Rubia Paramonga 1kg",
+      "measurementUnit": "un",
+      "ean": "7751160082933",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472931/frontal-833.jpg?v=637677675083400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7083",
+    "productName": "Azúcar Blanca Wong Bolsa 5 kg",
+    "brand": "Wong",
+    "linkText": "azucar-blanca-wong-bolsa-5-kg",
+    "link": "/azucar-blanca-wong-bolsa-5-kg/p",
+    "productReference": "166857",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7085",
+      "name": "Azúcar Blanca Wong Bolsa 5 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000074",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/285489/frontal-835.jpg?v=636900948347400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7092",
+    "productName": "Azúcar Rubia Dulfina Bolsa 2 kg",
+    "brand": "Dulfina",
+    "linkText": "azucar-rubia-dulfina-bolsa-2-kg",
+    "link": "/azucar-rubia-dulfina-bolsa-2-kg/p",
+    "productReference": "371932",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7094",
+      "name": "Azúcar Rubia Dulfina Bolsa 2 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000449",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647542/frontal-827.jpg?v=638255577735700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.3,
+         "ListPrice": 9.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576768",
+    "productName": "Azúcar Rubia Cuisine & Co 5kg",
+    "brand": "Cuisine & Co",
+    "linkText": "az-car-rubia-cuisine-co-5kg-902155",
+    "link": "/az-car-rubia-cuisine-co-5kg-902155/p",
+    "productReference": "902155",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39174540",
+      "name": "Azúcar Rubia Cuisine & Co 5kg",
+      "measurementUnit": "un",
+      "ean": "2050044288597",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717567/Az-car-Rubia-Cuisine-Co-5kg-1-182289899.jpg?v=638576122916830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7088",
+    "productName": "Azúcar Rubia Dulfina Bolsa 1 kg",
+    "brand": "Dulfina",
+    "linkText": "azucar-rubia-dulfina-bolsa-1-kg",
+    "link": "/azucar-rubia-dulfina-bolsa-1-kg/p",
+    "productReference": "333705",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "7090",
+      "name": "Azúcar Rubia Dulfina Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000234",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647544/frontal-831.jpg?v=638255577744470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7093",
+    "productName": "Azúcar Blanca Refinada Dulfina Bolsa 2 kg",
+    "brand": "Dulfina",
+    "linkText": "azucar-blanca-refinada-dulfina-bolsa-2-kg",
+    "link": "/azucar-blanca-refinada-dulfina-bolsa-2-kg/p",
+    "productReference": "371933",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7095",
+      "name": "Azúcar Blanca Refinada Dulfina Bolsa 2 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000432",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647541/frontal-826.jpg?v=638255577731500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.3,
+         "ListPrice": 10.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7089",
+    "productName": "Azúcar Blanca Dulfina Bolsa1 kg",
+    "brand": "Dulfina",
+    "linkText": "azucar-blanca-dulfina-bolsa1-kg",
+    "link": "/azucar-blanca-dulfina-bolsa1-kg/p",
+    "productReference": "333711",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7091",
+      "name": "Azúcar Blanca Dulfina Bolsa1 kg",
+      "measurementUnit": "un",
+      "ean": "7751160000203",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647543/frontal-830.jpg?v=638255577739470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.7,
+         "ListPrice": 5.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "554459",
+    "productName": "Azúcar Impalpable Extra Fina Fleischmann Bolsa 1 kg",
+    "brand": "Fleischmann",
+    "linkText": "azucar-impalpable-extra-fina-fleischmann-bolsa-1-kg-2-2",
+    "link": "/azucar-impalpable-extra-fina-fleischmann-bolsa-1-kg-2-2/p",
+    "productReference": "787636",
+    "categories": [
+     "/Abarrotes/Repostería/Ingredientes y Complementos de Decoración/"
+    ],
+    "items": [
+     {
+      "itemId": "39152351",
+      "name": "Azúcar Impalpable Extra Fina Fleischmann Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "2050043746609",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472998/Az-car-Impalpable-Extra-Fina-Fleischmann-Bolsa-1-kg-1-140489446.jpg?v=637677677267470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7078",
+    "productName": "Azúcar Blanca Paramonga Bolsa 1 kg",
+    "brand": "Paramonga",
+    "linkText": "azucar-blanca-paramonga-bolsa-1-kg",
+    "link": "/azucar-blanca-paramonga-bolsa-1-kg/p",
+    "productReference": "29491",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "7080",
+      "name": "Azúcar Blanca Paramonga Bolsa 1 kg",
+      "measurementUnit": "un",
+      "ean": "7751160082872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472932/frontal-840.jpg?v=637677675085730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14652",
+    "productName": "Azúcar Impalpable Universal 200 g",
+    "brand": "Universal",
+    "linkText": "azucar-impalpable-universal-200-g-4750",
+    "link": "/azucar-impalpable-universal-200-g-4750/p",
+    "productReference": "4750",
+    "categories": [
+     "/Abarrotes/Repostería/Ingredientes y Complementos de Decoración/"
+    ],
+    "items": [
+     {
+      "itemId": "28710",
+      "name": "Azúcar Impalpable Universal 200 g",
+      "measurementUnit": "un",
+      "ean": "7752230119757",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711358/4750-01-86289.jpg?v=638538106030630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576767",
+    "productName": "Azúcar Rubia Cuisine & Co 1kg",
+    "brand": "Cuisine & Co",
+    "linkText": "az-car-rubia-cuisine-co-1kg-902154",
+    "link": "/az-car-rubia-cuisine-co-1kg-902154/p",
+    "productReference": "902154",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39174539",
+      "name": "Azúcar Rubia Cuisine & Co 1kg",
+      "measurementUnit": "un",
+      "ean": "2050044288603",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717566/Az-car-Rubia-Cuisine-Co-1kg-1-182289898.jpg?v=638576122912770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.4,
+         "ListPrice": 4.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14664",
+    "productName": "Azúcar Impalpable Fleischmann Bolsa 200 g",
+    "brand": "Fleischmann",
+    "linkText": "azucar-impalpable-fleischmann-bolsa-200-g-98714",
+    "link": "/azucar-impalpable-fleischmann-bolsa-200-g-98714/p",
+    "productReference": "98714",
+    "categories": [
+     "/Abarrotes/Repostería/Ingredientes y Complementos de Decoración/"
+    ],
+    "items": [
+     {
+      "itemId": "28722",
+      "name": "Azúcar Impalpable Fleischmann Bolsa 200 g",
+      "measurementUnit": "un",
+      "ean": "7750871001288",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472962/Az-car-Impalpable-Fleischmann-Bolsa-200-g-1-86304.jpg?v=637677675159570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977436",
+    "productName": "Azúcar de Coco Cuisine & Co 450g",
+    "brand": "Cuisine & Co",
+    "linkText": "azucar-de-coco-cuisine-co-450g-975286-2",
+    "link": "/azucar-de-coco-cuisine-co-450g-975286-2/p",
+    "productReference": "975286",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39214338",
+      "name": "Azúcar de Coco Cuisine & Co 450g",
+      "measurementUnit": "un",
+      "ean": "2050044176788",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/605666/AZ-CAR-DE-COCO-ORG-DOYPACK-450G-C-CO-1-349080304.jpg?v=638072523431630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "567398",
+    "productName": "Azúcar Rubia Con Stevia Cuisine&Co Doypack 500 g",
+    "brand": "Cuisine & Co",
+    "linkText": "azucar-rubia-con-stevia-cuisine-co-doypack-500-g-793258-2-2",
+    "link": "/azucar-rubia-con-stevia-cuisine-co-doypack-500-g-793258-2-2/p",
+    "productReference": "793258",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39165206",
+      "name": "Azúcar Rubia Con Stevia Cuisine&Co Doypack 500 g",
+      "measurementUnit": "un",
+      "ean": "2050044288634",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694098/Az-car-Rubia-Con-Stevia-Cuisine-Co-Doypack-500-g-1-150004760.jpg?v=638455272183030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "567397",
+    "productName": "Azúcar Blanca Con Stevia Cuisine&Co Doypack 500 g",
+    "brand": "Cuisine & Co",
+    "linkText": "azucar-blanca-con-stevia-cuisine-co-doypack-500-g-793257-2-2",
+    "link": "/azucar-blanca-con-stevia-cuisine-co-doypack-500-g-793257-2-2/p",
+    "productReference": "793257",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "39165205",
+      "name": "Azúcar Blanca Con Stevia Cuisine&Co Doypack 500 g",
+      "measurementUnit": "un",
+      "ean": "2050044288641",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694097/Az-car-Blanca-Con-Stevia-Cuisine-Co-Doypack-500-g-1-150004759.jpg?v=638455272178670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "59030",
+    "productName": "Azúcar de Coco Orgánico Coco-Sugar Doypack 454 g",
+    "brand": "Coco-Sugar",
+    "linkText": "azucar-de-coco-organico-coco-sugar-doypack-454-g-753132-2-2",
+    "link": "/azucar-de-coco-organico-coco-sugar-doypack-454-g-753132-2-2/p",
+    "productReference": "753132",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Rubia/"
+    ],
+    "items": [
+     {
+      "itemId": "39140185",
+      "name": "Azúcar de Coco Orgánico Coco-Sugar Doypack 454 g",
+      "measurementUnit": "un",
+      "ean": "2050043393889",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/309048/Azucar-De-Coco-Organico-Coco-Sugar-Doypack-454-g-1-36818613.jpg?v=637001100959100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.9,
+         "ListPrice": 30.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576770",
+    "productName": "Azúcar Blanca Cuisine & Co 5kg",
+    "brand": "Cuisine & Co",
+    "linkText": "az-car-blanca-cuisine-co-5kg-902157",
+    "link": "/az-car-blanca-cuisine-co-5kg-902157/p",
+    "productReference": "902157",
+    "categories": [
+     "/Desayuno/Azúcar y Edulcorantes/Azúcar Blanca/"
+    ],
+    "items": [
+     {
+      "itemId": "39174542",
+      "name": "Azúcar Blanca Cuisine & Co 5kg",
+      "measurementUnit": "un",
+      "ean": "2050044288672",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717400/Az-car-Blanca-Cuisine-Co-5kg-12-182289901.jpg?v=638576122273600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

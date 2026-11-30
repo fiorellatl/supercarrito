@@ -15,6 +15,7 @@ import {
   quitar,
   resolverCompra,
   type Libreta,
+  sacar,
 } from "../../lib/libreta.ts";
 import { soloLoNuevo } from "../../lib/carrito.ts";
 import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
@@ -111,6 +112,7 @@ type Paso =
   | { editar: { de: string; a: string } }
   | { marcar: { texto: string; compra: boolean } }
   | { comprar: string[] }
+  | { sacar: string } // el toque «Sí, quitar» en la tarjeta de «saca la cebolla»
   | { repetir: { texto: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] };
 
 const buscarLinea = (libreta: Libreta, texto: string) => {
@@ -128,6 +130,7 @@ function aplicar(libreta: Libreta, paso: Paso): Libreta {
   if ("editar" in paso) return editar(libreta, buscarLinea(libreta, paso.editar.de).id, paso.editar.a);
   if ("marcar" in paso) return marcarCompra(libreta, buscarLinea(libreta, paso.marcar.texto).id, paso.marcar.compra);
   if ("comprar" in paso) return resolverCompra(libreta, paso.comprar);
+  if ("sacar" in paso) return sacar(libreta, buscarLinea(libreta, paso.sacar).id);
   if ("repetir" in paso)
     return paso.repetir.reduce(
       (lib, r) => anotar(lib, r.texto, "repetida", r.cantidad != null ? { cantidad: r.cantidad, unidad: r.unidad } : undefined),
@@ -176,7 +179,7 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
     return {
       obtenido,
       historial,
-      herramientas: ["libreta.anotar", "libreta.quitar", "libreta.editar", "libreta.marcarCompra", "libreta.resolverCompra", ...HERRAMIENTAS_LECTURA, ...(quiereCarrito ? ["cart.comprarLibreta"] : [])],
+      herramientas: ["libreta.anotar", "libreta.quitar", "libreta.editar", "libreta.marcarCompra", "libreta.resolverCompra", "libreta.sacar", ...HERRAMIENTAS_LECTURA, ...(quiereCarrito ? ["cart.comprarLibreta"] : [])],
     };
   }
 

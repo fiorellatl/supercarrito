@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=queso%20fresco&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:46.931Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "3676",
+    "productName": "Queso Fresco Bonlé x kg",
+    "brand": "Bonlé",
+    "linkText": "queso-fresco-bonle-x-kg-432076",
+    "link": "/queso-fresco-bonle-x-kg-432076/p",
+    "productReference": "432076",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3678",
+      "name": "Queso Fresco Bonlé x kg",
+      "measurementUnit": "kg",
+      "ean": "7751271029780",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/554525/432076-01-8766.jpg?v=637905135043200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.5,
+         "ListPrice": 36.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3491",
+    "productName": "Queso Cottage Plusa pote 225 g",
+    "brand": "Plusa",
+    "linkText": "queso-cottage-plusa-pote-225-g-3520",
+    "link": "/queso-cottage-plusa-pote-225-g-3520/p",
+    "productReference": "3520",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3493",
+      "name": "Queso Cottage Plusa pote 225 g",
+      "measurementUnit": "un",
+      "ean": "7755507138390",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/156983/Queso-Cabana-Plusa-Pote-225-g-3520.jpg?v=636088709436600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3666",
+    "productName": "Queso Fresco Light Cuisine & Co x kg",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-fresco-light-cuisine-co-x-kg-404744",
+    "link": "/queso-fresco-light-cuisine-co-x-kg-404744/p",
+    "productReference": "404744",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3668",
+      "name": "Queso Fresco Light Cuisine & Co x kg",
+      "measurementUnit": "kg",
+      "ean": "2563140000005",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/575006/frontal-2726.jpg?v=637976508630230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.8,
+         "ListPrice": 36,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3694",
+    "productName": "Queso Fresco Gloria x kg",
+    "brand": "Gloria",
+    "linkText": "queso-fresco-gloria-x-kg-495730",
+    "link": "/queso-fresco-gloria-x-kg-495730/p",
+    "productReference": "495730",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3696",
+      "name": "Queso Fresco Gloria x kg",
+      "measurementUnit": "kg",
+      "ean": "7751271029841",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790990/495730-01-8769.jpg?v=638938245830070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.5,
+         "ListPrice": 40.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3557",
+    "productName": "Queso Fresco Andino Plusa x kg",
+    "brand": "Plusa",
+    "linkText": "queso-fresco-andino-plusa-x-kg-45491",
+    "link": "/queso-fresco-andino-plusa-x-kg-45491/p",
+    "productReference": "45491",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3559",
+      "name": "Queso Fresco Andino Plusa x kg",
+      "measurementUnit": "kg",
+      "ean": "2561070000003",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692513/frontal-2778.jpg?v=638442742975670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.5,
+         "ListPrice": 46.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564361",
+    "productName": "Queso Fresco Laive x kg",
+    "brand": "Laive",
+    "linkText": "queso-fresco-laive-x-kg-903364",
+    "link": "/queso-fresco-laive-x-kg-903364/p",
+    "productReference": "903364",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39162113",
+      "name": "Queso Fresco Laive x kg",
+      "measurementUnit": "kg",
+      "ean": "2585090000003",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/699312/Queso-Fresco-Laive-x-kg-1-184694247.jpg?v=638483890134700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.9,
+         "ListPrice": 43.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3670",
+    "productName": "Queso Cabaña Light Piamonte Pote 250 gr",
+    "brand": "Piamonte",
+    "linkText": "queso-cabana-light-piamonte-pote-250-g-408490",
+    "link": "/queso-cabana-light-piamonte-pote-250-g-408490/p",
+    "productReference": "408490",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3672",
+      "name": "Queso Cabaña Light Piamonte Pote 250 gr",
+      "measurementUnit": "un",
+      "ean": "7750289000255",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/540170/408490-01-8764.jpg?v=637867209664270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572500",
+    "productName": "Queso Fresco Sin Lactosa Laive x kg",
+    "brand": "Laive",
+    "linkText": "queso-fresco-sin-lactosa-laive-x-kg-903367",
+    "link": "/queso-fresco-sin-lactosa-laive-x-kg-903367/p",
+    "productReference": "903367",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39170294",
+      "name": "Queso Fresco Sin Lactosa Laive x kg",
+      "measurementUnit": "kg",
+      "ean": "2585150000004",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692025/Queso-Fresco-Sin-Lactosa-Laive-x-kg-1-184694250.jpg?v=638436693736500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45.5,
+         "ListPrice": 45.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3697",
+    "productName": "Queso Fresco Sin Lactosa Gloria Zero Lacto x kg (400g aprox)",
+    "brand": "Gloria",
+    "linkText": "queso-fresco-sin-lactosa-gloria-zero-lacto-x-kg-400g-aprox-495734",
+    "link": "/queso-fresco-sin-lactosa-gloria-zero-lacto-x-kg-400g-aprox-495734/p",
+    "productReference": "495734",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3699",
+      "name": "Queso Fresco Sin Lactosa Gloria Zero Lacto x kg (400g aprox)",
+      "measurementUnit": "kg",
+      "ean": "2557500000002",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790988/frontal-5135.jpg?v=638938245820730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.5,
+         "ListPrice": 41.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1017999",
+    "productName": "Queso Feta LeFromelier x kg",
+    "brand": "LeFromelier",
+    "linkText": "queso-feta-lefromelier-x-kg-981917",
+    "link": "/queso-feta-lefromelier-x-kg-981917/p",
+    "productReference": "981917",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39253763",
+      "name": "Queso Feta LeFromelier x kg",
+      "measurementUnit": "kg",
+      "ean": "2564650000004",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/719118/Queso-Feta-LeFromelier-x-kg-1-351639715.jpg?v=638586706374930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 120.5,
+         "ListPrice": 120.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "986137",
+    "productName": "Queso Cottage Cuisine & Co 227g",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-cottage-cuisine-co-227g-2-2",
+    "link": "/queso-cottage-cuisine-co-227g-2-2/p",
+    "productReference": "976359",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39222983",
+      "name": "Queso Cottage Cuisine & Co 227g",
+      "measurementUnit": "un",
+      "ean": "7750618003247",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/588341/QUESO-COTTAGE-CUISINE-CO-POTE-X-227-GR-1-351632960.jpg?v=638016484427270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.52,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36114",
+    "productName": "Queso Fresco de Cabra Duman x Kg",
+    "brand": "Duman",
+    "linkText": "queso-fresco-de-cabra-duman-x-kg-2-2",
+    "link": "/queso-fresco-de-cabra-duman-x-kg-2-2/p",
+    "productReference": "718803",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "36043",
+      "name": "Queso Fresco de Cabra Duman x Kg",
+      "measurementUnit": "kg",
+      "ean": "2555000000003",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722366/Queso-Fresco-de-Cabra-Duman-x-Kg-1-239156.jpg?v=638609277992170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 102.9,
+         "ListPrice": 102.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3695",
+    "productName": "Queso Fresco Gloria x kg (250g aprox)",
+    "brand": "Gloria",
+    "linkText": "queso-fresco-gloria-x-kg-250g-aprox-495731",
+    "link": "/queso-fresco-gloria-x-kg-250g-aprox-495731/p",
+    "productReference": "495731",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3697",
+      "name": "Queso Fresco Gloria x kg (250g aprox)",
+      "measurementUnit": "kg",
+      "ean": "2557470000002",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790991/495731-01-8770.jpg?v=638938245835400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.5,
+         "ListPrice": 43.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564359",
+    "productName": "Queso Fresco Laive Sbelt Laive x kg",
+    "brand": "Laive",
+    "linkText": "queso-fresco-laive-sbelt-laive-x-kg-903365",
+    "link": "/queso-fresco-laive-sbelt-laive-x-kg-903365/p",
+    "productReference": "903365",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39162114",
+      "name": "Queso Fresco Laive Sbelt Laive x kg",
+      "measurementUnit": "kg",
+      "ean": "2585100000009",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692022/Queso-Fresco-Laive-Sbelt-Laive-x-kg-1-184694248.jpg?v=638436693719600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.5,
+         "ListPrice": 43.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3524",
+    "productName": "Queso Fresco Light Laive Sbelt x kg",
+    "brand": "Laive",
+    "linkText": "queso-fresco-light-laive-sbelt-x-kg-18934",
+    "link": "/queso-fresco-light-laive-sbelt-x-kg-18934/p",
+    "productReference": "18934",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3526",
+      "name": "Queso Fresco Light Laive Sbelt x kg",
+      "measurementUnit": "kg",
+      "ean": "2565310000006",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/693429/18934-1.jpg?v=638454347864930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 40.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576548",
+    "productName": "Queso Fresco Cuisine & Co x kg",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-fresco-cuisine-co-x-kg-3",
+    "link": "/queso-fresco-cuisine-co-x-kg-3/p",
+    "productReference": "404743",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3667",
+      "name": "Queso Fresco Cuisine & Co x kg",
+      "measurementUnit": "kg",
+      "ean": "2563160000009",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/575007/frontal-2727.jpg?v=637976508634430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.8,
+         "ListPrice": 36,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "48541",
+    "productName": "Queso Fresco De Vaca Light Duman x kg",
+    "brand": "Duman",
+    "linkText": "queso-fresco-de-vaca-light-duman-x-kg-2-2",
+    "link": "/queso-fresco-de-vaca-light-duman-x-kg-2-2/p",
+    "productReference": "739479",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "48064",
+      "name": "Queso Fresco De Vaca Light Duman x kg",
+      "measurementUnit": "kg",
+      "ean": "2569290000001",
+      "unitMultiplier": 0.35,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722367/Queso-Fresco-De-Vaca-Light-Duman-x-kg-1-22706072.jpg?v=638609277996600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 69.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36122",
+    "productName": "Queso Fresco Burrata Fior Di Latte Duman Doypack 200 gr",
+    "brand": "Duman",
+    "linkText": "queso-fresco-burrata-fior-di-latte-duman-doypack-200-gr-2-2",
+    "link": "/queso-fresco-burrata-fior-di-latte-duman-doypack-200-gr-2-2/p",
+    "productReference": "718811",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "36054",
+      "name": "Queso Fresco Burrata Fior Di Latte Duman Doypack 200 gr",
+      "measurementUnit": "un",
+      "ean": "7758759000132",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839725/718811-01-239164.jpg?v=639189669893000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3490",
+    "productName": "Queso Fresco Pasteurizado Laive x kg",
+    "brand": "Laive",
+    "linkText": "queso-fresco-pasteurizado-laive-x-kg-3519",
+    "link": "/queso-fresco-pasteurizado-laive-x-kg-3519/p",
+    "productReference": "3519",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3492",
+      "name": "Queso Fresco Pasteurizado Laive x kg",
+      "measurementUnit": "kg",
+      "ean": "2565120000005",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/533516/frontal-5602.jpg?v=637837405266870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.5,
+         "ListPrice": 36.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105764",
+    "productName": "Queso Cottage Deslactosado Delice 227g",
+    "brand": "Delice",
+    "linkText": "queso-cottage-deslactosado-delice-227g-1064112",
+    "link": "/queso-cottage-deslactosado-delice-227g-1064112/p",
+    "productReference": "1064112",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39341324",
+      "name": "Queso Cottage Deslactosado Delice 227g",
+      "measurementUnit": "un",
+      "ean": "7750618003964",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821785/QUESO-COTTAGE-DELICE-DESLAC-POT-227G-1-351719907.jpg?v=639084262026900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3475",
+    "productName": "Queso Fresco Floralp Molde 500 gr",
+    "brand": "Floralp",
+    "linkText": "queso-fresco-floralp-molde-500-g-245-2",
+    "link": "/queso-fresco-floralp-molde-500-g-245-2/p",
+    "productReference": "245",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3477",
+      "name": "Queso Fresco Floralp Molde 500 gr",
+      "measurementUnit": "un",
+      "ean": "7751758876821",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/243213/frontal-5610.jpg?v=636722100457700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.5,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3596",
+    "productName": "Queso Cabaña Piamonte Pote 250 gr",
+    "brand": "Piamonte",
+    "linkText": "queso-cabana-piamonte-pote-250-g-273407",
+    "link": "/queso-cabana-piamonte-pote-250-g-273407/p",
+    "productReference": "273407",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "3598",
+      "name": "Queso Cabaña Piamonte Pote 250 gr",
+      "measurementUnit": "un",
+      "ean": "2050002232914",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/538381/273407-01-2759.jpg?v=637859220033070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549060",
+    "productName": "Queso Cottage Delice 226g",
+    "brand": "Delice",
+    "linkText": "queso-cottage-delice-226g-357393",
+    "link": "/queso-cottage-delice-226g-357393/p",
+    "productReference": "357393",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39147060",
+      "name": "Queso Cottage Delice 226g",
+      "measurementUnit": "un",
+      "ean": "7750618001748",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/811981/Queso-Cottage-Delice-227g-1-75296.jpg?v=639035877798200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1069081",
+    "productName": "Queso Fresco Sin Lactosa Gloria Zero Lacto x kg (250g aprox)",
+    "brand": "Gloria",
+    "linkText": "queso-fresco-sin-lactosa-gloria-zero-lacto-x-kg-250g-aprox-1028759",
+    "link": "/queso-fresco-sin-lactosa-gloria-zero-lacto-x-kg-250g-aprox-1028759/p",
+    "productReference": "1028759",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "39304621",
+      "name": "Queso Fresco Sin Lactosa Gloria Zero Lacto x kg (250g aprox)",
+      "measurementUnit": "kg",
+      "ean": "7751271035262",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791013/Queso-Fresco-Sin-Lactosa-Gloria-Zero-Lacto-x-kg-250g-aprox-1-351686210.jpg?v=638938245959270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 42.9,
+         "ListPrice": 42.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

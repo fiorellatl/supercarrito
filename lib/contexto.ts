@@ -196,6 +196,22 @@ const CODIGO = /<\/?[a-z][^>]*>/i;
 // «Sí es compra»). Se comparan sin tildes.
 const ORDEN_DE_QUITAR =
   /^(?:mejor\s+)?(?:ya\s+)?(?:no\s+(?:compres|compren|compremos|traigas|traigan|lleves|pongas|agregues|pidas)|(?:saca|sacale|sacame|quita|quitale|quitame|borra|borrale|elimina|retira)\b)/;
+// Qué pide sacar una orden: «saca la cebolla» → «cebolla», «mejor no compres
+// el arroz» → «arroz». Sin tildes, para comparar. `undefined` si la línea no
+// es una orden de quitar o no nombra nada («sácalo»).
+export function loQueSaca(texto: string): string | undefined {
+  const util = desnudo(limpiarBordes(sinEncabezado(texto) || texto)).trim();
+  const m = util.match(ORDEN_DE_QUITAR) ?? desnudo(texto).trim().match(ORDEN_DE_QUITAR);
+  if (!m) return undefined;
+  const resto = (m.input ?? "")
+    .slice((m.index ?? 0) + m[0].length)
+    .replace(/^\s*(?:de\s+la\s+lista\s+)?(?:el|la|los|las|lo|un|una|unos|unas|de|del)?\s+/, "")
+    .replace(/\s+(?:de\s+(?:la\s+)?lista|porfa|por\s+favor|mejor|nomas|nomás)\s*$/, "")
+    .replace(/^(?:el|la|los|las)\s+/, "")
+    .trim();
+  return resto || undefined;
+}
+
 // «ya tengo en casa», «tengo 100 soles». «ya no hay leche» NO está: eso pide leche.
 const LO_QUE_HAY = /^(?:ya\s+)?(?:tengo|tenemos)\b/;
 // La plata no se busca en el catálogo.

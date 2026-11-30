@@ -61,9 +61,11 @@ import {
   deshacerUltimoBloque,
   lecturaDe,
   libretaVacia,
+  lineasQueSaca,
   marcarCompra,
   partir,
   quitar,
+  sacar,
   type Libreta,
   type Linea,
 } from "@/lib/libreta";
@@ -1402,6 +1404,13 @@ export default function App() {
     .filter(({ lectura }) => lectura.naturaleza !== "compra");
   const itemHoja = hoja ? items?.find((it) => it.ingrediente === hoja.ingrediente) : undefined;
 
+  // «saca la cebolla» con cebolla en la lista: se pregunta, nunca se quita sola.
+  // «No, que siga» marca la orden como «no era una compra» y la tarjeta se va.
+  const ordenesDeSacar = noSeBusca
+    .filter(({ linea }) => linea.esCompra === undefined)
+    .map(({ linea }) => ({ linea, nombra: lineasQueSaca(libreta, linea.id) }))
+    .filter(({ nombra }) => nombra.length > 0);
+
   // Lo que hay en la lista para comprar, en el orden en que se escribió.
   const lineasCompra = libreta.lineas.filter((l) => lecturaDe(l).naturaleza === "compra");
   const vivos = (items ?? []).filter((i) => !i.fuera && i.elegido?.encontrado);
@@ -1889,6 +1898,37 @@ export default function App() {
                   {` ${tuCadena}`}, con foto y precio. Tú decides marca, tamaño y cantidad.
                 </p>
               )}
+
+              {ordenesDeSacar.map(({ linea, nombra }) => {
+                const que = nombra.map((l) => `«${l.texto}»`).join(" y ");
+                return (
+                  <div
+                    key={`sacar-${linea.id}`}
+                    role="group"
+                    aria-label={`Escribiste ${linea.texto}`}
+                    style={{
+                      marginTop: 14,
+                      padding: "12px 14px",
+                      borderRadius: 14,
+                      border: `1.5px solid ${color.aji}`,
+                      background: color.papel,
+                    }}
+                  >
+                    <div style={{ ...lapiz, fontSize: 12.5 }}>«{linea.texto}»</div>
+                    <div style={{ fontWeight: 700, color: color.tinta, margin: "4px 0 10px" }}>
+                      ¿Quito {que} de tu lista?
+                    </div>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <Boton variante="lleno" chico onClick={() => setLibreta((lb) => sacar(lb, linea.id))}>
+                        Sí, quitar
+                      </Boton>
+                      <Boton chico onClick={() => setLibreta((lb) => marcarCompra(lb, linea.id, false))}>
+                        No, que siga
+                      </Boton>
+                    </div>
+                  </div>
+                );
+              })}
 
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}

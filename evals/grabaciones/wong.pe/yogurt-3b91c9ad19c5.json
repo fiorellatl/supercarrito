@@ -1,0 +1,961 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=yogurt&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:46.020Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "61011",
+    "productName": "Yogurt Griego Vakimu Original 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-original-960g-769533",
+    "link": "/yogurt-griego-vakimu-original-960g-769533/p",
+    "productReference": "769533",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141623",
+      "name": "Yogurt Griego Vakimu Original 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001015",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/801569/Yogurt-Griego-Vakimu-Original-1-Kg-1-80253826.jpg?v=638998509947270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.3,
+         "ListPrice": 12.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "979166",
+    "productName": "Yogurt Griego Descremado Danlac Sabor Natural Frasco 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-griego-descremado-danlac-sabor-natural-frasco-900g-2-2",
+    "link": "/yogurt-griego-descremado-danlac-sabor-natural-frasco-900g-2-2/p",
+    "productReference": "975117",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39216068",
+      "name": "Yogurt Griego Descremado Danlac Sabor Natural Frasco 900g",
+      "measurementUnit": "un",
+      "ean": "7750632006507",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/600181/Yogurt-Griego-Natural-Danlac-900g-1-347391310.jpg?v=638049298701530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091964",
+    "productName": "Yogurt Sin Lactosa Vakimu+Pro Frambuesa 350g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-sin-lactosa-vakimu-pro-frambuesa-350g-1050322",
+    "link": "/yogurt-sin-lactosa-vakimu-pro-frambuesa-350g-1050322/p",
+    "productReference": "1050322",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39327511",
+      "name": "Yogurt Sin Lactosa Vakimu+Pro Frambuesa 350g",
+      "measurementUnit": "un",
+      "ean": "7756305001770",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793988/Yogurt-Sin-Lactosa-Vakimu-Pro-Frambuesa-350g-1-351706518.jpg?v=638959846028470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "60944",
+    "productName": "Yogurt Griego Vakimu Frutos del Bosque 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-frutos-del-bosque-960g-769534",
+    "link": "/yogurt-griego-vakimu-frutos-del-bosque-960g-769534/p",
+    "productReference": "769534",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141600",
+      "name": "Yogurt Griego Vakimu Frutos del Bosque 960g",
+      "measurementUnit": "un",
+      "ean": "7756305000995",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/802702/Yogurt-Griego-Vakimu-Frutos-del-Bosque-960g-1-80253827.jpg?v=638999592436900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.3,
+         "ListPrice": 12.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1057926",
+    "productName": "Yogurt Proteico Sin Lactosa Vakimu +Pro Sabor Vainilla 350g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-proteico-sin-lactosa-vakimu-pro-sabor-vainilla-350g-1021513",
+    "link": "/yogurt-proteico-sin-lactosa-vakimu-pro-sabor-vainilla-350g-1021513/p",
+    "productReference": "1021513",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39294342",
+      "name": "Yogurt Proteico Sin Lactosa Vakimu +Pro Sabor Vainilla 350g",
+      "measurementUnit": "un",
+      "ean": "7756305001541",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717788/Yogurt-Proteico-Sin-Lactosa-Vakimo-Pro-Sabor-Vainilla-350g-1-351677664.jpg?v=638578175553700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1057927",
+    "productName": "Yogurt Descremado Sin Lactosa Quark Sabor Vainilla 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-descremado-sin-lactosa-quark-sabor-vainilla-500g-1021511",
+    "link": "/yogurt-descremado-sin-lactosa-quark-sabor-vainilla-500g-1021511/p",
+    "productReference": "1021511",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39294343",
+      "name": "Yogurt Descremado Sin Lactosa Quark Sabor Vainilla 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001251",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717786/Yogurt-Descremado-Sin-Lactosa-Quark-Sabor-Vainilla-500g-1-351677665.jpg?v=638578175547800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "965167",
+    "productName": "Yogurt Descremado Vakimu Quark 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-descremado-vakimu-quark-500g",
+    "link": "/yogurt-descremado-vakimu-quark-500g/p",
+    "productReference": "957904",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39202662",
+      "name": "Yogurt Descremado Vakimu Quark 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001237",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/543814/Yogurt-Descremado-Vakimu-Quark-500g-Yogurt-Vakimu-Descremado-Natural-Quark-500-g-1-275539494.jpg?v=637879983114800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031680",
+    "productName": "Yogurt Vakimu +Pro Fresa 160g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-vakimu-pro-fresa-160g-992047-2",
+    "link": "/yogurt-vakimu-pro-fresa-160g-992047-2/p",
+    "productReference": "992047",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39267416",
+      "name": "Yogurt Vakimu +Pro Fresa 160g",
+      "measurementUnit": "un",
+      "ean": "7756305001480",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/643564/Yogurt-Vakimu-Pro-Fresa-160g-1-351650415.jpg?v=638234949991870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.52,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "59567",
+    "productName": "Yogurt Natural SKYR Plusa 500g",
+    "brand": "Plusa",
+    "linkText": "yogurt-natural-skyr-plusa-500g-2-2",
+    "link": "/yogurt-natural-skyr-plusa-500g-2-2/p",
+    "productReference": "756030",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39140559",
+      "name": "Yogurt Natural SKYR Plusa 500g",
+      "measurementUnit": "un",
+      "ean": "7750587001015",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/369484/Yogurt-Est-lo-Islandes-SKYR-Plusa-Natural-Pote-500-g-1-45301364.jpg?v=637303680759870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031681",
+    "productName": "Yogurt Vakimu +Pro Arándano 160g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-vakimu-pro-arandano-160g-992048-2",
+    "link": "/yogurt-vakimu-pro-arandano-160g-992048-2/p",
+    "productReference": "992048",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39267417",
+      "name": "Yogurt Vakimu +Pro Arándano 160g",
+      "measurementUnit": "un",
+      "ean": "7756305001473",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/643565/Yogurt-Vakimu-Pro-Ar-ndano-160g-1-351650416.jpg?v=638234949994530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.52,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091962",
+    "productName": "Yogurt Sin Lactosa Vakimu+Pro Coco Acaí 350g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-sin-lactosa-vakimu-pro-coco-aca-350g-1050321",
+    "link": "/yogurt-sin-lactosa-vakimu-pro-coco-aca-350g-1050321/p",
+    "productReference": "1050321",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39327509",
+      "name": "Yogurt Sin Lactosa Vakimu+Pro Coco Acaí 350g",
+      "measurementUnit": "un",
+      "ean": "7756305001763",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793987/Yogurt-Sin-Lactosa-Vakimu-Pro-Coco-Aca-350g-1-351706516.jpg?v=638959846025330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "577132",
+    "productName": "Yogurt Griego Vakimu Mango Pasión 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-mango-pasi-n-960g-902699",
+    "link": "/yogurt-griego-vakimu-mango-pasi-n-960g-902699/p",
+    "productReference": "902699",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39174818",
+      "name": "Yogurt Griego Vakimu Mango Pasión 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001008",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/801573/Yogurt-Griego-Mango-con-Fresa-Pote-1-Kg-1-183587753.jpg?v=638998509965930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.3,
+         "ListPrice": 12.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1066442",
+    "productName": "Yogurt Kéfir Duman 500g",
+    "brand": "Duman",
+    "linkText": "yogurt-k-fir-duman-500g-1026711",
+    "link": "/yogurt-k-fir-duman-500g-1026711/p",
+    "productReference": "1026711",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39301983",
+      "name": "Yogurt Kéfir Duman 500g",
+      "measurementUnit": "un",
+      "ean": "7758759000590",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/735695/Yogurt-K-fir-Duman-500g-1-351684116.jpg?v=638666842145100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5348",
+    "productName": "Yogurt Gloria Battimix Vainilla 146g",
+    "brand": "Gloria",
+    "linkText": "yogurt-gloria-battimix-vainilla-146g-49186001",
+    "link": "/yogurt-gloria-battimix-vainilla-146g-49186001/p",
+    "productReference": "49186001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Infantil/"
+    ],
+    "items": [
+     {
+      "itemId": "5350",
+      "name": "Yogurt Gloria Battimix Vainilla 146g",
+      "measurementUnit": "un",
+      "ean": "7751271012263",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839718/frontal-1995.jpg?v=639189669862900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p4x11.90|Tag - Wong Yogurt Gloria del 26al30 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5350,39202603,39163876,39257224"
+             }
+            ],
+            "minimumQuantity": 4
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "298"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5422",
+    "productName": "Yogurt Bebible Gloria Vainilla Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-vainilla-galonera-1-6kg-110363003",
+    "link": "/yogurt-bebible-gloria-vainilla-galonera-1-6kg-110363003/p",
+    "productReference": "110363003",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5424",
+      "name": "Yogurt Bebible Gloria Vainilla Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271031387",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/861563/frontal-1953.jpg?v=639301017653530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Wong Yogurt Gloria del 23al30 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,34814,27990,5422,5424,39278163"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5421",
+    "productName": "Yogurt Bebible Gloria Fresa Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-fresa-galonera-1-6kg-110363002",
+    "link": "/yogurt-bebible-gloria-fresa-galonera-1-6kg-110363002/p",
+    "productReference": "110363002",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5423",
+      "name": "Yogurt Bebible Gloria Fresa Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271036504",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/861564/110363002-01-1954.jpg?v=639301017663530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Wong Yogurt Gloria del 23al30 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,34814,27990,5422,5424,39278163"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1057930",
+    "productName": "Yogurt Descremado Sin Lactosa Quark Sabor Fresa 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-descremado-sin-lactosa-quark-sabor-fresa-500g-1021512",
+    "link": "/yogurt-descremado-sin-lactosa-quark-sabor-fresa-500g-1021512/p",
+    "productReference": "1021512",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39294346",
+      "name": "Yogurt Descremado Sin Lactosa Quark Sabor Fresa 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001244",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717787/Yogurt-Descremado-Sin-Lactosa-Quark-Sabor-Fresa-500g-1-351677668.jpg?v=638578175551730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10188",
+    "productName": "Yogurt Entero Danlac Sabor Natural Botella 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-entero-danlac-sabor-natural-botella-900g-2",
+    "link": "/yogurt-entero-danlac-sabor-natural-botella-900g-2/p",
+    "productReference": "511082004",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "10201",
+      "name": "Yogurt Entero Danlac Sabor Natural Botella 900g",
+      "measurementUnit": "un",
+      "ean": "7750632005067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/592139/511082004-01-30536.jpg?v=638025861648200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.15,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031683",
+    "productName": "Yogurt Vakimu +Pro Arándano 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-vakimu-pro-arandano-500g-992050-2",
+    "link": "/yogurt-vakimu-pro-arandano-500g-992050-2/p",
+    "productReference": "992050",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39267419",
+      "name": "Yogurt Vakimu +Pro Arándano 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001510",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/643567/Yogurt-Vakimu-Pro-Ar-ndano-500g-1-351650418.jpg?v=638234950001730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031682",
+    "productName": "Yogurt Vakimu +Pro Fresa 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-vakimu-pro-fresa-500g-992049-2",
+    "link": "/yogurt-vakimu-pro-fresa-500g-992049-2/p",
+    "productReference": "992049",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39267418",
+      "name": "Yogurt Vakimu +Pro Fresa 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001503",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/643566/Yogurt-Vakimu-Pro-Fresa-500g-1-351650417.jpg?v=638234949997670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61010",
+    "productName": "Yogurt Griego Vakimu Arándano 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-ar-ndano-960g-769535",
+    "link": "/yogurt-griego-vakimu-ar-ndano-960g-769535/p",
+    "productReference": "769535",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141622",
+      "name": "Yogurt Griego Vakimu Arándano 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001022",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/801571/Yogurt-Griego-Vakimu-Ar-ndano-1-Kg-1-80253828.jpg?v=638998509955800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.3,
+         "ListPrice": 12.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "966907",
+    "productName": "Yogurt Gloria Griego Sabor Frutos Rojos 120g",
+    "brand": "Gloria",
+    "linkText": "yogurt-gloria-griego-sabor-frutos-rojos-120g",
+    "link": "/yogurt-gloria-griego-sabor-frutos-rojos-120g/p",
+    "productReference": "961522",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39204881",
+      "name": "Yogurt Gloria Griego Sabor Frutos Rojos 120g",
+      "measurementUnit": "un",
+      "ean": "7751271031240",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/851120/Yogurt-Gloria-Griego-Sabor-Frutos-Rojos-120g-1-296565796.jpg?v=639262354588100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p4x6.50|Tag - Wong Yogurt Gloria del 23al30 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "39204881,39256885,39204880,39256882,39256881"
+             }
+            ],
+            "minimumQuantity": 4
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "162"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11285",
+    "productName": "Yogurt Frutado con Fresa Danlac Botella 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-frutado-con-fresa-danlac-botella-900g-2",
+    "link": "/yogurt-frutado-con-fresa-danlac-botella-900g-2/p",
+    "productReference": "511082001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "11297",
+      "name": "Yogurt Frutado con Fresa Danlac Botella 900g",
+      "measurementUnit": "un",
+      "ean": "7750632005234",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739709/511082001-01-37726.jpg?v=638689630863100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.15,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "59961",
+    "productName": "Yogurt Griego Danlac Sabor Natural Frasco 420g",
+    "brand": "Danlac",
+    "linkText": "yogurt-griego-danlac-sabor-natural-frasco-420g-2-2",
+    "link": "/yogurt-griego-danlac-sabor-natural-frasco-420g-2-2/p",
+    "productReference": "768838",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39140842",
+      "name": "Yogurt Griego Danlac Sabor Natural Frasco 420g",
+      "measurementUnit": "un",
+      "ean": "7750632005883",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/600159/Yogurt-Griego-Danlac-Natural-Frasco-420-g-1-74995389.jpg?v=638049298580400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
