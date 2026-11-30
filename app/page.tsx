@@ -82,14 +82,14 @@ import Aviso from "@/app/ui/Aviso";
 import EligeAqui from "@/app/ui/EligeAqui";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
-import Navegacion from "@/app/ui/Navegacion";
+import Navegacion, { type Lugar } from "@/app/ui/Navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
 import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
-import Semana from "@/app/ui/Semana";
+import Semana, { type Pestana } from "@/app/ui/Semana";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
 import { Compositor } from "@/app/ui/Libreta";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
@@ -369,6 +369,7 @@ export default function App() {
   const [menus, setMenus] = useState<MenuResumen[]>([]);
   const [hojaMenus, setHojaMenus] = useState(false);
   const [semanaAbierta, setSemanaAbierta] = useState(false);
+  const [pestanaSemana, setPestanaSemana] = useState<Pestana>("almuerzo");
   const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
 
@@ -847,6 +848,19 @@ export default function App() {
   }, [ruta]);
 
   const ir = (r: Ruta) => setRuta(r);
+
+  // La barra de abajo: cuatro lugares. Semana y Recetas son la misma pantalla
+  // (el planificador) abierta en otra pestaña.
+  function irA(l: Lugar) {
+    if (l === "semana" || l === "recetas") {
+      setPestanaSemana(l === "recetas" ? "mias" : "almuerzo");
+      setSemanaAbierta(true);
+      return;
+    }
+    setSemanaAbierta(false);
+    ir(l === "lista" ? "lista" : "casa");
+  }
+  const lugarSemana: Lugar = pestanaSemana === "mias" ? "recetas" : "semana";
 
   // La lista que llegó por enlace: a quien ya usa la app se le pone en Mi lista;
   // a quien llega por primera vez, entra como lo anotado en el inicio y pasa
@@ -1596,6 +1610,21 @@ export default function App() {
             // de empezar tienen que verse antes que un teclado abierto.
           }}
         />
+        <Navegacion
+          fija
+          onIr={(l) => {
+            // Desde el inicio, la barra también entra: crea la casa como
+            // «Empezar» y, si fue a Semana o Recetas, lo abre tras la tienda.
+            const nueva = crearCasa("");
+            if (l === "semana" || l === "recetas") {
+              setPestanaSemana(l === "recetas" ? "mias" : "almuerzo");
+              setPendiente({ tipo: "menu" });
+            } else ir(l === "lista" ? "lista" : "casa");
+            setCasa(nueva);
+            void repositorioCasa.guardar(nueva);
+            void cargarTiendas();
+          }}
+        />
       </main>
     );
 
@@ -1658,7 +1687,7 @@ export default function App() {
             <Navegacion
               activo="lista"
               cuantos={vivos.length || undefined}
-              onIr={(l) => ir(l === "lista" ? "lista" : "casa")}
+              onIr={irA}
             />
           }
           cuerpo={
@@ -1736,7 +1765,7 @@ export default function App() {
                     onClick: () => void pegarDelPortapapeles(),
                   },
                   { clave: "captura", texto: "Foto o captura", onClick: () => archivoRef.current?.click() },
-                  { clave: "menu", texto: "Planificar la semana", onClick: () => setSemanaAbierta(true) },
+                  { clave: "menu", texto: "Planificar la semana", onClick: () => irA("semana") },
                   ...listas.slice(0, 4).map((x) => ({
                     clave: `lista-${x.id}`,
                     texto: `📋 ${x.nombre}`,
@@ -2124,7 +2153,7 @@ export default function App() {
             <Navegacion
               activo="casa"
               cuantos={vivos.length || undefined}
-              onIr={(l) => ir(l === "lista" ? "lista" : "casa")}
+              onIr={irA}
             />
           }
           cuerpo={
@@ -2515,6 +2544,8 @@ export default function App() {
 
       {semanaAbierta && (
         <Semana
+          key={pestanaSemana}
+          pestanaInicial={pestanaSemana}
           onCerrar={() => setSemanaAbierta(false)}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
@@ -2530,6 +2561,7 @@ export default function App() {
           }}
         />
       )}
+      {semanaAbierta && <Navegacion fija activo={lugarSemana} cuantos={vivos.length || undefined} onIr={irA} />}
 
       {hojaMenus && (
         <Hoja

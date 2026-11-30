@@ -614,3 +614,38 @@ nav,
 @media (prefers-reduced-motion: reduce) {
   .sc-k-mece { animation: none; }
 }
+
+/* --- La navegación de Listaza (Navegacion.tsx, 2026-11-30) -----------------
+   Teléfono: franja carbón abajo, el lugar activo en papel con una rayita roja.
+   Escritorio: pastilla fija arriba, dentro del toldo. */
+.sc-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #1B1712; padding: 8px 4px calc(10px + var(--abajo)); margin: 4px -22px 0; position: sticky; bottom: 0; z-index: 3; }
+/* Con el planificador abierto manda su barra fija; la de la pantalla de atrás se va. */
+:root:has(.sc-nav-fija) .sc-nav:not(.sc-nav-fija) { display: none; }
+.sc-nav-fija { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 40; }
+.sc-nav-lugar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; color: #BFB3A0; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; padding: 6px 2px; min-height: 52px; cursor: pointer; }
+.sc-nav-on { color: #FFFDF6; }
+.sc-nav-on::before { content: ""; position: absolute; top: -8px; left: 50%; width: 28px; margin-left: -14px; height: 3px; border-radius: 2px; background: #E8412C; }
+.sc-nav-lugar b { position: absolute; top: 0; left: calc(50% + 6px); font: 700 10px/15px 'Space Mono', ui-monospace, Menlo, monospace; color: #fff; border-radius: 999px; padding: 0 5px; min-width: 15px; box-sizing: border-box; }
+.sc-nav-lugar:focus-visible { outline: 2px solid #E8412C; outline-offset: -2px; border-radius: 10px; }
+@media (max-width: 899px) {
+  /* Una pantalla que entra deslizándose no debe ensanchar la página: el
+     celular se alejaría y la barra fija quedaría bajo el borde. */
+  .sc-marco { overflow-x: clip; }
+  /* Lo que va debajo de una barra fija se aparta de ella. */
+  :root:has(.sc-nav-fija) { --sc-nav: calc(68px + var(--abajo)); }
+  :root:has(.sc-nav-fija) .sc-marco { padding-bottom: var(--sc-nav) !important; }
+}
+@media (min-width: 900px) {
+  /* .sc-p-nav es sticky: arma su propio apilamiento, y la cabecera (z 2) lo tapaba. */
+  .sc-p-nav:has(> nav.sc-nav) { z-index: 41; }
+  .sc-nav, .sc-p-nav nav.sc-nav {
+    position: fixed !important; top: 12px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
+    display: flex; gap: 2px; background: #1B1712 !important; border-radius: 999px; padding: 4px !important; margin: 0 !important; z-index: 40;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .sc-nav-lugar { flex-direction: row; gap: 6px; padding: 7px 14px; border-radius: 999px; min-height: 0; font-size: 14px; color: #FFFDF6; }
+  .sc-nav-lugar svg { display: none; }
+  .sc-nav-on { background: #FFFDF6; color: #1B1712; }
+  .sc-nav-on::before { display: none; }
+  .sc-nav-lugar b { position: static; font-size: 11px; }
+}
