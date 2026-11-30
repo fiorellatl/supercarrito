@@ -153,7 +153,7 @@ const PRODUCTOS = 14;
 // en seis cards. Solo funciones que la app cumple hoy; Lady Yapa va marcada
 // «Pronto» porque es lo siguiente que se construye. Dibujos de tinta con el
 // rojo del check, quietos: las escenas de arriba ya se mueven.
-const K_TINTA = "#1B1712";
+const K_TINTA = "#141414";
 const K_ROJO = "#E8412C";
 const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] = [
   {

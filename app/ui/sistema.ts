@@ -19,7 +19,7 @@ export const color = {
   papel: "#FFFFFF", // fondo
   papel2: "#F3F7EF", // filas y hojas que suben: verde muy pálido
   blanco: "#FFFFFF", // fondo de toda foto de producto
-  tinta: "#15301F", // TODO lo que escribe la familia: verde casi negro
+  tinta: "#141414", // TODO lo que escribe la familia, y todo botón lleno (tinta de Listaza)
   tinta2: "#3C5446", // lo pegado por la familia, un paso atrás
   lapiz: "#4D6656", // TODO lo que dice SuperCarrito
   lapiz2: "#8A9C90", // lo que dice y casi no importa
@@ -28,12 +28,15 @@ export const color = {
   papaya: "#E8412C", // tomate: el toldo, el foco y el cursor
   ladrillo: "#B8321F", // agotado y error
   aji: "#FFD23F", // lo que espera una decisión de la familia
-  noche: "#15301F", // la hoja oscura y el cartelito de «Elige»
+  noche: "#141414", // la hoja oscura y el cartelito de «Elige»
   // Kiosko y boleta (PO, 2026-11-29): el mostrador es papel kraft y lo que
   // imprime SuperCarrito es una boleta. El rojo del toldo sigue siendo `papaya`.
   kraft: "#D6B78C",
   boleta: "#FFFDF6",
-  carbon: "#1B1712", // tinta de ticketera: el letrero, la ranura, el botón
+  carbon: "#141414", // tinta de ticketera: el letrero, la ranura, el botón
+  // Botones (PO, 2026-11-30): uno solo en toda la app. Lleno = tinta con la
+  // base roja; apagado = gris neutro, nunca marrón ni verde.
+  apagado: "#BDBDBD",
 } as const;
 
 // Una sola familia, sin serif (decisión de la PO): Bricolage Grotesque, la del

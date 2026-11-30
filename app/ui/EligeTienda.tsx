@@ -266,7 +266,7 @@ export default function EligeTienda({
               type="button"
               onClick={onReintentar}
               className="sc-boton"
-              style={{ border: 0, borderRadius: 999, background: color.pino, color: "#fff", fontFamily: fuente, fontWeight: 800, fontSize: 15.5, padding: "14px 22px", cursor: "pointer" }}
+              style={{ border: 0, borderRadius: 999, background: color.tinta, color: "#fff", fontFamily: fuente, fontWeight: 800, fontSize: 15.5, padding: "14px 22px", cursor: "pointer", boxShadow: `0 4px 0 ${color.papaya}` }}
             >
               Intentar de nuevo
             </button>
@@ -399,7 +399,8 @@ export default function EligeTienda({
               style={{
                 border: 0,
                 borderRadius: 999,
-                background: cercana ? color.pino : "#A5D6B0",
+                background: cercana ? color.tinta : color.apagado,
+                boxShadow: cercana ? `0 4px 0 ${color.papaya}` : "none",
                 color: "#fff",
                 fontFamily: fuente,
                 fontWeight: 800,
