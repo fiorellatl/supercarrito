@@ -5,7 +5,7 @@ import { color, fuente, radio } from "@/app/ui/sistema";
 
 // El único botón de la aplicación. Existe una vez y tiene dos formas.
 //
-//  · lleno    — pino. La acción principal de la pantalla. NUNCA hay dos.
+//  · lleno    — tinta con base roja (como «Armar mi carrito»). La acción principal de la pantalla. NUNCA hay dos.
 //  · fantasma — blanco con borde. La alternativa, y todo lo que vive en la
 //               libreta. Aquí es donde vive "hacer la compra": tocable sin
 //               gritar, jamás verde. Comprar no es un CTA.
@@ -34,19 +34,18 @@ const base: CSSProperties = {
 const formas: Record<Variante, CSSProperties> = {
   lleno: {
     border: 0,
-    background: color.pino,
+    background: color.tinta,
     color: "#fff",
     fontWeight: 800,
     fontSize: 15.5,
     padding: "14px 22px",
-    boxShadow:
-      "0 1px 0 rgba(255,255,255,.18) inset, 0 2px 5px rgba(21,48,31,.18), 0 1px 1px rgba(21,48,31,.12)",
+    boxShadow: `0 4px 0 ${color.papaya}`,
   },
   fantasma: {
     border: `1px solid ${color.renglon}`,
     background: color.blanco,
     color: color.tinta,
-    boxShadow: "0 1px 2px rgba(21,48,31,.07)",
+    boxShadow: "0 1px 2px rgba(0,0,0,.06)",
   },
   suave: {
     border: 0,
@@ -71,7 +70,7 @@ export default function Boton({
         ...base,
         ...formas[variante],
         ...(chico ? { fontSize: 12.5, padding: "10px 16px", borderRadius: 999 } : null),
-        ...(props.disabled ? { opacity: 0.45 } : null),
+        ...(props.disabled ? { opacity: 1, background: variante === "lleno" ? color.apagado : undefined, boxShadow: "none" } : null),
         ...style,
       }}
     />
