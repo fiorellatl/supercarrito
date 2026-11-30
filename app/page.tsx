@@ -1185,7 +1185,20 @@ export default function App() {
         if (sesionSincronizada.current === s.id) return;
         sesionSincronizada.current = s.id;
         void repositorioListas.sincronizar().then((ls) => {
-          if (ls) setListas(ls);
+          if (!ls) return;
+          setListas(ls);
+          // Llegó desde otro celular, con listas en su cuenta: pasa del inicio
+          // a elegir tienda y de ahí a Mis compras, donde están sus listas.
+          if (ls.length === 0) return;
+          void repositorioCasa.cargar().then((c) => {
+            if (tieneCasa(c)) return;
+            const nueva = crearCasa("");
+            setCasa(nueva);
+            void repositorioCasa.guardar(nueva);
+            void cargarTiendas();
+            ir("casa");
+            setAviso({ texto: `Entraste. Trajimos ${ls.length === 1 ? "tu lista" : `tus ${ls.length} listas`}.` });
+          });
         });
       }),
     []
@@ -1648,7 +1661,12 @@ export default function App() {
             // Sin foco automático: al entrar por primera vez, las cuatro formas
             // de empezar tienen que verse antes que un teclado abierto.
           }}
+          onCuenta={cuentaDisponible ? () => setHojaCuenta(true) : undefined}
         />
+        {hojaCuenta && (
+          <HojaCuenta titulo="Entra a tu cuenta" onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
+        )}
+        {!hojaCuenta && (
         <Navegacion
           fija
           onIr={(l) => {
@@ -1664,6 +1682,7 @@ export default function App() {
             void cargarTiendas();
           }}
         />
+        )}
       </main>
     );
 
