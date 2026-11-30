@@ -42,7 +42,7 @@ export type ItemResuelto = {
   porElegir?: boolean;
   recienElegido?: boolean; // la familia lo eligió en esta lista: «lo acabas de elegir»
   cantidadPedida?: number;
-  unidadPedida?: "kg" | "un";
+  unidadPedida?: "kg" | "un" | "l";
   envasePedido?: string; // «una bolsa de pan»: no se cuenta, se pregunta
   cantidadElegida?: number;
   fuera?: boolean; // "dejarlo anotado": sigue a la vista y no compra

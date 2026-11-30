@@ -89,6 +89,7 @@ import Hoja from "@/app/ui/Hoja";
 import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
+import Semana from "@/app/ui/Semana";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
 import { Compositor } from "@/app/ui/Libreta";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
@@ -120,7 +121,7 @@ type Item = ProductoWong & {
   alternativa: boolean;
   terminoUsado: string;
   cantidadPedida?: number;
-  unidadPedida?: "kg" | "un";
+  unidadPedida?: "kg" | "un" | "l";
   envasePedido?: string;
 };
 
@@ -367,6 +368,7 @@ export default function App() {
   const [aviso, setAviso] = useState<{ texto: string; deshacer?: number; recuperar?: () => void } | null>(null);
   const [menus, setMenus] = useState<MenuResumen[]>([]);
   const [hojaMenus, setHojaMenus] = useState(false);
+  const [semanaAbierta, setSemanaAbierta] = useState(false);
   const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
 
@@ -876,7 +878,7 @@ export default function App() {
       else anotarTexto(entrada.texto);
     }
     else if (entrada.tipo === "foto") void subirCaptura(entrada.archivo);
-    else setHojaMenus(true);
+    else setSemanaAbierta(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendiente, perfilListo, pideTienda]);
 
@@ -1125,7 +1127,7 @@ export default function App() {
   // «Repetir esta compra»: lo que cruzó la última vez vuelve a la lista con su
   // cantidad, como líneas nuevas. Se busca por el nombre exacto del producto,
   // que es la búsqueda que mejor acierta en Wong.
-  function repetir(c: { lineas: { nombre: string; cantidad?: number; unidad?: "kg" | "un" }[] }) {
+  function repetir(c: { lineas: { nombre: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] }) {
     const ya = new Set(libreta.lineas.map((l) => clave(l.texto)));
     const nuevas = c.lineas.filter((x) => !ya.has(clave(x.nombre)));
     if (nuevas.length === 0) {
@@ -1734,7 +1736,7 @@ export default function App() {
                     onClick: () => void pegarDelPortapapeles(),
                   },
                   { clave: "captura", texto: "Foto o captura", onClick: () => archivoRef.current?.click() },
-                  { clave: "menu", texto: "Menú de la semana", onClick: () => setHojaMenus(true) },
+                  { clave: "menu", texto: "Planificar la semana", onClick: () => setSemanaAbierta(true) },
                   ...listas.slice(0, 4).map((x) => ({
                     clave: `lista-${x.id}`,
                     texto: `📋 ${x.nombre}`,
@@ -2509,6 +2511,24 @@ export default function App() {
             No me conecto a tu cuenta ni veo tus datos. Es solo saber dónde compras.
           </p>
         </Hoja>
+      )}
+
+      {semanaAbierta && (
+        <Semana
+          onCerrar={() => setSemanaAbierta(false)}
+          onPasar={(lineas) => {
+            // Cada producto entra como su propia línea, con la cantidad de la
+            // cuenta: el supermercado decide el envase en Mi lista.
+            setLibreta((l) =>
+              lineas.reduce(
+                (acc, x) => anotar(acc, x.texto, "menu", x.cantidad != null ? { cantidad: x.cantidad, unidad: x.unidad } : undefined),
+                l
+              )
+            );
+            setSemanaAbierta(false);
+            setAviso({ texto: `${lineas.length} ${lineas.length === 1 ? "producto" : "productos"} de tu semana en la lista.` });
+          }}
+        />
       )}
 
       {hojaMenus && (

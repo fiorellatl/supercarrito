@@ -733,7 +733,7 @@ export default function Bienvenida({
             <div className="sc-k-atajos">
               {atajo("Pegar WhatsApp", () => void pegar())}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}
-              {atajo("Menú de la semana", () => onEntrar({ tipo: "menu" }))}
+              {atajo("Planificar la semana", () => onEntrar({ tipo: "menu" }))}
               <input
                 ref={archivoRef}
                 type="file"

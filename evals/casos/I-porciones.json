@@ -1,0 +1,1182 @@
+{
+ "categoria": "I",
+ "nombre": "Porciones y semana",
+ "casos": [
+  {
+   "id": "I-001",
+   "titulo": "2 adultos y 1 niño, 3 días = 7,5 porciones",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "porcionesDe",
+    "args": [
+     {
+      "adultos": 2,
+      "ninos": 1,
+      "factorNino": 0.5,
+      "dias": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 7.5
+   }
+  },
+  {
+   "id": "I-002",
+   "titulo": "Nadie a la mesa = 0 porciones",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "porcionesDe",
+    "args": [
+     {
+      "adultos": 0,
+      "ninos": 0,
+      "factorNino": 0.5,
+      "dias": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 0
+   }
+  },
+  {
+   "id": "I-003",
+   "titulo": "Lonchera: el niño cuenta entero",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "porcionesDe",
+    "args": [
+     {
+      "adultos": 2,
+      "ninos": 2,
+      "factorNino": 1,
+      "dias": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 20
+   }
+  },
+  {
+   "id": "I-004",
+   "titulo": "Niño que come ¾",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "porcionesDe",
+    "args": [
+     {
+      "adultos": 1,
+      "ninos": 2,
+      "factorNino": 0.75,
+      "dias": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": 5
+   }
+  },
+  {
+   "id": "I-005",
+   "titulo": "Lomo saltado para 2 + 1 niño, 3 días: la carne al gramo y con su cuenta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "recetas",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "lomo-saltado",
+       "adultos": 2,
+       "ninos": 1,
+       "dias": [
+        0,
+        1,
+        2
+       ]
+      }
+     ],
+     "carne de res para saltado"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "1,125 kg",
+     "cuentas": [
+      "150 g × 7,5 porciones = 1.125 g"
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-006",
+   "titulo": "El arroz de dos platos se suma en una sola línea",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "recetas",
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "lomo-saltado",
+       "adultos": 2,
+       "dias": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "recetaId": "aji-de-gallina",
+       "adultos": 2,
+       "dias": [
+        3,
+        4
+       ]
+      }
+     ],
+     "arroz"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "1 kg",
+     "cuentas": [
+      "100 g × 6 porciones = 600 g",
+      "100 g × 4 porciones = 400 g"
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-007",
+   "titulo": "2,5 huevos son 3, y se dice",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "pan-con-palta-y-huevo",
+       "adultos": 2,
+       "ninos": 1,
+       "dias": [
+        6
+       ]
+      }
+     ],
+     "huevos"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "3",
+     "cuentas": [
+      "1 × 2,5 porciones = 2,5"
+     ],
+     "redondeo": "2,5 → 3"
+    }
+   }
+  },
+  {
+   "id": "I-008",
+   "titulo": "Limones al peso: la conversión se ve",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "causa-limena",
+       "adultos": 2,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     "limón"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "90 g",
+     "cuentas": [
+      "1,5 × 2 porciones = 3"
+     ],
+     "conversion": "3 × 30 g ≈ 90 g"
+    }
+   }
+  },
+  {
+   "id": "I-009",
+   "titulo": "1,5 limones: se redondea la pieza antes de pesar",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "causa-limena",
+       "adultos": 1,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     "limón"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "60 g",
+     "cuentas": [
+      "1,5 × 1 porción = 1,5"
+     ],
+     "redondeo": "1,5 → 2",
+     "conversion": "2 × 30 g ≈ 60 g"
+    }
+   }
+  },
+  {
+   "id": "I-010",
+   "titulo": "Leche para toda la semana en litros",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "avena-con-leche",
+       "adultos": 2,
+       "dias": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ],
+     "leche fresca"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "3,5 L",
+     "cuentas": [
+      "250 ml × 14 porciones = 3.500 ml"
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-011",
+   "titulo": "Lonchera de lunes a viernes para 2 niños",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "recetas"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "sandwich-de-pollo",
+       "ninos": 2,
+       "factorNino": 1,
+       "dias": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "pechuga de pollo"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "625 g",
+     "cuentas": [
+      "62,5 g × 10 porciones = 625 g"
+     ]
+    }
+   }
+  },
+  {
+   "id": "I-012",
+   "titulo": "El pan del desayuno y de la lonchera, juntos",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "avena-con-leche",
+       "adultos": 2,
+       "dias": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "recetaId": "sandwich-de-pollo",
+       "ninos": 2,
+       "factorNino": 1,
+       "dias": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "pan francés"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "1,14 kg",
+     "cuentas": [
+      "2 × 14 porciones = 28",
+      "1 × 10 porciones = 10"
+     ],
+     "conversion": "38 × 30 g ≈ 1,14 kg"
+    }
+   }
+  },
+  {
+   "id": "I-013",
+   "titulo": "Media porción de culantro es un atado, nunca cero",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "lomo-saltado",
+       "ninos": 1,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     "culantro"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "1",
+     "cuentas": [
+      "0,25 × 0,5 porciones = 0,125"
+     ],
+     "redondeo": "0,125 → 1"
+    }
+   }
+  },
+  {
+   "id": "I-014",
+   "titulo": "Semana corta con receta propia: lista y despensa aparte",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "lista",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "x",
+       "adultos": 1,
+       "ninos": 1,
+       "dias": [
+        0,
+        1
+       ]
+      }
+     ],
+     [
+      {
+       "id": "x",
+       "nombre": "Papas con huevo",
+       "momento": "almuerzo",
+       "rinde": 2,
+       "ingredientes": [
+        {
+         "producto": "papa",
+         "cantidad": 500,
+         "unidad": "g"
+        },
+        {
+         "producto": "huevos",
+         "cantidad": 3,
+         "unidad": "un"
+        },
+        {
+         "producto": "sal",
+         "despensa": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {
+      "papa": "750 g",
+      "huevos": "5"
+     },
+     "despensa": [
+      "sal"
+     ],
+     "porciones": 3
+    }
+   }
+  },
+  {
+   "id": "I-015",
+   "titulo": "La despensa no se compra sola",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "alucinacion",
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "x",
+       "adultos": 2,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     [
+      {
+       "id": "x",
+       "nombre": "Arroz blanco",
+       "momento": "almuerzo",
+       "rinde": 4,
+       "ingredientes": [
+        {
+         "producto": "arroz",
+         "cantidad": 400,
+         "unidad": "g"
+        },
+        {
+         "producto": "aceite",
+         "despensa": true
+        },
+        {
+         "producto": "ajo",
+         "despensa": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {
+      "arroz": "200 g"
+     },
+     "despensa": [
+      "aceite",
+      "ajo"
+     ],
+     "porciones": 2
+    }
+   }
+  },
+  {
+   "id": "I-016",
+   "titulo": "Si otra receta pide aceite con cantidad, ya no va a la despensa",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "a",
+       "adultos": 1,
+       "dias": [
+        0
+       ]
+      },
+      {
+       "recetaId": "b",
+       "adultos": 1,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     [
+      {
+       "id": "a",
+       "nombre": "A",
+       "momento": "almuerzo",
+       "rinde": 1,
+       "ingredientes": [
+        {
+         "producto": "aceite",
+         "despensa": true
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "nombre": "B",
+       "momento": "almuerzo",
+       "rinde": 1,
+       "ingredientes": [
+        {
+         "producto": "aceite",
+         "cantidad": 200,
+         "unidad": "ml"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {
+      "aceite": "200 ml"
+     },
+     "despensa": [],
+     "porciones": 2
+    }
+   }
+  },
+  {
+   "id": "I-017",
+   "titulo": "Mayúsculas distintas, mismo ingrediente",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "a",
+       "adultos": 1,
+       "dias": [
+        0
+       ]
+      },
+      {
+       "recetaId": "b",
+       "adultos": 1,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     [
+      {
+       "id": "a",
+       "nombre": "A",
+       "momento": "almuerzo",
+       "rinde": 1,
+       "ingredientes": [
+        {
+         "producto": "Cebolla roja",
+         "cantidad": 200,
+         "unidad": "g"
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "nombre": "B",
+       "momento": "almuerzo",
+       "rinde": 1,
+       "ingredientes": [
+        {
+         "producto": "cebolla roja",
+         "cantidad": 100,
+         "unidad": "g"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {
+      "Cebolla roja": "300 g"
+     },
+     "despensa": [],
+     "porciones": 2
+    }
+   }
+  },
+  {
+   "id": "I-018",
+   "titulo": "Un plato sin días no pide nada",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "lomo-saltado",
+       "adultos": 2,
+       "dias": []
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {},
+     "despensa": [],
+     "porciones": 0
+    }
+   }
+  },
+  {
+   "id": "I-019",
+   "titulo": "Una receta que ya no existe se ignora, no rompe",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ],
+   "entrada": {
+    "funcion": "semana",
+    "args": [
+     [
+      {
+       "recetaId": "no-existe",
+       "adultos": 2,
+       "dias": [
+        0
+       ]
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "lista": {},
+     "despensa": [],
+     "porciones": 0
+    }
+   }
+  },
+  {
+   "id": "I-020",
+   "titulo": "3,5 L de leche y la caja es de 1 L: se propone 4, no se impone",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Leche fresca entera 1L",
+      "unidadVenta": "un"
+     },
+     3.5,
+     "l"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "propuesta": {
+      "cantidad": 4,
+      "boton": "Llevar 4 de 1 L",
+      "explicacion": "pediste 3,5 L; viene de 1 L"
+     }
+    }
+   }
+  },
+  {
+   "id": "I-021",
+   "titulo": "2 L de leche en cajas de 1 L: 2 cajas, exacto",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Leche fresca entera 1L",
+      "unidadVenta": "un"
+     },
+     2,
+     "l"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 2
+    }
+   }
+  },
+  {
+   "id": "I-022",
+   "titulo": "Litros contra algo que se vende al peso: se pregunta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Queso fresco",
+      "unidadVenta": "kg"
+     },
+     1,
+     "l"
+    ]
+   },
+   "esperado": {
+    "valor": {}
+   }
+  },
+  {
+   "id": "I-023",
+   "titulo": "La carne de la semana al peso: se pide tal cual",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Carne de res para saltado",
+      "unidadVenta": "kg"
+     },
+     1.125,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 1.125
+    }
+   }
+  },
+  {
+   "id": "I-024",
+   "titulo": "600 g de arroz y la bolsa es de 750 g: se propone 1 bolsa",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Arroz extra Costeño 750g",
+      "unidadVenta": "un"
+     },
+     0.6,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "propuesta": {
+      "cantidad": 1,
+      "boton": "Llevar 1 de 750 g",
+      "explicacion": "pediste 0,6 kg; viene de 750 g"
+     }
+    }
+   }
+  },
+  {
+   "id": "I-025",
+   "titulo": "Receta propia vacía: dice qué falta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ],
+   "entrada": {
+    "funcion": "faltaEnReceta",
+    "args": [
+     {
+      "nombre": " ",
+      "rinde": 0,
+      "ingredientes": [
+       {
+        "producto": "pollo"
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "el nombre",
+     "para cuántas porciones es",
+     "al menos un ingrediente con su cantidad"
+    ]
+   }
+  },
+  {
+   "id": "I-026",
+   "titulo": "Receta propia completa: se puede guardar",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ],
+   "entrada": {
+    "funcion": "faltaEnReceta",
+    "args": [
+     {
+      "nombre": "Pollo al horno de la abuela",
+      "rinde": 6,
+      "ingredientes": [
+       {
+        "producto": "pollo entero",
+        "cantidad": 1800,
+        "unidad": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": []
+   }
+  },
+  {
+   "id": "I-027",
+   "titulo": "Receta importada: «75 (gramos)» son 75 g",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Mantequilla con sal - 75 (gramos)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Mantequilla con sal",
+     "cantidad": 75,
+     "unidad": "g",
+     "original": "Mantequilla con sal - 75 (gramos)"
+    }
+   }
+  },
+  {
+   "id": "I-028",
+   "titulo": "Una taza de harina no se convierte en silencio",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Harina Preparada - 1 (taza)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Harina Preparada",
+     "original": "Harina Preparada - 1 (taza)"
+    }
+   }
+  },
+  {
+   "id": "I-029",
+   "titulo": "«Al gusto» va a la despensa",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "lista"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Sal y Pimienta - Al gusto"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    }
+   }
+  },
+  {
+   "id": "I-030",
+   "titulo": "5 papas: piezas con su peso aproximado",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Papa Amarilla - 5 (unidades)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Papa Amarilla",
+     "cantidad": 5,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Amarilla - 5 (unidades)"
+    }
+   }
+  },
+  {
+   "id": "I-031",
+   "titulo": "«1 (kilogramo)» son 1000 g",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Papa Amarilla en cuartos - 1 (kilogramo)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Papa Amarilla en cuartos",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Papa Amarilla en cuartos - 1 (kilogramo)"
+    }
+   }
+  },
+  {
+   "id": "I-032",
+   "titulo": "«500 (mililitros)» son 500 ml",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Leche Entera (Fresca) - 500 (mililitros)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Leche Entera (Fresca)",
+     "cantidad": 500,
+     "unidad": "ml",
+     "original": "Leche Entera (Fresca) - 500 (mililitros)"
+    }
+   }
+  },
+  {
+   "id": "I-033",
+   "titulo": "6 rebanadas de pan de molde no son 6 bolsas",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Pan de molde sin corteza - 6 (piezas)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Pan de molde sin corteza",
+     "original": "Pan de molde sin corteza - 6 (piezas)"
+    }
+   }
+  },
+  {
+   "id": "I-034",
+   "titulo": "Medio pollo es media pieza",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "leerIngrediente",
+    "args": [
+     "Pollo en trozoz - 1/2 (unidad)"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "producto": "Pollo en trozoz",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Pollo en trozoz - 1/2 (unidad)"
+    }
+   }
+  },
+  {
+   "id": "I-035",
+   "titulo": "Lomo saltado de acomer.pe: 2 tazas de arroz ≈ 400 g, para 2",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "recetas"
+   ],
+   "entrada": {
+    "funcion": "necesidad",
+    "args": [
+     [
+      {
+       "recetaId": "acomer-lomo-saltado",
+       "adultos": 2,
+       "dias": [
+        0
+       ]
+      }
+     ],
+     "Arroz"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pedido": "400 g",
+     "cuentas": [
+      "200 g × 2 porciones = 400 g"
+     ]
+    }
+   }
+  }
+ ]
+}

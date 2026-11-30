@@ -37,6 +37,17 @@ listas viven en el celular y se pasan con un enlace (`lib/compartir.ts`): la lis
 listas y en Mi lista; abrirlo dos veces no la duplica. Cuentas: más adelante, si el enlace no alcanza.
 **Logos (2026-11-29):** servidos desde `public/supers/` (SVG oficiales de cada web; el de Wong antes era el de Cencosud).
 
+## ▶️ Planificador de la semana (2026-11-29, aprobado por la PO)
+
+«Planificar la semana» reemplaza a «Menú de la semana»: rejilla de recetas por momento (desayuno,
+almuerzo, lonchera, mis recetas) → hoja del plato (adultos, niños, «cada niño come ½ · ¾ · como
+adulto», días) → «Para tu semana» con cada cantidad y su cuenta («150 g × 7,5 porciones = 1.125 g»)
+→ «Pasar a mi lista» anota cada producto con su cantidad (kg, piezas o **litros**, unidad nueva:
+`cantidadSegunVenta` propone envases en ml). 16 recetas en `data/recetas.json` (gramos propuestos,
+la PO los revisa). Recetas propias en el celular. Lo público (pool de recetas) va con el login.
+Fuentes externas: buenazo.pe (Grupo La República) prohíbe la reproducción comercial; acomer.pe no
+tiene licencia («todos los derechos reservados»). No se copian sin permiso escrito.
+
 ## ▶️ Evals del producto (2026-11-29, aprobado por la PO sin gasto en IA)
 
 **Hecho:** `evals/` con 184 casos (A lenguaje peruano … H robustez) que llaman a
