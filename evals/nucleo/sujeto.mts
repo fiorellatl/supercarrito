@@ -27,6 +27,7 @@ import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
 import { parentesco } from "../../lib/homologar.ts";
+import { recorrer } from "../../lib/navegacion.ts";
 
 export type Observado = {
   obtenido: Record<string, unknown>;
@@ -195,6 +196,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       parentesco: (a, b) => parentesco(a, b),
       cantidadSegunVenta,
       porcionesDe,
+      // La barra: lo que la familia ve después de cada toque.
+      navegar: recorrer,
       faltaEnReceta,
       leerIngrediente,
       // La semana entera, como la ve la familia: producto → lo que se pide.
