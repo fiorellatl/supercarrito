@@ -89,6 +89,7 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
    │                           → lib/wong.ts (dispatcher) → lib/wongvtex.ts | lib/fakewong.ts
    ├─ /api/tiendas, /precios → lib/tienda.ts  directorio de tiendas + orderForms/simulation
    ├─ /api/importar-captura → lib/extractor.ts → extractor-claude | extractor-muestra
+   ├─ /api/ubicacion → lib/ubicacion.ts (punto → distrito, límites IGN) · lib/direcciones.ts (Photon | muestra)
    └─ (cliente) lib/entrega.ts  deep link /checkout/cart/add?…&sc=70&qcart=1
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)
 ```
@@ -97,7 +98,8 @@ Reglas permanentes:
 
 - **El sistema nunca conoce a sus proveedores.** Todo entra por contrato:
   `ProductoWong` (catálogo), `CatalogoDeTienda` (precios/stock por tienda),
-  `EntregaEnTienda` (handoff), `ExtractorDeEvidencia` (lectura de evidencia).
+  `EntregaEnTienda` (handoff), `ExtractorDeEvidencia` (lectura de evidencia),
+  `BuscadorDeDirecciones` (dirección escrita → punto).
 - **Degradación elegante, sin inventar.** Cada proveedor tiene sustituto local
   (FakeWong, ExtractorDeMuestra) para desarrollar sin red ni credenciales.
   En producción, si Wong falla la línea vuelve `degradado` y la pantalla dice
@@ -130,6 +132,12 @@ Reglas permanentes:
   «cannotBeDelivered»), redirige búsquedas comunes a su categoría (se sigue la
   redirección) y su `price` es de lista: el que se cobra es `sellingPrice`. Buscador: **Intelligent Search**
   (`/api/io/_v/api/intelligent-search/product_search/`), no catalog_system.
+- **Distrito = el límite donde cae el punto** (2026-11-30), no el punto de
+  referencia más cercano (Surco salía en Barranco). Límites del IGN de los 50
+  distritos de Lima y Callao en `data/distritos-limites.json` (simplificados a
+  ~20 m, solo en el servidor); se muestran para confirmar o cambiar. La dirección
+  escrita se busca en Photon (OpenStreetMap, gratis, sin clave) desde el servidor;
+  el distrito lo calculamos nosotros, no el proveedor.
 - Envío: la simulación con `shippingData.address.geoCoordinates` lo trae en
   `availableDeliveryWindows[].price` (hora de Lima aunque diga `+00:00`).
   Precio con tarjeta: VTEX lo publica como «teaser» por producto (con
@@ -160,9 +168,10 @@ DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 ```
 
 Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
-sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`.
+sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
+`DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 245 casos (I = porciones y semana; J = navegación) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 262 casos (I = porciones y semana; J = navegación; K = ubicación) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke` y bloquea solo regresiones
 frente a `evals/linea-base.json`. Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
