@@ -35,6 +35,10 @@ export type Ingrediente = {
   unidad?: UnidadCocina;
   pesoUnidad?: number; // gramos por pieza, cuando la pieza se vende al peso
   despensa?: boolean;
+  // Recetas traídas de otro sitio: la línea tal como estaba escrita y, si se
+  // convirtió una medida de cocina, cómo («2 tazas ≈ 400 g»). Se enseñan.
+  original?: string;
+  medida?: string;
 };
 
 export type Receta = {

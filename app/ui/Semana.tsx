@@ -14,6 +14,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 
 import datos from "@/data/recetas.json";
+import deAcomer from "@/data/recetas-acomer.json";
 import Hoja from "@/app/ui/Hoja";
 import Boton from "@/app/ui/Boton";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
@@ -40,19 +41,29 @@ import {
   type UnidadPedida,
 } from "@/lib/semana";
 
-const BASE = (datos as { recetas: Receta[] }).recetas;
+// Las nuestras primero; las de acomer.pe (con crédito, PO 2026-11-29) después.
+const BASE = [...(datos as { recetas: Receta[] }).recetas, ...(deAcomer as { recetas: Receta[] }).recetas];
 
 export type LineaDeSemana = { texto: string; cantidad?: number; unidad?: UnidadPedida };
 
-type Pestana = Momento | "mias";
+export type Pestana = Momento | "mias";
 
 let contador = 0;
 const nuevoId = (pre: string) => `${pre}${Date.now().toString(36)}${(contador++).toString(36)}`;
 
 const fraccion = (f: number) => (f === 0.5 ? "½" : f === 0.75 ? "¾" : f === 1 ? "1" : numero(f));
 
-export default function Semana({ onCerrar, onPasar }: { onCerrar: () => void; onPasar: (l: LineaDeSemana[]) => void }) {
-  const [pestana, setPestana] = useState<Pestana>("almuerzo");
+export default function Semana({
+  onCerrar,
+  onPasar,
+  pestanaInicial = "almuerzo",
+}: {
+  onCerrar: () => void;
+  onPasar: (l: LineaDeSemana[]) => void;
+  // Para entrar directo a «Mis recetas» desde la navegación.
+  pestanaInicial?: Pestana;
+}) {
+  const [pestana, setPestana] = useState<Pestana>(pestanaInicial);
   const [platos, setPlatos] = useState<Plato[]>([]);
   const [propias, setPropias] = useState<Receta[]>([]);
   const [cargado, setCargado] = useState(false);
@@ -354,7 +365,9 @@ function CardReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; on
       )}
       <div style={{ fontWeight: 600, color: color.tinta, fontSize: 15, lineHeight: 1.2, marginTop: 8 }}>{receta.nombre}</div>
       <div style={{ ...lapiz, fontSize: 11.5, marginTop: 2 }}>
-        {puesto ? diasLegibles(dias) : [receta.minutos ? `${receta.minutos} min` : null, receta.propia ? "tuya" : null].filter(Boolean).join(" · ") || " "}
+        {puesto
+          ? diasLegibles(dias)
+          : [receta.minutos ? `${receta.minutos} min` : null, receta.propia ? "tuya" : null, receta.fuente?.nombre ?? null].filter(Boolean).join(" · ") || " "}
       </div>
     </button>
   );
@@ -483,7 +496,58 @@ function HojaPlato({
           = {numero(porciones)} {porciones === 1 ? "porción" : "porciones"}
         </div>
       </div>
+
+      <Ingredientes receta={receta} />
     </Hoja>
+  );
+}
+
+// Lo que lleva la receta. Las traídas de otro sitio dicen de dónde vienen,
+// enseñan la línea original y cualquier conversión («2 tazas ≈ 400 g»).
+function Ingredientes({ receta }: { receta: Receta }) {
+  const [abierto, setAbierto] = useState(false);
+  const conCantidad = receta.ingredientes.filter((i) => !i.despensa && i.cantidad && i.unidad);
+  const sinCantidad = receta.ingredientes.filter((i) => !(!i.despensa && i.cantidad && i.unidad));
+  return (
+    <div style={{ marginTop: 14 }}>
+      {receta.fuente && (
+        <div style={{ ...lapiz, marginBottom: 8 }}>
+          Receta de{" "}
+          {receta.fuente.url ? (
+            <a href={receta.fuente.url} target="_blank" rel="noopener noreferrer" style={{ color: color.tinta, fontWeight: 600 }}>
+              {receta.fuente.nombre} ↗
+            </a>
+          ) : (
+            receta.fuente.nombre
+          )}
+          . La preparación está allá.
+        </div>
+      )}
+      <button
+        onClick={() => setAbierto((x) => !x)}
+        aria-expanded={abierto}
+        style={{ border: 0, background: "none", padding: 0, font: "inherit", ...rotulo, cursor: "pointer" }}
+      >
+        Ingredientes ({receta.ingredientes.length}) {abierto ? "▴" : "▾"}
+      </button>
+      {abierto && (
+        <div style={{ marginTop: 8, fontSize: 13.5, color: color.tinta, lineHeight: 1.55 }}>
+          {conCantidad.map((i, k) => (
+            <div key={k}>
+              {i.producto} · <b>{cantidadCocina(i.cantidad!, i.unidad!)}</b>
+              {i.medida && <span style={{ color: color.lapiz }}> ({i.medida})</span>}
+              {i.pesoUnidad && <span style={{ color: color.lapiz }}> (≈ {i.pesoUnidad} g c/u)</span>}
+            </div>
+          ))}
+          {sinCantidad.length > 0 && (
+            <div style={{ ...lapiz, marginTop: 6 }}>
+              Sin cantidad para comprar (te pregunto si te falta):{" "}
+              {sinCantidad.map((i) => i.original ?? i.producto).join(" · ")}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

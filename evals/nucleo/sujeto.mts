@@ -22,6 +22,7 @@ import { cadenaDe } from "../../lib/cadenas.ts";
 import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
 import { cuentaDe, faltaEnReceta, planificar, pedidoLegible, porcionesDe, type Plato, type Receta } from "../../lib/semana.ts";
 import { readFileSync } from "node:fs";
+import { leerIngrediente } from "../../lib/receta-importada.ts";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
@@ -134,8 +135,10 @@ function aplicar(libreta: Libreta, paso: Paso): Libreta {
   throw new Error(`paso desconocido: ${JSON.stringify(paso)}`);
 }
 
-const recetasDelProducto = (): Receta[] =>
-  JSON.parse(readFileSync(new URL("../../data/recetas.json", import.meta.url), "utf8")).recetas;
+const recetasDelProducto = (): Receta[] => [
+  ...JSON.parse(readFileSync(new URL("../../data/recetas.json", import.meta.url), "utf8")).recetas,
+  ...JSON.parse(readFileSync(new URL("../../data/recetas-acomer.json", import.meta.url), "utf8")).recetas,
+];
 
 // Lo que la pantalla pone por defecto, para escribir casos cortos.
 const conDefectos = (p: Partial<Plato> & { recetaId: string }, i: number): Plato => ({
@@ -193,6 +196,7 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       cantidadSegunVenta,
       porcionesDe,
       faltaEnReceta,
+      leerIngrediente,
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {

@@ -1,0 +1,2697 @@
+{
+ "_nota": "Generado con scripts/importar-recetas.mts. Recetas de acomer.pe con crédito y enlace; solo ingredientes y porciones (PO, 2026-11-29, mientras se gestiona el permiso).",
+ "recetas": [
+  {
+   "id": "acomer-lomo-saltado",
+   "nombre": "Lomo Saltado",
+   "momento": "almuerzo",
+   "emoji": "🥩",
+   "minutos": 25,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Papa Amarilla",
+     "cantidad": 5,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Amarilla - 5 (unidades)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 6 (cuchardas)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado Finamente - 1 (cucharada)"
+    },
+    {
+     "producto": "Arroz",
+     "original": "Arroz Lavado - 2 (tazas)",
+     "cantidad": 400,
+     "unidad": "g",
+     "medida": "2 tazas ≈ 400 g"
+    },
+    {
+     "producto": "Choclo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Choclo Desgranado - 1 (unidad)"
+    },
+    {
+     "producto": "Mantequilla",
+     "original": "Mantequilla - 1 (cucharada)"
+    },
+    {
+     "producto": "Lomo Fino",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Lomo Fino, Huachalomo o cadera - 250 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja en Gajos - 1 (unidad)"
+    },
+    {
+     "producto": "Ají Amarillo",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají Amarillo en tiras - 1 (unidad)"
+    },
+    {
+     "producto": "Salsa de Soya Clara",
+     "despensa": true,
+     "original": "Salsa de Soya Clara - 4 (claro)"
+    },
+    {
+     "producto": "Salsa de Ostión",
+     "original": "Salsa de Ostión - 3 (cucharadas)"
+    },
+    {
+     "producto": "Vinagre Blanco",
+     "despensa": true,
+     "original": "Vinagre Blanco o Tinto - 2 (cucharadas)"
+    },
+    {
+     "producto": "Tomate",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate en gajos - 1 (unidades)"
+    },
+    {
+     "producto": "Cebolla China",
+     "despensa": true,
+     "original": "Cebolla China en bastones - Al gusto"
+    },
+    {
+     "producto": "Culantro",
+     "despensa": true,
+     "original": "Culantro - Al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/lomo-saltado/"
+   }
+  },
+  {
+   "id": "acomer-tallarines-rojos",
+   "nombre": "Tallarines Rojos",
+   "momento": "almuerzo",
+   "emoji": "🍝",
+   "minutos": 75,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Tomate",
+     "cantidad": 6,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate bien maduro - 6 unidades"
+    },
+    {
+     "producto": "Pollo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Pollo - 1/2 unidad"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - al gusto"
+    },
+    {
+     "producto": "Pimienta",
+     "despensa": true,
+     "original": "Pimienta - al gusto"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria mediana - 1 unidad"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 5 cucharadas"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 unidad"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 4 dientes"
+    },
+    {
+     "producto": "Hongos con laurel",
+     "despensa": true,
+     "original": "Hongos con laurel - al gusto"
+    },
+    {
+     "producto": "Spaguetti",
+     "cantidad": 300,
+     "unidad": "g",
+     "original": "Spaguetti o Linguini - 300 gramos"
+    },
+    {
+     "producto": "Hoja de perejil",
+     "despensa": true,
+     "original": "Hoja de perejil para decorar - al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/tallarines-rojos/"
+   }
+  },
+  {
+   "id": "acomer-arroz-tapado",
+   "nombre": "Arroz Tapado a lo Pobre",
+   "momento": "almuerzo",
+   "emoji": "🍚",
+   "minutos": 45,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Bistec de Cabeza de Lomo",
+     "cantidad": 400,
+     "unidad": "g",
+     "original": "Bistec de Cabeza de Lomo - 400 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado - 3 (dientess)"
+    },
+    {
+     "producto": "Perejil",
+     "original": "Perejil Picado - 1 (cucharada)"
+    },
+    {
+     "producto": "Ají amarillo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají amarillo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Pasta de ají panca",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Pasta de ají panca - 1 (unidad)"
+    },
+    {
+     "producto": "Salsa de Ostión",
+     "original": "Salsa de Ostión - 1 (cucharada)"
+    },
+    {
+     "producto": "Pasas",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Pasas - 100 (gramos)"
+    },
+    {
+     "producto": "Arroz de Grano Largo",
+     "original": "Arroz de Grano Largo - 2 (tazas)",
+     "cantidad": 400,
+     "unidad": "g",
+     "medida": "2 tazas ≈ 400 g"
+    },
+    {
+     "producto": "Comino",
+     "despensa": true,
+     "original": "Comino en Polvo - (al gusto)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 5 (cucharadas)"
+    },
+    {
+     "producto": "Cúrcuma",
+     "original": "Cúrcuma o Palillo en Polvo - 1 (cucharadita)"
+    },
+    {
+     "producto": "Tomate",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate sin piel y sin semillas - 2 (unidades)"
+    },
+    {
+     "producto": "Arroz",
+     "despensa": true,
+     "original": "Arroz - Cantidad necesaria"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/arroz-tapado/"
+   }
+  },
+  {
+   "id": "acomer-arroz-con-pollo",
+   "nombre": "Arroz con Pollo y Huancaina",
+   "momento": "almuerzo",
+   "emoji": "🍚",
+   "minutos": 75,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Hojas de culantro",
+     "original": "Hojas de culantro - 2 tazas"
+    },
+    {
+     "producto": "Hojas de espinaca",
+     "original": "Hojas de espinaca - 1 taza"
+    },
+    {
+     "producto": "Ají amarillo",
+     "cantidad": 5,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají amarillo - 5 unidades"
+    },
+    {
+     "producto": "Pollo entero",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Pollo entero - 1 unidad"
+    },
+    {
+     "producto": "Sal y pimienta",
+     "despensa": true,
+     "original": "Sal y pimienta - al gusto"
+    },
+    {
+     "producto": "Tallo de apio",
+     "despensa": true,
+     "original": "Tallo de apio - al gusto"
+    },
+    {
+     "producto": "Aceite vegetal",
+     "despensa": true,
+     "original": "Aceite vegetal - 7 cucharadas"
+    },
+    {
+     "producto": "Cebolla roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla roja - 1 unidad"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 5 dientes"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 6 cucharadas"
+    },
+    {
+     "producto": "Chicha de jora",
+     "original": "Chicha de jora - 1 taza",
+     "cantidad": 240,
+     "unidad": "ml",
+     "medida": "1 taza ≈ 240 ml"
+    },
+    {
+     "producto": "Arroz",
+     "original": "Arroz - 4 tazas",
+     "cantidad": 800,
+     "unidad": "g",
+     "medida": "4 tazas ≈ 800 g"
+    },
+    {
+     "producto": "Zanahoria",
+     "original": "Zanahoria en cubos - 1 zanahoria"
+    },
+    {
+     "producto": "Arvejas",
+     "despensa": true,
+     "original": "Arvejas - al gusto"
+    },
+    {
+     "producto": "Choclo",
+     "original": "Choclo desgranado - 1 choclo"
+    },
+    {
+     "producto": "Queso fresco salado",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Queso fresco salado - 250 gramos"
+    },
+    {
+     "producto": "Leche evaporada",
+     "original": "Leche evaporada - 1/4 de taza",
+     "cantidad": 60,
+     "unidad": "ml",
+     "medida": "1/4 tazas ≈ 60 ml"
+    },
+    {
+     "producto": "Pimiento rojo",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Pimiento rojo - 1 unidad"
+    },
+    {
+     "producto": "Papa amarilla",
+     "despensa": true,
+     "original": "Papa amarilla - al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/arroz-con-pollo/"
+   }
+  },
+  {
+   "id": "acomer-pollo-a-la-olla",
+   "nombre": "Pollo a la Olla con Ensalada Rusa",
+   "momento": "almuerzo",
+   "emoji": "🍗",
+   "minutos": 40,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Pasta de Ají Panca",
+     "original": "Pasta de Ají Panca - 3 (cucharadas)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 4 (dientes)"
+    },
+    {
+     "producto": "Comino",
+     "despensa": true,
+     "original": "Comino - 1 (cucharadita)"
+    },
+    {
+     "producto": "Orégano",
+     "despensa": true,
+     "original": "Orégano en Polvo - 1/2 (cucharadita)"
+    },
+    {
+     "producto": "Vinagre Blanco",
+     "despensa": true,
+     "original": "Vinagre Blanco o Tinto - 3 (cucharadas)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 4 (cucharadas)"
+    },
+    {
+     "producto": "Pollo en trozoz",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Pollo en trozoz - 1/2 (unidad)"
+    },
+    {
+     "producto": "Vainitas",
+     "cantidad": 150,
+     "unidad": "g",
+     "original": "Vainitas Cocidas - 150 (gramos)"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria Cocida - 1 (unidad)"
+    },
+    {
+     "producto": "Papa Yungay",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Yungay Cocida - 2 (unidades)"
+    },
+    {
+     "producto": "Betarraga",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Betarraga Cocida - 3 (unidades)"
+    },
+    {
+     "producto": "Limón",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 30,
+     "original": "Limón - 2 (unidades)"
+    },
+    {
+     "producto": "Mayonesa",
+     "despensa": true,
+     "original": "Mayonesa - Al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/pollo-a-la-olla/"
+   }
+  },
+  {
+   "id": "acomer-tallarin-saltado-con-carne",
+   "nombre": "Tallarín Saltado",
+   "momento": "almuerzo",
+   "emoji": "🍝",
+   "minutos": 25,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Spaguetti",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Spaguetti - 200 (gramos)"
+    },
+    {
+     "producto": "Lomo Fino",
+     "cantidad": 150,
+     "unidad": "g",
+     "original": "Lomo Fino en cubos - 150 (gramos)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 2 (cucharadas)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 0.25,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja en gajos - 1/4 (unidad)"
+    },
+    {
+     "producto": "Ají Amarillo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají Amarillo en tiras - 1/2 (unidad)"
+    },
+    {
+     "producto": "Sillao Claro",
+     "despensa": true,
+     "original": "Sillao Claro - 3 (cucharadas)"
+    },
+    {
+     "producto": "Salsa de Ostión",
+     "original": "Salsa de Ostión - 2 (cucharadas)"
+    },
+    {
+     "producto": "Vinagre Blanco",
+     "despensa": true,
+     "original": "Vinagre Blanco - 1 (cucharada)"
+    },
+    {
+     "producto": "Cebolla China",
+     "despensa": true,
+     "original": "Cebolla China - Al gusto"
+    },
+    {
+     "producto": "Tomate",
+     "despensa": true,
+     "original": "Tomate en gajos - Al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/tallarin-saltado-con-carne/"
+   }
+  },
+  {
+   "id": "acomer-higado-encebollado",
+   "nombre": "Hígado Encebollado con Puré",
+   "momento": "almuerzo",
+   "emoji": "🥩",
+   "minutos": 45,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pasta de Ají Panca",
+     "original": "Pasta de Ají Panca - 3 (cucharadas)"
+    },
+    {
+     "producto": "Vinagre Tinto",
+     "despensa": true,
+     "original": "Vinagre Tinto o Blanco - 3 (cucharadas)"
+    },
+    {
+     "producto": "Cerveza Negra",
+     "original": "Cerveza Negra - 1/2 (taza)",
+     "cantidad": 120,
+     "unidad": "ml",
+     "medida": "1/2 tazas ≈ 120 ml"
+    },
+    {
+     "producto": "Comino",
+     "despensa": true,
+     "original": "Comino - Al gusto"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado Finamente - 1 (cucharadita)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Orégano",
+     "despensa": true,
+     "original": "Orégano - 1 (cucharadita)"
+    },
+    {
+     "producto": "Ají Amarillo",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají Amarillo en tiras - 1 (unidad)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja en gajos - 1 (unidad)"
+    },
+    {
+     "producto": "Hígado de Res",
+     "cantidad": 400,
+     "unidad": "g",
+     "original": "Hígado de Res bien lavado - 400 (gramos)"
+    },
+    {
+     "producto": "Papa Amarilla",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Papa Amarilla en cuartos - 1 (kilogramo)"
+    },
+    {
+     "producto": "Leche Entera (Fresca)",
+     "cantidad": 500,
+     "unidad": "ml",
+     "original": "Leche Entera (Fresca) - 500 (mililitros)"
+    },
+    {
+     "producto": "Mantequilla",
+     "original": "Mantequilla - 2 (cucharadas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/higado-encebollado/"
+   }
+  },
+  {
+   "id": "acomer-pollo-a-la-mostaza",
+   "nombre": "Pollo a la Mostaza",
+   "momento": "almuerzo",
+   "emoji": "🍗",
+   "minutos": 45,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Piernas y Alas de Pollo",
+     "cantidad": 4,
+     "unidad": "un",
+     "original": "Piernas y Alas de Pollo - 4 (unidades)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 3 (cucharadas)"
+    },
+    {
+     "producto": "Cebolla Blanca",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Blanca en Pluma - 1 (unidad)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 1 (cucharadita)"
+    },
+    {
+     "producto": "Mostaza",
+     "original": "Mostaza - 5 (cucharadas)"
+    },
+    {
+     "producto": "Azúcar Rubia",
+     "despensa": true,
+     "original": "Azúcar Rubia - 1 (cucharadita)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - Al gusto"
+    },
+    {
+     "producto": "Mantequilla",
+     "original": "Mantequilla - 1 (cucharada)"
+    },
+    {
+     "producto": "Chuño diluído en agua",
+     "despensa": true,
+     "original": "Chuño diluído en agua - 2 (cucharadas)"
+    },
+    {
+     "producto": "Papa amarilla",
+     "cantidad": 5,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa amarilla en cuartos - 5 (unidades)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/pollo-a-la-mostaza/"
+   }
+  },
+  {
+   "id": "acomer-sopa-de-garbanzos-con-carne",
+   "nombre": "Sopa de Garbanzos con Carne",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 55,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Punta de pecho",
+     "cantidad": 400,
+     "unidad": "g",
+     "original": "Punta de pecho o pescuezo de res - 400 (gramos)"
+    },
+    {
+     "producto": "Garbanzos",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Garbanzos Remojados - 200 (gramos)"
+    },
+    {
+     "producto": "Hierbabuena",
+     "original": "Hierbabuena - 2 (ramitas)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - Al gusto"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 5 (dientes)"
+    },
+    {
+     "producto": "Apio",
+     "original": "Apio picado - 3 (tallos)"
+    },
+    {
+     "producto": "Poro",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Poro picado - 1/2 (unidad)"
+    },
+    {
+     "producto": "Fréjol verde",
+     "original": "Fréjol verde - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria en tiras - 1/2 (unidad)"
+    },
+    {
+     "producto": "Choclo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Choclo desgranado - 1 (unidad)"
+    },
+    {
+     "producto": "Zapallo",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Zapallo en trozos - 200 (gramos)"
+    },
+    {
+     "producto": "Arvejas",
+     "original": "Arvejas - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    },
+    {
+     "producto": "Habas",
+     "original": "Habas - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/sopa-de-garbanzos-con-carne/"
+   }
+  },
+  {
+   "id": "acomer-estofado-de-carne",
+   "nombre": "Estofado de Carne",
+   "momento": "almuerzo",
+   "emoji": "🥩",
+   "minutos": 135,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Asaso de Tira",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Asaso de Tira - 1 (Kg.)"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 3 (cucharadas)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad mediana)"
+    },
+    {
+     "producto": "Tomate",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate - 2 (unidades)"
+    },
+    {
+     "producto": "Vino Tinto",
+     "original": "Vino Tinto - 1/2 (taza)",
+     "cantidad": 120,
+     "unidad": "ml",
+     "medida": "1/2 tazas ≈ 120 ml"
+    },
+    {
+     "producto": "Pasta de Tomate",
+     "original": "Pasta de Tomate - 2 (cucharadas)"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria - 1 (unidad grande)"
+    },
+    {
+     "producto": "Laurel Seco",
+     "despensa": true,
+     "original": "Laurel Seco - 2 (hojas)"
+    },
+    {
+     "producto": "Pasas",
+     "despensa": true,
+     "original": "Pasas - (al gusto)"
+    },
+    {
+     "producto": "Papa Huamantanga",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Huamantanga o Amarilla - 3 (unidades)"
+    },
+    {
+     "producto": "Arvejas",
+     "despensa": true,
+     "original": "Arvejas - (al gusto)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado Finamente - 1 (cucharada)"
+    },
+    {
+     "producto": "Culantro",
+     "despensa": true,
+     "original": "Culantro o Perejil - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/estofado-de-carne/"
+   }
+  },
+  {
+   "id": "acomer-causa-acebichada",
+   "nombre": "Causa Acebichada",
+   "momento": "almuerzo",
+   "emoji": "🥔",
+   "minutos": 20,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Papa Amarilla",
+     "cantidad": 300,
+     "unidad": "g",
+     "original": "Papa Amarilla Cocida - 300 (gramos)"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 4 (cucharadas)"
+    },
+    {
+     "producto": "Zumo de Limón",
+     "original": "Zumo de Limón - 2 (cucharadas)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 1 (cucharada)"
+    },
+    {
+     "producto": "Palta",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 250,
+     "original": "Palta - 1/2 (unidad)"
+    },
+    {
+     "producto": "Mayonesa",
+     "despensa": true,
+     "original": "Mayonesa - (al gusto)"
+    },
+    {
+     "producto": "Pescado Blanco Fresco",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Pescado Blanco Fresco - 100 (gramos)"
+    },
+    {
+     "producto": "Cebolla Blanca",
+     "cantidad": 0.125,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Blanca - 1/8 (unidad)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "original": "Cebolla Roja - 2 (cucharadas)"
+    },
+    {
+     "producto": "Apio",
+     "original": "Apio - 2 (tallos)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 1 (diente)"
+    },
+    {
+     "producto": "Jengibre",
+     "original": "Jengibre - 1 (cucharada)"
+    },
+    {
+     "producto": "Limón",
+     "cantidad": 24,
+     "unidad": "un",
+     "pesoUnidad": 30,
+     "original": "Zumo de Limón - 350 (mililitros)",
+     "medida": "350 ml de zumo ≈ 24 limones"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - (al gusto)"
+    },
+    {
+     "producto": "Pescado Blanco Fresco",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Pescado Blanco Fresco - 200 (gramos)"
+    },
+    {
+     "producto": "Ají Limo",
+     "despensa": true,
+     "original": "Ají Limo picado - (al gusto)"
+    },
+    {
+     "producto": "Culantro",
+     "despensa": true,
+     "original": "Culantro picado finamente - (al gusto)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "despensa": true,
+     "original": "Cebolla Roja - (al gusto)"
+    },
+    {
+     "producto": "Ají Limo",
+     "original": "Ají Limo - 1 (rodaja)"
+    },
+    {
+     "producto": "Zumo de Limón",
+     "despensa": true,
+     "original": "Zumo de Limón - (cantidad necesaria)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/causa-acebichada/"
+   }
+  },
+  {
+   "id": "acomer-chilcano-de-pescado",
+   "nombre": "Chilcano de Pescado",
+   "momento": "almuerzo",
+   "emoji": "🐟",
+   "minutos": 45,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Cabeza de Pescado",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Cabeza de Pescado - 2 (unidades)"
+    },
+    {
+     "producto": "Espinazo de Pescado",
+     "cantidad": 4,
+     "unidad": "un",
+     "original": "Espinazo de Pescado - 4 (unidades)"
+    },
+    {
+     "producto": "Choros",
+     "cantidad": 4,
+     "unidad": "un",
+     "original": "Choros - 4 (unidades)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 0.25,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1/4 (unidad)"
+    },
+    {
+     "producto": "Culantro",
+     "despensa": true,
+     "original": "Culantro - (al gusto)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 5 (dientes)"
+    },
+    {
+     "producto": "Apio",
+     "original": "Apio - 2 (tallos)"
+    },
+    {
+     "producto": "Jengibre",
+     "despensa": true,
+     "original": "Jengibre - (al gusto)"
+    },
+    {
+     "producto": "Ají Limo",
+     "despensa": true,
+     "original": "Ají Limo - (al gusto)"
+    },
+    {
+     "producto": "Cebolla China",
+     "despensa": true,
+     "original": "Cebolla China - (al gusto)"
+    },
+    {
+     "producto": "Pescado Fresco",
+     "cantidad": 120,
+     "unidad": "g",
+     "original": "Pescado Fresco - 120 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "despensa": true,
+     "original": "Cebolla Roja Picada - (al gusto)"
+    },
+    {
+     "producto": "Ají Limo",
+     "despensa": true,
+     "original": "Ají Limo picado - (al gusto)"
+    },
+    {
+     "producto": "Culantro",
+     "despensa": true,
+     "original": "Culantro picado - (al gusto)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - (al gusto)"
+    },
+    {
+     "producto": "Canchita",
+     "despensa": true,
+     "original": "Canchita - (al gusto)"
+    },
+    {
+     "producto": "Choclo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Choclo cocido - 1/2 (unidad)"
+    },
+    {
+     "producto": "Zumo de Limón",
+     "original": "Zumo de Limón - 3 (cucharadas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/chilcano-de-pescado/"
+   }
+  },
+  {
+   "id": "acomer-milanesa-de-pollo",
+   "nombre": "Milanesa de Pollo",
+   "momento": "almuerzo",
+   "emoji": "🍗",
+   "minutos": 30,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pechuga de Pollo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 500,
+     "original": "Pechuga de Pollo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 1 (cucharadita)"
+    },
+    {
+     "producto": "Orégano",
+     "despensa": true,
+     "original": "Orégano en Polvo - (al gusto)"
+    },
+    {
+     "producto": "Harina sin preparar",
+     "original": "Harina sin preparar - 1/2 (taza)"
+    },
+    {
+     "producto": "Huevo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Huevo Batido - 1 (unidad)"
+    },
+    {
+     "producto": "Panko",
+     "original": "Panko - 1/2 (taza)"
+    },
+    {
+     "producto": "Queso Parmesano",
+     "original": "Queso Parmesano - 2 (cucharadas)"
+    },
+    {
+     "producto": "Salsa de Tomate",
+     "original": "Salsa de Tomate - 3 (cucharadas)"
+    },
+    {
+     "producto": "Queso Mozzarella",
+     "cantidad": 80,
+     "unidad": "g",
+     "original": "Queso Mozzarella - 80 (gramos)"
+    },
+    {
+     "producto": "Prosciutto",
+     "cantidad": 30,
+     "unidad": "g",
+     "original": "Prosciutto o Jamón Inglés - 30 (gramos)"
+    },
+    {
+     "producto": "Albahaca",
+     "despensa": true,
+     "original": "Albahaca - (cantidad necesaria)"
+    },
+    {
+     "producto": "Papas Fritas",
+     "original": "Papas Fritas - 2 (porciones)"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 2 (tazas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/milanesa-de-pollo/"
+   }
+  },
+  {
+   "id": "acomer-ajiaco-de-papa",
+   "nombre": "Ajiaco de Papa",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 20,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Papa Huayro",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Papa Huayro - 500 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 3 (cucharadas)"
+    },
+    {
+     "producto": "Pasta de ají panca",
+     "original": "Pasta de ají panca - 1/2 (cucharadita)"
+    },
+    {
+     "producto": "Orégano",
+     "despensa": true,
+     "original": "Orégano - 1/2 (cucharadita)"
+    },
+    {
+     "producto": "Huacatay",
+     "original": "Huacatay - 1 (cucharada)"
+    },
+    {
+     "producto": "Perejil",
+     "original": "Perejil - 1 (cucharada)"
+    },
+    {
+     "producto": "Queso Fresco Serrano",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Queso Fresco Serrano - 100 (gramos)"
+    },
+    {
+     "producto": "Habas",
+     "original": "Habas - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    },
+    {
+     "producto": "Leche Evaporada",
+     "despensa": true,
+     "original": "Leche Evaporada - (cantidad necesaria)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/ajiaco-de-papa/"
+   }
+  },
+  {
+   "id": "acomer-sudado-de-pescado",
+   "nombre": "Sudado de Pescado",
+   "momento": "almuerzo",
+   "emoji": "🐟",
+   "minutos": 25,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pescado",
+     "cantidad": 600,
+     "unidad": "g",
+     "original": "Pescado - 600 (gramos)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 2 (dientes)"
+    },
+    {
+     "producto": "Tomate Fresco",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate Fresco - 2 (unidades)"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 2 (cucharaditas)"
+    },
+    {
+     "producto": "Jengibre",
+     "original": "Jengibre - 2 (láminas pequeñas)"
+    },
+    {
+     "producto": "Vino blanco seco",
+     "original": "Vino blanco seco - 1 (onza)"
+    },
+    {
+     "producto": "Ají amarillo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají amarillo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Cilantro",
+     "original": "Cilantro Picado - 1 (cucharada)"
+    },
+    {
+     "producto": "Yuca",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 400,
+     "original": "Yuca Cocida - 1 (unidad)"
+    },
+    {
+     "producto": "Arroz Blanco",
+     "original": "Arroz Blanco Cocido - 2 (tazas)",
+     "cantidad": 400,
+     "unidad": "g",
+     "medida": "2 tazas ≈ 400 g"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/sudado-de-pescado/"
+   }
+  },
+  {
+   "id": "acomer-seco-de-carne-con-frejoles",
+   "nombre": "Seco de Carne con Frejoles",
+   "momento": "almuerzo",
+   "emoji": "🫘",
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Costillar de Res",
+     "cantidad": 400,
+     "unidad": "g",
+     "original": "Costillar de Res - 400 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 2 (unidades)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado - 2 (cucharaditas)"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 3 (cucharadas)"
+    },
+    {
+     "producto": "Culantro",
+     "original": "Culantro licuado - 5 (cucharadas)"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 4 (cucharadas)"
+    },
+    {
+     "producto": "Frejol Canario",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Frejol Canario - 500 (gramos)"
+    },
+    {
+     "producto": "Pellejo de Cerdo",
+     "despensa": true,
+     "original": "Pellejo de Cerdo - (cantidad necesaria)"
+    },
+    {
+     "producto": "Orégano seco",
+     "despensa": true,
+     "original": "Orégano seco - 1 (cucharadita)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    },
+    {
+     "producto": "Vinagre",
+     "despensa": true,
+     "original": "Vinagre - 2 (cucharadas)"
+    },
+    {
+     "producto": "Sarsa Criolla",
+     "despensa": true,
+     "original": "Sarsa Criolla - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/seco-de-carne-con-frejoles/"
+   }
+  },
+  {
+   "id": "acomer-seco-de-pollo",
+   "nombre": "Seco de Pollo",
+   "momento": "almuerzo",
+   "emoji": "🍗",
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pollo",
+     "cantidad": 400,
+     "unidad": "g",
+     "original": "Pollo - 400 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad mediana)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Pasta de ají amarillo",
+     "original": "Pasta de ají amarillo - 1 (cucharada)"
+    },
+    {
+     "producto": "Culantro",
+     "original": "Culantro licuado - 4 (cucharadas)"
+    },
+    {
+     "producto": "Chicha de Jora",
+     "original": "Chicha de Jora - 1/2 (taza)",
+     "cantidad": 120,
+     "unidad": "ml",
+     "medida": "1/2 tazas ≈ 120 ml"
+    },
+    {
+     "producto": "Arvejas",
+     "original": "Arvejas - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria - 1 (unidad mediana)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/seco-de-pollo/"
+   }
+  },
+  {
+   "id": "acomer-pollo-al-sillao",
+   "nombre": "Pollo al Sillao",
+   "momento": "almuerzo",
+   "emoji": "🍗",
+   "minutos": 40,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pollo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Pollo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Salsa de Soya",
+     "despensa": true,
+     "original": "Salsa de Soya - 4 (cucharadas)"
+    },
+    {
+     "producto": "Salsa de Ostión",
+     "original": "Salsa de Ostión - 1 (cucharada)"
+    },
+    {
+     "producto": "Azucar",
+     "despensa": true,
+     "original": "Azucar - 1 (cucharada)"
+    },
+    {
+     "producto": "Jengibre",
+     "original": "Jengibre Picado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 2 (cucharadas)"
+    },
+    {
+     "producto": "Cebolla China",
+     "original": "Cebolla China - 4 (tallos)"
+    },
+    {
+     "producto": "Pimiento Rojo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Pimiento Rojo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Limón",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 30,
+     "original": "Limón - 1/2 (unidad)"
+    },
+    {
+     "producto": "Semillas de Sésamo",
+     "despensa": true,
+     "original": "Semillas de Sésamo - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/pollo-al-sillao/"
+   }
+  },
+  {
+   "id": "acomer-papa-a-la-huancaina",
+   "nombre": "Papa a la Huancaína",
+   "momento": "almuerzo",
+   "emoji": "🥔",
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Queso Fresco Serrano",
+     "cantidad": 220,
+     "unidad": "g",
+     "original": "Queso Fresco Serrano - 220 (gramos)"
+    },
+    {
+     "producto": "Ají Amarillo",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Ají Amarillo - 250 (gramos)"
+    },
+    {
+     "producto": "Papa Amarilla",
+     "cantidad": 800,
+     "unidad": "g",
+     "original": "Papa Amarilla o Huayro - 800 (gramos)"
+    },
+    {
+     "producto": "Leche Evaporada",
+     "cantidad": 100,
+     "unidad": "ml",
+     "original": "Leche Evaporada - 100 (mililitros)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 2 (cucharadas)"
+    },
+    {
+     "producto": "Huevo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Huevo - 1 (unidad)"
+    },
+    {
+     "producto": "Aceituna",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Aceituna - 2 (unidades)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/papa-a-la-huancaina/"
+   }
+  },
+  {
+   "id": "acomer-sancochado-limeno",
+   "nombre": "Sancochado Limeño",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 190,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Punta de Pecho",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Punta de Pecho - 1 (kilo)"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria - 3 (unidades)"
+    },
+    {
+     "producto": "Nabo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Nabo - 1 (unidad)"
+    },
+    {
+     "producto": "Apio",
+     "original": "Apio - 3 (tallos)"
+    },
+    {
+     "producto": "Poro",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Poro - 1 (unidad)"
+    },
+    {
+     "producto": "Yuca",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Yuca - 500 (gramos)"
+    },
+    {
+     "producto": "Papa Blanca",
+     "cantidad": 4,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Blanca - 4 (unidades)"
+    },
+    {
+     "producto": "Choclo",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Choclo - 2 (unidades)"
+    },
+    {
+     "producto": "Col",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Col - 1/2 (unidad)"
+    },
+    {
+     "producto": "Garbanzos",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Garbanzos - 200 (gramos)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/sancochado-limeno/"
+   }
+  },
+  {
+   "id": "acomer-lentejas-guisadas",
+   "nombre": "Lentejas Guisadas",
+   "momento": "almuerzo",
+   "emoji": "🫘",
+   "minutos": 35,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Lentejas",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Lentejas - 250 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1/2 (unidad mediana)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Molido - 1 (cucharadita)"
+    },
+    {
+     "producto": "Tomate",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Tomate - 1 (unidad)"
+    },
+    {
+     "producto": "Pasta de Ají Amarillo",
+     "original": "Pasta de Ají Amarillo - 1 (cucharada)"
+    },
+    {
+     "producto": "Pasta de Ají Panca",
+     "original": "Pasta de Ají Panca - 1 (cucharadita)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    },
+    {
+     "producto": "Huevo Frito",
+     "original": "Huevo Frito - (opcional)"
+    },
+    {
+     "producto": "Pollo",
+     "cantidad": 300,
+     "unidad": "g",
+     "original": "Pollo - 300 (gramos)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/lentejas-guisadas/"
+   }
+  },
+  {
+   "id": "acomer-caldo-de-gallina",
+   "nombre": "Caldo de Gallina",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 125,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Gallina",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Gallina - 1/2 (unidad)"
+    },
+    {
+     "producto": "Apio",
+     "original": "Apio - 2 (tallos)"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria - 1 (unidad mediana)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 1 (diente)"
+    },
+    {
+     "producto": "Jengibre",
+     "original": "Jengibre - 2 (cucharadas)"
+    },
+    {
+     "producto": "Papa Amarilla",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Amarilla - 3 (unidades)"
+    },
+    {
+     "producto": "Lingüini",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Lingüini - 200 (gramos)"
+    },
+    {
+     "producto": "Huevos",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Huevos - 2 (unidades)"
+    },
+    {
+     "producto": "Orégano Seco",
+     "despensa": true,
+     "original": "Orégano Seco - (al gusto)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    },
+    {
+     "producto": "Canchita",
+     "despensa": true,
+     "original": "Canchita - (al gusto)"
+    },
+    {
+     "producto": "Cebolla China",
+     "despensa": true,
+     "original": "Cebolla China - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/caldo-de-gallina/"
+   }
+  },
+  {
+   "id": "acomer-menestron",
+   "nombre": "Menestrón",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 65,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Punta de Pecho",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Punta de Pecho - 250 (gramos)"
+    },
+    {
+     "producto": "Yuca",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Yuca - 200 (gramos)"
+    },
+    {
+     "producto": "Rigatoni",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Rigatoni - 100 (gramos)"
+    },
+    {
+     "producto": "Zapallo Macre",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Zapallo Macre - 200 (gramos)"
+    },
+    {
+     "producto": "Arvejas",
+     "cantidad": 50,
+     "unidad": "g",
+     "original": "Arvejas - 50 (gramos)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 2 (dientes)"
+    },
+    {
+     "producto": "Aceite de Oliva",
+     "despensa": true,
+     "original": "Aceite de Oliva - 4 (cucharadas)"
+    },
+    {
+     "producto": "Poro",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Poro - 1/2 (unidad)"
+    },
+    {
+     "producto": "Hojas de albahaca",
+     "original": "Hojas de albahaca - 1 (taza)"
+    },
+    {
+     "producto": "Choclo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Choclo - 1 (unidad)"
+    },
+    {
+     "producto": "Queso Parmesano",
+     "cantidad": 30,
+     "unidad": "g",
+     "original": "Queso Parmesano - 30 (gramos)"
+    },
+    {
+     "producto": "Zanahoria",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 100,
+     "original": "Zanahoria - 1 (unidad)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/menestron/"
+   }
+  },
+  {
+   "id": "acomer-carapulcra",
+   "nombre": "Carapulcra",
+   "momento": "almuerzo",
+   "emoji": "🥩",
+   "minutos": 75,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Panceta de Cerdo",
+     "cantidad": 250,
+     "unidad": "g",
+     "original": "Panceta de Cerdo - 250 (gramos)"
+    },
+    {
+     "producto": "Papa Seca",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Papa Seca - 200 (gramos)"
+    },
+    {
+     "producto": "Aceite vegetal",
+     "despensa": true,
+     "original": "Aceite vegetal - 1 (cucharada)"
+    },
+    {
+     "producto": "Cebolla Morada",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Morada - 1 (unidad)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo machacado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Pasta de ají panca",
+     "original": "Pasta de ají panca - 3 (cucharadas)"
+    },
+    {
+     "producto": "Pasta de ají mirasol",
+     "original": "Pasta de ají mirasol - 1 (cucharadita)"
+    },
+    {
+     "producto": "Comino",
+     "despensa": true,
+     "original": "Comino en polvo - 1/4 (cucharadita)"
+    },
+    {
+     "producto": "Canela",
+     "despensa": true,
+     "original": "Canela - 1 (ramita)"
+    },
+    {
+     "producto": "Clavo de Olor",
+     "despensa": true,
+     "original": "Clavo de Olor - 3 (unidades)"
+    },
+    {
+     "producto": "Chocolate",
+     "original": "Chocolate - 2 (trocitos)"
+    },
+    {
+     "producto": "Yuca",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Yuca - 200 (gramos)"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/carapulcra/"
+   }
+  },
+  {
+   "id": "acomer-locro-de-zapallo",
+   "nombre": "Locro de Zapallo",
+   "momento": "almuerzo",
+   "emoji": "🍲",
+   "minutos": 50,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Zapallo Macre",
+     "cantidad": 700,
+     "unidad": "g",
+     "original": "Zapallo Macre en cubos - 700 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo Picado finamente - 1 (cucharadita)"
+    },
+    {
+     "producto": "Pasta de Ají Amarillo",
+     "original": "Pasta de Ají Amarillo - 3 (cucharadas)"
+    },
+    {
+     "producto": "Huacatay",
+     "original": "Huacatay - 2 (ramitas)"
+    },
+    {
+     "producto": "Choclo",
+     "original": "Choclo en rodajas - 1 (choclo)"
+    },
+    {
+     "producto": "Habas peladas",
+     "original": "Habas peladas - 1/2 (taza)",
+     "cantidad": 75,
+     "unidad": "g",
+     "medida": "1/2 tazas ≈ 75 g"
+    },
+    {
+     "producto": "Arvejas",
+     "original": "Arvejas - 1 (taza)",
+     "cantidad": 150,
+     "unidad": "g",
+     "medida": "1 taza ≈ 150 g"
+    },
+    {
+     "producto": "Queso Fresco",
+     "cantidad": 150,
+     "unidad": "g",
+     "original": "Queso Fresco - 150 (gramos)"
+    },
+    {
+     "producto": "Leche Evaporada",
+     "original": "Leche Evaporada - 1/4 (taza)",
+     "cantidad": 60,
+     "unidad": "ml",
+     "medida": "1/4 tazas ≈ 60 ml"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Zapallo Loche",
+     "cantidad": 300,
+     "unidad": "g",
+     "original": "Zapallo Loche en cubos - 300 (gramos)"
+    },
+    {
+     "producto": "Filetes de Bonito",
+     "despensa": true,
+     "original": "Filetes de Bonito - Cantidad necesaria"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 6 (cucharadas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/locro-de-zapallo/"
+   }
+  },
+  {
+   "id": "acomer-papa-rellena",
+   "nombre": "Papa Rellena de Carne",
+   "momento": "almuerzo",
+   "emoji": "🥔",
+   "minutos": 80,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Papa canchán",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Papa canchán - 1 kilo"
+    },
+    {
+     "producto": "Lomo",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Lomo, huachalomo o cadera - 500 gramos"
+    },
+    {
+     "producto": "Aceite vegetal",
+     "despensa": true,
+     "original": "Aceite vegetal - 7 cucharadas"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - al gusto"
+    },
+    {
+     "producto": "Pimienta",
+     "despensa": true,
+     "original": "Pimienta - al gusto"
+    },
+    {
+     "producto": "Cebolla roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla roja - 1 unidad"
+    },
+    {
+     "producto": "Comino",
+     "despensa": true,
+     "original": "Comino - 1/2 cucharadita"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado - 4 dientes"
+    },
+    {
+     "producto": "Pasta de ají panca",
+     "original": "Pasta de ají panca - 1 cucharada"
+    },
+    {
+     "producto": "Ají amarillo",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 40,
+     "original": "Ají amarillo - 1 unidad"
+    },
+    {
+     "producto": "Chuño",
+     "despensa": true,
+     "original": "Chuño o fecula de papa - 2 cucharadas"
+    },
+    {
+     "producto": "Azúcar rubia",
+     "despensa": true,
+     "original": "Azúcar rubia - 1 cucharadita"
+    },
+    {
+     "producto": "Ensalada de lechuga",
+     "despensa": true,
+     "original": "Ensalada de lechuga (opcional) - al gusto"
+    },
+    {
+     "producto": "Mayonesa",
+     "despensa": true,
+     "original": "Mayonesa - al gusto"
+    },
+    {
+     "producto": "Aceituna",
+     "despensa": true,
+     "original": "Aceituna - al gusto"
+    },
+    {
+     "producto": "Huevo hervido",
+     "despensa": true,
+     "original": "Huevo hervido - al gusto"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/papa-rellena/"
+   }
+  },
+  {
+   "id": "acomer-tortilla-de-papas",
+   "nombre": "Tortilla de Papas",
+   "momento": "lonchera",
+   "emoji": "🥔",
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Papa Canchán",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Papa Canchán - 3 (unidades)"
+    },
+    {
+     "producto": "Cebolla Blanca",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Blanca - 1 (unidad)"
+    },
+    {
+     "producto": "Huevos",
+     "cantidad": 6,
+     "unidad": "un",
+     "original": "Huevos - 6 (unidades)"
+    },
+    {
+     "producto": "Aceite de Oliva",
+     "despensa": true,
+     "original": "Aceite de Oliva - 1/2 (taza)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/tortilla-de-papas/"
+   }
+  },
+  {
+   "id": "acomer-arroz-chaufa-regional",
+   "nombre": "Chaufa Regional",
+   "momento": "almuerzo",
+   "emoji": "🍚",
+   "minutos": 25,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Chorizo Regional",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Chorizo Regional - 200 (gramos)"
+    },
+    {
+     "producto": "Cecina",
+     "cantidad": 150,
+     "unidad": "g",
+     "original": "Cecina - 150 (gramos)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 2 (cucharadas)"
+    },
+    {
+     "producto": "Jengibre (kion)",
+     "original": "Jengibre (kion) picado - 1 (cucharada)"
+    },
+    {
+     "producto": "Huevos",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Huevos Batidos - 2 (unidades)"
+    },
+    {
+     "producto": "Arroz",
+     "original": "Arroz Cocido del día anterior - 2 (porciones)"
+    },
+    {
+     "producto": "Sillao Claro",
+     "despensa": true,
+     "original": "Sillao Claro - Al gusto"
+    },
+    {
+     "producto": "Sal y Pimienta",
+     "despensa": true,
+     "original": "Sal y Pimienta - Al gusto"
+    },
+    {
+     "producto": "Cebolla China",
+     "despensa": true,
+     "original": "Cebolla China - Al gusto"
+    },
+    {
+     "producto": "Cocona",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Cocona - 1 (unidad)"
+    },
+    {
+     "producto": "Ají Charapita",
+     "cantidad": 6,
+     "unidad": "un",
+     "original": "Ají Charapita - 6 (unidades)"
+    },
+    {
+     "producto": "Sachaculantro",
+     "despensa": true,
+     "original": "Sachaculantro o Culantro Picado - Al gusto"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "despensa": true,
+     "original": "Cebolla Roja en cubos - Al gusto"
+    },
+    {
+     "producto": "Limón",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 30,
+     "original": "Limón - 2 (unidades)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/arroz-chaufa-regional/"
+   }
+  },
+  {
+   "id": "acomer-quinua-carretillera",
+   "nombre": "Quinua Carretillera",
+   "momento": "desayuno",
+   "emoji": "🥣",
+   "minutos": 60,
+   "rinde": 8,
+   "ingredientes": [
+    {
+     "producto": "Quinua",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Quinua - 200 (gramos)"
+    },
+    {
+     "producto": "Piña",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "original": "Piña - 1/2 (unidad)"
+    },
+    {
+     "producto": "Manzana de agua",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 150,
+     "original": "Manzana de agua - 2 (unidades)"
+    },
+    {
+     "producto": "Membrillo",
+     "cantidad": 1,
+     "unidad": "un",
+     "original": "Membrillo - 1 (unidad)"
+    },
+    {
+     "producto": "Azúcar",
+     "despensa": true,
+     "original": "Azúcar - 5 (cucharadas)"
+    },
+    {
+     "producto": "Clavo de Olor",
+     "despensa": true,
+     "original": "Clavo de Olor - 6 (unidades)"
+    },
+    {
+     "producto": "Ramas de Canela",
+     "cantidad": 5,
+     "unidad": "un",
+     "original": "Ramas de Canela - 5 (unidades)"
+    },
+    {
+     "producto": "Fécula de papa o de maiz",
+     "despensa": true,
+     "original": "Fécula de papa o de maiz - 2 (cucharadas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/quinua-carretillera/"
+   }
+  },
+  {
+   "id": "acomer-pan-con-chicharron",
+   "nombre": "Pan con Chicharrón",
+   "momento": "desayuno",
+   "emoji": "🥪",
+   "minutos": 35,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Panceta de cerdo",
+     "cantidad": 1000,
+     "unidad": "g",
+     "original": "Panceta de cerdo - 1 (Kilo)"
+    },
+    {
+     "producto": "Pimienta en Grano",
+     "despensa": true,
+     "original": "Pimienta en Grano - 5 (unidades)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 5 (dientes)"
+    },
+    {
+     "producto": "Laurel Seco",
+     "despensa": true,
+     "original": "Laurel Seco - 1 (hoja)"
+    },
+    {
+     "producto": "Camote",
+     "cantidad": 3,
+     "unidad": "un",
+     "pesoUnidad": 250,
+     "original": "Camote - 3 (unidades)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 1,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 1 (unidad)"
+    },
+    {
+     "producto": "Ají Limo",
+     "original": "Ají Limo picado - 1 (cucharadita)"
+    },
+    {
+     "producto": "Aceite",
+     "despensa": true,
+     "original": "Aceite - 4 (tazas)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - (al gusto)"
+    },
+    {
+     "producto": "Limón",
+     "despensa": true,
+     "original": "Limón - (al gusto)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/pan-con-chicharron/"
+   }
+  },
+  {
+   "id": "acomer-panqueques",
+   "nombre": "Panqueques",
+   "momento": "desayuno",
+   "emoji": "🥞",
+   "minutos": 20,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Fresas",
+     "cantidad": 10,
+     "unidad": "un",
+     "original": "Fresas Maduras - 10 (unidades)"
+    },
+    {
+     "producto": "Frambuesas",
+     "original": "Frambuesas, Moras o Arándanos - 1/2 (taza)"
+    },
+    {
+     "producto": "Azúcar Blanca",
+     "despensa": true,
+     "original": "Azúcar Blanca - 4 (cucharadas)"
+    },
+    {
+     "producto": "Harina sin preparar",
+     "cantidad": 200,
+     "unidad": "g",
+     "original": "Harina sin preparar - 200 (gramos)"
+    },
+    {
+     "producto": "Polvo de Hornear",
+     "despensa": true,
+     "original": "Polvo de Hornear - 5 (gramos)"
+    },
+    {
+     "producto": "Leche Fresca",
+     "cantidad": 300,
+     "unidad": "ml",
+     "original": "Leche Fresca - 300 (mililitros)"
+    },
+    {
+     "producto": "Mantequilla",
+     "cantidad": 50,
+     "unidad": "g",
+     "original": "Mantequilla derretida - 50 (gramos)"
+    },
+    {
+     "producto": "Huevos",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Huevos - 2 (unidades)"
+    },
+    {
+     "producto": "Canela",
+     "despensa": true,
+     "original": "Canela en Polvo - 1/4 (cucharadita)"
+    },
+    {
+     "producto": "Limón",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 30,
+     "original": "Limón - 1/2 (unidad)"
+    },
+    {
+     "producto": "Mantequilla",
+     "original": "Mantequilla - 1 (cucharada)"
+    },
+    {
+     "producto": "Azúcar Blanca",
+     "despensa": true,
+     "original": "Azúcar Blanca - 50 (gramos)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/panqueques/"
+   }
+  },
+  {
+   "id": "acomer-tamales-de-chancho",
+   "nombre": "Tamales de Chancho",
+   "momento": "desayuno",
+   "emoji": "🫔",
+   "minutos": 165,
+   "rinde": 4,
+   "ingredientes": [
+    {
+     "producto": "Choclo Seco para tamal rehidratado",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Choclo Seco para tamal rehidratado - 500 (gramos)"
+    },
+    {
+     "producto": "Panceta de Cerdo",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Panceta de Cerdo - 500 (gramos)"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo - 3 (dientes)"
+    },
+    {
+     "producto": "Aceite Vegetal",
+     "despensa": true,
+     "original": "Aceite Vegetal - 4 (cucharadas)"
+    },
+    {
+     "producto": "Granos de Achiote",
+     "original": "Granos de Achiote - 2 (cucharadas)"
+    },
+    {
+     "producto": "Pellejo de Cerdo",
+     "cantidad": 500,
+     "unidad": "g",
+     "original": "Pellejo de Cerdo - 500 (gramos)"
+    },
+    {
+     "producto": "Cebolla Roja",
+     "cantidad": 2,
+     "unidad": "un",
+     "pesoUnidad": 200,
+     "original": "Cebolla Roja - 2 (unidades)"
+    },
+    {
+     "producto": "Sal",
+     "despensa": true,
+     "original": "Sal - Al gusto"
+    },
+    {
+     "producto": "Ajo",
+     "despensa": true,
+     "original": "Ajo picado finamente - 2 (cucharadas)"
+    },
+    {
+     "producto": "Pasta de Ají Panca",
+     "original": "Pasta de Ají Panca - 4 (cuchardas)"
+    },
+    {
+     "producto": "Pasta de Ají amarillo",
+     "original": "Pasta de Ají amarillo - 8 (cucharadas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/tamales-de-chancho/"
+   }
+  },
+  {
+   "id": "acomer-club-sandwich",
+   "nombre": "Club Sandwich",
+   "momento": "lonchera",
+   "emoji": "🥪",
+   "minutos": 25,
+   "rinde": 2,
+   "ingredientes": [
+    {
+     "producto": "Pan de molde sin corteza",
+     "original": "Pan de molde sin corteza - 6 (piezas)"
+    },
+    {
+     "producto": "Pechuga de Pollo",
+     "cantidad": 0.5,
+     "unidad": "un",
+     "pesoUnidad": 500,
+     "original": "Pechuga de Pollo - 1/2 (unidad)"
+    },
+    {
+     "producto": "Tocino Ahumado",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Tocino Ahumado - 100 (gramos)"
+    },
+    {
+     "producto": "Jamón Inglés",
+     "cantidad": 120,
+     "unidad": "g",
+     "original": "Jamón Inglés - 120 (gramos)"
+    },
+    {
+     "producto": "Queso Edam",
+     "cantidad": 100,
+     "unidad": "g",
+     "original": "Queso Edam - 100 (gramos)"
+    },
+    {
+     "producto": "Lechuga",
+     "despensa": true,
+     "original": "Lechuga - (cantidad necesaria)"
+    },
+    {
+     "producto": "Tomate",
+     "despensa": true,
+     "original": "Tomate - (cantidad necesaria)"
+    },
+    {
+     "producto": "Mayonesa",
+     "despensa": true,
+     "original": "Mayonesa - (cantidad necesaria)"
+    },
+    {
+     "producto": "Mantequilla",
+     "original": "Mantequilla - 2 (cucharaditas)"
+    },
+    {
+     "producto": "Huevo",
+     "cantidad": 2,
+     "unidad": "un",
+     "original": "Huevo - 2 (unidades)"
+    },
+    {
+     "producto": "Pan de molde sin corteza",
+     "original": "Pan de molde sin corteza - 2 (piezas)"
+    }
+   ],
+   "fuente": {
+    "nombre": "acomer.pe",
+    "url": "https://acomer.pe/club-sandwich/"
+   }
+  }
+ ]
+}
