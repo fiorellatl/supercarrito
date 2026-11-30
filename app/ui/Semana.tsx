@@ -213,7 +213,7 @@ export default function Semana({
             position: "fixed",
             left: 0,
             right: 0,
-            bottom: 0,
+            bottom: "var(--sc-nav, 0px)",
             padding: "12px 16px var(--abajo, 16px)",
             background: color.papel,
             borderTop: `1px solid ${color.renglon}`,

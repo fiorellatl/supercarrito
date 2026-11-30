@@ -1,106 +1,100 @@
 "use client";
 
-// La navegación. Tres lugares, con nombre escrito debajo del icono.
+// La navegación de Listaza (PO, 2026-11-30): cuatro lugares que siempre se ven,
+// también desde el inicio. Reemplaza a la barra de dos lugares de 2026-11-26.
 //
-// Decisión de la PO (2026-08-02), que revierte el "🚫 sin barra de pestañas" de
-// `Pantalla.tsx`: una convención conocida vale más que una originalidad que hay
-// que descubrir. Antes, "la compra" colgaba del pie de la libreta y "la casa"
-// vivía detrás de un monograma en una esquina — dos capacidades que solo
-// encontraba quien ya sabía que estaban.
+//   · Mi lista — la compra de esta semana, con su contador.
+//   · Semana   — el planificador (app/ui/Semana.tsx).
+//   · Recetas  — las recetas, que viven en la pestaña «Mis recetas» de Semana.
+//   · Compras  — lo que ya pediste, para repetir («Mis compras»).
 //
-// Reglas que se mantienen intactas:
-//   · Ningún badge, ningún punto rojo, ninguna animación. Nada grita.
-//   · El número bajo "Compra" es en lápiz y solo aparece si hay algo.
-//   · Se abre siempre en Lista. Ninguna otra pestaña puede ser el arranque.
+// En el teléfono va abajo, donde llega el pulgar: una franja carbón con el
+// lugar activo en papel y una rayita roja encima. En el escritorio es una
+// pastilla fija arriba, dentro del toldo (sistema.css, `.sc-nav`).
+//
+// `fija`: sobre pantallas que no la reservan en su maqueta (el inicio y la
+// Semana), se pega al borde de abajo de la ventana.
 
 import { color, fuente } from "@/app/ui/sistema";
 
-// Rediseño 2026-11-26: dos lugares. La lista y el carrito son la misma
-// pantalla, así que «Carrito» deja de ser un lugar aparte.
-export type Lugar = "lista" | "casa";
+export type Lugar = "lista" | "semana" | "recetas" | "casa";
 
-// El primer lugar es donde se PREPARA la compra; el segundo, la compra ya con
-// precios. Ninguno se llama "libreta": la libreta es cómo lo tenemos hecho por
-// dentro, no cómo lo vive una familia (decisión de la PO, 2026-08-02).
-const LUGARES: { k: Lugar; nombre: string; d: string }[] = [
-  { k: "lista", nombre: "Mi lista", d: "M4 5h2l2.5 10h9L20 8H7 M9.5 19.5h.01 M16.5 19.5h.01" },
-  { k: "casa", nombre: "Mis compras", d: "M4 11l8-7 8 7 M6 10v9h12v-9" },
+const LUGARES: { k: Lugar; nombre: string; dibujo: React.ReactNode }[] = [
+  {
+    k: "lista",
+    nombre: "Mi lista",
+    dibujo: (
+      <>
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M9 8h6M9 12h6M9 16h3" />
+      </>
+    ),
+  },
+  {
+    k: "semana",
+    nombre: "Semana",
+    dibujo: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M3 10h18M8 3v4M16 3v4" />
+      </>
+    ),
+  },
+  {
+    k: "recetas",
+    nombre: "Recetas",
+    dibujo: <path d="M4 12h16a8 8 0 0 1-16 0Z M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4" />,
+  },
+  {
+    k: "casa",
+    nombre: "Compras",
+    dibujo: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z M9 8h6M9 12h6" />,
+  },
 ];
 
 export default function Navegacion({
   activo,
   cuantos,
   onIr,
+  fija = false,
 }: {
-  activo: Lugar;
-  cuantos?: number; // productos en la compra en curso, si la hay
+  activo?: Lugar;
+  cuantos?: number; // productos en la lista en curso, si los hay
   onIr: (l: Lugar) => void;
+  fija?: boolean;
 }) {
   return (
-    <nav
-      style={{
-        position: "sticky",
-        bottom: 0,
-        display: "flex",
-        borderTop: `1px solid ${color.renglon}`,
-        background: color.papel,
-        marginTop: 4,
-        // La barra de gestos del teléfono vive justo debajo. Sin esto, "Mi casa"
-        // quedaba pegado a ella y tocarlo cerraba la aplicación tan a menudo
-        // como la abría.
-        paddingBottom: "var(--abajo)",
-      }}
-    >
+    <nav aria-label="Listaza" className={`sc-nav${fija ? " sc-nav-fija" : ""}`}>
       {LUGARES.map((l) => {
         const on = activo === l.k;
         return (
           <button
             key={l.k}
+            type="button"
             onClick={() => onIr(l.k)}
             aria-current={on ? "page" : undefined}
-            className="sc-boton"
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 3,
-              padding: "9px 4px 12px",
-              minHeight: 56,
-              border: 0,
-              background: "none",
-              cursor: "pointer",
-              fontFamily: fuente,
-              color: on ? color.papaya : color.lapiz,
-            }}
+            className={`sc-boton sc-nav-lugar${on ? " sc-nav-on" : ""}`}
+            style={{ fontFamily: fuente }}
           >
             <svg
-              width={21}
-              height={21}
+              width={22}
+              height={22}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.5}
+              strokeWidth={2}
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden
             >
-              <path d={l.d} />
+              {l.dibujo}
             </svg>
-            <span style={{ fontSize: 11, fontWeight: on ? 800 : 500, letterSpacing: "-0.01em" }}>
-              {l.nombre}
-            </span>
-            <span
-              style={{
-                fontSize: 10,
-                height: 12,
-                lineHeight: "12px",
-                color: color.lapiz2,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {l.k === "lista" && cuantos ? cuantos : ""}
-            </span>
+            <span>{l.nombre}</span>
+            {l.k === "lista" && cuantos ? (
+              <b aria-label={`${cuantos} en tu lista`} style={{ background: color.papaya }}>
+                {cuantos}
+              </b>
+            ) : null}
           </button>
         );
       })}

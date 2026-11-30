@@ -149,7 +149,7 @@ const RENGLONES: {
 const PRODUCTOS = 14;
 
 // El paso a paso del final (PO, 2026-11-29: reemplaza «Más papaya»).
-// «Una lista bien lista.» (PO, 2026-11-29): lo que Listaza hace por tu compra,
+// «Hasta la lista, baby.» (PO, 2026-11-29): lo que Listaza hace por tu compra,
 // en seis cards. Solo funciones que la app cumple hoy; Lady Yapa va marcada
 // «Pronto» porque es lo siguiente que se construye. Dibujos de tinta con el
 // rojo del check, quietos: las escenas de arriba ya se mueven.
@@ -828,7 +828,7 @@ export default function Bienvenida({
 
       <section className="sc-k-ventajas">
         <div className="sc-k-titulo">
-          <h2>Una lista bien lista.</h2>
+          <h2>Hasta la lista, baby.</h2>
           <p className="sc-k-bajada">Todo lo que Listaza hace por tu compra de la semana.</p>
         </div>
         <div className="sc-k-rejilla">
