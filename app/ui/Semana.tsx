@@ -11,7 +11,7 @@
 // Wireframe aprobado por la PO (2026-11-29): rejilla de recetas por momento →
 // hoja del plato (adultos, niños, días) → «Para tu semana» con la cuenta.
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import datos from "@/data/recetas.json";
 import deAcomer from "@/data/recetas-acomer.json";
@@ -64,6 +64,12 @@ export default function Semana({
   pestanaInicial?: Pestana;
 }) {
   const [pestana, setPestana] = useState<Pestana>(pestanaInicial);
+  // Entrando por «Recetas» la pestaña activa es la última: en un celular
+  // angosto quedaba cortada a la derecha. Se lleva a la vista.
+  const fila = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    fila.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [pestana]);
   const [platos, setPlatos] = useState<Plato[]>([]);
   const [propias, setPropias] = useState<Receta[]>([]);
   const [cargado, setCargado] = useState(false);
@@ -165,7 +171,7 @@ export default function Semana({
             <p style={{ ...lapiz, margin: "0 0 14px" }}>Elige platos, para cuántos y qué días. Yo saco los kilos.</p>
             <Calendario platos={enLaSemana} porReceta={porReceta} onAbrir={(p) => abrir(porReceta.get(p.recetaId)!)} />
 
-            <div role="tablist" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "18px 0 12px", paddingBottom: 2 }}>
+            <div ref={fila} role="tablist" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "18px 0 12px", paddingBottom: 2 }}>
               {[...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
                 <Chip key={m.clave} activo={pestana === m.clave} onClick={() => setPestana(m.clave)}>
                   {m.nombre}
