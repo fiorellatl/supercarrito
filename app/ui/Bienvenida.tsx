@@ -632,8 +632,14 @@ export type Entrada =
 
 export default function Bienvenida({
   onEntrar,
+  onCuenta,
+  botonCuenta,
 }: {
   onEntrar: (entrada: Entrada) => void;
+  // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
+  // celular entra y recupera sus listas.
+  onCuenta?: () => void;
+  botonCuenta?: React.ReactNode; // en el toldo, junto al letrero del carrito
 }) {
   const [lista, setLista] = useState("");
   const [pista, setPista] = useState("");
@@ -691,7 +697,10 @@ export default function Bienvenida({
           <span className="sc-k-logo">
             <Listaza px={20} />
           </span>
-          <LetreroCarrito n={enCarrito} />
+          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {botonCuenta}
+            <LetreroCarrito n={enCarrito} />
+          </span>
         </div>
       </header>
 
@@ -765,8 +774,21 @@ export default function Bienvenida({
             className="sc-k-nota"
             style={{ marginTop: 12, textAlign: "center" }}
           >
-            Sin cuenta ni correo. Tu lista se queda en tu celular.
+            No necesitas cuenta. Tu lista se queda en tu celular.
           </p>
+          {onCuenta && (
+            <p className="sc-k-nota" style={{ marginTop: 6, textAlign: "center" }}>
+              ¿Ya tienes cuenta?{" "}
+              <button
+                type="button"
+                onClick={onCuenta}
+                className="sc-boton"
+                style={{ font: "inherit", color: "inherit", background: "none", border: 0, padding: "8px 4px", textDecoration: "underline", cursor: "pointer" }}
+              >
+                Entrar
+              </button>
+            </p>
+          )}
         </form>
       </section>
 
@@ -898,7 +920,7 @@ export default function Bienvenida({
             <p>Hecho en Lima para las compras de la casa.</p>
           </div>
           <ul className="sc-k-pie-datos">
-            <li>Sin cuenta ni correo: tu lista se queda en tu celular.</li>
+            <li>Sin cuenta obligatoria: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
             <li>© {new Date().getFullYear()} Listaza</li>
           </ul>

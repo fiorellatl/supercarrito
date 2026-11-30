@@ -87,7 +87,10 @@ import { vistaDe, type Lugar } from "@/lib/navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
-import { enlaceDeLista, listaDeEnlace } from "@/lib/compartir";
+import HojaCuenta from "@/app/ui/HojaCuenta";
+import BotonCuenta from "@/app/ui/BotonCuenta";
+import { alCambiarSesion, cuentaDisponible, salir, type Sesion } from "@/lib/cuenta";
+import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import Semana, { type Pestana } from "@/app/ui/Semana";
@@ -416,6 +419,11 @@ export default function App() {
   // La lista guardada que está ahora en Mi lista, si vino de una o se guardó.
   const [listaActualId, setListaActualId] = useState<string | null>(null);
   const [hojaGuardar, setHojaGuardar] = useState(false);
+  // La cuenta (opcional): quién entró y si está abierta la hoja para entrar.
+  const [sesion, setSesion] = useState<Sesion | null>(null);
+  const [hojaCuenta, setHojaCuenta] = useState(false);
+  const [hojaMiCuenta, setHojaMiCuenta] = useState(false);
+  const sesionSincronizada = useRef<string | null>(null);
   const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
@@ -464,9 +472,7 @@ export default function App() {
       if (valor) window.history.replaceState(null, "", window.location.pathname);
       if (!recibida) return setListas(ls);
       // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
-      const huella = (l: Pick<ListaGuardada, "nombre" | "lineas">) =>
-        JSON.stringify([l.nombre, l.lineas.map((x) => [x.nombre, x.cantidad, x.unidad])]);
-      const ya = ls.find((l) => huella(l) === huella(recibida));
+      const ya = ls.find((l) => huellaDeLista(l) === huellaDeLista(recibida));
       if (ya) {
         setListas(ls);
         return setListaRecibida(ya);
@@ -1175,6 +1181,52 @@ export default function App() {
     ir("lista");
   }
 
+  // Al entrar a la cuenta (o abrir la app con sesión), las listas del celular y
+  // las de la cuenta se juntan una vez por persona. Renovar la sesión no vuelve
+  // a sincronizar.
+  useEffect(
+    () =>
+      alCambiarSesion((s) => {
+        setSesion(s);
+        if (!s) {
+          sesionSincronizada.current = null;
+          return;
+        }
+        if (sesionSincronizada.current === s.id) return;
+        sesionSincronizada.current = s.id;
+        void repositorioListas.sincronizar().then((ls) => {
+          if (!ls) return;
+          setListas(ls);
+          // Llegó desde otro celular, con listas en su cuenta: pasa del inicio
+          // a elegir tienda y de ahí a Mis compras, donde están sus listas.
+          if (ls.length === 0) return;
+          void repositorioCasa.cargar().then((c) => {
+            if (tieneCasa(c)) return;
+            const nueva = crearCasa("");
+            setCasa(nueva);
+            void repositorioCasa.guardar(nueva);
+            void cargarTiendas();
+            ir("casa");
+            setAviso({ texto: `Entraste. Trajimos ${ls.length === 1 ? "tu lista" : `tus ${ls.length} listas`}.` });
+          });
+        });
+      }),
+    []
+  );
+
+  // Se ofrece sola UNA vez, justo después de guardar una lista, que es cuando
+  // se entiende para qué sirve. Después queda en Mis compras.
+  function ofrecerCuenta() {
+    if (!cuentaDisponible || sesion) return;
+    try {
+      if (window.localStorage.getItem("listaza.cuenta.ofrecida")) return;
+      window.localStorage.setItem("listaza.cuenta.ofrecida", "1");
+    } catch {
+      return;
+    }
+    setHojaCuenta(true);
+  }
+
   function cambiarListas(f: (ls: ListaGuardada[]) => ListaGuardada[]) {
     setListas((ls) => {
       const nuevas = f(ls);
@@ -1194,6 +1246,7 @@ export default function App() {
     cambiarListas((ls) => [lista, ...ls.filter((l) => l.id !== lista.id)]);
     setCompraRecien(null);
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
+    ofrecerCuenta();
   }
 
   // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
@@ -1222,6 +1275,7 @@ export default function App() {
     setListaActualId(lista.id);
     setHojaGuardar(false);
     setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Mis compras.` });
+    ofrecerCuenta();
   }
 
   function responderCantidad(ingrediente: string, cantidad: number) {
@@ -1601,6 +1655,30 @@ export default function App() {
 
   // Antes de saber quién entra no se pinta nada. El papel ya está, así que no
   // hay parpadeo ni spinner: simplemente todavía no hay contenido.
+  // Tu cuenta, en la esquina del toldo de toda pantalla (PO, 2026-11-29).
+  const botonCuenta = cuentaDisponible ? (
+    <BotonCuenta sesion={sesion} onTocar={() => (sesion ? setHojaMiCuenta(true) : setHojaCuenta(true))} />
+  ) : undefined;
+  const hojaDeMiCuenta = hojaMiCuenta && sesion && (
+    <Hoja titulo="Tu cuenta" sub={sesion.correo ?? undefined} onCerrar={() => setHojaMiCuenta(false)}>
+      <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
+        <p style={{ margin: 0, color: color.lapiz }}>
+          Tus listas se guardan aquí y también en tu cuenta. Entra con el mismo Google en otro celular o computadora y las ves ahí.
+        </p>
+        <Boton
+          style={{ width: "100%" }}
+          onClick={() => {
+            setHojaMiCuenta(false);
+            void salir();
+            setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
+          }}
+        >
+          Salir de mi cuenta
+        </Boton>
+      </div>
+    </Hoja>
+  );
+
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
@@ -1621,7 +1699,14 @@ export default function App() {
             // Sin foco automático: al entrar por primera vez, las cuatro formas
             // de empezar tienen que verse antes que un teclado abierto.
           }}
+          onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
+          botonCuenta={botonCuenta}
         />
+        {hojaCuenta && (
+          <HojaCuenta titulo="Entra a tu cuenta" onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
+        )}
+        {hojaDeMiCuenta}
+        {!hojaCuenta && (
         <Navegacion
           fija
           onIr={(l) => {
@@ -1634,6 +1719,7 @@ export default function App() {
             void cargarTiendas();
           }}
         />
+        )}
       </main>
     );
 
@@ -1665,9 +1751,11 @@ export default function App() {
       {ruta === "lista" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           encabezado={
             <Cabecera
               monograma={monograma(casa)}
+              botonCuenta={botonCuenta}
               nombre={casa.nombre}
               titulo={vacia ? "Arma tu lista" : saludo(casa) ? `Tu lista, ${saludo(casa)}` : "Tu lista"}
               cuenta={vivos.length || undefined}
@@ -1953,6 +2041,7 @@ export default function App() {
       {ruta === "pedir" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo="Revisar y pedir"
           onVolver={() => ir("lista")}
           cuerpo={
@@ -2156,6 +2245,7 @@ export default function App() {
       {ruta === "casa" && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
           onVolver={() => ir("lista")}
           navegacion={
@@ -2219,6 +2309,40 @@ export default function App() {
                   </>
                 )}
 
+                {cuentaDisponible && (
+                  <>
+                    <Seccion>Tu cuenta</Seccion>
+                    {sesion ? (
+                      <Fila
+                        titulo={sesion.correo ?? "Entraste con tu cuenta"}
+                        nota="Tus listas se ven en todos tus aparatos"
+                        derecha={
+                          <Boton
+                            variante="fantasma"
+                            chico
+                            onClick={() => {
+                              void salir();
+                              setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
+                            }}
+                          >
+                            Salir
+                          </Boton>
+                        }
+                      />
+                    ) : (
+                      <Fila
+                        titulo="Ve tus listas en otros aparatos"
+                        nota="Opcional. Sin cuenta, tus listas igual se guardan aquí"
+                        derecha={
+                          <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
+                            Entrar
+                          </Boton>
+                        }
+                      />
+                    )}
+                  </>
+                )}
+
                 {compras.length > 0 && (
                   <>
                     <Seccion>Tus compras</Seccion>
@@ -2260,6 +2384,7 @@ export default function App() {
       {ruta === "milista" && verLista && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={verLista.nombre}
           onVolver={() => ir("casa")}
           cuerpo={
@@ -2411,6 +2536,7 @@ export default function App() {
       {ruta === "boleta" && verCompra && (
         <Pantalla
           sentido={sentido}
+          accion={botonCuenta}
           titulo={cuando(verCompra.ts)}
           onVolver={() => ir("casa")}
           cuerpo={
@@ -2497,6 +2623,17 @@ export default function App() {
             </Boton>
           </form>
         </Hoja>
+      )}
+
+      {hojaDeMiCuenta}
+      {hojaCuenta && (
+        <HojaCuenta
+          onCerrar={() => setHojaCuenta(false)}
+          onEntrar={() => {
+            setHojaCuenta(false);
+            setAviso({ texto: "Listo, entraste. Tus listas ya están en tu cuenta." });
+          }}
+        />
       )}
 
       {hojaPago && (
