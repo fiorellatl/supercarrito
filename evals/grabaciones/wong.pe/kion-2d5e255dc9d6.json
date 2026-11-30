@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=kion&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:26.554Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2837",
+    "productName": "Kión x kg",
+    "brand": "Genérico",
+    "linkText": "kion-x-kg-4061",
+    "link": "/kion-x-kg-4061/p",
+    "productReference": "4061",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "2839",
+      "name": "Kión x kg",
+      "measurementUnit": "kg",
+      "ean": "2541070000005",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/161895/frontal-3106.jpg?v=636387594415670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.49,
+         "ListPrice": 15.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1101707",
+    "productName": "Jugo Zuma Cold Pressed El Pressidente Botella 1L",
+    "brand": "Zuma",
+    "linkText": "jugo-zuma-cold-pressed-el-pressidente-botella-1l-1059934",
+    "link": "/jugo-zuma-cold-pressed-el-pressidente-botella-1l-1059934/p",
+    "productReference": "1059934",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39337267",
+      "name": "Jugo Zuma Cold Pressed El Pressidente Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7759463000678",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839917/Jugo-Zuma-Cold-Pressed-El-Pressidente-Botella-1L-1-351719095.jpg?v=639189778669570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.7,
+         "ListPrice": 15.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050119",
+    "productName": "Twelvepack Cold Pressed Zuma Perú Shot Defense Botella 60ml",
+    "brand": "Zuma",
+    "linkText": "twelvepack-cold-pressed-zuma-per-shot-defense-botella-60ml-1016479",
+    "link": "/twelvepack-cold-pressed-zuma-per-shot-defense-botella-60ml-1016479/p",
+    "productReference": "1016479",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Procesados de Frutas/"
+    ],
+    "items": [
+     {
+      "itemId": "39285721",
+      "name": "Twelvepack Cold Pressed Zuma Perú Shot Defense Botella 60ml",
+      "measurementUnit": "un",
+      "ean": "7759463000517",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843748/Twelvepack-Cold-Pressed-Zuma-Per-Shot-Defense-Botella-60ml-1-351675845.jpg?v=639213755280800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 60,
+         "ListPrice": 60,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1101706",
+    "productName": "Jugo de Naranja Zuma Cold Pressed Botella 1L",
+    "brand": "Zuma",
+    "linkText": "jugo-de-naranja-zuma-cold-pressed-botella-1l-1059932",
+    "link": "/jugo-de-naranja-zuma-cold-pressed-botella-1l-1059932/p",
+    "productReference": "1059932",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39337266",
+      "name": "Jugo de Naranja Zuma Cold Pressed Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7759463000777",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843790/Jugo-de-Naranja-Zuma-Cold-Pressed-Botella-1L-1-351719093.jpg?v=639213755606830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.7,
+         "ListPrice": 15.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050106",
+    "productName": "Cold Pressed Zuma Peru Shot Defense 60ml",
+    "brand": "Zuma",
+    "linkText": "cold-pressed-zuma-peru-shot-defense-60ml-1016466",
+    "link": "/cold-pressed-zuma-peru-shot-defense-60ml-1016466/p",
+    "productReference": "1016466",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39285708",
+      "name": "Cold Pressed Zuma Peru Shot Defense 60ml",
+      "measurementUnit": "un",
+      "ean": "77564689",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843743/Cold-Pressed-Zuma-Peru-Shot-Defense-60ml-1-351675846.jpg?v=639213755244100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1101712",
+    "productName": "Jugo Zuma Cold Pressed El Pressidente Botella 355ml",
+    "brand": "Zuma",
+    "linkText": "jugo-zuma-cold-pressed-el-pressidente-botella-355ml-1059933",
+    "link": "/jugo-zuma-cold-pressed-el-pressidente-botella-355ml-1059933/p",
+    "productReference": "1059933",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39337272",
+      "name": "Jugo Zuma Cold Pressed El Pressidente Botella 355ml",
+      "measurementUnit": "un",
+      "ean": "7759463000746",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839916/Jugo-Zuma-Cold-Pressed-El-Pressidente-Botella-355ml-1-351719094.jpg?v=639189778661730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050121",
+    "productName": "Twelvepack Jugo Cold Pressed Zuma Perú Shot Power Botella 60ml",
+    "brand": "Zuma",
+    "linkText": "twelvepack-jugo-cold-pressed-zuma-per-shot-power-botella-60ml-1016481",
+    "link": "/twelvepack-jugo-cold-pressed-zuma-per-shot-power-botella-60ml-1016481/p",
+    "productReference": "1016481",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39285723",
+      "name": "Twelvepack Jugo Cold Pressed Zuma Perú Shot Power Botella 60ml",
+      "measurementUnit": "un",
+      "ean": "7759463000531",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843757/Twelvepack-Jugo-Cold-Pressed-Zuma-Per-Shot-Power-Botella-60ml-1-351683404.jpg?v=639213755367270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 60,
+         "ListPrice": 60,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050107",
+    "productName": "Cold Pressed Zuma Peru Shot Energy Botella 60ml",
+    "brand": "Zuma",
+    "linkText": "cold-pressed-zuma-peru-shot-energy-botella-60ml-1016467",
+    "link": "/cold-pressed-zuma-peru-shot-energy-botella-60ml-1016467/p",
+    "productReference": "1016467",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39285709",
+      "name": "Cold Pressed Zuma Peru Shot Energy Botella 60ml",
+      "measurementUnit": "un",
+      "ean": "77564696",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843753/Cold-Pressed-Zuma-Peru-Shot-Energy-Botella-60ml-1-351683403.jpg?v=639213755334400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050108",
+    "productName": "Cold Pressed Zuma Perú Shot Power Botella 60ml",
+    "brand": "Zuma",
+    "linkText": "cold-pressed-zuma-per-shot-power-botella-60ml-1016468",
+    "link": "/cold-pressed-zuma-per-shot-power-botella-60ml-1016468/p",
+    "productReference": "1016468",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39285710",
+      "name": "Cold Pressed Zuma Perú Shot Power Botella 60ml",
+      "measurementUnit": "un",
+      "ean": "77564764",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843754/Cold-Pressed-Zuma-Per-Shot-Power-Botella-60ml-1-351683402.jpg?v=639213755342200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050110",
+    "productName": "Jugo Cold Pressed Zuma Betebrava Botella 355ml",
+    "brand": "Zuma",
+    "linkText": "jugo-cold-pressed-zuma-betebrava-botella-355ml-1016470",
+    "link": "/jugo-cold-pressed-zuma-betebrava-botella-355ml-1016470/p",
+    "productReference": "1016470",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39285712",
+      "name": "Jugo Cold Pressed Zuma Betebrava Botella 355ml",
+      "measurementUnit": "un",
+      "ean": "7759463000395",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843744/Jugo-Cold-Pressed-Zuma-Betebrava-Botella-355ml-1-351675840.jpg?v=639213755254700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 12,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "16146",
+    "productName": "Ginger Ale Evervess Two Pack 1.5 L c/u",
+    "brand": "Evervess",
+    "linkText": "ginger-ale-evervess-two-pack-1-5-l-cu-520832",
+    "link": "/ginger-ale-evervess-two-pack-1-5-l-cu-520832/p",
+    "productReference": "520832",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "18221",
+      "name": "Ginger Ale Evervess Two Pack 1.5 L c/u",
+      "measurementUnit": "un",
+      "ean": "7751655000756",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/507339/520832-01-114127.jpg?v=637762341700400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36",
+    "productName": "Ginger Ale Evervess Botella 500 ml",
+    "brand": "Evervess",
+    "linkText": "ginger-ale-evervess-botella-500-ml-118190",
+    "link": "/ginger-ale-evervess-botella-500-ml-118190/p",
+    "productReference": "118190",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "36",
+      "name": "Ginger Ale Evervess Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "2050002035119",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/507326/118190-01-4822.jpg?v=637762341664530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "30133",
+    "productName": "Ginger Ale Britvic Twelve Pack de 150 ml c/u",
+    "brand": "Britvic",
+    "linkText": "ginger-ale-britvic-twelve-pack-de-150-ml-c-u-703118001",
+    "link": "/ginger-ale-britvic-twelve-pack-de-150-ml-c-u-703118001/p",
+    "productReference": "703118001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Tónica/"
+    ],
+    "items": [
+     {
+      "itemId": "29378",
+      "name": "Ginger Ale Britvic Twelve Pack de 150 ml c/u",
+      "measurementUnit": "un",
+      "ean": "2050043092126",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/745247/Ginger-Ale-Britvic-Twelve-Pack-de-150-ml-c-u-1-151999.jpg?v=638708206978530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 54.9,
+         "ListPrice": 59.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104855",
+    "productName": "Ginger Ale Cero Azúcar Cuisine & Co Botella 1.5L",
+    "brand": "Cuisine & Co",
+    "linkText": "ginger-ale-cero-az-car-cuisine-co-botella-1-5l-1063134",
+    "link": "/ginger-ale-cero-az-car-cuisine-co-botella-1-5l-1063134/p",
+    "productReference": "1063134",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39340415",
+      "name": "Ginger Ale Cero Azúcar Cuisine & Co Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "2050044470701",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/844455/Ginger-Ale-Cero-Az-car-Cuisine-Co-Botella-1-5L-1-351718996.jpg?v=639215482354030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "233",
+    "productName": "Ginger Ale Evervess Botella 1.5L",
+    "brand": "Evervess",
+    "linkText": "ginger-ale-evervess-botella-1-5l-470198",
+    "link": "/ginger-ale-evervess-botella-1-5l-470198/p",
+    "productReference": "470198",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "233",
+      "name": "Ginger Ale Evervess Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7751580001101",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/507323/470198-01-4680.jpg?v=637762341657170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "954181",
+    "productName": "Ginger Beer Sanpellegrino Botella 200 ml Pack 4 unid",
+    "brand": "San Pellegrino",
+    "linkText": "ginger-beer-sanpellegrino-botella-200-ml-pack-4-unid",
+    "link": "/ginger-beer-sanpellegrino-botella-200-ml-pack-4-unid/p",
+    "productReference": "951041",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Tónica/"
+    ],
+    "items": [
+     {
+      "itemId": "39194767",
+      "name": "Ginger Beer Sanpellegrino Botella 200 ml Pack 4 unid",
+      "measurementUnit": "un",
+      "ean": "8002270456664",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/507641/Ginger-Beer-Sanpellegrino-Botella-200-ml-Pack-4-unid-1-250094309.jpg?v=637764071590830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 36.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067452",
+    "productName": "Ginger Ale Schweppes Lata 310ml",
+    "brand": "Schweppes",
+    "linkText": "ginger-ale-schweppes-lata-310ml-1027133",
+    "link": "/ginger-ale-schweppes-lata-310ml-1027133/p",
+    "productReference": "1027133",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39302990",
+      "name": "Ginger Ale Schweppes Lata 310ml",
+      "measurementUnit": "un",
+      "ean": "7801610310465",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/735891/GINGER-ALE-SCHWEPPES-LATA-X-310ML-1-351684800.jpg?v=638669759803600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "131",
+    "productName": "Ginger Ale Britvic Pack 4 Unid x 150 ml",
+    "brand": "Britvic",
+    "linkText": "ginger-ale-britvic-pack-4-unid-x-150-ml-397223",
+    "link": "/ginger-ale-britvic-pack-4-unid-x-150-ml-397223/p",
+    "productReference": "397223",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Tónica/"
+    ],
+    "items": [
+     {
+      "itemId": "131",
+      "name": "Ginger Ale Britvic Pack 4 Unid x 150 ml",
+      "measurementUnit": "un",
+      "ean": "7750465002806",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/745859/397223-01-4749.jpg?v=638712312200300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "16365",
+    "productName": "Kion en Polvo Alida Chiang 10g",
+    "brand": "Alida Chiang",
+    "linkText": "kion-en-polvo-alida-chiang-10g-56462001-2",
+    "link": "/kion-en-polvo-alida-chiang-10g-56462001-2/p",
+    "productReference": "56462001",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Condimentos y Sazonadores/"
+    ],
+    "items": [
+     {
+      "itemId": "14792",
+      "name": "Kion en Polvo Alida Chiang 10g",
+      "measurementUnit": "un",
+      "ean": "7750186301127",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472719/56462001-01-43552.jpg?v=637675302227900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104856",
+    "productName": "Ginger Ale Regular Cuisine & Co Botella 1.5L",
+    "brand": "Cuisine & Co",
+    "linkText": "ginger-ale-regular-cuisine-co-botella-1-5l-1063135",
+    "link": "/ginger-ale-regular-cuisine-co-botella-1-5l-1063135/p",
+    "productReference": "1063135",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39340416",
+      "name": "Ginger Ale Regular Cuisine & Co Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "2050044470718",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/844456/Ginger-Ale-Regular-Cuisine-Co-Botella-1-5L-1-351718997.jpg?v=639215482358870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "177",
+    "productName": "Ginger Ale Britvic lata150 ml",
+    "brand": "Britvic",
+    "linkText": "ginger-ale-britvic-lata-150-ml-448805",
+    "link": "/ginger-ale-britvic-lata-150-ml-448805/p",
+    "productReference": "448805",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Tónica/"
+    ],
+    "items": [
+     {
+      "itemId": "177",
+      "name": "Ginger Ale Britvic Lata 150ml",
+      "measurementUnit": "un",
+      "ean": "50303861",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/361602/448805-01-5376.jpg?v=637274199382030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "550469",
+    "productName": "Twopack Gaseosa Schweppes Ginger Ale Botella 1.5L",
+    "brand": "Schweppes",
+    "linkText": "twopack-gaseosa-schweppes-ginger-ale-botella-1-5l-772389",
+    "link": "/twopack-gaseosa-schweppes-ginger-ale-botella-1-5l-772389/p",
+    "productReference": "772389",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39148451",
+      "name": "Twopack Gaseosa Schweppes Ginger Ale Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182006699",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724511/Twopack-Gaseosa-Schweppes-Ginger-Ale-Botella-1-5L-1-94814299.jpg?v=638621051091530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "559978",
+    "productName": "Vodka Smirnoff N°21 Botella 700ml + Ginger Ale Evervess Botella 1.5L",
+    "brand": "Smirnoff",
+    "linkText": "vodka-smirnoff-n-21-botella-700ml-ginger-ale-evervess-botella-1-5l",
+    "link": "/vodka-smirnoff-n-21-botella-700ml-ginger-ale-evervess-botella-1-5l/p",
+    "productReference": "900194",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Licores/Vodka/"
+    ],
+    "items": [
+     {
+      "itemId": "39157804",
+      "name": "Vodka Smirnoff N°21 Botella 700ml + Ginger Ale Evervess Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "2050043803975",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/732775/Vodka-Smirnoff-N-21-Botella-700ml-Ginger-Ale-Evervess-Botella-1-5L-1-178713338.jpg?v=638654854890130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 45.83,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050058",
+    "productName": "Pack Evervess Mixers: Ginger Ale 1.5L + Tónica 1.5L",
+    "brand": "Evervess",
+    "linkText": "pack-evervess-mixers-ginger-ale-1-5l-tonica-1-5l-1016090",
+    "link": "/pack-evervess-mixers-ginger-ale-1-5l-tonica-1-5l-1016090/p",
+    "productReference": "1016090",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39285661",
+      "name": "Pack Evervess Mixers: Ginger Ale 1.5L + Tónica 1.5L",
+      "measurementUnit": "un",
+      "ean": "7401005910517",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/710621/Pack-x2-Evervess-Mixers-Ginger-Ale-1-5L-T-nica-1-5L-1-351674218.jpg?v=638531302874770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

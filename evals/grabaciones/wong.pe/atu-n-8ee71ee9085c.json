@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=at%C3%BAn&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:33.221Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1080445",
+    "productName": "Twopack Trozos de Atún en Aceite Primor 140g",
+    "brand": "Primor",
+    "linkText": "twopack-trozos-de-atun-en-aceite-primor-140g-1039753",
+    "link": "/twopack-trozos-de-atun-en-aceite-primor-140g-1039753/p",
+    "productReference": "1039753",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39315988",
+      "name": "Twopack Trozos de Atún en Aceite Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044400043",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/765190/Twopack-Trozos-de-At-n-en-Aceite-Primor-140g-1-351696315.jpg?v=638804325875900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10,
+         "ListPrice": 13,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1078517",
+    "productName": "Tripack Filete de Atún en Agua Primor 140g",
+    "brand": "Primor",
+    "linkText": "tripack-filete-de-at-n-en-agua-primor-140g-1038129",
+    "link": "/tripack-filete-de-at-n-en-agua-primor-140g-1038129/p",
+    "productReference": "1038129",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39314069",
+      "name": "Tripack Filete de Atún en Agua Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044393444",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/758878/X3-FILETE-ATUN-PRIMOR-EN-AGUA-SAL-140GR-1-351694570.jpg?v=638778407553000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.1,
+         "ListPrice": 20.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1078518",
+    "productName": "Tripack Filete de Atún en Aceite Primor 140g",
+    "brand": "Primor",
+    "linkText": "tripack-filete-de-at-n-en-aceite-primor-140g-1038130",
+    "link": "/tripack-filete-de-at-n-en-aceite-primor-140g-1038130/p",
+    "productReference": "1038130",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39314070",
+      "name": "Tripack Filete de Atún en Aceite Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044393451",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/758879/X3-FILETE-ATUN-PRIMOR-140GR-48LTA-1-351694571.jpg?v=638778407555600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.1,
+         "ListPrice": 20.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "967096",
+    "productName": "Filete de Atún en Aceite Vegetal Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-aceite-vegetal-florida-140g-960487",
+    "link": "/filete-de-at-n-en-aceite-vegetal-florida-140g-960487/p",
+    "productReference": "960487",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39205071",
+      "name": "Filete de Atún en Aceite Vegetal Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158011655",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819483/Filete-de-At-n-en-Aceite-Florida-140g-1-291205878.jpg?v=639074865727530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548972",
+    "productName": "Filete de Atún en Agua Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-agua-florida-140g-773433",
+    "link": "/filete-de-at-n-en-agua-florida-140g-773433/p",
+    "productReference": "773433",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39146949",
+      "name": "Filete de Atún en Agua Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158011761",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819482/Filete-de-At-n-en-Agua-Florida-140g-1-101625440.jpg?v=639074865722200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "51535",
+    "productName": "Filete de Atún en Aceite de Girasol Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-aceite-de-girasol-florida-140g-752390",
+    "link": "/filete-de-at-n-en-aceite-de-girasol-florida-140g-752390/p",
+    "productReference": "752390",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "50874",
+      "name": "Filete de Atún en Aceite de Girasol Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158011822",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819481/Filete-de-At-n-en-Aceite-Girasol-y-Sal-Florida-140g-1-35126285.jpg?v=639074865715970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080449",
+    "productName": "Twopack Filete de Atún en Agua Primor 140g",
+    "brand": "Primor",
+    "linkText": "twopack-filete-de-atun-en-agua-primor-140g-1039755",
+    "link": "/twopack-filete-de-atun-en-agua-primor-140g-1039755/p",
+    "productReference": "1039755",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39315992",
+      "name": "Twopack Filete de Atún en Agua Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044400067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/765192/Twopack-Filete-de-At-n-en-Agua-Primor-140g-1-351696319.jpg?v=638804325882000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 12.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080442",
+    "productName": "Twopack Filete de Atún Primor 140g",
+    "brand": "Primor",
+    "linkText": "twopack-filete-de-atun-primor-140g-1039754",
+    "link": "/twopack-filete-de-atun-primor-140g-1039754/p",
+    "productReference": "1039754",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39315985",
+      "name": "Twopack Filete de Atún Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044400050",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/765191/Twopack-Filete-de-At-n-Primor-140g-1-351696312.jpg?v=638804325878700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 12.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1078516",
+    "productName": "Tripack Trozos de Atún en Aceite Primor 140g",
+    "brand": "Primor",
+    "linkText": "tripack-trozos-de-at-n-en-aceite-primor-140g-1038128",
+    "link": "/tripack-trozos-de-at-n-en-aceite-primor-140g-1038128/p",
+    "productReference": "1038128",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39314068",
+      "name": "Tripack Trozos de Atún en Aceite Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044393437",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/758877/X3-TROZOS-ATUN-PRIMOR-140GR-1-351694569.jpg?v=638778407549570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1039754",
+    "productName": "Tintes de Cabello Excellence Nudes",
+    "brand": "Excellence",
+    "linkText": "tintes-de-cabello-excellence-nudes-1003772-2",
+    "link": "/tintes-de-cabello-excellence-nudes-1003772-2/p",
+    "productReference": "1003772",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Coloración para el Cabello/"
+    ],
+    "items": [
+     {
+      "itemId": "39275420",
+      "name": "Tintes de Cabello Excellence Nudes",
+      "measurementUnit": "un",
+      "ean": "7509552878264",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/675607/Tintes-de-Cabello-Excellence-Nudes-1-351662189.jpg?v=638357750124370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 42.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15839",
+    "productName": "Atún Claro en Aceite de Oliva Palacio de Oriente Lata 111 g",
+    "brand": "Palacio del Oriente",
+    "linkText": "atun-claro-en-aceite-de-oliva-palacio-de-oriente-lata-111-g-4916",
+    "link": "/atun-claro-en-aceite-de-oliva-palacio-de-oriente-lata-111-g-4916/p",
+    "productReference": "4916",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "27696",
+      "name": "Atún Claro en Aceite de Oliva Palacio de Oriente Lata 111 g",
+      "measurementUnit": "un",
+      "ean": "8410205032447",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/610293/4916-1.jpg?v=638094816068870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075037",
+    "productName": "Atún Claro en Aceite de Girasol Ribeira 111g",
+    "brand": "Ribeira",
+    "linkText": "atun-claro-en-aceite-de-girasol-ribeira-111g-1033165",
+    "link": "/atun-claro-en-aceite-de-girasol-ribeira-111g-1033165/p",
+    "productReference": "1033165",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39310575",
+      "name": "Atún Claro en Aceite de Girasol Ribeira 111g",
+      "measurementUnit": "un",
+      "ean": "8429583003741",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/748844/CONSR-ATUN-CLARO-AC-GIRASOL-RIBEIRA-111G-1-351691190.jpg?v=638725702260100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075039",
+    "productName": "Atún en Aceite de Oliva Ribeira 111g",
+    "brand": "Ribeira",
+    "linkText": "atun-en-aceite-de-oliva-ribeira-111g-1033168",
+    "link": "/atun-en-aceite-de-oliva-ribeira-111g-1033168/p",
+    "productReference": "1033168",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39310577",
+      "name": "Atún en Aceite de Oliva Ribeira 111g",
+      "measurementUnit": "un",
+      "ean": "8429583008531",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/748847/CNSR-ATUN-AC-OLIVA-S-GLUTEN-RIBEIRA-111G-1-351691192.jpg?v=638725702270230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075036",
+    "productName": "Atún en Aceite de Girasol Ribeira 111g",
+    "brand": "Ribeira",
+    "linkText": "atun-en-aceite-de-girasol-ribeira-111g-1033164",
+    "link": "/atun-en-aceite-de-girasol-ribeira-111g-1033164/p",
+    "productReference": "1033164",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39310574",
+      "name": "Atún en Aceite de Girasol Ribeira 111g",
+      "measurementUnit": "un",
+      "ean": "8429583003796",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/748843/CONSR-ATUN-AC-GIRASL-S-G-RIBEIRA-111GR-1-351691189.jpg?v=638725701639400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11226",
+    "productName": "Lomos de Atún en Agua y Sal Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "lomos-de-at-n-en-agua-y-sal-campomar-150g-147017002",
+    "link": "/lomos-de-at-n-en-agua-y-sal-campomar-150g-147017002/p",
+    "productReference": "147017002",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "11238",
+      "name": "Lomos de Atún en Agua y Sal Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003242",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/698760/147017002-01-37635.jpg?v=638482919584330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2617",
+    "productName": "Lomos de Atún en Aceite Campomar Lata 150g",
+    "brand": "Campomar",
+    "linkText": "lomos-de-at-n-en-aceite-campomar-lata-150g-147017001",
+    "link": "/lomos-de-at-n-en-aceite-campomar-lata-150g-147017001/p",
+    "productReference": "147017001",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2619",
+      "name": "Lomos de Atún en Aceite Campomar Lata 150g",
+      "measurementUnit": "un",
+      "ean": "7750489440097",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715560/147017001-1.jpg?v=638566663370170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "568245",
+    "productName": "Filete de Atún en Agua y Sal Cuisine & Co 140g",
+    "brand": "Cuisine & Co",
+    "linkText": "filete-de-at-n-en-agua-y-sal-cuisine-co-140g-789704",
+    "link": "/filete-de-at-n-en-agua-y-sal-cuisine-co-140g-789704/p",
+    "productReference": "789704",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39166052",
+      "name": "Filete de Atún en Agua y Sal Cuisine & Co 140g",
+      "measurementUnit": "un",
+      "ean": "7807910034896",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690677/Filete-de-At-n-en-Agua-y-Sal-Cuisine-Co-140g-1-145677337.jpg?v=638430969849770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2597",
+    "productName": "Filete de Atún Campomar Gourmet Artesanal en Aceite Vegetal Frasco 160 gr",
+    "brand": "Campomar",
+    "linkText": "filete-de-atun-artesanal-campomar-160-g-521924",
+    "link": "/filete-de-atun-artesanal-campomar-160-g-521924/p",
+    "productReference": "521924",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2599",
+      "name": "Filete de Atún Campomar Gourmet Artesanal en Aceite Vegetal Frasco 160 gr",
+      "measurementUnit": "un",
+      "ean": "7750489440202",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/380404/521924-1.jpg?v=637358014236600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.8,
+         "ListPrice": 7.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2615",
+    "productName": "Filete de Atún en Aceite Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "filete-de-atun-en-aceite-campomar-150g-104464001",
+    "link": "/filete-de-atun-en-aceite-campomar-150g-104464001/p",
+    "productReference": "104464001",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2617",
+      "name": "Filete de Atún en Aceite Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003235",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/575886/frontal-3233.jpg?v=637981051446470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094997",
+    "productName": "Mayonesa AlaCena 475g + Trozos de Atún en Aceite Primor 2un",
+    "brand": "AlaCena",
+    "linkText": "mayonesa-alacena-475g-trozos-de-at-n-en-aceite-primor-2un-1053249",
+    "link": "/mayonesa-alacena-475g-trozos-de-at-n-en-aceite-primor-2un-1053249/p",
+    "productReference": "1053249",
+    "categories": [
+     "/Abarrotes/Fideos, Pastas y Salsas/Salsas de Mesa/"
+    ],
+    "items": [
+     {
+      "itemId": "39330553",
+      "name": "Mayonesa AlaCena 475g + Trozos de Atún en Aceite Primor 2un",
+      "measurementUnit": "un",
+      "ean": "2050044443750",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/797294/Mayonesa-AlaCena-475g-Trozos-de-At-n-en-Aceite-Primor-2un-1-351709500.jpg?v=638979609749170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 27,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1085104",
+    "productName": "Sixpack Trozos de Atún en Aceite Vegetal Primor 140g",
+    "brand": "Primor",
+    "linkText": "sixpack-trozos-de-at-n-en-aceite-vegetal-primor-140g-1043556",
+    "link": "/sixpack-trozos-de-at-n-en-aceite-vegetal-primor-140g-1043556/p",
+    "productReference": "1043556",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39320680",
+      "name": "Sixpack Trozos de Atún en Aceite Vegetal Primor 140g",
+      "measurementUnit": "un",
+      "ean": "7750243088848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/775875/TROZOS-DE-ATUN-PRIMOR-SIXPACK-X140GR-1-351699687.jpg?v=638864805773630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.6,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "962616",
+    "productName": "Porciones de Atún Congelado Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "porciones-de-atun-congelado-cuisine-co-500g",
+    "link": "/porciones-de-atun-congelado-cuisine-co-500g/p",
+    "productReference": "957196",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Pescados Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39200084",
+      "name": "Porciones de Atún Congelado Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7755577001259",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/524446/Porciones-de-At-n-Congelado-Cuisine-Co-500g-1-272978815.jpg?v=637808070540070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.35,
+         "ListPrice": 31.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1090838",
+    "productName": "Twelvepack Filete de Atún Primor 140g",
+    "brand": "Primor",
+    "linkText": "twelvepack-filete-de-at-n-primor-140g-1049296",
+    "link": "/twelvepack-filete-de-at-n-primor-140g-1049296/p",
+    "productReference": "1049296",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39326388",
+      "name": "Twelvepack Filete de Atún Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044430811",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/789952/Twelvepack-Filete-de-At-n-Primor-140g-1-351705434.jpg?v=639208022835900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 80.4,
+         "ListPrice": 80.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1010597",
+    "productName": "Sixpack Filete de Atún en Agua Real 140g",
+    "brand": "Real",
+    "linkText": "sixpack-filete-de-atun-en-agua-real-140g-976850-2",
+    "link": "/sixpack-filete-de-atun-en-agua-real-140g-976850-2/p",
+    "productReference": "976850",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39246448",
+      "name": "Sixpack Filete de Atún en Agua Real 140g",
+      "measurementUnit": "un",
+      "ean": "7862100605409",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/680288/Sixpack-Filete-de-At-n-en-Agua-Real-140g-1-351635197.jpg?v=638375890147200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.2,
+         "ListPrice": 36.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

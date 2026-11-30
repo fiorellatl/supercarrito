@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=lim%C3%B3n&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:48.960Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2821",
+    "productName": "Limón x kg",
+    "brand": "Genérico",
+    "linkText": "lim-n-x-kg-4029",
+    "link": "/lim-n-x-kg-4029/p",
+    "productReference": "4029",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2823",
+      "name": "Limón x kg",
+      "measurementUnit": "kg",
+      "ean": "2540880000007",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/652066/frontal-3109.jpg?v=638284197763770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.99,
+         "ListPrice": 4.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2915",
+    "productName": "Limón Tahíti x kg",
+    "brand": "Genérico",
+    "linkText": "limon-tahiti-x-kg-72923",
+    "link": "/limon-tahiti-x-kg-72923/p",
+    "productReference": "72923",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2917",
+      "name": "Limón Tahíti x kg",
+      "measurementUnit": "kg",
+      "ean": "2545300000001",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724115/72923-1.jpg?v=638620987704030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.89,
+         "ListPrice": 5.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14062",
+    "productName": "Limón Dulce x kg",
+    "brand": "Genérico",
+    "linkText": "limon-dulce-x-kg-4096",
+    "link": "/limon-dulce-x-kg-4096/p",
+    "productReference": "4096",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Nativas y Exóticas/"
+    ],
+    "items": [
+     {
+      "itemId": "14074",
+      "name": "Limón Dulce x kg",
+      "measurementUnit": "kg",
+      "ean": "2541160000007",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472566/Lim-n-Dulce-x-kg-1-83202.jpg?v=637674867245530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "27581",
+    "productName": "Limón Tahití Deshidratado Go Barman 20g",
+    "brand": "Go Barman",
+    "linkText": "lim-n-tahit-deshidratado-go-barman-20g-700198003",
+    "link": "/lim-n-tahit-deshidratado-go-barman-20g-700198003/p",
+    "productReference": "700198003",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Licores/Complementos para Licores/"
+    ],
+    "items": [
+     {
+      "itemId": "26575",
+      "name": "Limón Tahití Deshidratado Go Barman 20g",
+      "measurementUnit": "un",
+      "ean": "7758632000150",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/787317/700198003-01-147415.jpg?v=638914918471230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050450",
+    "productName": "Lavavajillas Líquido Home Care Limón 4L",
+    "brand": "Home Care",
+    "linkText": "lavavajillas-liquido-home-care-limon-4l-1011390",
+    "link": "/lavavajillas-liquido-home-care-limon-4l-1011390/p",
+    "productReference": "1011390",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39286058",
+      "name": "Lavavajillas Líquido Home Care Limón 4L",
+      "measurementUnit": "un",
+      "ean": "2050044298039",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/712222/Lavavajillas-L-quido-Home-Care-Lim-n-4L-1-351669005.jpg?v=638542641752730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 28.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "55308",
+    "productName": "Lavavajillas Líquido Ayudín Limón y Sábila 1.2L",
+    "brand": "Ayudín",
+    "linkText": "lavavajillas-liquido-ayudin-limon-y-sabila-12l-754823-2",
+    "link": "/lavavajillas-liquido-ayudin-limon-y-sabila-12l-754823-2/p",
+    "productReference": "754823",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39137298",
+      "name": "Lavavajillas Líquido Ayudín Limón y Sábila 1.2L",
+      "measurementUnit": "un",
+      "ean": "7759918006538",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673233/Lavavajillas-L-quido-Ayud-n-Lim-n-y-S-bila-1-2L-1-42094061.jpg?v=638349755034600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047192",
+    "productName": "Detergente Líquido Home Care Limón 5L",
+    "brand": "Home Care",
+    "linkText": "detergente-liquido-home-care-limon-5l-989960",
+    "link": "/detergente-liquido-home-care-limon-5l-989960/p",
+    "productReference": "989960",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39282820",
+      "name": "Detergente Líquido Home Care Limón 5L",
+      "measurementUnit": "un",
+      "ean": "2050044228807",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/695870/Detergente-L-quido-Home-Care-Lim-n-5L-1-351672280.jpg?v=638466828365370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.9,
+         "ListPrice": 53.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1220",
+    "productName": "Lavavajillas Líquido Ayudín Limón y Sábila 900ml",
+    "brand": "Ayudín",
+    "linkText": "lavavajillas-liquido-ayudin-limon-y-sabila-900ml-437877001",
+    "link": "/lavavajillas-liquido-ayudin-limon-y-sabila-900ml-437877001/p",
+    "productReference": "437877001",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "1220",
+      "name": "Lavavajillas Líquido Ayudín Limón y Sábila 900ml",
+      "measurementUnit": "un",
+      "ean": "7759918006484",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673224/437877001-01-3898.jpg?v=638349754990200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.8,
+         "ListPrice": 16.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "785",
+    "productName": "Limpiador Mr Músculo Líquido Quitagrasa Limón Repuesto 500ml",
+    "brand": "Mr. Músculo",
+    "linkText": "limpiador-mr-musculo-liquido-quitagrasa-limon-repuesto-500ml-256414",
+    "link": "/limpiador-mr-musculo-liquido-quitagrasa-limon-repuesto-500ml-256414/p",
+    "productReference": "256414",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Sacagrasa/"
+    ],
+    "items": [
+     {
+      "itemId": "785",
+      "name": "Limpiador Mr Músculo Líquido Quitagrasa Limón Repuesto 500ml",
+      "measurementUnit": "un",
+      "ean": "7790520155245",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/787298/frontal-4246.jpg?v=638914918388170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.4,
+         "ListPrice": 8.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "38260",
+    "productName": "Lavavajillas Líquido Ayudín Limón y Sábila 2.6L",
+    "brand": "Ayudín",
+    "linkText": "lavavajillas-liquido-ayudin-limon-y-sabila-26l-721319-2",
+    "link": "/lavavajillas-liquido-ayudin-limon-y-sabila-26l-721319-2/p",
+    "productReference": "721319",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "38307",
+      "name": "Lavavajillas Líquido Ayudín Limón y Sábila 2.6L",
+      "measurementUnit": "un",
+      "ean": "7759918006286",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673231/Lavavajillas-L-quido-Ayud-n-Lim-n-y-S-bila-2-6L-1-7008979.jpg?v=638349755025230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.5,
+         "ListPrice": 41.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "723",
+    "productName": "Sacagrasa Sapolio Aroma Limón Repuesto 500ml",
+    "brand": "Sapolio",
+    "linkText": "sacagrasa-sapolio-aroma-lim-n-repuesto-500ml147898",
+    "link": "/sacagrasa-sapolio-aroma-lim-n-repuesto-500ml147898/p",
+    "productReference": "147898",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Sacagrasa/"
+    ],
+    "items": [
+     {
+      "itemId": "723",
+      "name": "Sacagrasa Sapolio Aroma Limón Repuesto 500ml",
+      "measurementUnit": "un",
+      "ean": "7751851003971",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/593458/frontal-4300.jpg?v=638030291186870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.8,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "42",
+    "productName": "Gaseosa Sprite Lima Limón Botella 3L",
+    "brand": "Sprite",
+    "linkText": "gaseosa-sprite-lima-limon-botella-3l-159727",
+    "link": "/gaseosa-sprite-lima-limon-botella-3l-159727/p",
+    "productReference": "159727",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "42",
+      "name": "Gaseosa Sprite Lima Limón Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182000222",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694303/159727-01-4816.jpg?v=638458833869000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7,
+         "ListPrice": 7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047193",
+    "productName": "Detergente Líquido Home Care Limón 3L",
+    "brand": "Home Care",
+    "linkText": "detergente-liquido-home-care-limon-3l-989959",
+    "link": "/detergente-liquido-home-care-limon-3l-989959/p",
+    "productReference": "989959",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39282821",
+      "name": "Detergente Líquido Home Care Limón 3L",
+      "measurementUnit": "un",
+      "ean": "2050044228784",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/695987/Detergente-L-quido-Home-Care-Lim-n-3L-1-351672281.jpg?v=638467257884900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.9,
+         "ListPrice": 36.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1116",
+    "productName": "Detergente en Polvo Sapolio Aros de Poder Fresco Limón 2kg",
+    "brand": "Sapolio",
+    "linkText": "detergente-en-polvo-sapolio-aros-de-poder-fresco-limon-2kg-126004001",
+    "link": "/detergente-en-polvo-sapolio-aros-de-poder-fresco-limon-2kg-126004001/p",
+    "productReference": "126004001",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Detergente en Polvo/"
+    ],
+    "items": [
+     {
+      "itemId": "1116",
+      "name": "Detergente en Polvo Sapolio Aros de Poder Fresco Limón 2kg",
+      "measurementUnit": "un",
+      "ean": "2050002064508",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/757799/frontal-3987.jpg?v=638768147350000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043542",
+    "productName": "Jabón para Ropa Bolívar Limón 380g",
+    "brand": "Bolívar",
+    "linkText": "jab-n-para-ropa-bol-var-lim-n-380g-1008211",
+    "link": "/jab-n-para-ropa-bol-var-lim-n-380g-1008211/p",
+    "productReference": "1008211",
+    "categories": [
+     "/Limpieza/Cuidado de Ropa/Jabones para Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "39279602",
+      "name": "Jabón para Ropa Bolívar Limón 380g",
+      "measurementUnit": "un",
+      "ean": "7750243068857",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/719277/Jab-n-para-Ropa-Bol-var-Lim-n-380g-1-351668662.jpg?v=638586706851370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40340",
+    "productName": "Lavavajillas Líquido Cif Limón 900ml",
+    "brand": "Cif",
+    "linkText": "lavavajillas-l-quido-cif-lim-n-900ml-719666-2",
+    "link": "/lavavajillas-l-quido-cif-lim-n-900ml-719666-2/p",
+    "productReference": "719666",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "40185",
+      "name": "Lavavajillas Líquido Cif Limón 900ml",
+      "measurementUnit": "un",
+      "ean": "7752285013352",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/770317/719666-01-1657827.jpg?v=638834457954000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046261",
+    "productName": "Pastillas para Lavavajillas Frosch Limón 30un",
+    "brand": "Frosch",
+    "linkText": "pastillas-para-lavavajillas-frosch-limon-30un-1013028",
+    "link": "/pastillas-para-lavavajillas-frosch-limon-30un-1013028/p",
+    "productReference": "1013028",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281899",
+      "name": "Pastillas para Lavavajillas Frosch Limón 30un",
+      "measurementUnit": "un",
+      "ean": "4001499563331",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/693463/FROSCH-PASTILLAS-LAVAVAJILLAS-AUTO-30-UN-1-351671519.jpg?v=638454622251870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 54.9,
+         "ListPrice": 54.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1118",
+    "productName": "Lavavajilla en Pasta Sapolio Limón 800g",
+    "brand": "Sapolio",
+    "linkText": "lavavajilla-en-pasta-sapolio-lim-n-800g-136482001",
+    "link": "/lavavajilla-en-pasta-sapolio-lim-n-800g-136482001/p",
+    "productReference": "136482001",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "1118",
+      "name": "Lavavajilla en Pasta Sapolio Limón 800g",
+      "measurementUnit": "un",
+      "ean": "7751851003599",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800762/frontal-3985.jpg?v=638987387469870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "986472",
+    "productName": "Lavavajillas Líquido Ayudín Limón y Sábila 640ml",
+    "brand": "Ayudín",
+    "linkText": "lavavajillas-l-quido-ayud-n-lim-n-y-s-bila-640ml-976377-2",
+    "link": "/lavavajillas-l-quido-ayud-n-lim-n-y-s-bila-640ml-976377-2/p",
+    "productReference": "976377",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39223315",
+      "name": "Lavavajillas Líquido Ayudín Limón y Sábila 640ml",
+      "measurementUnit": "un",
+      "ean": "7759918006248",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673289/Lavavajillas-L-quido-Ayud-n-Lim-n-y-S-bila-640ml-1-351633292.jpg?v=638349755256230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 12.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1085234",
+    "productName": "Agua Gasificada con Antioxidantes Cielo Sabor Limón Botella 600ml",
+    "brand": "Cielo",
+    "linkText": "agua-gasificada-con-antioxidantes-cielo-sabor-lim-n-botella-600ml-1043408001",
+    "link": "/agua-gasificada-con-antioxidantes-cielo-sabor-lim-n-botella-600ml-1043408001/p",
+    "productReference": "1043408001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua con Gas/"
+    ],
+    "items": [
+     {
+      "itemId": "39321783",
+      "name": "Agua Gasificada con Antioxidantes Cielo Sabor Limón Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "7750670020909",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/776686/BEB-CIELO-C-G-600ML-LIMON-1-351700902.jpg?v=638870421627370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "955448",
+    "productName": "Lavavajillas Ayudín Lima Limón 1.2L",
+    "brand": "Ayudín",
+    "linkText": "lavavajillas-ayudin-lima-limon-1-2l",
+    "link": "/lavavajillas-ayudin-lima-limon-1-2l/p",
+    "productReference": "953051",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Lavavajillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39196034",
+      "name": "Lavavajillas Ayudín Lima Limón 1.2L",
+      "measurementUnit": "un",
+      "ean": "7759918006170",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673277/Lavavajillas-Ayud-n-Lima-Lim-n-1-2L-1-254617978.jpg?v=638349755201270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8286",
+    "productName": "Gelatina Sabor Limón Diet Universal 19g",
+    "brand": "Universal",
+    "linkText": "gelatina-sabor-limon-diet-universal-19g-70841002",
+    "link": "/gelatina-sabor-limon-diet-universal-19g-70841002/p",
+    "productReference": "70841002",
+    "categories": [
+     "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+    ],
+    "items": [
+     {
+      "itemId": "8288",
+      "name": "Gelatina Sabor Limón Diet Universal 19g",
+      "measurementUnit": "un",
+      "ean": "7752230867450",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711354/frontal-141.jpg?v=638538106015630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "831",
+    "productName": "Limpiador Multiuso en Crema Cif Bioactive Limón 500ml",
+    "brand": "Cif",
+    "linkText": "limpiador-multiuso-en-crema-cif-bioactive-lim-n-500ml-367605",
+    "link": "/limpiador-multiuso-en-crema-cif-bioactive-lim-n-500ml-367605/p",
+    "productReference": "367605",
+    "categories": [
+     "/Limpieza/Limpieza de Baño/Desinfectantes/"
+    ],
+    "items": [
+     {
+      "itemId": "831",
+      "name": "Limpiador Multiuso en Crema Cif Bioactive Limón 500ml",
+      "measurementUnit": "un",
+      "ean": "7791290792487",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/542439/frontal-4211.jpg?v=637874791350230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.6,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1081",
+    "productName": "Pulidor en Polvo Sapolio Cocina Limón 450g",
+    "brand": "Sapolio",
+    "linkText": "pulidor-en-polvo-sapolio-cocina-limon-450g-59672001",
+    "link": "/pulidor-en-polvo-sapolio-cocina-limon-450g-59672001/p",
+    "productReference": "59672001",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Sacagrasa/"
+    ],
+    "items": [
+     {
+      "itemId": "1081",
+      "name": "Pulidor en Polvo Sapolio Cocina Limón 450g",
+      "measurementUnit": "un",
+      "ean": "2050000066856",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/593580/Limpiador-en-Polvo-Multiusos-Sapolio-450g-1-9303.jpg?v=638030291625200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

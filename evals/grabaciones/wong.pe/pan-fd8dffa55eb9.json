@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pan&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:35.601Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "968283",
+    "productName": "Pan para Hamburguesa Brioche Don Mamino 600g",
+    "brand": "Don Mamino",
+    "linkText": "pan-para-hamburguesa-brioche-don-mamino-600g",
+    "link": "/pan-para-hamburguesa-brioche-don-mamino-600g/p",
+    "productReference": "962271",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39206136",
+      "name": "Pan para Hamburguesa Brioche Don Mamino 600g",
+      "measurementUnit": "un",
+      "ean": "7752093000933",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/540888/Pan-para-Hamburguesa-Brioche-Don-Mamino-600g-1-299831268.jpg?v=637871223943400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8704",
+    "productName": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g/p",
+    "productReference": "286017",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8714",
+      "name": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000384",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/162150/PAN-DE-MOLDE-BLANCO-X560GR-DON-MAMINO-PAN-D-MOLDE-BLANC-1-9775.jpg?v=636387596116700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8706",
+    "productName": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-integral-don-mamino-bolsa-560-g",
+    "link": "/pan-de-molde-integral-don-mamino-bolsa-560-g/p",
+    "productReference": "286018",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8716",
+      "name": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000391",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480217/286018-01-9777.jpg?v=637695743023300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8707",
+    "productName": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-marmoleado-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-marmoleado-bolsa-560-g/p",
+    "productReference": "286019",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8717",
+      "name": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000407",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480218/286019-01-9778.jpg?v=637695743025800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8705",
+    "productName": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g/p",
+    "productReference": "439684",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8715",
+      "name": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000414",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480236/439684-01-9776.jpg?v=637695744935270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14409",
+    "productName": "Cachito De Mantequilla Don Mamino Bolsa 6 Unidades",
+    "brand": "Don Mamino",
+    "linkText": "cachito-de-mantequilla-don-mamino-bolsa-6-unidades",
+    "link": "/cachito-de-mantequilla-don-mamino-bolsa-6-unidades/p",
+    "productReference": "437790",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "14421",
+      "name": "Cachito De Mantequilla Don Mamino Bolsa 6 Unidades",
+      "measurementUnit": "un",
+      "ean": "7752093000810",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480234/437790-01-85900.jpg?v=637695744919930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14410",
+    "productName": "Pan De Yema Don Mamino Bolsa 6 Unidades",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-yema-don-mamino-bolsa-6-unidades",
+    "link": "/pan-de-yema-don-mamino-bolsa-6-unidades/p",
+    "productReference": "439683",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "14422",
+      "name": "Pan De Yema Don Mamino Bolsa 6 Unidades",
+      "measurementUnit": "un",
+      "ean": "7752093000803",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480235/439683-01-85901.jpg?v=637695744928070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574240",
+    "productName": "Petipan Don Mamino Bolsa 24 Unidades",
+    "brand": "Don Mamino",
+    "linkText": "petipan-don-mamino-bolsa-24-unidades-784776-2-2",
+    "link": "/petipan-don-mamino-bolsa-24-unidades-784776-2-2/p",
+    "productReference": "784776",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39172026",
+      "name": "Petipan Don Mamino Bolsa 24 Unidades",
+      "measurementUnit": "un",
+      "ean": "7752093000841",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480770/Petipan-Don-Mamino-Bolsa-24-Unidades-1-129568611.jpg?v=637695782024970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "968282",
+    "productName": "Pan del Abuelo Don Mamino 400g",
+    "brand": "Don Mamino",
+    "linkText": "pan-del-abuelo-don-mamino-400g",
+    "link": "/pan-del-abuelo-don-mamino-400g/p",
+    "productReference": "962270",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39206135",
+      "name": "Pan del Abuelo Don Mamino 400g",
+      "measurementUnit": "un",
+      "ean": "7752093000940",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/540887/Pan-del-Abuelo-Don-Mamino-400g-1-299831267.jpg?v=637871222139630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037735",
+    "productName": "Pan Francés Especial 5un",
+    "brand": "Wong",
+    "linkText": "pan-franc-s-especial-5un-1003196",
+    "link": "/pan-franc-s-especial-5un-1003196/p",
+    "productReference": "1003196",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273401",
+      "name": "Pan Francés Especial 5un",
+      "measurementUnit": "un",
+      "ean": "2050044276938",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672482/Pan-Franc-s-Especial-5un-1-351660495.jpg?v=638345434400470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.24,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037746",
+    "productName": "Pan de Yema 5un",
+    "brand": "Wong",
+    "linkText": "pan-de-yema-5un-1003207",
+    "link": "/pan-de-yema-5un-1003207/p",
+    "productReference": "1003207",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273412",
+      "name": "Pan de Yema 5un",
+      "measurementUnit": "un",
+      "ean": "2050044277041",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672490/Pan-de-Yema-5un-1-351660506.jpg?v=638345434425430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.24,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037734",
+    "productName": "Pan Ciabatta 5un",
+    "brand": "Wong",
+    "linkText": "pan-ciabatta-5un-1003195-2",
+    "link": "/pan-ciabatta-5un-1003195-2/p",
+    "productReference": "1003195",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273400",
+      "name": "Pan Ciabatta 5un",
+      "measurementUnit": "un",
+      "ean": "2050044276921",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672481/Pan-Ciabatta-5un-1-351660494.jpg?v=638345434394170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.24,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "560558",
+    "productName": "Pan Francés Precocido 10un",
+    "brand": "Genérico",
+    "linkText": "pan-franc-s-precocido-10un-791753-2",
+    "link": "/pan-franc-s-precocido-10un-791753-2/p",
+    "productReference": "791753",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39158361",
+      "name": "Pan Francés Precocido 10un",
+      "measurementUnit": "un",
+      "ean": "2050043756905",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672414/Pan-Franc-s-Precocido-10un-1-147358607.jpg?v=638345434128330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "560559",
+    "productName": "Pan Ciabatta Precocido 10un",
+    "brand": "Genérico",
+    "linkText": "pan-ciabatta-precocido-10un-791754-2",
+    "link": "/pan-ciabatta-precocido-10un-791754-2/p",
+    "productReference": "791754",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39158362",
+      "name": "Pan Ciabatta Precocido 10un",
+      "measurementUnit": "un",
+      "ean": "2050043756912",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672415/Pan-Ciabatta-Precocido-10un-1-147358608.jpg?v=638345434132300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037723",
+    "productName": "Mini Cachitos 5un",
+    "brand": "Wong",
+    "linkText": "mini-cachitos-5un-1003184-2",
+    "link": "/mini-cachitos-5un-1003184-2/p",
+    "productReference": "1003184",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273389",
+      "name": "Mini Cachitos 5un",
+      "measurementUnit": "un",
+      "ean": "2050044276815",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/776479/Mini-Cachitos-5un-1-351660483.jpg?v=638869125871870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.95,
+         "ListPrice": 1.95,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1036356",
+    "productName": "Pan Baguette x un",
+    "brand": "Wong",
+    "linkText": "pan-baguette-x-un-1001540-2",
+    "link": "/pan-baguette-x-un-1001540-2/p",
+    "productReference": "1001540",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39272046",
+      "name": "Pan Baguette x un",
+      "measurementUnit": "un",
+      "ean": "2050044271971",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/683622/Pan-Baguette-x-un-1-351659462.jpg?v=638388742874030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.2,
+         "ListPrice": 2.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61078",
+    "productName": "Petit Pan Wong 25un",
+    "brand": "Wong",
+    "linkText": "petit-pan-wong-25un-702946",
+    "link": "/petit-pan-wong-25un-702946/p",
+    "productReference": "702946",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39141735",
+      "name": "Petit Pan Wong 25un",
+      "measurementUnit": "un",
+      "ean": "2050043091082",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/708835/Petit-Pan-Wong-25un-1-149635.jpg?v=638518341970200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.6,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037729",
+    "productName": "Cachito de Mantequilla La Panadería 5un",
+    "brand": "Wong",
+    "linkText": "cachito-de-mantequilla-la-panader-a-5un-1003190",
+    "link": "/cachito-de-mantequilla-la-panader-a-5un-1003190/p",
+    "productReference": "1003190",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273395",
+      "name": "Cachito de Mantequilla La Panadería 5un",
+      "measurementUnit": "un",
+      "ean": "2050044276877",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/854306/Cachito-de-Mantequilla-5un-1-351660489.jpg?v=639274449667370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.25,
+         "ListPrice": 3.25,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "938122",
+    "productName": "Petit Pan de Camote Yöy Vegano 12un",
+    "brand": "Yoy",
+    "linkText": "petit-pan-de-camote-y-y-vegano-12un-943665",
+    "link": "/petit-pan-de-camote-y-y-vegano-12un-943665/p",
+    "productReference": "943665",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39178824",
+      "name": "Petit Pan de Camote Yöy Vegano 12un",
+      "measurementUnit": "un",
+      "ean": "737186792183",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/709656/Petit-Pan-Vegano-de-Camote-Cuisine-Co-12un-1-228681930.jpg?v=638526009652830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "573792",
+    "productName": "Pan de Yema Wong 8un",
+    "brand": "Wong",
+    "linkText": "pan-de-yema-wong-8un-900868",
+    "link": "/pan-de-yema-wong-8un-900868/p",
+    "productReference": "900868",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39171573",
+      "name": "Pan de Yema Wong 8un",
+      "measurementUnit": "un",
+      "ean": "2050043808161",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/708840/Pan-de-Yema-Wong-8un-1-180439142.jpg?v=638518341988270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.16,
+         "ListPrice": 7.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "935538",
+    "productName": "Pan Hamburguesa Brioche Wong 4un",
+    "brand": "Wong",
+    "linkText": "pan-hamburguesa-brioche-wong-4un-926992",
+    "link": "/pan-hamburguesa-brioche-wong-4un-926992/p",
+    "productReference": "926992",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39176224",
+      "name": "Pan Hamburguesa Brioche Wong 4un",
+      "measurementUnit": "un",
+      "ean": "2050043944456",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/708842/Pan-Hamburguesa-Brioche-Wong-4un-1-203141828.jpg?v=638518341997970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.92,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037762",
+    "productName": "Mini Croissant 5un",
+    "brand": "Wong",
+    "linkText": "mini-croissant-5un-1003223-2",
+    "link": "/mini-croissant-5un-1003223-2/p",
+    "productReference": "1003223",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273428",
+      "name": "Mini Croissant 5un",
+      "measurementUnit": "un",
+      "ean": "2050044277201",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672503/Mini-Croissant-5un-1-351660522.jpg?v=638345434479370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.2,
+         "ListPrice": 3.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037745",
+    "productName": "Pan Integral 5un",
+    "brand": "Wong",
+    "linkText": "pan-integral-5un-1003206-2",
+    "link": "/pan-integral-5un-1003206-2/p",
+    "productReference": "1003206",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273411",
+      "name": "Pan Integral 5un",
+      "measurementUnit": "un",
+      "ean": "2050044277034",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672489/Pan-Integral-5un-1-351660505.jpg?v=638345434421500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.24,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4084",
+    "productName": "Pan Dulce Wong Chancay 12un",
+    "brand": "Wong",
+    "linkText": "pan-dulce-wong-chancay-12un-473163",
+    "link": "/pan-dulce-wong-chancay-12un-473163/p",
+    "productReference": "473163",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "4086",
+      "name": "Pan Dulce Wong Chancay 12un",
+      "measurementUnit": "un",
+      "ean": "7754764000839",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739897/frontal-5581.jpg?v=638690386005000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.56,
+         "ListPrice": 8.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=sillao&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:25.690Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "7747",
+    "productName": "Sillao Aji-No-Sillao Botella 500 ml",
+    "brand": "Aji-No-Sillao",
+    "linkText": "sillao-aji-no-sillao-botella-500-ml-4281",
+    "link": "/sillao-aji-no-sillao-botella-500-ml-4281/p",
+    "productReference": "4281",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7749",
+      "name": "Sillao Aji-No-Sillao Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "2050000002960",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/343630/4281-1.jpg?v=637152283376530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.6,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7751",
+    "productName": "Sillao Bajo en Sodio Botella 500 ml",
+    "brand": "Lee Kum Kee",
+    "linkText": "sillao-bajo-en-sodio-botella-500-ml-123791",
+    "link": "/sillao-bajo-en-sodio-botella-500-ml-123791/p",
+    "productReference": "123791",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7753",
+      "name": "Sillao Bajo en Sodio Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "78895130188",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/493576/Sillau-Lite-Botella-500-ml-1-7486.jpg?v=637719906991800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064916",
+    "productName": "Sillao Aji-No-Sillao 1L",
+    "brand": "Aji-No-Sillao",
+    "linkText": "sillao-aji-no-sillao-1l-1025590",
+    "link": "/sillao-aji-no-sillao-1l-1025590/p",
+    "productReference": "1025590",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39300456",
+      "name": "Sillao Aji-No-Sillao 1L",
+      "measurementUnit": "un",
+      "ean": "7754487000642",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/725912/AJINOSILLAO-1L-1-351683010.jpg?v=638628073566930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091430",
+    "productName": "Sillao Claro Golden Pearl River Bridge 500ml",
+    "brand": "Pearl River",
+    "linkText": "sillao-claro-golden-pearl-river-bridge-500ml-1049871",
+    "link": "/sillao-claro-golden-pearl-river-bridge-500ml-1049871/p",
+    "productReference": "1049871",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39326978",
+      "name": "Sillao Claro Golden Pearl River Bridge 500ml",
+      "measurementUnit": "un",
+      "ean": "6921180810234",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790954/Sillao-Claro-Golden-Pearl-River-Bridge-500ml-1-351706037.jpg?v=638938137938100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7748",
+    "productName": "Sillau Aji-No-Sillao Frasco 280 ml",
+    "brand": "Aji-No-Sillao",
+    "linkText": "sillau-aji-no-sillao-frasco-280-ml-465233",
+    "link": "/sillau-aji-no-sillao-frasco-280-ml-465233/p",
+    "productReference": "465233",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7750",
+      "name": "Sillau Aji-No-Sillao Frasco 280 ml",
+      "measurementUnit": "un",
+      "ean": "7754487000925",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/343644/465233-1.jpg?v=637152293496600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091429",
+    "productName": "Sillao Claro Superior Light Pearl River Bridge 500ml",
+    "brand": "Pearl River",
+    "linkText": "sillao-claro-superior-light-pearl-river-bridge-500ml-1049872",
+    "link": "/sillao-claro-superior-light-pearl-river-bridge-500ml-1049872/p",
+    "productReference": "1049872",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39326977",
+      "name": "Sillao Claro Superior Light Pearl River Bridge 500ml",
+      "measurementUnit": "un",
+      "ean": "6921180810187",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807352/Sillao-Claro-Superior-Light-Pearl-River-Bridge-500ml-1-351708342.jpg?v=639016006058470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14769",
+    "productName": "Sillao Oscuro Botella 50ml",
+    "brand": "Lee Kum Kee",
+    "linkText": "sillao-oscuro-botella-50ml-92387",
+    "link": "/sillao-oscuro-botella-50ml-92387/p",
+    "productReference": "92387",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "29453",
+      "name": "Sillao Oscuro Botella 50ml",
+      "measurementUnit": "un",
+      "ean": "78895126389",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/737760/Sillao-Oscuro-Botella-50ml-1-86464.jpg?v=638682503535500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7746",
+    "productName": "Sillao Claro Lee Kum Kee Frasco C/Dispensador 150 ml",
+    "brand": "Lee Kum Kee",
+    "linkText": "sillao-claro-lee-kum-kee-frasco-c-dispensador-150-ml-75945",
+    "link": "/sillao-claro-lee-kum-kee-frasco-c-dispensador-150-ml-75945/p",
+    "productReference": "75945",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7748",
+      "name": "Sillao Claro Lee Kum Kee Frasco C/Dispensador 150 ml",
+      "measurementUnit": "un",
+      "ean": "78895128833",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472700/frontal-5733.jpg?v=637675300327800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.9,
+         "ListPrice": 36.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "957631",
+    "productName": "Sillao Cuisine & Co 500ml",
+    "brand": "Cuisine & Co",
+    "linkText": "sillao-cuisine-co-500ml-2",
+    "link": "/sillao-cuisine-co-500ml-2/p",
+    "productReference": "943723",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39198309",
+      "name": "Sillao Cuisine & Co 500ml",
+      "measurementUnit": "un",
+      "ean": "2050044023525",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/509827/Sillao-Cuisine-Co-500ml-1-228344414.jpg?v=637772094872100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091431",
+    "productName": "Sillao Oscuro Pearl River Bridge 500ml",
+    "brand": "Pearl River",
+    "linkText": "sillao-oscuro-pearl-river-bridge-500ml-1049873",
+    "link": "/sillao-oscuro-pearl-river-bridge-500ml-1049873/p",
+    "productReference": "1049873",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39326979",
+      "name": "Sillao Oscuro Pearl River Bridge 500ml",
+      "measurementUnit": "un",
+      "ean": "6921180810200",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790955/Sillao-Oscuro-Pearl-River-Bridge-500ml-1-351706038.jpg?v=638938137941070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.2,
+         "ListPrice": 11.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549796",
+    "productName": "Sillao Aji-No-Sillao Botella 150 ml",
+    "brand": "Aji-No-Sillao",
+    "linkText": "sillao-aji-no-sillao-botella-150-ml-17109-2",
+    "link": "/sillao-aji-no-sillao-botella-150-ml-17109-2/p",
+    "productReference": "17109",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39147792",
+      "name": "Sillao Aji-No-Sillao Botella 150 ml",
+      "measurementUnit": "un",
+      "ean": "2050000006845",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/343634/17109-1.jpg?v=637152289886300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091432",
+    "productName": "Sillao Sabor Champiñón Pearl River Bridge 500ml",
+    "brand": "Pearl River",
+    "linkText": "sillao-sabor-champi-n-pearl-river-bridge-500ml-1049870",
+    "link": "/sillao-sabor-champi-n-pearl-river-bridge-500ml-1049870/p",
+    "productReference": "1049870",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39326980",
+      "name": "Sillao Sabor Champiñón Pearl River Bridge 500ml",
+      "measurementUnit": "un",
+      "ean": "6921180810217",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790953/Sillao-Sabor-Champi-n-Pearl-River-Bridge-500ml-1-351706036.jpg?v=638938137935270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14767",
+    "productName": "Sillao LAM Botella 250 ml",
+    "brand": "Lam",
+    "linkText": "silla-lam-botella-250-ml-35500",
+    "link": "/silla-lam-botella-250-ml-35500/p",
+    "productReference": "35500",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "30205",
+      "name": "Sillao LAM Botella 250 ml",
+      "measurementUnit": "un",
+      "ean": "7753497676229",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/204317/SILLAO-X-250-ML----LAM-SILLAO-X250-LAM-1-86462.jpg?v=636502248920430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "957632",
+    "productName": "Sillao Cuisine & Co 250ml",
+    "brand": "Cuisine & Co",
+    "linkText": "sillao-cuisine-co-250ml-2",
+    "link": "/sillao-cuisine-co-250ml-2/p",
+    "productReference": "943724",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39198310",
+      "name": "Sillao Cuisine & Co 250ml",
+      "measurementUnit": "un",
+      "ean": "2050044023532",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/509828/Sillao-Cuisine-Co-250ml-1-228344415.jpg?v=637772094874600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.9,
+         "ListPrice": 2.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "959180",
+    "productName": "Vinagre Blanco Cuisine & Co 1L",
+    "brand": "Cuisine & Co",
+    "linkText": "vinagre-blanco-cuisine-co-1l-2",
+    "link": "/vinagre-blanco-cuisine-co-1l-2/p",
+    "productReference": "942940",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39199509",
+      "name": "Vinagre Blanco Cuisine & Co 1L",
+      "measurementUnit": "un",
+      "ean": "2050044016770",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/518259/Vinagre-Blanco-Cuisine-Co-1L-1-227192654.jpg?v=637793996478500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.4,
+         "ListPrice": 4.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7770",
+    "productName": "Vinagre Blanco Florida Botella Plástica 625ml",
+    "brand": "Florida",
+    "linkText": "vinagre-blanco-florida-botella-pl-stica-625ml-287949002",
+    "link": "/vinagre-blanco-florida-botella-pl-stica-625ml-287949002/p",
+    "productReference": "287949002",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7772",
+      "name": "Vinagre Blanco Florida Botella Plástica 625 ml",
+      "measurementUnit": "un",
+      "ean": "7751158003230",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/475651/287949002-1.jpg?v=637689720264270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7771",
+    "productName": "Vinagre Blanco Venturo Botella Plástica 600ml",
+    "brand": "Venturo",
+    "linkText": "vinagre-blanco-venturo-botella-pl-stica-600ml-99276001",
+    "link": "/vinagre-blanco-venturo-botella-pl-stica-600ml-99276001/p",
+    "productReference": "99276001",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7773",
+      "name": "Vinagre Blanco Venturo Botella Plástica 600 ml",
+      "measurementUnit": "un",
+      "ean": "7758651000216",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472808/frontal-5710.jpg?v=637677563363700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7750",
+    "productName": "Sillau Kikko Botella 500 ml",
+    "brand": "Kikko",
+    "linkText": "sillau-kikko-botella-500-ml-4259",
+    "link": "/sillau-kikko-botella-500-ml-4259/p",
+    "productReference": "4259",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7752",
+      "name": "Sillau Kikko Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "7752704109659",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/409124/4259-1.jpg?v=637484277502100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.2,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7775",
+    "productName": "Vinagre Tinto Venturo Botella Plástica 600ml",
+    "brand": "Venturo",
+    "linkText": "vinagre-tinto-venturo-botella-pl-stica-600ml-99276002",
+    "link": "/vinagre-tinto-venturo-botella-pl-stica-600ml-99276002/p",
+    "productReference": "99276002",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7777",
+      "name": "Vinagre Tinto Venturo Botella Plástica 600 ml",
+      "measurementUnit": "un",
+      "ean": "7753121001892",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/157689/Vinagre-Tinto-Venturo-Botella-Plastica-600-ml-99276002.jpg?v=636088742052400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "959178",
+    "productName": "Vinagre Blanco Cuisine & Co 500ml",
+    "brand": "Cuisine & Co",
+    "linkText": "vinagre-blanco-cuisine-co-500ml-2",
+    "link": "/vinagre-blanco-cuisine-co-500ml-2/p",
+    "productReference": "942938",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39199507",
+      "name": "Vinagre Blanco Cuisine & Co 500ml",
+      "measurementUnit": "un",
+      "ean": "2050044016756",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/518257/Vinagre-Blanco-Cuisine-Co-500ml-1-227192652.jpg?v=637793996473630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.4,
+         "ListPrice": 3.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7680",
+    "productName": "Salsa de Soya Alida Chiang Botella 12 Onzas",
+    "brand": "Alida Chiang",
+    "linkText": "salsa-de-soya-alida-chiang-botella-12-onzas-4231",
+    "link": "/salsa-de-soya-alida-chiang-botella-12-onzas-4231/p",
+    "productReference": "4231",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "7682",
+      "name": "Salsa de Soya Alida Chiang Botella 12 Onzas",
+      "measurementUnit": "un",
+      "ean": "7750186225119",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/171019/4231-01-7485.jpg?v=636438637764170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3873",
+    "productName": "Alitas de Pollo al Sillao x kg",
+    "brand": "Genérico",
+    "linkText": "alitas-de-pollo-al-sillao-x-kg-230889-2",
+    "link": "/alitas-de-pollo-al-sillao-x-kg-230889-2/p",
+    "productReference": "230889",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Preparados de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3875",
+      "name": "Alitas de Pollo al Sillao x kg",
+      "measurementUnit": "kg",
+      "ean": "2504690000008",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/543754/230889-01-2609.jpg?v=637879977459170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8838",
+    "productName": "Chicha de Jora Lorenza Botella 500ml",
+    "brand": "Lorenza",
+    "linkText": "chicha-de-jora-lorenza-botella-500ml-202579",
+    "link": "/chicha-de-jora-lorenza-botella-500ml-202579/p",
+    "productReference": "202579",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "8848",
+      "name": "Chicha de Jora Lorenza Botella 500ml",
+      "measurementUnit": "un",
+      "ean": "7751507000019",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/691793/Chicha-de-Jora-Lorenza-Botella-500ml-1-11493.jpg?v=638434857844800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "565752",
+    "productName": "Sillau Kikko Botella 1 Litro",
+    "brand": "Kikko",
+    "linkText": "sillau-kikko-botella-1-litro-2",
+    "link": "/sillau-kikko-botella-1-litro-2/p",
+    "productReference": "754391",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres y Sillao/"
+    ],
+    "items": [
+     {
+      "itemId": "39163565",
+      "name": "Sillau Kikko Botella 1 Litro",
+      "measurementUnit": "un",
+      "ean": "7752704000017",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/409139/754391-1.jpg?v=637484319331330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

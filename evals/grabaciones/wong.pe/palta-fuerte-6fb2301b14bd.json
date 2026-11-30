@@ -1,0 +1,81 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=palta%20fuerte&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:27.136Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2752",
+    "productName": "Palta Fuerte Verde x kg",
+    "brand": "Genérico",
+    "linkText": "palta-fuerte-verde-x-kg-3951",
+    "link": "/palta-fuerte-verde-x-kg-3951/p",
+    "productReference": "3951",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Paltas/"
+    ],
+    "items": [
+     {
+      "itemId": "2754",
+      "name": "Palta Fuerte Verde x kg",
+      "measurementUnit": "kg",
+      "ean": "2540410000002",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/526196/3951-01-6479.jpg?v=637817098886800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 13.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2745",
+    "productName": "Palta Fuerte Madura Empacada x kg",
+    "brand": "Genérico",
+    "linkText": "palta-fuerte-madura-empacada-x-kg-3933",
+    "link": "/palta-fuerte-madura-empacada-x-kg-3933/p",
+    "productReference": "3933",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Paltas/"
+    ],
+    "items": [
+     {
+      "itemId": "2747",
+      "name": "Palta Fuerte Madura Empacada x kg",
+      "measurementUnit": "kg",
+      "ean": "2540280000003",
+      "unitMultiplier": 0.6,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/669140/3933-01-7201.jpg?v=638334309902800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.49,
+         "ListPrice": 16.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

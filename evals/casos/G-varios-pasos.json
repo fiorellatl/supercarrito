@@ -126,9 +126,9 @@
   },
   {
    "id": "G-004",
-   "titulo": "«mejor no compres el arroz» quita el arroz",
+   "titulo": "«mejor no compres el arroz» + «Sí, quitar» quita el arroz",
    "capa": "lista",
-   "alcance": "futuro",
+   "alcance": "hoy",
    "dimensiones": [
     "contexto",
     "lista"
@@ -140,6 +140,9 @@
      },
      {
       "anotar": "mejor no compres el arroz"
+     },
+     {
+      "sacar": "mejor no compres el arroz"
      },
      {
       "anotar": "pan"
@@ -155,7 +158,8 @@
       "busca": "pan"
      }
     ]
-   }
+   },
+   "por_que": "Desde 2026-11-30 la orden pregunta y el paso «sacar» es el toque en «Sí, quitar»."
   },
   {
    "id": "G-005",

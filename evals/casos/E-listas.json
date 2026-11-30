@@ -30,9 +30,10 @@
       "entrada": { "pasos": [{ "anotar": "pollo, arroz" }, { "editar": { "de": "arroz", "a": "  " } }] }, "esperado": { "lineasFinales": ["pollo"] } },
     { "id": "E-011", "titulo": "«quita el arroz» escrito no se compra", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "intencion", "alucinacion"],
       "entrada": { "pasos": [{ "anotar": "pollo, arroz, cebolla" }, { "anotar": "quita el arroz" }] }, "esperado": { "noBusca": ["quita"] } },
-    { "id": "E-012", "titulo": "«quita el arroz» escrito quita el arroz", "capa": "lista", "alcance": "futuro", "dimensiones": ["lista", "contexto"],
-      "entrada": { "pasos": [{ "anotar": "pollo, arroz, cebolla" }, { "anotar": "quita el arroz" }] },
-      "esperado": { "pedidos": [{ "busca": "pollo" }, { "busca": "cebolla" }] } },
+    { "id": "E-012", "titulo": "«quita el arroz» + «Sí, quitar» quita el arroz", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "contexto"],
+      "entrada": { "pasos": [{ "anotar": "pollo, arroz, cebolla" }, { "anotar": "quita el arroz" }, { "sacar": "quita el arroz" }] },
+      "esperado": { "lineasFinales": ["pollo", "cebolla"], "pedidos": [{ "busca": "pollo" }, { "busca": "cebolla" }] },
+      "por_que": "Desde 2026-11-30 se pregunta «¿Quito «arroz» de tu lista?»; el paso «sacar» es el toque en «Sí, quitar»." },
     { "id": "E-013", "titulo": "«cambia el pollo a 2 kilos»", "capa": "lista", "alcance": "futuro", "dimensiones": ["lista", "cantidades", "contexto"],
       "entrada": { "pasos": [{ "anotar": "pollo, arroz" }, { "anotar": "cambia el pollo a 2 kilos" }] },
       "esperado": { "pedidos": [{ "busca": "pollo", "cantidad": 2, "unidad": "kg" }, { "busca": "arroz" }] } },
@@ -55,6 +56,16 @@
       "entrada": { "pasos": [{ "anotar": "1. pollo\n2) arroz\n• leche\n- pan" }] },
       "esperado": { "pedidos": [{ "busca": "pollo" }, { "busca": "arroz" }, { "busca": "leche" }, { "busca": "pan" }] } },
     { "id": "E-021", "titulo": "Lo anotado antes se mantiene al agregar más", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "contexto"],
-      "entrada": { "pasos": [{ "anotar": "pollo" }, { "anotar": "arroz" }, { "anotar": "leche; pan" }] }, "esperado": { "lineasFinales": ["pollo", "arroz", "leche", "pan"] } }
+      "entrada": { "pasos": [{ "anotar": "pollo" }, { "anotar": "arroz" }, { "anotar": "leche; pan" }] }, "esperado": { "lineasFinales": ["pollo", "arroz", "leche", "pan"] } },
+    { "id": "E-022", "titulo": "«saca el arroz» sin tocar nada no quita nada", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "contexto", "alucinacion"],
+      "entrada": { "pasos": [{ "anotar": "pollo, arroz" }, { "anotar": "saca el arroz" }] },
+      "esperado": { "lineasFinales": ["pollo", "arroz", "saca el arroz"], "pedidos": [{ "busca": "pollo" }, { "busca": "arroz" }] },
+      "por_que": "Nunca ajustamos un dato del usuario en silencio: la orden pregunta, no quita." },
+    { "id": "E-023", "titulo": "«quita la papa» también quita «2 kg de papas»", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "contexto"],
+      "entrada": { "pasos": [{ "anotar": "pollo, 2 kg de papas" }, { "anotar": "quita la papa" }, { "sacar": "quita la papa" }] },
+      "esperado": { "lineasFinales": ["pollo"] } },
+    { "id": "E-024", "titulo": "«No, que siga»: la orden queda como «no era compra» y nada se quita", "capa": "lista", "alcance": "hoy", "dimensiones": ["lista", "contexto"],
+      "entrada": { "pasos": [{ "anotar": "pollo, arroz" }, { "anotar": "saca el arroz" }, { "marcar": { "texto": "saca el arroz", "compra": false } }] },
+      "esperado": { "lineasFinales": ["pollo", "arroz", "saca el arroz"], "pedidos": [{ "busca": "pollo" }, { "busca": "arroz" }] } }
   ]
 }
