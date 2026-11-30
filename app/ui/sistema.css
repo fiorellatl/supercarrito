@@ -446,7 +446,7 @@ nav,
    con el letrero «N en tu carrito». Todo lo que imprime SuperCarrito es una
    boleta con borde dentado. Las tres escenas se quedan fijas mientras bajas. */
 .sc-kiosko {
-  --kraft: #D6B78C; --boleta: #FFFDF6; --carbon: #1B1712; --rojo: #E23B2A; --crema: #FFF3E0;
+  --kraft: #D6B78C; --boleta: #FFFDF6; --carbon: #141414; --rojo: #E23B2A; --crema: #FFF3E0;
   margin: 0 -22px; padding: 0 22px;
   background: var(--kraft);
   background-image: radial-gradient(rgba(80,50,20,.10) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px);
@@ -490,7 +490,7 @@ nav,
 .sc-k-atajos { display: flex; flex-wrap: wrap; gap: 8px; }
 .sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 6px; padding: 7px 10px; font: 700 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; min-height: 36px; }
 .sc-k-armar { width: 100%; background: var(--carbon); color: var(--boleta); border: 0; border-radius: 10px; padding: 16px; font: 800 20px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 5px 0 var(--rojo); }
-.sc-k-armar:disabled { opacity: 1; background: #4A4238; cursor: default; }
+.sc-k-armar:disabled { opacity: 1; background: #BDBDBD; box-shadow: none; cursor: default; }
 .sc-k-armar:focus-visible, .sc-k-atajo:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
 
 .sc-k-paso { display: block; margin-bottom: 10px; font: 400 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: 1.4px; text-transform: uppercase; color: #5D4A32; }
@@ -573,7 +573,7 @@ nav,
 .sc-k-resumen li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1.5px dashed #B9B2A4; }
 .sc-k-resumen li:last-child { border-bottom: 0; }
 .sc-k-resumen b { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--rojo); color: #fff; display: grid; place-items: center; font-size: 13px; transform: translateY(5px); }
-.sc-k-resumen span { display: grid; gap: 2px; font-size: 13px; color: #4A4238; }
+.sc-k-resumen span { display: grid; gap: 2px; font-size: 13px; color: #4A4A4A; }
 .sc-k-resumen strong { font: 800 18px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; color: var(--carbon); }
 .sc-k-empezar { margin-top: 22px; font-size: 22px; padding: 18px; }
 
@@ -584,7 +584,7 @@ nav,
 .sc-k-pie-marca { display: grid; gap: 10px; justify-items: start; }
 .sc-k-pie-marca .sc-k-logo { color: var(--carbon); font-size: 20px; }
 .sc-k-pie p { margin: 0; font-size: 15px; color: var(--boleta); font-weight: 700; }
-.sc-k-pie-datos { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1.5px dashed #4A4238; display: grid; gap: 6px; font: 400 12px/1.5 'Space Mono', ui-monospace, Menlo, monospace; }
+.sc-k-pie-datos { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1.5px dashed #4A4A4A; display: grid; gap: 6px; font: 400 12px/1.5 'Space Mono', ui-monospace, Menlo, monospace; }
 
 /* Escritorio: el kiosko ocupa todo el ancho; cada bloque en dos columnas. */
 @media (min-width: 900px) {
@@ -618,11 +618,11 @@ nav,
 /* --- La navegación de Listaza (Navegacion.tsx, 2026-11-30) -----------------
    Teléfono: franja carbón abajo, el lugar activo en papel con una rayita roja.
    Escritorio: pastilla fija arriba, dentro del toldo. */
-.sc-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #1B1712; padding: 8px 4px calc(10px + var(--abajo)); margin: 4px -22px 0; position: sticky; bottom: 0; z-index: 3; }
+.sc-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #141414; padding: 8px 4px calc(10px + var(--abajo)); margin: 4px -22px 0; position: sticky; bottom: 0; z-index: 3; }
 /* Con el planificador abierto manda su barra fija; la de la pantalla de atrás se va. */
 :root:has(.sc-nav-fija) .sc-nav:not(.sc-nav-fija) { display: none; }
 .sc-nav-fija { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 40; }
-.sc-nav-lugar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; color: #BFB3A0; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; padding: 6px 2px; min-height: 52px; cursor: pointer; }
+.sc-nav-lugar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; color: #A8A8A8; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; padding: 6px 2px; min-height: 52px; cursor: pointer; }
 .sc-nav-on { color: #FFFDF6; }
 .sc-nav-on::before { content: ""; position: absolute; top: -8px; left: 50%; width: 28px; margin-left: -14px; height: 3px; border-radius: 2px; background: #E8412C; }
 .sc-nav-lugar b { position: absolute; top: 0; left: calc(50% + 6px); font: 700 10px/15px 'Space Mono', ui-monospace, Menlo, monospace; color: #fff; border-radius: 999px; padding: 0 5px; min-width: 15px; box-sizing: border-box; }
@@ -640,12 +640,12 @@ nav,
   .sc-p-nav:has(> nav.sc-nav) { z-index: 41; }
   .sc-nav, .sc-p-nav nav.sc-nav {
     position: fixed !important; top: 12px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
-    display: flex; gap: 2px; background: #1B1712 !important; border-radius: 999px; padding: 4px !important; margin: 0 !important; z-index: 40;
+    display: flex; gap: 2px; background: #141414 !important; border-radius: 999px; padding: 4px !important; margin: 0 !important; z-index: 40;
     box-shadow: 0 2px 0 rgba(0,0,0,.25);
   }
   .sc-nav-lugar { flex-direction: row; gap: 6px; padding: 7px 14px; border-radius: 999px; min-height: 0; font-size: 14px; color: #FFFDF6; }
   .sc-nav-lugar svg { display: none; }
-  .sc-nav-on { background: #FFFDF6; color: #1B1712; }
+  .sc-nav-on { background: #FFFDF6; color: #141414; }
   .sc-nav-on::before { display: none; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
 }

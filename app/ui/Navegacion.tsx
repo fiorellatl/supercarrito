@@ -17,7 +17,8 @@
 
 import { color, fuente } from "@/app/ui/sistema";
 
-export type Lugar = "lista" | "semana" | "recetas" | "casa";
+export type { Lugar } from "@/lib/navegacion";
+import type { Lugar } from "@/lib/navegacion";
 
 const LUGARES: { k: Lugar; nombre: string; dibujo: React.ReactNode }[] = [
   {

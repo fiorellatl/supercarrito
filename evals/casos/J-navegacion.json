@@ -1,0 +1,398 @@
+{
+ "categoria": "J",
+ "nombre": "Navegación",
+ "casos": [
+  {
+   "id": "J-001",
+   "titulo": "Desde el inicio, Recetas abre directo, sin pedir dirección",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "recetas"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "recetas"
+    ]
+   }
+  },
+  {
+   "id": "J-002",
+   "titulo": "Desde el inicio, Semana abre directo, sin pedir dirección",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "semana"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "semana"
+    ]
+   }
+  },
+  {
+   "id": "J-003",
+   "titulo": "Desde el inicio, Compras abre directo, sin pedir dirección",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "casa"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "casa"
+    ]
+   }
+  },
+  {
+   "id": "J-004",
+   "titulo": "Desde el inicio, Mi lista pide la tienda (hace falta para los precios)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "tienda"
+    ]
+   }
+  },
+  {
+   "id": "J-005",
+   "titulo": "Sin tienda, desde Semana: los demás lugares abren directo y solo Mi lista pide tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "lugar": "semana"
+     },
+     [
+      "recetas",
+      "casa",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "recetas",
+     "casa",
+     "tienda"
+    ]
+   }
+  },
+  {
+   "id": "J-006",
+   "titulo": "Sin tienda, desde Recetas: los demás lugares abren directo y solo Mi lista pide tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "lugar": "recetas"
+     },
+     [
+      "semana",
+      "casa",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "semana",
+     "casa",
+     "tienda"
+    ]
+   }
+  },
+  {
+   "id": "J-007",
+   "titulo": "Sin tienda, desde Compras: los demás lugares abren directo y solo Mi lista pide tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "lugar": "casa"
+     },
+     [
+      "semana",
+      "recetas",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "semana",
+     "recetas",
+     "tienda"
+    ]
+   }
+  },
+  {
+   "id": "J-008",
+   "titulo": "Con tienda, desde Mi lista: cada lugar de la barra llega en un toque",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "lista"
+     },
+     [
+      "semana",
+      "recetas",
+      "casa"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "semana",
+     "recetas",
+     "casa"
+    ]
+   }
+  },
+  {
+   "id": "J-009",
+   "titulo": "Con tienda, desde Semana: cada lugar de la barra llega en un toque",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "semana"
+     },
+     [
+      "lista",
+      "recetas",
+      "casa"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "lista",
+     "recetas",
+     "casa"
+    ]
+   }
+  },
+  {
+   "id": "J-010",
+   "titulo": "Con tienda, desde Recetas: cada lugar de la barra llega en un toque",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "recetas"
+     },
+     [
+      "lista",
+      "semana",
+      "casa"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "lista",
+     "semana",
+     "casa"
+    ]
+   }
+  },
+  {
+   "id": "J-011",
+   "titulo": "Con tienda, desde Compras: cada lugar de la barra llega en un toque",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "casa"
+     },
+     [
+      "lista",
+      "semana",
+      "recetas"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "lista",
+     "semana",
+     "recetas"
+    ]
+   }
+  },
+  {
+   "id": "J-012",
+   "titulo": "«Compro en otra tienda»: Mi lista ya no vuelve a preguntar",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "sinTiendaPorAhora": true,
+      "lugar": "semana"
+     },
+     [
+      "lista",
+      "recetas",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "lista",
+     "recetas",
+     "lista"
+    ]
+   }
+  },
+  {
+   "id": "J-013",
+   "titulo": "Ir y volver: Recetas → Semana → Recetas no pasa nunca por la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "recetas",
+      "semana",
+      "recetas",
+      "casa",
+      "recetas"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "recetas",
+     "semana",
+     "recetas",
+     "casa",
+     "recetas"
+    ]
+   }
+  }
+ ]
+}
