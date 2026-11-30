@@ -375,6 +375,9 @@ export default function App() {
   const [menus, setMenus] = useState<MenuResumen[]>([]);
   const [hojaMenus, setHojaMenus] = useState(false);
   const [semanaAbierta, setSemanaAbierta] = useState(false);
+  // Al abrir el link, siempre el inicio (PO, 2026-11-30): se entra con
+  // «Empezar», un atajo o la barra.
+  const [abriendo, setAbriendo] = useState(true);
   const [pestanaSemana, setPestanaSemana] = useState<Pestana>("almuerzo");
   const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
@@ -885,6 +888,7 @@ export default function App() {
     if (!listaRecibida || !listo) return;
     const r = listaRecibida;
     setListaRecibida(null);
+    setAbriendo(false); // una lista que te pasaron se abre directo
     if (!tieneCasa(casa)) {
       const nueva = crearCasa("");
       setCasa(nueva);
@@ -1691,20 +1695,30 @@ export default function App() {
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
-  if (!tieneCasa(casa))
+  // Entrar desde el inicio: la primera vez crea la casa; después solo pasa.
+  const entrar = () => {
+    setAbriendo(false);
+    if (tieneCasa(casa)) return;
+    const nueva = crearCasa("");
+    setCasa(nueva);
+    void repositorioCasa.guardar(nueva);
+    void cargarTiendas();
+  };
+
+  if (vistaDe({ conCasa: tieneCasa(casa), abriendo, conTienda: !!perfil.tienda, lugar: lugarActual }) === "inicio")
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Bienvenida
           onEntrar={(entrada) => {
-            const nueva = crearCasa("");
             // Planificar no necesita tienda: se abre ya.
             if (entrada.tipo === "menu") {
               setPestanaSemana("almuerzo");
               setSemanaAbierta(true);
-            } else setPendiente(entrada);
-            setCasa(nueva);
-            void repositorioCasa.guardar(nueva);
-            void cargarTiendas();
+            } else {
+              setPendiente(entrada);
+              irA("lista");
+            }
+            entrar();
             // Sin foco automático: al entrar por primera vez, las cuatro formas
             // de empezar tienen que verse antes que un teclado abierto.
           }}
@@ -1721,11 +1735,8 @@ export default function App() {
           onIr={(l) => {
             // Desde el inicio, la barra también entra: crea la casa como
             // «Empezar» y va directo al lugar. Solo Mi lista pide tienda.
-            const nueva = crearCasa("");
             irA(l);
-            setCasa(nueva);
-            void repositorioCasa.guardar(nueva);
-            void cargarTiendas();
+            entrar();
           }}
         />
         )}
@@ -1752,6 +1763,9 @@ export default function App() {
           }}
           onSeguirSin={() => setSinTiendaPorAhora(true)}
         />
+        {/* La tienda solo la pide Mi lista: desde aquí se puede ir a
+            Semana, Recetas o Compras sin contestarla. */}
+        <Navegacion fija activo="lista" onIr={irA} />
       </main>
     );
 

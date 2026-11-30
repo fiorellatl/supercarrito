@@ -25,6 +25,7 @@
    },
    "esperado": {
     "valor": [
+     "inicio",
      "recetas"
     ]
    }
@@ -52,6 +53,7 @@
    },
    "esperado": {
     "valor": [
+     "inicio",
      "semana"
     ]
    }
@@ -79,6 +81,7 @@
    },
    "esperado": {
     "valor": [
+     "inicio",
      "casa"
     ]
    }
@@ -106,6 +109,7 @@
    },
    "esperado": {
     "valor": [
+     "inicio",
      "tienda"
     ]
    }
@@ -135,6 +139,7 @@
    },
    "esperado": {
     "valor": [
+     "semana",
      "recetas",
      "casa",
      "tienda"
@@ -166,6 +171,7 @@
    },
    "esperado": {
     "valor": [
+     "recetas",
      "semana",
      "casa",
      "tienda"
@@ -197,6 +203,7 @@
    },
    "esperado": {
     "valor": [
+     "casa",
      "semana",
      "recetas",
      "tienda"
@@ -228,6 +235,7 @@
    },
    "esperado": {
     "valor": [
+     "lista",
      "semana",
      "recetas",
      "casa"
@@ -259,6 +267,7 @@
    },
    "esperado": {
     "valor": [
+     "semana",
      "lista",
      "recetas",
      "casa"
@@ -290,6 +299,7 @@
    },
    "esperado": {
     "valor": [
+     "recetas",
      "lista",
      "semana",
      "casa"
@@ -321,6 +331,7 @@
    },
    "esperado": {
     "valor": [
+     "casa",
      "lista",
      "semana",
      "recetas"
@@ -353,6 +364,7 @@
    },
    "esperado": {
     "valor": [
+     "semana",
      "lista",
      "recetas",
      "lista"
@@ -386,11 +398,106 @@
    },
    "esperado": {
     "valor": [
+     "inicio",
      "recetas",
      "semana",
      "recetas",
      "casa",
      "recetas"
+    ]
+   }
+  },
+  {
+   "id": "J-014",
+   "titulo": "Al abrir la web sin tienda (cae en la pregunta), la barra deja ir a Recetas, Compras y Semana sin contestarla",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "recetas",
+      "casa",
+      "semana",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "tienda",
+     "recetas",
+     "casa",
+     "semana",
+     "tienda"
+    ]
+   }
+  },
+  {
+   "id": "J-015",
+   "titulo": "Abrir el link con todo listo (casa y tienda) empieza en el inicio",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "abriendo": true,
+      "lugar": "lista"
+     },
+     [
+      "recetas"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "recetas"
+    ]
+   }
+  },
+  {
+   "id": "J-016",
+   "titulo": "Abrir el link sin tienda empieza en el inicio, no en la pregunta de la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "abriendo": true,
+      "lugar": "lista"
+     },
+     [
+      "casa",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "casa",
+     "tienda"
     ]
    }
   }

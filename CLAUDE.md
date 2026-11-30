@@ -162,7 +162,7 @@ DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`.
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 249 casos (I = porciones y semana; J = navegación) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 252 casos (I = porciones y semana; J = navegación) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke` y bloquea solo regresiones
 frente a `evals/linea-base.json`. Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
