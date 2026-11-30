@@ -88,7 +88,7 @@ import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
 import BotonCuenta from "@/app/ui/BotonCuenta";
-import { alCambiarSesion, correoDisponible, cuentaDisponible, googleDisponible, salir, type Sesion } from "@/lib/cuenta";
+import { alCambiarSesion, cuentaDisponible, salir, type Sesion } from "@/lib/cuenta";
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
@@ -1655,7 +1655,7 @@ export default function App() {
     <Hoja titulo="Tu cuenta" sub={sesion.correo ?? undefined} onCerrar={() => setHojaMiCuenta(false)}>
       <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
         <p style={{ margin: 0, color: color.lapiz }}>
-          Tus listas se guardan en tu cuenta. Entra con el mismo Google en otro celular y las encuentras ahí.
+          Tus listas se guardan aquí y también en tu cuenta. Entra con el mismo Google en otro celular o computadora y las ves ahí.
         </p>
         <Boton
           style={{ width: "100%" }}
@@ -2306,7 +2306,7 @@ export default function App() {
                     {sesion ? (
                       <Fila
                         titulo={sesion.correo ?? "Entraste con tu cuenta"}
-                        nota="Tus listas se guardan también en tu cuenta"
+                        nota="Tus listas se ven en todos tus aparatos"
                         derecha={
                           <Boton
                             variante="fantasma"
@@ -2322,8 +2322,8 @@ export default function App() {
                       />
                     ) : (
                       <Fila
-                        titulo="Ten tus listas en cualquier celular"
-                        nota={googleDisponible && correoDisponible ? "Con Google o con tu correo" : googleDisponible ? "Con tu cuenta de Google" : "Con tu correo, sin contraseñas"}
+                        titulo="Ve tus listas en otros aparatos"
+                        nota="Opcional. Sin cuenta, tus listas igual se guardan aquí"
                         derecha={
                           <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
                             Entrar
