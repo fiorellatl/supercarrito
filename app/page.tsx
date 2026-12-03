@@ -315,8 +315,9 @@ function confianzaDe(
         ? `no hay en ${perfil.tienda.nombre} · lo dejé anotado`
         : "lo dejé anotado igual",
     };
-  if (estado === "pendiente" && it.porElegir)
-    return { tono: "pendiente", texto: "la primera vez eliges tú" };
+  // Lo escrito sin marca ya dice «falta elegir cuál» en su línea: una pastilla
+  // que lo repite es decoración (auditoría, 2026-12-03).
+  if (estado === "pendiente" && it.porElegir) return undefined;
   if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? (it.envasePedido ? `pediste ${it.envasePedido}: ¿cuántos?` : "pendiente de confirmar") };
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
