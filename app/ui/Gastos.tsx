@@ -15,7 +15,7 @@
 // supermercado, no lo que se pagó. La pantalla lo dice.
 
 import { useMemo, useState } from "react";
-import { cambiosDePrecio, mesAnterior, mesesDeGasto, SIN_CLASIFICAR, type CambioDePrecio } from "@/lib/gastos";
+import { cambiosDePrecio, mesAnterior, mesesDeGasto, SIN_CLASIFICAR, type CambioDePrecio, type MarcaDelMes } from "@/lib/gastos";
 import type { CompraCerrada } from "@/lib/perfil-store";
 import { etiquetaUnitaria } from "@/lib/cantidades";
 import { color, fuenteBoleta, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
@@ -223,8 +223,68 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
         </div>
       </section>
 
+      {mes.marcas.length > 0 && <TusMarcas mes={mes.mes} marcas={mes.marcas} />}
+
       {i === 0 && cambios.length > 0 && <CambiaronDePrecio cambios={cambios} />}
     </div>
+  );
+}
+
+// Tus marcas del mes: las tres que más se repitieron en lo que armaste. La
+// primera lleva el check rojo de Listaza; las demás, en una línea debajo.
+function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
+  const podio = marcas.slice(0, 3);
+  const resto = marcas.slice(3, 9);
+  return (
+    <section aria-label="Tus marcas del mes" style={{ border: `1.5px solid ${color.renglon}`, borderRadius: 22, padding: 14 }}>
+      <div style={{ fontSize: 17, fontWeight: 800, color: color.tinta, letterSpacing: "-0.01em" }}>
+        Tus marcas de {mes}
+      </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(${podio.length}, minmax(0, 1fr))`,
+          gap: 8,
+          marginTop: 10,
+        }}
+      >
+        {podio.map((m, k) => (
+          <div
+            key={m.marca}
+            title={m.ejemplos.join(" · ")}
+            style={{
+              background: k === 0 ? color.tinta : color.boleta,
+              color: k === 0 ? color.papel : color.tinta,
+              border: `1.5px solid ${k === 0 ? color.tinta : color.renglon}`,
+              borderRadius: 16,
+              padding: "10px 10px 11px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              minWidth: 0,
+            }}
+          >
+            <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.papaya : color.lapiz2 }}>
+              {k === 0 ? "✓ N.º 1" : `N.º ${k + 1}`}
+            </span>
+            <span style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
+            <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: "tabular-nums" }}>
+              {m.productos} {m.productos === 1 ? "producto" : "productos"}
+              <br />
+              {soles(m.monto)}
+            </span>
+          </div>
+        ))}
+      </div>
+      {resto.length > 0 && (
+        <div style={{ ...lapiz, fontSize: 12.5, marginTop: 10 }}>
+          También: {resto.map((m) => `${m.marca} (${m.productos})`).join(" · ")}
+        </div>
+      )}
+      <div style={{ ...lapiz, fontSize: 11.5, marginTop: 8 }}>
+        Contadas por los productos que pusiste en el carrito este mes.
+      </div>
+    </section>
   );
 }
 

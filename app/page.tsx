@@ -1365,6 +1365,7 @@ export default function App() {
         precio: v.precio,
         sku: v.sku,
         ean: v.ean,
+        marca: v.marca,
         categoria: v.categoria,
       })),
     };

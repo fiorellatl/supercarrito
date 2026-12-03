@@ -476,6 +476,122 @@
       "dimensiones": [
         "calculos"
       ]
+    },
+    {
+      "id": "K-011",
+      "titulo": "Marcas del mes: manda cuántos productos; con empate, la plata (y «GLORIA» = «Gloria»)",
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ],
+      "entrada": {
+        "funcion": "marcas",
+        "args": [
+          [
+            {
+              "ts": 1794063600000,
+              "tienda": "Wong",
+              "cadena": "wong",
+              "total": 0,
+              "lineas": [
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "1 × S/ 4.40",
+                  "monto": 4.4,
+                  "unidad": "un",
+                  "marca": "Gloria"
+                },
+                {
+                  "nombre": "Yogurt Gloria",
+                  "cuenta": "1 × S/ 6.20",
+                  "monto": 6.2,
+                  "unidad": "un",
+                  "marca": "GLORIA"
+                },
+                {
+                  "nombre": "Arroz Costeño",
+                  "cuenta": "1 × S/ 21.90",
+                  "monto": 21.9,
+                  "unidad": "un",
+                  "marca": "Costeño"
+                },
+                {
+                  "nombre": "Menestra Costeño",
+                  "cuenta": "1 × S/ 5.50",
+                  "monto": 5.5,
+                  "unidad": "un",
+                  "marca": "Costeño"
+                },
+                {
+                  "nombre": "Pechuga San Fernando",
+                  "cuenta": "1 × S/ 23.44",
+                  "monto": 23.44,
+                  "unidad": "un",
+                  "marca": "San Fernando"
+                },
+                {
+                  "nombre": "Papa amarilla",
+                  "cuenta": "1 × S/ 3.59",
+                  "monto": 3.59,
+                  "unidad": "un"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          {
+            "marca": "Costeño",
+            "productos": 2,
+            "monto": 27.4
+          },
+          {
+            "marca": "Gloria",
+            "productos": 2,
+            "monto": 10.6
+          },
+          {
+            "marca": "San Fernando",
+            "productos": 1,
+            "monto": 23.44
+          }
+        ]
+      }
+    },
+    {
+      "id": "K-012",
+      "titulo": "Una compra que no guardó la marca no inventa marcas favoritas",
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "alucinacion"
+      ],
+      "entrada": {
+        "funcion": "marcas",
+        "args": [
+          [
+            {
+              "ts": 1791385200000,
+              "tienda": "Wong",
+              "total": 4.4,
+              "lineas": [
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "1 × S/ 4.40",
+                  "monto": 4.4,
+                  "unidad": "un"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": []
+      }
     }
   ]
 }

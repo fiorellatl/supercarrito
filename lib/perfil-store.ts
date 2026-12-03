@@ -185,6 +185,7 @@ export type CompraCerrada = {
     precio?: number; // por unidad de venta (el kilo, si es al peso)
     sku?: string;
     ean?: string;
+    marca?: string;
     categoria?: string; // ruta de la tienda: «Abarrotes/Arroz/Arroz Extra»
   }[];
 };

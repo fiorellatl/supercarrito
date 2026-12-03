@@ -213,6 +213,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
           compras: m.compras,
           categorias: Object.fromEntries(m.categorias.map((c) => [c.id, c.monto])),
         })),
+      marcas: (compras) =>
+        (mesesDeGasto(compras)[0]?.marcas ?? []).map((m) => ({ marca: m.marca, productos: m.productos, monto: m.monto })),
       cambios: (compras) =>
         cambiosDePrecio(compras).map((c) => ({ nombre: c.nombre, antes: c.antes, ahora: c.ahora, diferencia: c.diferencia })),
       // La semana entera, como la ve la familia: producto → lo que se pide.

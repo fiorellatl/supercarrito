@@ -76,7 +76,13 @@ export type ResumenMes = {
   compras: number;
   tiendas: string[];
   categorias: CategoriaDelMes[];
+  marcas: MarcaDelMes[];
 };
+
+// Tus marcas del mes: las que más se repiten en lo que armaste. «Favorita» es
+// la que más productos puso en el carrito; con empate, la de más plata. Las
+// compras de antes del 2026-12-03 no guardaban la marca: no cuentan.
+export type MarcaDelMes = { marca: string; productos: number; monto: number; ejemplos: string[] };
 
 const MESES = [
   "enero", "febrero", "marzo", "abril", "mayo", "junio",
@@ -114,6 +120,22 @@ export function mesesDeGasto(compras: CompraCerrada[]): ResumenMes[] {
           cats.set(f.id, cat);
         }
       }
+      const porMarca = new Map<string, { marca: string; productos: number; c: number; ejemplos: Set<string> }>();
+      for (const compra of m.compras) {
+        for (const l of compra.lineas) {
+          const marca = l.marca?.trim();
+          if (!marca) continue;
+          const k = limpiar(marca);
+          const x = porMarca.get(k) ?? { marca, productos: 0, c: 0, ejemplos: new Set<string>() };
+          x.productos += 1;
+          x.c += centimos(l.monto);
+          x.ejemplos.add(l.nombre);
+          porMarca.set(k, x);
+        }
+      }
+      const marcas = [...porMarca.values()]
+        .sort((a, b) => b.productos - a.productos || b.c - a.c)
+        .map((x) => ({ marca: x.marca, productos: x.productos, monto: deCentimos(x.c), ejemplos: [...x.ejemplos] }));
       const al_final = (id: string) => (id === SIN_CLASIFICAR.id ? 2 : id === OTROS.id ? 1 : 0);
       const categorias = [...cats.values()]
         .filter((x) => x.c > 0)
@@ -131,6 +153,7 @@ export function mesesDeGasto(compras: CompraCerrada[]): ResumenMes[] {
         compras: m.compras.length,
         tiendas: [...new Set(m.compras.map((c) => c.tienda ?? "Wong"))],
         categorias,
+        marcas,
       };
     })
     .filter((r) => r.total > 0);

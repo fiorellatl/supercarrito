@@ -72,6 +72,7 @@ export type LineaViajera = {
   // Lo que la compra guardada necesita para «Mis gastos» (lib/gastos.ts).
   sku?: string;
   ean?: string;
+  marca?: string;
   categoria?: string; // ruta de la tienda, o su hoja si no da la ruta
 };
 
@@ -154,6 +155,7 @@ export function entregaPorEnlace(cadena: Cadena): EntregaEnTienda {
             : undefined,
         sku: producto.sku,
         ean: producto.ean,
+        marca: producto.marca,
         categoria: producto.categoriaRuta ?? producto.categoria,
       });
 
