@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { color, fuente, lapiz, radio, sombraHoja } from "@/app/ui/sistema";
+import { useCapa } from "@/lib/atras";
 
 // La hoja que sube desde abajo. Es la ÚNICA superficie elevada del producto y
 // la única sombra con peso: todo lo demás está apoyado en el papel.
 //
 // Sube en 320 ms —salida rápida, llegada lenta— y deja la libreta asomando
 // arriba, para que volver nunca dé miedo. Se cierra por el tirador, por el
-// fondo y con Escape: una hoja de la que no se sabe salir es una trampa.
+// fondo, con Escape y con el «atrás» del celular: una hoja de la que no se
+// sabe salir es una trampa.
 
 export default function Hoja({
   titulo,
@@ -26,6 +28,7 @@ export default function Hoja({
   pie?: React.ReactNode;
 }) {
   const caja = useRef<HTMLDivElement>(null);
+  useCapa(true, onCerrar);
 
   useEffect(() => {
     const alTeclear = (e: KeyboardEvent) => e.key === "Escape" && onCerrar();

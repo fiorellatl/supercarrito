@@ -1,6 +1,6 @@
 {
- "commit": "5073cf6",
- "fecha": "2026-11-30",
+ "commit": "d4e5eeb",
+ "fecha": "2026-12-03",
  "casos": {
   "A-001": "PASS",
   "A-002": "PASS",
@@ -250,6 +250,13 @@
   "J-014": "PASS",
   "J-015": "PASS",
   "J-016": "PASS",
+  "J-017": "PASS",
+  "J-018": "PASS",
+  "J-019": "PASS",
+  "J-020": "PASS",
+  "J-021": "PASS",
+  "J-022": "PASS",
+  "J-023": "PASS",
   "K-001": "PASS",
   "K-002": "PASS",
   "K-003": "PASS",

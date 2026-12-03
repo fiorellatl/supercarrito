@@ -500,6 +500,224 @@
      "tienda"
     ]
    }
+  },
+  {
+   "id": "J-017",
+   "titulo": "Sin tienda, «atrás» desde Compras vuelve al inicio, no a la pregunta de la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "casa",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "casa",
+     "inicio"
+    ]
+   }
+  },
+  {
+   "id": "J-018",
+   "titulo": "Sin tienda, cerrar Semana vuelve al inicio, no a la pregunta de la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "semana",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "semana",
+     "inicio"
+    ]
+   }
+  },
+  {
+   "id": "J-019",
+   "titulo": "«Atrás» desde la pregunta de la tienda vuelve al inicio",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": false,
+      "conTienda": false,
+      "lugar": "lista"
+     },
+     [
+      "lista",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "tienda",
+     "inicio"
+    ]
+   }
+  },
+  {
+   "id": "J-020",
+   "titulo": "Con tienda, «atrás» desde Recetas vuelve a Mi lista, luego al inicio, y recién ahí sale",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "abriendo": true,
+      "lugar": "lista"
+     },
+     [
+      "recetas",
+      "atras",
+      "atras",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "recetas",
+     "lista",
+     "inicio",
+     "fuera"
+    ]
+   }
+  },
+  {
+   "id": "J-021",
+   "titulo": "Cambiar de pestaña no apila: tras Mi lista → Semana → Compras, «atrás» va a Mi lista",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "abriendo": true,
+      "lugar": "lista"
+     },
+     [
+      "lista",
+      "semana",
+      "casa",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "lista",
+     "semana",
+     "casa",
+     "lista"
+    ]
+   }
+  },
+  {
+   "id": "J-022",
+   "titulo": "«Compro en otra tienda»: «atrás» desde Compras vuelve a Mi lista sin volver a preguntar",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "sinTiendaPorAhora": true,
+      "lugar": "casa"
+     },
+     [
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "casa",
+     "lista"
+    ]
+   }
+  },
+  {
+   "id": "J-023",
+   "titulo": "Solo se sale de Listaza desde el inicio",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "abriendo": true,
+      "lugar": "lista"
+     },
+     [
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "inicio",
+     "fuera"
+    ]
+   }
   }
  ]
 }
