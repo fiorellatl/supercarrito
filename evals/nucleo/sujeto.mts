@@ -21,6 +21,7 @@ import { soloLoNuevo } from "../../lib/carrito.ts";
 import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
 import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
+import { cambiosDePrecio, familiaDe, mesesDeGasto } from "../../lib/gastos.ts";
 import { cuentaDe, faltaEnReceta, planificar, pedidoLegible, porcionesDe, type Plato, type Receta } from "../../lib/semana.ts";
 import { readFileSync } from "node:fs";
 import { leerIngrediente } from "../../lib/receta-importada.ts";
@@ -203,6 +204,17 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       navegar: recorrer,
       faltaEnReceta,
       leerIngrediente,
+      // Mis gastos (lib/gastos.ts): lo que la familia armó, por mes y categoría.
+      familia: (ruta) => familiaDe(ruta ?? undefined).id,
+      meses: (compras) =>
+        mesesDeGasto(compras).map((m) => ({
+          clave: m.clave,
+          total: m.total,
+          compras: m.compras,
+          categorias: Object.fromEntries(m.categorias.map((c) => [c.id, c.monto])),
+        })),
+      cambios: (compras) =>
+        cambiosDePrecio(compras).map((c) => ({ nombre: c.nombre, antes: c.antes, ahora: c.ahora, diferencia: c.diferencia })),
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {

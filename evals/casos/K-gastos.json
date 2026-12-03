@@ -1,0 +1,481 @@
+{
+  "categoria": "K",
+  "nombre": "Mis gastos",
+  "casos": [
+    {
+      "id": "K-001",
+      "titulo": "La categoría de la tienda se dice con palabras de casa",
+      "entrada": {
+        "funcion": "familia",
+        "args": [
+          "Carnes, Aves y Pescados/Pollo/Pechuga"
+        ]
+      },
+      "esperado": {
+        "valor": "carnes"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "K-002",
+      "titulo": "Lácteos y huevos aunque la tienda lo llame distinto",
+      "entrada": {
+        "funcion": "familia",
+        "args": [
+          "Lácteos y Huevos/Huevos"
+        ]
+      },
+      "esperado": {
+        "valor": "lacteos"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "K-003",
+      "titulo": "Manda el primer tramo: un panetón de Abarrotes no es Panadería",
+      "entrada": {
+        "funcion": "familia",
+        "args": [
+          "Abarrotes/Panetones"
+        ]
+      },
+      "esperado": {
+        "valor": "abarrotes"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "K-004",
+      "titulo": "Una compra de antes, sin categoría, no se adivina",
+      "entrada": {
+        "funcion": "familia",
+        "args": [
+          null
+        ]
+      },
+      "esperado": {
+        "valor": "sin"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "K-005",
+      "titulo": "Lo que no reconocemos va a «Otras cosas», no a una categoría inventada",
+      "entrada": {
+        "funcion": "familia",
+        "args": [
+          "Mascotas/Perros"
+        ]
+      },
+      "esperado": {
+        "valor": "otros"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "K-006",
+      "titulo": "El mes suma sus categorías, sin un céntimo aparte",
+      "entrada": {
+        "funcion": "meses",
+        "args": [
+          [
+            {
+              "ts": 1794063600000,
+              "tienda": "Wong Benavides",
+              "cadena": "wong",
+              "total": 46.3,
+              "lineas": [
+                {
+                  "nombre": "Pechuga de pollo",
+                  "cuenta": "1.24 kg × S/ 18.90/kg",
+                  "monto": 23.44,
+                  "unidad": "kg",
+                  "categoria": "Carnes, Aves y Pescados/Pollo/Pechuga",
+                  "precio": 18.9,
+                  "sku": "101"
+                },
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 9.90",
+                  "monto": 9.9,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 9.9,
+                  "sku": "202"
+                },
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "3 × S/ 4.32",
+                  "monto": 12.96,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Leches",
+                  "precio": 4.32,
+                  "sku": "303"
+                }
+              ]
+            },
+            {
+              "ts": 1795878000000,
+              "tienda": "Wong Benavides",
+              "cadena": "wong",
+              "total": 40.6,
+              "lineas": [
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 11.20",
+                  "monto": 11.2,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 11.2,
+                  "sku": "202"
+                },
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "3 × S/ 4.32",
+                  "monto": 12.96,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Leches",
+                  "precio": 4.32,
+                  "sku": "303"
+                },
+                {
+                  "nombre": "Huevos x 30",
+                  "cuenta": "1 × S/ 16.44",
+                  "monto": 16.44,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Huevos",
+                  "precio": 16.44,
+                  "sku": "404"
+                }
+              ]
+            },
+            {
+              "ts": 1795186800000,
+              "tienda": "Metro Higuereta",
+              "cadena": "metro",
+              "total": 8.5,
+              "lineas": [
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 8.50",
+                  "monto": 8.5,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 8.5,
+                  "sku": "202"
+                }
+              ]
+            },
+            {
+              "ts": 1792076400000,
+              "tienda": "Wong",
+              "total": 30.0,
+              "lineas": [
+                {
+                  "nombre": "Arroz Costeño 5 kg",
+                  "cuenta": "1 × S/ 30.00",
+                  "monto": 30.0,
+                  "unidad": "un"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          {
+            "clave": "2026-11",
+            "total": 95.4,
+            "compras": 3,
+            "categorias": {
+              "lacteos": 42.36,
+              "abarrotes": 29.6,
+              "carnes": 23.44
+            }
+          },
+          {
+            "clave": "2026-10",
+            "total": 30.0,
+            "compras": 1,
+            "categorias": {
+              "sin": 30.0
+            }
+          }
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "K-007",
+      "titulo": "Sin compras no hay mes: nunca un S/ 0.00",
+      "entrada": {
+        "funcion": "meses",
+        "args": [
+          []
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "K-008",
+      "titulo": "El aceite subió S/ 1.30 desde la compra anterior en la misma cadena",
+      "entrada": {
+        "funcion": "cambios",
+        "args": [
+          [
+            {
+              "ts": 1794063600000,
+              "tienda": "Wong Benavides",
+              "cadena": "wong",
+              "total": 46.3,
+              "lineas": [
+                {
+                  "nombre": "Pechuga de pollo",
+                  "cuenta": "1.24 kg × S/ 18.90/kg",
+                  "monto": 23.44,
+                  "unidad": "kg",
+                  "categoria": "Carnes, Aves y Pescados/Pollo/Pechuga",
+                  "precio": 18.9,
+                  "sku": "101"
+                },
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 9.90",
+                  "monto": 9.9,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 9.9,
+                  "sku": "202"
+                },
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "3 × S/ 4.32",
+                  "monto": 12.96,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Leches",
+                  "precio": 4.32,
+                  "sku": "303"
+                }
+              ]
+            },
+            {
+              "ts": 1795878000000,
+              "tienda": "Wong Benavides",
+              "cadena": "wong",
+              "total": 40.6,
+              "lineas": [
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 11.20",
+                  "monto": 11.2,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 11.2,
+                  "sku": "202"
+                },
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "3 × S/ 4.32",
+                  "monto": 12.96,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Leches",
+                  "precio": 4.32,
+                  "sku": "303"
+                },
+                {
+                  "nombre": "Huevos x 30",
+                  "cuenta": "1 × S/ 16.44",
+                  "monto": 16.44,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Huevos",
+                  "precio": 16.44,
+                  "sku": "404"
+                }
+              ]
+            },
+            {
+              "ts": 1795186800000,
+              "tienda": "Metro Higuereta",
+              "cadena": "metro",
+              "total": 8.5,
+              "lineas": [
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 8.50",
+                  "monto": 8.5,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 8.5,
+                  "sku": "202"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          {
+            "nombre": "Aceite Primor 1 L",
+            "antes": 9.9,
+            "ahora": 11.2,
+            "diferencia": 1.3
+          }
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "K-009",
+      "titulo": "No compara precios de cadenas distintas",
+      "entrada": {
+        "funcion": "cambios",
+        "args": [
+          [
+            {
+              "ts": 1795186800000,
+              "tienda": "Metro Higuereta",
+              "cadena": "metro",
+              "total": 8.5,
+              "lineas": [
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 8.50",
+                  "monto": 8.5,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 8.5,
+                  "sku": "202"
+                }
+              ]
+            },
+            {
+              "ts": 1794063600000,
+              "tienda": "Wong Benavides",
+              "cadena": "wong",
+              "total": 46.3,
+              "lineas": [
+                {
+                  "nombre": "Pechuga de pollo",
+                  "cuenta": "1.24 kg × S/ 18.90/kg",
+                  "monto": 23.44,
+                  "unidad": "kg",
+                  "categoria": "Carnes, Aves y Pescados/Pollo/Pechuga",
+                  "precio": 18.9,
+                  "sku": "101"
+                },
+                {
+                  "nombre": "Aceite Primor 1 L",
+                  "cuenta": "1 × S/ 9.90",
+                  "monto": 9.9,
+                  "unidad": "un",
+                  "categoria": "Abarrotes/Aceites",
+                  "precio": 9.9,
+                  "sku": "202"
+                },
+                {
+                  "nombre": "Leche Gloria",
+                  "cuenta": "3 × S/ 4.32",
+                  "monto": 12.96,
+                  "unidad": "un",
+                  "categoria": "Lácteos y Huevos/Leches",
+                  "precio": 4.32,
+                  "sku": "303"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ]
+    },
+    {
+      "id": "K-010",
+      "titulo": "Sin precio guardado no se deduce de monto ÷ cantidad",
+      "entrada": {
+        "funcion": "cambios",
+        "args": [
+          [
+            {
+              "ts": 1792076400000,
+              "tienda": "Wong",
+              "total": 30.0,
+              "lineas": [
+                {
+                  "nombre": "Arroz Costeño 5 kg",
+                  "cuenta": "1 × S/ 30.00",
+                  "monto": 30.0,
+                  "unidad": "un"
+                }
+              ]
+            },
+            {
+              "ts": 1794754800000,
+              "tienda": "Wong",
+              "total": 30.0,
+              "lineas": [
+                {
+                  "nombre": "Arroz Costeño 5 kg",
+                  "cuenta": "1 × S/ 32.00",
+                  "monto": 32.0,
+                  "unidad": "un"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "calculos"
+      ]
+    }
+  ]
+}

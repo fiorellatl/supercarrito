@@ -169,6 +169,9 @@ export type CompraCerrada = {
   // En qué tienda se pidió («Metro Chorrillos»). Las anteriores al 2026-11-27
   // no lo traen: todas eran de Wong.
   tienda?: string;
+  // La cadena («wong», «metro»…): «mismo producto, misma cadena» para saber qué
+  // cambió de precio. Desde el 2026-12-03.
+  cadena?: string;
   lineas: {
     nombre: string;
     cuenta: string;
@@ -177,6 +180,12 @@ export type CompraCerrada = {
     // traen: se repiten sin cantidad y la lista la pregunta, nunca la inventa.
     cantidad?: number;
     unidad?: "kg" | "un";
+    // Desde el 2026-12-03, para «Mis gastos» (lib/gastos.ts). La identidad del
+    // producto y su categoría se guardan; el precio es el de ESE día.
+    precio?: number; // por unidad de venta (el kilo, si es al peso)
+    sku?: string;
+    ean?: string;
+    categoria?: string; // ruta de la tienda: «Abarrotes/Arroz/Arroz Extra»
   }[];
 };
 

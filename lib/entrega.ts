@@ -69,6 +69,10 @@ export type LineaViajera = {
   // se suma con estos, no con los del carrito: enseñar S/ 16.95 y que Wong
   // cobre S/ 27.12 sería un monto inexplicable en el peor momento posible.
   subtotalQueCruza?: number;
+  // Lo que la compra guardada necesita para «Mis gastos» (lib/gastos.ts).
+  sku?: string;
+  ean?: string;
+  categoria?: string; // ruta de la tienda, o su hoja si no da la ruta
 };
 
 export type LineaQueSeQueda = { nombre: string; motivo: string };
@@ -148,6 +152,9 @@ export function entregaPorEnlace(cadena: Cadena): EntregaEnTienda {
           producto.precio != null
             ? alCentimo(cruza, producto.precio)
             : undefined,
+        sku: producto.sku,
+        ean: producto.ean,
+        categoria: producto.categoriaRuta ?? producto.categoria,
       });
 
     }

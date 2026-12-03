@@ -88,6 +88,7 @@ import Navegacion from "@/app/ui/Navegacion";
 import { vistaDe, type Lugar } from "@/lib/navegacion";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
+import Gastos from "@/app/ui/Gastos";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
 import BotonCuenta from "@/app/ui/BotonCuenta";
@@ -1351,6 +1352,7 @@ export default function App() {
     const compra: CompraCerrada = {
       ts: Date.now(),
       tienda: perfil.tienda?.nombre ?? tuCadena,
+      cadena: cadenaDe(perfil.tienda?.cadena).id,
       total: totalEntrega,
       lineas: entrega.viajan.map((v) => ({
         nombre: v.nombre,
@@ -1360,6 +1362,10 @@ export default function App() {
         monto: v.subtotalQueCruza ?? 0,
         cantidad: v.cantidadQueCruza,
         unidad: v.unidad,
+        precio: v.precio,
+        sku: v.sku,
+        ean: v.ean,
+        categoria: v.categoria,
       })),
     };
     void repositorioCompras.agregar(compra);
@@ -2317,6 +2323,8 @@ export default function App() {
               />
             ) : (
               <>
+                {compras.length > 0 && <Gastos compras={compras} />}
+
                 {perfil.tienda && (
                   <>
                     <Seccion>Dónde compras</Seccion>
