@@ -395,7 +395,7 @@ function Cartelito({ texto, onClick }: { texto: string; onClick: () => void }) {
         border: 0,
         borderRadius: 999,
         background: color.noche,
-        color: color.aji,
+        color: "#fff",
         padding: "8px 12px",
         minHeight: 34,
         font: "inherit",
@@ -431,7 +431,9 @@ function Fila({
         padding: "10px 12px",
         marginBottom: 8,
         borderRadius: 16,
-        background: pendiente ? "#FFF4D6" : color.papel2,
+        // Sobre el fondo de boleta, cada línea es una tarjeta blanca. Lo que falta
+        // elegir ya se nota por el «?» y el botón: sin amarillo (es de Lady Yapa).
+        background: color.papel,
         // Lo que se deja anotado no se borra ni se esconde: se apaga. Sigue a
         // la vista para poder volver a ponerlo sin buscarlo.
         opacity: atenuada ? 0.45 : 1,

@@ -153,7 +153,7 @@ export default function Semana({
     <div
       role="dialog"
       aria-label="Planificar la semana"
-      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.papel, overflowY: "auto", fontFamily: fuente }}
+      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.fondo, overflowY: "auto", fontFamily: fuente }}
     >
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 16px 120px" }}>
         <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>

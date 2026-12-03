@@ -107,7 +107,7 @@ export default function PantallaCalma({
       {texto && <div style={{ ...lapiz, fontSize: 13, maxWidth: "30ch" }}>{texto}</div>}
 
       {sello && (
-        <div style={{ fontFamily: fuenteMarca, fontSize: 18, color: color.papaya }}>Más papaya, imposible.</div>
+        <div style={{ fontFamily: fuenteMarca, fontSize: 18, color: color.rojo }}>Más papaya, imposible.</div>
       )}
 
       {children}

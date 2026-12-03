@@ -1662,7 +1662,7 @@ export default function App() {
     minHeight: "100dvh",
     padding: "0 22px",
     boxSizing: "border-box",
-    background: color.papel,
+    background: color.fondo,
   };
 
   // Antes de saber quién entra no se pinta nada. El papel ya está, así que no
@@ -1946,7 +1946,7 @@ export default function App() {
                       marginTop: 14,
                       padding: "12px 14px",
                       borderRadius: 14,
-                      border: `1.5px solid ${color.aji}`,
+                      border: `1.5px solid ${color.tinta}`,
                       background: color.papel,
                     }}
                   >

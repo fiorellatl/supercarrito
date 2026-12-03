@@ -168,7 +168,7 @@ export function Pantalla({
             // la pantalla y tiene que apartarse de la barra de gestos del
             // teléfono. Con barra, de eso se encarga ella.
             paddingBottom: navegacion ? 20 : "calc(20px + var(--abajo))",
-            background: color.papel,
+            background: color.fondo,
             zIndex: 2,
           }}
         >

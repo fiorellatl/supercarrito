@@ -118,7 +118,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
               </>
             ) : (
               <>
-                <span style={{ color: diferencia > 0 ? color.papaya : color.tinta, fontWeight: 600 }}>
+                <span style={{ color: diferencia > 0 ? color.rojo : color.tinta, fontWeight: 600 }}>
                   {soles(Math.abs(diferencia))} {diferencia > 0 ? "más" : "menos"}
                 </span>{" "}
                 que en {previo.mes} ({soles(previo.total)})
@@ -264,7 +264,7 @@ function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
               minWidth: 0,
             }}
           >
-            <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.papaya : color.lapiz2 }}>
+            <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.rojo : color.lapiz2 }}>
               {k === 0 ? "✓ N.º 1" : `N.º ${k + 1}`}
             </span>
             <span style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
@@ -329,7 +329,7 @@ function CambiaronDePrecio({ cambios }: { cambios: CambioDePrecio[] }) {
                 ...plata,
                 fontSize: 15,
                 fontWeight: 700,
-                color: c.diferencia > 0 ? color.papaya : color.tinta,
+                color: c.diferencia > 0 ? color.rojo : color.tinta,
               }}
             >
               {conSigno(c.diferencia)}
