@@ -69,7 +69,7 @@ export default function Fila({
         ...base,
         minHeight: 44,
         border: 0,
-        borderBottom: `1px solid ${color.renglon}`,
+        borderBottom: base.borderBottom, // respeta el style de quien la usa
         background: "none",
         cursor: "pointer",
         font: "inherit",

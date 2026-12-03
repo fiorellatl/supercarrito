@@ -84,7 +84,8 @@ import Aviso from "@/app/ui/Aviso";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
-import { vistaDe, type Lugar } from "@/lib/navegacion";
+import { vistaDe, volver, type Lugar } from "@/lib/navegacion";
+import { useCapa, volverAtras } from "@/lib/atras";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Hoja from "@/app/ui/Hoja";
@@ -438,6 +439,10 @@ export default function App() {
   // excepción: Wong no devolvió sus tiendas y la familia eligió seguir sin ella.
   const [perfilListo, setPerfilListo] = useState(false);
   const [sinTiendaPorAhora, setSinTiendaPorAhora] = useState(false);
+  // La lista que llegó por enlace, para enseñarla encima de la pregunta de la
+  // tienda: quien abre «Lista de mamá» tiene que verla antes de que le pidamos
+  // la dirección (revisión de navegación, 2026-12-03).
+  const [recibida, setRecibida] = useState<{ nombre: string; cosas: string[] } | null>(null);
   // La tienda solo se pregunta donde hace falta (lib/navegacion.ts): Semana,
   // Recetas y Compras abren sin pedir dirección.
   const lugarActual: Lugar = semanaAbierta
@@ -900,6 +905,12 @@ export default function App() {
       void cargarTiendas();
     }
     setListaActualId(r.id);
+    setRecibida({
+      nombre: r.nombre,
+      cosas: r.lineas.map((x) =>
+        x.cantidad == null ? x.nombre : x.unidad === "kg" ? `${x.nombre} ${x.cantidad} kg` : `${x.nombre} ×${x.cantidad}`
+      ),
+    });
     repetir({ lineas: r.lineas });
     setAviso({ texto: `Te pasaron «${r.nombre}». Quedó en tus listas.` });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1673,6 +1684,28 @@ export default function App() {
     </Hoja>
   );
 
+  // --- «Atrás» (lib/atras.ts) ---------------------------------------------
+  // Tres capas sobre el inicio, en este orden: salir del inicio; un lugar o
+  // paso encima de Mi lista (Semana, Recetas, Compras, Revisar y pedir); y lo
+  // que se abre desde Compras (una compra, una lista). Las hojas son su propia
+  // capa (app/ui/Hoja.tsx). La regla de adónde se vuelve está en
+  // lib/navegacion.ts (volver), y los evals J la prueban.
+  const enInicio = vistaDe({ conCasa: tieneCasa(casa), abriendo, conTienda: !!perfil.tienda, lugar: lugarActual }) === "inicio";
+  useCapa(listo && !enInicio, () => {
+    setSemanaAbierta(false);
+    ir("lista");
+    setAbriendo(true);
+  });
+  useCapa(listo && !enInicio && (semanaAbierta || ruta !== "lista"), () => {
+    const esPaso = !semanaAbierta && (ruta === "pedir" || ruta === "entregado");
+    setSemanaAbierta(false);
+    ir("lista");
+    if (esPaso) return;
+    const r = volver({ conCasa: true, conTienda: !!perfil.tienda, sinTiendaPorAhora, lugar: lugarActual });
+    if (r !== "fuera" && r.abriendo) setAbriendo(true);
+  });
+  useCapa(listo && !enInicio && (ruta === "boleta" || ruta === "milista"), () => ir("casa"));
+
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
@@ -1686,7 +1719,7 @@ export default function App() {
     void cargarTiendas();
   };
 
-  if (vistaDe({ conCasa: tieneCasa(casa), abriendo, conTienda: !!perfil.tienda, lugar: lugarActual }) === "inicio")
+  if (enInicio)
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Bienvenida
@@ -1728,6 +1761,7 @@ export default function App() {
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <EligeTienda
+          recibida={recibida ?? undefined}
           tiendas={tiendas}
           onElegir={(t) => tomarTienda(t)}
           onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
@@ -2078,7 +2112,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo="Revisar y pedir"
-          onVolver={() => ir("lista")}
+          onVolver={() => volverAtras(() => ir("lista"))}
           cuerpo={
             <>
               <Pasos actual={2} cadena={tuCadena} />
@@ -2282,7 +2316,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
-          onVolver={() => ir("lista")}
+          onVolver={() => volverAtras(() => ir("lista"))}
           navegacion={
             <Navegacion
               activo="casa"
@@ -2381,31 +2415,25 @@ export default function App() {
                 {compras.length > 0 && (
                   <>
                     <Seccion>Tus compras</Seccion>
+                    {/* La fila (ver la compra) y «Repetir» van lado a lado: un
+                        botón dentro de otro es HTML inválido y un lector de
+                        pantalla los anuncia como uno solo. */}
                     {compras.map((c) => (
-                      <Fila
-                        key={c.ts}
-                        titulo={cuando(c.ts)}
-                        nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
-                        derecha={
-                          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>
-                            <Boton
-                              variante="fantasma"
-                              chico
-                              onClick={(e?: React.MouseEvent) => {
-                                e?.stopPropagation();
-                                repetir(c);
-                              }}
-                            >
-                              Repetir
-                            </Boton>
-                          </span>
-                        }
-                        onTocar={() => {
-                          setVerCompra(c);
-                          ir("boleta");
-                        }}
-                      />
+                      <div key={c.ts} style={{ display: "flex", alignItems: "center", gap: 10, borderBottom: `1px solid ${color.renglon}` }}>
+                        <Fila
+                          style={{ flex: 1, minWidth: 0, borderBottom: 0 }}
+                          titulo={cuando(c.ts)}
+                          nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
+                          derecha={<span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>}
+                          onTocar={() => {
+                            setVerCompra(c);
+                            ir("boleta");
+                          }}
+                        />
+                        <Boton variante="fantasma" chico onClick={() => repetir(c)}>
+                          Repetir
+                        </Boton>
+                      </div>
                     ))}
                   </>
                 )}
@@ -2421,7 +2449,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={verLista.nombre}
-          onVolver={() => ir("casa")}
+          onVolver={() => volverAtras(() => ir("casa"))}
           cuerpo={
             <>
               {renombrando ? (
@@ -2573,7 +2601,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={cuando(verCompra.ts)}
-          onVolver={() => ir("casa")}
+          onVolver={() => volverAtras(() => ir("casa"))}
           cuerpo={
             <>
               {/* Sin fotos: aquí ya no se está eligiendo, y la foto sirve para
@@ -2589,12 +2617,18 @@ export default function App() {
             </>
           }
           pie={
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-              <span style={rotulo}>Total</span>
-              <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
-                {soles(verCompra.total)}
-              </span>
-            </div>
+            <>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span style={rotulo}>Total</span>
+                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
+                  {soles(verCompra.total)}
+                </span>
+              </div>
+              {/* Viendo la compra es justo cuando dan ganas de repetirla. */}
+              <Boton variante="lleno" style={{ width: "100%", marginTop: 12 }} onClick={() => repetir(verCompra)}>
+                Repetir esta compra
+              </Boton>
+            </>
           }
         />
       )}
@@ -2727,7 +2761,7 @@ export default function App() {
         <Semana
           key={pestanaSemana}
           pestanaInicial={pestanaSemana}
-          onCerrar={() => setSemanaAbierta(false)}
+          onCerrar={() => volverAtras(() => setSemanaAbierta(false))}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
             // cuenta: el supermercado decide el envase en Mi lista.

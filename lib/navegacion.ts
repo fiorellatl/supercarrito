@@ -7,8 +7,9 @@
 
 export type Lugar = "lista" | "semana" | "recetas" | "casa";
 
-/** Lo que se ve: el inicio, la pregunta de la tienda o un lugar de la barra. */
-export type Vista = "inicio" | "tienda" | Lugar;
+/** Lo que se ve: el inicio, la pregunta de la tienda o un lugar de la barra.
+ *  «fuera» = la familia salió de Listaza (atrás desde el inicio). */
+export type Vista = "inicio" | "tienda" | Lugar | "fuera";
 
 export type EstadoNav = {
   conCasa: boolean; // ya entró alguna vez (si no, ve el inicio)
@@ -30,8 +31,33 @@ export function vistaDe(e: EstadoNav): Vista {
 /** Tocar un lugar de la barra: desde el inicio, tocar también es entrar. */
 export const tocar = (e: EstadoNav, l: Lugar): EstadoNav => ({ ...e, conCasa: true, abriendo: false, lugar: l });
 
+/**
+ * «Atrás» (el gesto del celular, la flecha «Volver» o la ✕ de Semana; los tres
+ * son lo mismo — lib/atras.ts). Revisión de navegación, 2026-12-03:
+ * - Desde Semana, Recetas o Compras se vuelve a Mi lista…
+ * - …salvo que Mi lista fuera a pedir la tienda: volver nunca te deja en una
+ *   pregunta que no hiciste. Entonces se vuelve al inicio.
+ * - Desde Mi lista (o su pregunta de tienda) se vuelve al inicio.
+ * - Desde el inicio se sale de Listaza. Es el único lugar desde donde se sale.
+ */
+export function volver(e: EstadoNav): EstadoNav | "fuera" {
+  const v = vistaDe(e);
+  if (v === "inicio") return "fuera";
+  if (e.lugar !== "lista") {
+    const aLista = { ...e, lugar: "lista" as const };
+    return vistaDe(aLista) === "tienda" ? { ...aLista, abriendo: true } : aLista;
+  }
+  return { ...e, abriendo: true };
+}
+
 /** Un recorrido entero: las vistas que la familia va viendo, una por toque. */
-export function recorrer(inicio: EstadoNav, toques: Lugar[]): Vista[] {
-  let e = inicio;
-  return [vistaDe(e), ...toques.map((l) => vistaDe((e = tocar(e, l))))];
+export function recorrer(inicio: EstadoNav, toques: (Lugar | "atras")[]): Vista[] {
+  let e: EstadoNav | "fuera" = inicio;
+  const vistas: Vista[] = [vistaDe(inicio)];
+  for (const t of toques) {
+    if (e === "fuera") break;
+    e = t === "atras" ? volver(e) : tocar(e, t);
+    vistas.push(e === "fuera" ? "fuera" : vistaDe(e));
+  }
+  return vistas;
 }
