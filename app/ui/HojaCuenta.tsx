@@ -22,7 +22,7 @@ const campo = {
 };
 
 export default function HojaCuenta({
-  titulo = "Ve tus listas en otros aparatos",
+  titulo = "Tus listas y recetas en cualquier celular",
   onCerrar,
   onEntrar,
 }: {
@@ -57,7 +57,7 @@ export default function HojaCuenta({
       sub={
         paso === "codigo"
           ? `Te mandé un código de 6 números a ${correo.trim()}.`
-          : "No necesitas cuenta: tus listas ya se guardan solas aquí. Entrar solo sirve para verlas también en otro celular o computadora."
+          : "No necesitas cuenta: tus listas y recetas ya se guardan solas aquí. Entrar solo sirve para verlas también en otro celular o computadora."
       }
       onCerrar={onCerrar}
     >

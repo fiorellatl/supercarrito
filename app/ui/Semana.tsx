@@ -57,7 +57,13 @@ export default function Semana({
   onCerrar,
   onPasar,
   pestanaInicial = "almuerzo",
+  conCuenta = false,
+  onEntrar,
 }: {
+  // Con sesión, las recetas propias y la semana también viven en la cuenta.
+  conCuenta?: boolean;
+  // Sin sesión (y con cuenta disponible): una línea para entrar, nunca un muro.
+  onEntrar?: () => void;
   onCerrar: () => void;
   onPasar: (l: LineaDeSemana[]) => void;
   // Para entrar directo a «Mis recetas» desde la navegación.
@@ -198,7 +204,26 @@ export default function Semana({
             </div>
             {pestana === "mias" && propias.length === 0 && (
               <p style={{ ...lapiz, marginTop: 10 }}>
-                Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
+                Anota la receta de la casa con sus cantidades y para cuántos rinde.{" "}
+                {conCuenta ? "Se guarda en tu cuenta." : "Se guarda en este celular."}
+              </p>
+            )}
+            {pestana === "mias" && propias.length > 0 && (conCuenta || onEntrar) && (
+              <p style={{ ...lapiz, fontSize: 13, marginTop: 12 }}>
+                {conCuenta ? (
+                  "✓ Guardadas en tu cuenta: las ves en cualquier celular."
+                ) : (
+                  <>
+                    Tus recetas viven en este celular.{" "}
+                    <button
+                      onClick={onEntrar}
+                      style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", textDecoration: "underline", cursor: "pointer", fontWeight: 700 }}
+                    >
+                      Entrar con Google
+                    </button>{" "}
+                    para tenerlas en otro.
+                  </>
+                )}
               </p>
             )}
           </>

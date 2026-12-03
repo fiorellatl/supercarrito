@@ -94,6 +94,10 @@ import HojaCuenta from "@/app/ui/HojaCuenta";
 import BotonCuenta from "@/app/ui/BotonCuenta";
 import { alCambiarSesion, cuentaDisponible, salir, type Sesion } from "@/lib/cuenta";
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
+import { claveDeEnlace, claveNueva, listaDeCasaVacia, nuevoId, opsAlComprar, porComprar, type ListaDeCasa, type MiListaDeCasa, type OpDeCasa } from "@/lib/lista-casa";
+import * as tiendaCasa from "@/lib/lista-casa-store";
+import { CabeceraListaDeLaCasa, CuerpoListaDeLaCasa, HojaInvitar, HojaUnirse } from "@/app/ui/ListaDeLaCasa";
+import { sincronizarRecetasConCuenta } from "@/lib/recetas-store";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
 import Semana, { type Pestana } from "@/app/ui/Semana";
@@ -122,7 +126,7 @@ import Papaya, { type Pepa } from "@/app/ui/Papaya";
 // carrito —cada línea se convierte en su producto al anotarla— y «pedir» es el
 // único paso aparte. Desaparecen la revisión, la pantalla de tienda (ahora una
 // hoja) y el carrito como lugar propio.
-type Ruta = "lista" | "pedir" | "entregado" | "casa" | "boleta" | "milista";
+type Ruta = "lista" | "pedir" | "entregado" | "casa" | "boleta" | "milista" | "listacasa";
 
 type Item = ProductoWong & {
   alternativa: boolean;
@@ -150,6 +154,7 @@ const profundidad: Record<Ruta, number> = {
   casa: 0,
   boleta: 1,
   milista: 1,
+  listacasa: 1,
   pedir: 1,
   entregado: 2,
 };
@@ -431,6 +436,15 @@ export default function App() {
   const [hojaCuenta, setHojaCuenta] = useState(false);
   const [hojaMiCuenta, setHojaMiCuenta] = useState(false);
   const sesionSincronizada = useRef<string | null>(null);
+  // La Lista de la casa (2026-12-03): la de este celular, si hay; la hoja de
+  // invitar; y la invitación que llegó por enlace, esperando «Entrar».
+  const [casaMia, setCasaMia] = useState<MiListaDeCasa | null>(null);
+  const [casaSinRed, setCasaSinRed] = useState(false);
+  const [hojaInvitar, setHojaInvitar] = useState(false);
+  const [invitacion, setInvitacion] = useState<{ clave: string; lista: ListaDeCasa } | null>(null);
+  // Un enlace que no abre se dice en una hoja: puede llegar antes de que haya
+  // ninguna pantalla con avisos (quien abre Listaza por primera vez).
+  const [invitacionFallida, setInvitacionFallida] = useState<string | null>(null);
   const [listaRecibida, setListaRecibida] = useState<ListaGuardada | null>(null);
   // «Una decisión a la vez»: al tocar Resolver, las hojas se suceden solas,
   // una por producto que espera algo de la familia, hasta que no queda nada.
@@ -448,7 +462,7 @@ export default function App() {
   // Recetas y Compras abren sin pedir dirección.
   const lugarActual: Lugar = semanaAbierta
     ? pestanaSemana === "mias" ? "recetas" : "semana"
-    : ruta === "casa" ? "casa" : "lista";
+    : ruta === "casa" || ruta === "listacasa" ? "casa" : "lista";
   const pideTienda =
     perfilListo &&
     vistaDe({ conCasa: true, conTienda: !!perfil.tienda, sinTiendaPorAhora, lugar: lugarActual }) === "tienda";
@@ -475,6 +489,27 @@ export default function App() {
       setPerfilListo(true);
     });
     void repositorioCompras.cargar().then(setCompras);
+    // La Lista de la casa: la copia de este celular se ve al instante; si llegó
+    // un enlace de invitación, se lee la lista antes de entrar.
+    const miaGuardada = tiendaCasa.listaDeCasaDisponible ? tiendaCasa.cargarMia() : null;
+    setCasaMia(miaGuardada);
+    const claveInvitada = tiendaCasa.listaDeCasaDisponible ? claveDeEnlace(window.location.search) : null;
+    if (new URLSearchParams(window.location.search).has("casa"))
+      window.history.replaceState(null, "", window.location.pathname);
+    if (claveInvitada && claveInvitada === miaGuardada?.clave) {
+      setAbriendo(false);
+      setRuta("listacasa");
+    } else if (claveInvitada) {
+      void tiendaCasa.leer(claveInvitada).then((r) => {
+        if (r.tipo === "ok") setInvitacion({ clave: claveInvitada, lista: r.lista });
+        else
+          setInvitacionFallida(
+            r.tipo === "no-existe"
+              ? "Ese enlace ya no sirve: puede que le hayan cambiado el enlace a la lista. Pide uno nuevo a quien te lo mandó."
+              : "No pude conectarme. Revisa tu conexión y abre el enlace otra vez."
+          );
+      });
+    }
     void repositorioListas.cargar().then((ls) => {
       // ¿Llegó por un enlace con una lista? Se guarda en sus listas y se pone
       // en Mi lista; el enlace se limpia para que recargar no la duplique.
@@ -1216,6 +1251,7 @@ export default function App() {
         }
         if (sesionSincronizada.current === s.id) return;
         sesionSincronizada.current = s.id;
+        void sincronizarRecetasConCuenta();
         void repositorioListas.sincronizar().then((ls) => {
           if (!ls) return;
           setListas(ls);
@@ -1236,6 +1272,21 @@ export default function App() {
     []
   );
 
+  // Mientras la Lista de la casa está abierta, lo que anotan los demás aparece
+  // solo (cada 5 s, y al volver a la pestaña). Cerrada, no se pregunta nada.
+  useEffect(() => {
+    if (ruta !== "listacasa" || !casaMia?.clave) return;
+    void sincronizarCasa();
+    const t = window.setInterval(() => void sincronizarCasa(), 5000);
+    const alVolver = () => document.visibilityState === "visible" && void sincronizarCasa();
+    document.addEventListener("visibilitychange", alVolver);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", alVolver);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ruta, casaMia?.clave]);
+
   // Se ofrece sola UNA vez, justo después de guardar una lista, que es cuando
   // se entiende para qué sirve. Después queda en Mis compras.
   function ofrecerCuenta() {
@@ -1247,6 +1298,75 @@ export default function App() {
       return;
     }
     setHojaCuenta(true);
+  }
+
+  // --- La Lista de la casa -------------------------------------------------
+  // Cada cambio se ve al instante en este celular y se sube enseguida. Si no
+  // hay red, queda pendiente y se sube en la próxima vuelta.
+  const casaRef = useRef<MiListaDeCasa | null>(null);
+  casaRef.current = casaMia;
+  const subiendoCasa = useRef(false);
+  async function sincronizarCasa() {
+    const m = casaRef.current;
+    if (!m || subiendoCasa.current) return;
+    subiendoCasa.current = true;
+    const r = await tiendaCasa.sincronizar(m);
+    subiendoCasa.current = false;
+    // Si mientras tanto la familia salió de la lista o cambió de lista, no se pisa.
+    if (casaRef.current?.clave !== m.clave) return;
+    if (r.estado === "no-existe") {
+      tiendaCasa.guardarMia(null);
+      setCasaMia(null);
+      setAviso({ texto: "Esa Lista de la casa ya no existe o le cambiaron el enlace. Pide uno nuevo." });
+      return;
+    }
+    setCasaSinRed(r.estado === "sin-red");
+    if (r.estado === "ok") setCasaMia(r.mia);
+  }
+  function cambiarCasa(ops: OpDeCasa[]) {
+    const m = casaRef.current;
+    if (!m) return;
+    const nueva = tiendaCasa.cambiar(m, ops);
+    casaRef.current = nueva;
+    setCasaMia(nueva);
+    void sincronizarCasa();
+  }
+  async function crearListaDeCasa(nombre: string): Promise<MiListaDeCasa | null> {
+    const yo = { id: nuevoId(), nombre };
+    const mia: MiListaDeCasa = {
+      clave: claveNueva(),
+      yo,
+      copia: { ...listaDeCasaVacia(), personas: [yo] },
+      pendientes: [],
+    };
+    if (!(await tiendaCasa.crear(mia))) return null;
+    setCasaMia(mia);
+    // La hoja se cierra y queda la lista abierta: al volver de WhatsApp, la
+    // familia está donde va a anotar.
+    setHojaInvitar(false);
+    ir("listacasa");
+    return mia;
+  }
+  function unirseALaCasa(nombre: string) {
+    if (!invitacion) return;
+    const yo = { id: nuevoId(), nombre };
+    const mia: MiListaDeCasa = { clave: invitacion.clave, yo, copia: invitacion.lista, pendientes: [] };
+    tiendaCasa.guardarMia(mia);
+    setInvitacion(null);
+    // Quien llega por primera vez entra directo a la lista: no le pedimos la
+    // dirección hasta que arme un carrito.
+    if (!tieneCasa(casa)) {
+      const nueva = crearCasa("");
+      setCasa(nueva);
+      void repositorioCasa.guardar(nueva);
+      void cargarTiendas();
+    }
+    setAbriendo(false);
+    setSemanaAbierta(false);
+    casaRef.current = mia;
+    setCasaMia(mia);
+    ir("listacasa");
+    cambiarCasa([{ tipo: "persona", persona: yo }]);
   }
 
   function cambiarListas(f: (ls: ListaGuardada[]) => ListaGuardada[]) {
@@ -1408,6 +1528,14 @@ export default function App() {
     };
     setLibreta(nueva);
     setUltimaCompra({ n: comprados.length, quedaron: nueva.lineas.length });
+
+    // Lo que se compró queda «Ya comprado» en la Lista de la casa, para todos:
+    // así nadie lo compra dos veces.
+    if (casaMia) {
+      const textos = libreta.lineas.filter((l) => hechas.has(l.id)).map((l) => l.texto);
+      const ops = opsAlComprar(casaMia.copia, textos, casaMia.yo.id);
+      if (ops.length > 0) cambiarCasa(ops);
+    }
 
     // Lo que no cruzó sigue siendo exactamente el producto que la familia ya
     // vio. El «lo dejé anotado» no sobrevive: fue una decisión sobre ESTA
@@ -1675,7 +1803,7 @@ export default function App() {
     <Hoja titulo="Tu cuenta" sub={sesion.correo ?? undefined} onCerrar={() => setHojaMiCuenta(false)}>
       <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
         <p style={{ margin: 0, color: color.lapiz }}>
-          Tus listas se guardan aquí y también en tu cuenta. Entra con el mismo Google en otro celular o computadora y las ves ahí.
+          Tus listas, recetas y semana se guardan aquí y también en tu cuenta. Entra con el mismo Google en otro celular o computadora y las ves ahí.
         </p>
         <Boton
           style={{ width: "100%" }}
@@ -1689,6 +1817,34 @@ export default function App() {
         </Boton>
       </div>
     </Hoja>
+  );
+
+  const hojasDeCasa = (
+    <>
+      {invitacionFallida && (
+        <Hoja titulo="No pude abrir la Lista de la casa" sub={invitacionFallida} onCerrar={() => setInvitacionFallida(null)}>
+          <Boton variante="lleno" style={{ width: "100%", margin: "6px 0 10px" }} onClick={() => setInvitacionFallida(null)}>
+            Entendido
+          </Boton>
+        </Hoja>
+      )}
+      {invitacion && (
+        <HojaUnirse
+          lista={invitacion.lista}
+          dejaOtra={!!casaMia && casaMia.clave !== invitacion.clave}
+          onEntrar={unirseALaCasa}
+          onCerrar={() => setInvitacion(null)}
+        />
+      )}
+      {hojaInvitar && (
+        <HojaInvitar
+          mia={casaMia}
+          onCrear={crearListaDeCasa}
+          onCerrar={() => setHojaInvitar(false)}
+          avisar={(texto) => setAviso({ texto })}
+        />
+      )}
+    </>
   );
 
   // --- «Atrás» (lib/atras.ts) ---------------------------------------------
@@ -1711,7 +1867,7 @@ export default function App() {
     const r = volver({ conCasa: true, conTienda: !!perfil.tienda, sinTiendaPorAhora, lugar: lugarActual });
     if (r !== "fuera" && r.abriendo) setAbriendo(true);
   });
-  useCapa(listo && !enInicio && (ruta === "boleta" || ruta === "milista"), () => ir("casa"));
+  useCapa(listo && !enInicio && (ruta === "boleta" || ruta === "milista" || ruta === "listacasa"), () => ir("casa"));
 
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
@@ -1750,7 +1906,8 @@ export default function App() {
           <HojaCuenta titulo="Entra a tu cuenta" onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
         )}
         {hojaDeMiCuenta}
-        {!hojaCuenta && (
+        {hojasDeCasa}
+        {!hojaCuenta && !invitacion && !invitacionFallida && (
         <Navegacion
           fija
           onIr={(l) => {
@@ -1788,6 +1945,7 @@ export default function App() {
         {/* La tienda solo la pide Mi lista: desde aquí se puede ir a
             Semana, Recetas o Compras sin contestarla. */}
         <Navegacion fija activo="lista" onIr={irA} />
+        {hojasDeCasa}
       </main>
     );
 
@@ -2332,7 +2490,15 @@ export default function App() {
             />
           }
           cuerpo={
-            nPrefs === 0 && compras.length === 0 && !perfil.tienda ? (
+            <>
+            {tiendaCasa.listaDeCasaDisponible && (
+              <TarjetaCasa
+                mia={casaMia}
+                onAbrir={() => ir("listacasa")}
+                onCrear={() => setHojaInvitar(true)}
+              />
+            )}
+            {nPrefs === 0 && compras.length === 0 && !perfil.tienda ? (
               <Vacio
                 titulo="Todavía no sé nada de tu casa."
                 texto="Aquí irán apareciendo tu tienda, tus marcas y tus compras, solo de verte comprar. No hay nada que llenar."
@@ -2393,7 +2559,7 @@ export default function App() {
                     {sesion ? (
                       <Fila
                         titulo={sesion.correo ?? "Entraste con tu cuenta"}
-                        nota="Tus listas se ven en todos tus aparatos"
+                        nota="Tus listas y recetas se ven en todos tus aparatos"
                         derecha={
                           <Boton
                             variante="fantasma"
@@ -2409,7 +2575,7 @@ export default function App() {
                       />
                     ) : (
                       <Fila
-                        titulo="Ve tus listas en otros aparatos"
+                        titulo="Tus listas y recetas en cualquier celular"
                         nota="Opcional. Sin cuenta, tus listas igual se guardan aquí"
                         derecha={
                           <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
@@ -2448,8 +2614,58 @@ export default function App() {
                 )}
 
               </>
-            )
+            )}
+            </>
           }
+        />
+      )}
+
+      {ruta === "listacasa" && casaMia && (
+        <Pantalla
+          sentido={sentido}
+          accion={<CabeceraListaDeLaCasa mia={casaMia} onInvitar={() => setHojaInvitar(true)} />}
+          titulo="Lista de la casa"
+          onVolver={() => volverAtras(() => ir("casa"))}
+          cuerpo={
+            <CuerpoListaDeLaCasa
+              mia={casaMia}
+              sinRed={casaSinRed}
+              onCambiar={cambiarCasa}
+              onCambiarEnlace={async () => {
+                const m = await tiendaCasa.cambiarClave(casaMia, claveNueva());
+                if (!m) return setAviso({ texto: "No pude cambiar el enlace ahora. Inténtalo con conexión." });
+                setCasaMia(m);
+                setAviso({ texto: "Cambié el enlace: el anterior ya no sirve. Vuelve a invitar a los tuyos." });
+                setHojaInvitar(true);
+              }}
+              onSalir={() => {
+                const antes = casaMia;
+                tiendaCasa.guardarMia(null);
+                setCasaMia(null);
+                ir("casa");
+                setAviso({
+                  texto: "Saliste de la Lista de la casa. Los demás la siguen viendo.",
+                  recuperar: () => {
+                    tiendaCasa.guardarMia(antes);
+                    setCasaMia(antes);
+                  },
+                });
+              }}
+            />
+          }
+          pie={(() => {
+            const faltan = porComprar(casaMia.copia);
+            return (
+              <Boton
+                variante="lleno"
+                disabled={faltan.length === 0}
+                style={{ width: "100%" }}
+                onClick={() => repetir({ lineas: faltan.map((x) => ({ nombre: x.nombre, cantidad: x.cantidad, unidad: x.unidad })) })}
+              >
+                {faltan.length === 0 ? "No falta nada" : `Armar el carrito con esto (${faltan.length})`}
+              </Boton>
+            );
+          })()}
         />
       )}
 
@@ -2704,6 +2920,7 @@ export default function App() {
       )}
 
       {hojaDeMiCuenta}
+      {hojasDeCasa}
       {hojaCuenta && (
         <HojaCuenta
           onCerrar={() => setHojaCuenta(false)}
@@ -2770,6 +2987,8 @@ export default function App() {
         <Semana
           key={pestanaSemana}
           pestanaInicial={pestanaSemana}
+          conCuenta={!!sesion}
+          onEntrar={cuentaDisponible ? () => setHojaCuenta(true) : undefined}
           onCerrar={() => volverAtras(() => setSemanaAbierta(false))}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
@@ -3046,5 +3265,53 @@ function Atajos({ atajos }: { atajos: { clave: string; texto: string; onClick: (
         </button>
       ))}
     </div>
+  );
+}
+
+// La Lista de la casa en Compras: arriba de todo, porque es lo que se toca
+// cada semana. Sin lista, una invitación a crearla; con lista, lo que falta.
+function TarjetaCasa({ mia, onAbrir, onCrear }: { mia: MiListaDeCasa | null; onAbrir: () => void; onCrear: () => void }) {
+  if (!mia)
+    return (
+      <div style={{ border: `2px solid ${color.tinta}`, borderRadius: 18, padding: "14px 16px", margin: "6px 0 18px", display: "grid", gap: 10 }}>
+        <div>
+          <p style={{ margin: 0, fontWeight: 800, fontSize: 16.5, color: color.tinta }}>Lista de la casa</p>
+          <p style={{ ...lapiz, margin: "2px 0 0", fontSize: 13.5 }}>Que todos anoten lo que falta, cada uno desde su celular.</p>
+        </div>
+        <Boton onClick={onCrear} style={{ justifySelf: "start" }}>
+          Crear la de mi casa
+        </Boton>
+      </div>
+    );
+  const faltan = porComprar(mia.copia).length;
+  const quienes = mia.copia.personas.map((p) => (p.id === mia.yo.id ? "tú" : p.nombre)).filter(Boolean);
+  return (
+    <button
+      onClick={onAbrir}
+      style={{
+        width: "100%",
+        textAlign: "left",
+        font: "inherit",
+        cursor: "pointer",
+        background: color.blanco,
+        border: `2px solid ${color.tinta}`,
+        borderRadius: 18,
+        padding: "14px 16px",
+        margin: "6px 0 18px",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        boxShadow: `0 4px 0 ${color.papaya}`,
+      }}
+    >
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: "block", fontWeight: 800, fontSize: 16.5, color: color.tinta }}>Lista de la casa</span>
+        <span style={{ ...lapiz, display: "block", fontSize: 13.5 }}>
+          {faltan === 0 ? "No falta nada" : `${faltan} por comprar`}
+          {quienes.length > 1 ? ` · ${quienes.join(", ")}` : " · invita a los tuyos"}
+        </span>
+      </span>
+      <span aria-hidden style={{ fontSize: 22, color: color.tinta }}>›</span>
+    </button>
   );
 }

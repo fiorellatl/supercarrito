@@ -13,7 +13,9 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ListaGuardada, RepositorioListas } from "@/lib/perfil-store";
-import { fusionarListas } from "@/lib/compartir";
+import { fusionarListas, juntarPorId } from "@/lib/compartir";
+import type { LeidaDeCasa, ListaDeCasa, RepositorioListaDeCasa } from "@/lib/lista-casa";
+import type { Plato, Receta } from "@/lib/semana";
 
 export type Sesion = { id: string; correo: string | null };
 
@@ -94,6 +96,7 @@ export async function salir(): Promise<void> {
   await supabase()?.auth.signOut();
   try {
     window.localStorage.removeItem(CLAVE_ENLAZADO);
+    window.localStorage.removeItem("listaza.cuenta.recetas.enlazado");
   } catch {}
 }
 
@@ -177,4 +180,93 @@ export class ListasConCuenta implements RepositorioListas {
     }
     return listas;
   }
+}
+
+// --- La Lista de la casa (2026-12-03) ----------------------------------------
+// No necesita cuenta: la clave del enlace es el permiso. Por eso la tabla no se
+// lee directo (nadie puede listar las listas de otros): solo por funciones que
+// piden la clave exacta (`supabase/esquema.sql`). La clave «publishable» basta.
+
+function leidaDe(data: unknown, error: { message?: string } | null): LeidaDeCasa {
+  if (error) return { tipo: "sin-red" };
+  const l = data as ListaDeCasa | null;
+  if (!l || !Array.isArray(l.lineas)) return { tipo: "no-existe" };
+  return { tipo: "ok", lista: { nombre: l.nombre || "Lista de la casa", lineas: l.lineas, personas: Array.isArray(l.personas) ? l.personas : [] } };
+}
+
+export const listaDeCasaSupabase: RepositorioListaDeCasa = {
+  async crear(clave, lista) {
+    const sb = supabase();
+    if (!sb) return false;
+    const { error } = await sb.rpc("casa_crear", { p_clave: clave, p_lista: lista });
+    return !error;
+  },
+  async leer(clave) {
+    const sb = supabase();
+    if (!sb) return { tipo: "sin-red" };
+    const { data, error } = await sb.rpc("casa_leer", { p_clave: clave });
+    return leidaDe(data, error);
+  },
+  async aplicar(clave, ops) {
+    const sb = supabase();
+    if (!sb) return { tipo: "sin-red" };
+    const { data, error } = await sb.rpc("casa_aplicar", { p_clave: clave, p_ops: ops });
+    return leidaDe(data, error);
+  },
+  async cambiarClave(clave, nueva) {
+    const sb = supabase();
+    if (!sb) return false;
+    const { data, error } = await sb.rpc("casa_cambiar_clave", { p_clave: clave, p_nueva: nueva });
+    return !error && data === true;
+  },
+};
+
+// --- Recetas propias y semana en la cuenta (2026-12-03) ----------------------
+// Igual que las listas: el celular es la copia de trabajo; con sesión, además
+// sube. La primera vez que un celular entra, lo suyo se JUNTA con lo de la
+// cuenta (por id: gana la cuenta; nada se pierde).
+
+const CLAVE_RECETAS_ENLAZADO = "listaza.cuenta.recetas.enlazado";
+const CLAVE_RECETAS_PENDIENTE = "listaza.cuenta.recetas.pendiente";
+
+
+async function subirRecetas(sb: SupabaseClient, usuario: string, recetas: Receta[], semana: Plato[]): Promise<boolean> {
+  const { error } = await sb
+    .from("recetas_de_usuario")
+    .upsert({ usuario, recetas: recetas.slice(0, 100), semana: semana.slice(0, 60), actualizada: new Date().toISOString() });
+  return !error;
+}
+
+// Se llama después de guardar en el celular (recetas o semana).
+export async function subirRecetasYSemana(recetas: Receta[], semana: Plato[]): Promise<void> {
+  const sb = supabase();
+  if (!sb) return;
+  const usuario = await usuarioActual(sb);
+  if (!usuario || leer(CLAVE_RECETAS_ENLAZADO) !== usuario) return;
+  escribir(CLAVE_RECETAS_PENDIENTE, (await subirRecetas(sb, usuario, recetas, semana)) ? null : "1");
+}
+
+// Al entrar: devuelve lo que debe quedar en el celular, o null si no se pudo.
+export async function sincronizarRecetas(
+  enCelular: { recetas: Receta[]; semana: Plato[] }
+): Promise<{ recetas: Receta[]; semana: Plato[] } | null> {
+  const sb = supabase();
+  if (!sb) return null;
+  const usuario = await usuarioActual(sb);
+  if (!usuario) return null;
+  const { data, error } = await sb.from("recetas_de_usuario").select("recetas, semana").eq("usuario", usuario).maybeSingle();
+  if (error) return null;
+  const cuenta = {
+    recetas: (Array.isArray(data?.recetas) ? data.recetas : []) as Receta[],
+    semana: (Array.isArray(data?.semana) ? data.semana : []) as Plato[],
+  };
+  const juntar = leer(CLAVE_RECETAS_ENLAZADO) !== usuario || leer(CLAVE_RECETAS_PENDIENTE) === "1";
+  const final = juntar
+    ? { recetas: juntarPorId(enCelular.recetas, cuenta.recetas), semana: juntarPorId(enCelular.semana, cuenta.semana) }
+    : cuenta;
+  if (await subirRecetas(sb, usuario, final.recetas, final.semana)) {
+    escribir(CLAVE_RECETAS_ENLAZADO, usuario);
+    escribir(CLAVE_RECETAS_PENDIENTE, null);
+  }
+  return final;
 }
