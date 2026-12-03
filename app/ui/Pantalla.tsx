@@ -158,7 +158,7 @@ export function Pantalla({
 
       {pie && (
         <div
-          className="sc-p-pie"
+          className={`sc-p-pie${navegacion ? " sc-p-pie-nav" : ""}`}
           style={{
             flex: "0 0 auto",
             position: "sticky",

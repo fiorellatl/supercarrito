@@ -30,6 +30,10 @@ import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
 import { parentesco } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
+import { distritoDe } from "../../lib/ubicacion.ts";
+import { leerPhoton } from "../../lib/direcciones.ts";
+import distritos from "../../data/distritos.json" with { type: "json" };
+import limites from "../../data/distritos-limites.json" with { type: "json" };
 
 export type Observado = {
   obtenido: Record<string, unknown>;
@@ -203,6 +207,15 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       // La barra: lo que la familia ve después de cada toque.
       navegar: recorrer,
       faltaEnReceta,
+      // Dónde vive la familia: el distrito que decide su envío.
+      distritoDe: (lat: number, lon: number) => distritoDe({ lat, lon }),
+      leerPhoton,
+      // Cada punto de referencia (el del envío por distrito) cae en su distrito,
+      // y cada distrito con límite se puede elegir a mano.
+      coherenciaDistritos: () => ({
+        puntosFuera: distritos.filter((d) => distritoDe(d) !== d.nombre).map((d) => d.nombre),
+        sinOpcion: (limites as { nombre: string }[]).map((l) => l.nombre).filter((n) => !distritos.some((d) => d.nombre === n)),
+      }),
       leerIngrediente,
       // Mis gastos (lib/gastos.ts): lo que la familia armó, por mes y categoría.
       familia: (ruta) => familiaDe(ruta ?? undefined).id,

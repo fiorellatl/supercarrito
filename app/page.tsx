@@ -81,11 +81,11 @@ import { repositorioCasa } from "@/lib/perfil-store";
 
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
-import EligeAqui from "@/app/ui/EligeAqui";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
-import { vistaDe, type Lugar } from "@/lib/navegacion";
+import { vistaDe, volver, type Lugar } from "@/lib/navegacion";
+import { useCapa, volverAtras } from "@/lib/atras";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Gastos from "@/app/ui/Gastos";
@@ -317,8 +317,9 @@ function confianzaDe(
         ? `no hay en ${perfil.tienda.nombre} · lo dejé anotado`
         : "lo dejé anotado igual",
     };
-  if (estado === "pendiente" && it.porElegir)
-    return { tono: "pendiente", texto: "la primera vez eliges tú" };
+  // Lo escrito sin marca ya dice «falta elegir cuál» en su línea: una pastilla
+  // que lo repite es decoración (auditoría, 2026-12-03).
+  if (estado === "pendiente" && it.porElegir) return undefined;
   if (estado === "pendiente") return { tono: "pendiente", texto: propuestaDe(it)?.explicacion ?? (it.envasePedido ? `pediste ${it.envasePedido}: ¿cuántos?` : "pendiente de confirmar") };
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
@@ -439,6 +440,10 @@ export default function App() {
   // excepción: Wong no devolvió sus tiendas y la familia eligió seguir sin ella.
   const [perfilListo, setPerfilListo] = useState(false);
   const [sinTiendaPorAhora, setSinTiendaPorAhora] = useState(false);
+  // La lista que llegó por enlace, para enseñarla encima de la pregunta de la
+  // tienda: quien abre «Lista de mamá» tiene que verla antes de que le pidamos
+  // la dirección (revisión de navegación, 2026-12-03).
+  const [recibida, setRecibida] = useState<{ nombre: string; cosas: string[] } | null>(null);
   // La tienda solo se pregunta donde hace falta (lib/navegacion.ts): Semana,
   // Recetas y Compras abren sin pedir dirección.
   const lugarActual: Lugar = semanaAbierta
@@ -867,7 +872,11 @@ export default function App() {
     rutaPrevia.current = ruta;
   }, [ruta]);
 
-  const ir = (r: Ruta) => setRuta(r);
+  const ir = (r: Ruta) => {
+    // Un aviso es de la pantalla donde pasó: no viaja a la siguiente.
+    setAviso(null);
+    setRuta(r);
+  };
 
   // La barra de abajo: cuatro lugares. Semana y Recetas son la misma pantalla
   // (el planificador) abierta en otra pestaña.
@@ -897,6 +906,12 @@ export default function App() {
       void cargarTiendas();
     }
     setListaActualId(r.id);
+    setRecibida({
+      nombre: r.nombre,
+      cosas: r.lineas.map((x) =>
+        x.cantidad == null ? x.nombre : x.unidad === "kg" ? `${x.nombre} ${x.cantidad} kg` : `${x.nombre} ×${x.cantidad}`
+      ),
+    });
     repetir({ lineas: r.lineas });
     setAviso({ texto: `Te pasaron «${r.nombre}». Quedó en tus listas.` });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1572,32 +1587,9 @@ export default function App() {
       );
     }
 
-    // Escrito sin marca y sin memoria: las opciones se ven en la lista misma y
-    // se toca una (PO, 2026-11-28). Nada puesto de antemano.
-    if (estado === "pendiente" && it.porElegir && !it.fuera) {
-      const fuera = () =>
-        setItems((xs) =>
-          (xs ?? []).map((x) => (x.lineaId === l.id && x.ingrediente === it.ingrediente ? { ...x, fuera: true } : x))
-        );
-      const sacar = deLaLinea === 1 ? quitarLinea : fuera;
-      return (
-        <EligeAqui
-          key={key}
-          ingrediente={it.ingrediente}
-          opciones={it.candidatos.filter((c) => c.encontrado)}
-          orden={i}
-          onElegir={(p) => corregir(it.ingrediente, p)}
-          onNinguno={() => {
-            sacar();
-            setBorrador(`${it.ingrediente} `);
-            compRef.current?.focus();
-            setAviso({ texto: `Escribe la marca junto a «${it.ingrediente}» y lo busco así.` });
-          }}
-          onQuitar={sacar}
-        />
-      );
-    }
-
+    // Escrito sin marca y sin memoria: la línea queda compacta con su botón
+    // «Elegir», y las opciones se ven de a una en la hoja (auditoría, 2026-12-03:
+    // con todas las rejillas abiertas en la lista, la lista desaparecía).
     const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado);
     const acciones: { texto: string; onClick: () => void }[] = [];
     const propuesta = estado === "pendiente" && !it.fuera ? propuestaDe(it) : undefined;
@@ -1639,11 +1631,11 @@ export default function App() {
         key={key}
         cadena={tuCadena}
         ingrediente={deLaLinea > 1 ? it.ingrediente : l.texto}
-        producto={it.elegido}
+        producto={it.porElegir ? undefined : it.elegido}
         estado={estado}
         faltaElegir={!!it.porElegir}
         cantidad={cantidadDe(it, perfil)}
-        subtotal={it.fuera ? undefined : subtotal}
+        subtotal={it.fuera || it.porElegir ? undefined : subtotal}
         confianza={it.fuera ? undefined : confianzaDe(it, perfil, estado)}
         acciones={acciones}
         atenuada={it.fuera}
@@ -1699,6 +1691,28 @@ export default function App() {
     </Hoja>
   );
 
+  // --- «Atrás» (lib/atras.ts) ---------------------------------------------
+  // Tres capas sobre el inicio, en este orden: salir del inicio; un lugar o
+  // paso encima de Mi lista (Semana, Recetas, Compras, Revisar y pedir); y lo
+  // que se abre desde Compras (una compra, una lista). Las hojas son su propia
+  // capa (app/ui/Hoja.tsx). La regla de adónde se vuelve está en
+  // lib/navegacion.ts (volver), y los evals J la prueban.
+  const enInicio = vistaDe({ conCasa: tieneCasa(casa), abriendo, conTienda: !!perfil.tienda, lugar: lugarActual }) === "inicio";
+  useCapa(listo && !enInicio, () => {
+    setSemanaAbierta(false);
+    ir("lista");
+    setAbriendo(true);
+  });
+  useCapa(listo && !enInicio && (semanaAbierta || ruta !== "lista"), () => {
+    const esPaso = !semanaAbierta && (ruta === "pedir" || ruta === "entregado");
+    setSemanaAbierta(false);
+    ir("lista");
+    if (esPaso) return;
+    const r = volver({ conCasa: true, conTienda: !!perfil.tienda, sinTiendaPorAhora, lugar: lugarActual });
+    if (r !== "fuera" && r.abriendo) setAbriendo(true);
+  });
+  useCapa(listo && !enInicio && (ruta === "boleta" || ruta === "milista"), () => ir("casa"));
+
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
@@ -1712,7 +1726,7 @@ export default function App() {
     void cargarTiendas();
   };
 
-  if (vistaDe({ conCasa: tieneCasa(casa), abriendo, conTienda: !!perfil.tienda, lugar: lugarActual }) === "inicio")
+  if (enInicio)
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Bienvenida
@@ -1754,6 +1768,7 @@ export default function App() {
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <EligeTienda
+          recibida={recibida ?? undefined}
           tiendas={tiendas}
           onElegir={(t) => tomarTienda(t)}
           onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
@@ -2069,7 +2084,7 @@ export default function App() {
                   </span>
                   {porDecidir.length > 0 ? (
                     <Boton variante="lleno" style={{ whiteSpace: "nowrap" }} onClick={() => setCola({ total: porDecidir.length })}>
-                      {porDecidir.length === 1 ? "Elegir 1 producto" : `Elegir ${porDecidir.length} productos`}
+                      {porDecidir.length === 1 ? "Elegir el que falta" : `Elegir los ${porDecidir.length} que faltan`}
                     </Boton>
                   ) : (
                     <Boton
@@ -2087,7 +2102,7 @@ export default function App() {
                     onClick={() => ir("pedir")}
                     style={{ ...enlaceTexto, fontSize: 12.5, minHeight: 32, marginTop: 4 }}
                   >
-                    Seguir sin elegirlos
+                    Elegir después
                   </button>
                 )}
               </>
@@ -2104,7 +2119,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo="Revisar y pedir"
-          onVolver={() => ir("lista")}
+          onVolver={() => volverAtras(() => ir("lista"))}
           cuerpo={
             <>
               <Pasos actual={2} cadena={tuCadena} />
@@ -2308,7 +2323,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
-          onVolver={() => ir("lista")}
+          onVolver={() => volverAtras(() => ir("lista"))}
           navegacion={
             <Navegacion
               activo="casa"
@@ -2409,31 +2424,25 @@ export default function App() {
                 {compras.length > 0 && (
                   <>
                     <Seccion>Tus compras</Seccion>
+                    {/* La fila (ver la compra) y «Repetir» van lado a lado: un
+                        botón dentro de otro es HTML inválido y un lector de
+                        pantalla los anuncia como uno solo. */}
                     {compras.map((c) => (
-                      <Fila
-                        key={c.ts}
-                        titulo={cuando(c.ts)}
-                        nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
-                        derecha={
-                          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                            <span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>
-                            <Boton
-                              variante="fantasma"
-                              chico
-                              onClick={(e?: React.MouseEvent) => {
-                                e?.stopPropagation();
-                                repetir(c);
-                              }}
-                            >
-                              Repetir
-                            </Boton>
-                          </span>
-                        }
-                        onTocar={() => {
-                          setVerCompra(c);
-                          ir("boleta");
-                        }}
-                      />
+                      <div key={c.ts} style={{ display: "flex", alignItems: "center", gap: 10, borderBottom: `1px solid ${color.renglon}` }}>
+                        <Fila
+                          style={{ flex: 1, minWidth: 0, borderBottom: 0 }}
+                          titulo={cuando(c.ts)}
+                          nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
+                          derecha={<span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>}
+                          onTocar={() => {
+                            setVerCompra(c);
+                            ir("boleta");
+                          }}
+                        />
+                        <Boton variante="fantasma" chico onClick={() => repetir(c)}>
+                          Repetir
+                        </Boton>
+                      </div>
                     ))}
                   </>
                 )}
@@ -2449,7 +2458,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={verLista.nombre}
-          onVolver={() => ir("casa")}
+          onVolver={() => volverAtras(() => ir("casa"))}
           cuerpo={
             <>
               {renombrando ? (
@@ -2601,7 +2610,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={cuando(verCompra.ts)}
-          onVolver={() => ir("casa")}
+          onVolver={() => volverAtras(() => ir("casa"))}
           cuerpo={
             <>
               {/* Sin fotos: aquí ya no se está eligiendo, y la foto sirve para
@@ -2617,12 +2626,18 @@ export default function App() {
             </>
           }
           pie={
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-              <span style={rotulo}>Total</span>
-              <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
-                {soles(verCompra.total)}
-              </span>
-            </div>
+            <>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span style={rotulo}>Total</span>
+                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
+                  {soles(verCompra.total)}
+                </span>
+              </div>
+              {/* Viendo la compra es justo cuando dan ganas de repetirla. */}
+              <Boton variante="lleno" style={{ width: "100%", marginTop: 12 }} onClick={() => repetir(verCompra)}>
+                Repetir esta compra
+              </Boton>
+            </>
           }
         />
       )}
@@ -2755,7 +2770,7 @@ export default function App() {
         <Semana
           key={pestanaSemana}
           pestanaInicial={pestanaSemana}
-          onCerrar={() => setSemanaAbierta(false)}
+          onCerrar={() => volverAtras(() => setSemanaAbierta(false))}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
             // cuenta: el supermercado decide el envase en Mi lista.
@@ -2830,12 +2845,19 @@ export default function App() {
           elegidaSku={itemHoja.porElegir ? undefined : itemHoja.elegido?.sku}
           primeraVez={!!itemHoja.porElegir}
           agotado={
-            itemHoja.elegido?.disponible === false
+            !itemHoja.porElegir && itemHoja.elegido?.disponible === false
               ? { nombre: itemHoja.elegido.nombre ?? itemHoja.ingrediente, tienda: perfil.tienda?.nombre }
               : undefined
           }
           onElegir={(p) => corregir(itemHoja.ingrediente, p)}
           onCerrar={cerrarHoja}
+          onNinguno={() => {
+            const ing = itemHoja.ingrediente;
+            cerrarHoja();
+            setBorrador(`${ing} `);
+            compRef.current?.focus();
+            setAviso({ texto: `Escribe la marca junto a «${ing}» y lo busco así.` });
+          }}
           paso={pasoCola}
         />
       )}

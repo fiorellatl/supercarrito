@@ -18,11 +18,15 @@ export default function Foto({
   alt,
   grande = false,
   apagada = false,
+  porElegir = false,
 }: {
   src?: string;
   alt: string;
   grande?: boolean;
   apagada?: boolean;
+  // Aún no hay producto: el hueco dice «falta elegir» con un contorno
+  // punteado de tinta, en vez de un recuadro vacío (auditoría, 2026-12-03).
+  porElegir?: boolean;
 }) {
   const lado = grande ? 60 : 46;
 
@@ -34,7 +38,7 @@ export default function Foto({
         flex: "0 0 auto",
         borderRadius: grande ? radio.fotoGrande : radio.foto,
         background: color.blanco,
-        border: `1px solid ${color.renglon}`,
+        border: porElegir ? `1.5px dashed ${color.tinta}` : `1px solid ${color.renglon}`,
         display: "grid",
         placeItems: "center",
         overflow: "hidden",
@@ -54,6 +58,8 @@ export default function Foto({
             filter: apagada ? "grayscale(1)" : undefined,
           }}
         />
+      ) : porElegir ? (
+        <span aria-hidden style={{ fontSize: lado * 0.38, fontWeight: 800, color: color.tinta, lineHeight: 1 }}>?</span>
       ) : (
         // Sin imagen no dibujamos un icono de "roto": dejamos el hueco con la
         // forma final, igual que el esqueleto. Nada salta cuando llega.

@@ -1,0 +1,201 @@
+// Recorrido en navegador (revisión de navegación, 2026-12-03).
+//
+// Los evals J prueban la REGLA de navegación sin navegador (lib/navegacion.ts).
+// Este recorrido prueba que la app real la cumple: abre Listaza en un Chromium
+// a 375×812 y a 1280×800, hace lo que haría una familia y en cada paso revisa:
+//   - que «atrás» deshace un paso y no saca de la app,
+//   - que ninguna pantalla que no sea Mi lista pide tienda,
+//   - que nada se sale del ancho y no hay errores de JavaScript.
+// Cero IA, cero red: necesita la app corriendo con CATALOG_PROVIDER=fake.
+//
+//   CATALOG_PROVIDER=fake npm run build && CATALOG_PROVIDER=fake npx next start -p 3100 &
+//   SUPERCARRITO_URL=http://localhost:3100 npm run recorrido
+//
+// Playwright no es dependencia del producto: el CI lo instala solo para esto.
+
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require("playwright"));
+} catch {
+  console.error("Falta Playwright: npm i --no-save playwright && npx playwright install chromium");
+  process.exit(2);
+}
+
+const BASE = (process.env.SUPERCARRITO_URL || "http://localhost:3100").replace(/\/$/, "");
+const TAMANOS = { celular: { width: 375, height: 812 }, escritorio: { width: 1280, height: 800 } };
+const LISTA = Buffer.from(
+  JSON.stringify({ n: "Lista de mamá", l: [["leche", 2, "un"], ["pan"], ["huevos", 1, "kg"]] })
+).toString("base64url");
+
+const fallos = [];
+let pasos = 0;
+
+async function abrir(browser, vp, ruta = "/") {
+  const ctx = await browser.newContext({ viewport: vp });
+  const page = await ctx.newPage();
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  // Solo la app: lo de afuera (fuentes, supermercados) no se toca.
+  await ctx.route("**/*", (r) => (r.request().url().startsWith(BASE) ? r.continue() : r.abort()));
+  await page.goto(BASE + ruta);
+  await page.waitForTimeout(1200);
+  return { ctx, page, errores };
+}
+
+const titulos = (page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("h1,h2,[role=dialog]")]
+      .filter((x) => x.getBoundingClientRect().height > 0)
+      .map((x) => (x.getAttribute("aria-label") || x.innerText).trim().split("\n")[0])
+  );
+
+async function revisar(t, tamano, nombre, cond, detalle) {
+  pasos++;
+  if (!(await cond)) fallos.push(`[${tamano}] ${t} → ${nombre}${detalle ? `: ${await detalle()}` : ""}`);
+}
+
+async function sano(t, tamano, s) {
+  const { ancho, vw } = await s.page.evaluate(() => ({ ancho: document.documentElement.scrollWidth, vw: innerWidth }));
+  await revisar(t, tamano, `se sale del ancho (${ancho} px en ${vw})`, ancho <= vw + 1);
+  await revisar(t, tamano, `error de JavaScript: ${s.errores.join(" | ")}`, s.errores.length === 0);
+}
+
+const toca = async (page, nombre, i = 0) => {
+  await page.getByRole("button", { name: nombre }).nth(i).click({ timeout: 5000 });
+  await page.waitForTimeout(700);
+};
+const atras = async (page) => {
+  await page.goBack({ timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(700);
+};
+const enApp = (page) => page.url().startsWith(BASE);
+const ve = async (page, re) => (await titulos(page)).some((x) => re.test(x));
+
+async function hastaMiLista(page) {
+  await page.locator("textarea").first().fill("pollo, arroz, 2 leche");
+  await toca(page, /Armar mi carrito/);
+  const sel = page.locator("select").first();
+  const v = await sel.evaluate((s) => [...s.options].find((o) => /Miraflores/.test(o.text))?.value);
+  await sel.selectOption(v);
+  await page.waitForTimeout(300);
+  await toca(page, /^Metro/);
+  await toca(page, /Ver mi lista/);
+  await page.waitForTimeout(2000);
+}
+
+async function recorrido(browser, tamano) {
+  const vp = TAMANOS[tamano];
+  const lista = (p) => titulos(p).then((h) => h.join(" / "));
+
+  // 1. Inicio → pregunta de tienda → atrás: vuelve al inicio, sigue en la app.
+  {
+    const t = "inicio → tienda → atrás";
+    const s = await abrir(browser, vp);
+    await s.page.locator("textarea").first().fill("pollo");
+    await toca(s.page, /Armar mi carrito/);
+    await revisar(t, tamano, "no llegó a la pregunta de la tienda", ve(s.page, /A dónde te llevan/), () => lista(s.page));
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» sacó de Listaza", enApp(s.page));
+    await revisar(t, tamano, "«atrás» no volvió al inicio", ve(s.page, /Pásame/), () => lista(s.page));
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
+  // 2. Mi lista → hoja de elegir → atrás cierra la hoja; Revisar y pedir → atrás vuelve a Mi lista.
+  {
+    const t = "Mi lista → elegir → revisar";
+    const s = await abrir(browser, vp);
+    await hastaMiLista(s.page);
+    await revisar(t, tamano, "no llegó a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+    await toca(s.page, /Elegir (los \d+ que faltan|el que falta)/);
+    await revisar(t, tamano, "no se abrió la hoja de elegir", ve(s.page, /¿Cuál/), () => lista(s.page));
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» en la hoja sacó de Listaza", enApp(s.page));
+    await revisar(t, tamano, "«atrás» no cerró la hoja", ve(s.page, /¿Cuál/).then((x) => !x), () => lista(s.page));
+    await revisar(t, tamano, "«atrás» en la hoja no dejó en Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+    // Elegir todo (la primera opción de cada tarjeta) y pasar a revisar.
+    await toca(s.page, /Elegir (los \d+ que faltan|el que falta)/);
+    for (let k = 0; k < 5; k++) {
+      const op = s.page.locator("[role=dialog] button", { hasText: "S/" }).first();
+      if (!(await op.count())) break;
+      await op.click();
+      await s.page.waitForTimeout(700);
+    }
+    await toca(s.page, /Revisar y pedir/);
+    await revisar(t, tamano, "no llegó a Revisar y pedir", ve(s.page, /Revisar y pedir/), () => lista(s.page));
+    await sano(t, tamano, s);
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» en Revisar y pedir sacó de Listaza", enApp(s.page));
+    await revisar(t, tamano, "«atrás» en Revisar y pedir no volvió a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+    // Pedir, y ver la compra en Mis compras.
+    await toca(s.page, /Revisar y pedir/);
+    await s.page.getByRole("link", { name: /Abrir mi carrito/ }).click({ timeout: 5000 }).catch(() => {});
+    await s.page.waitForTimeout(1200);
+    for (const p of s.ctx.pages()) if (p !== s.page) await p.close();
+    await toca(s.page, /Volver a mi lista/);
+    await toca(s.page, /^Compras/);
+    const anidados = await s.page.evaluate(() => document.querySelectorAll("button button, a button button").length);
+    await revisar(t, tamano, `hay ${anidados} botones dentro de otro botón en Mis compras`, anidados === 0);
+    await s.page.getByRole("button", { name: /^Hoy/ }).first().click({ timeout: 5000 });
+    await s.page.waitForTimeout(700);
+    await revisar(t, tamano, "la compra no ofrece «Repetir esta compra»", s.page.getByRole("button", { name: "Repetir esta compra" }).count().then((n) => n === 1));
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» en la compra no volvió a Mis compras", ve(s.page, /Mis compras/), () => lista(s.page));
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» en Mis compras no volvió a Mi lista", ve(s.page, /lista/i), () => lista(s.page));
+    await revisar(t, tamano, "se salió de Listaza antes del inicio", enApp(s.page));
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
+  // 3. Sin tienda: Compras y Semana no piden tienda, y volver lleva al inicio (no a la pregunta).
+  for (const [lugar, salir] of [["Compras", "flecha"], ["Semana", "cerrar"]]) {
+    const t = `sin tienda: inicio → ${lugar} → volver`;
+    const s = await abrir(browser, vp);
+    await toca(s.page, new RegExp(`^${lugar}`));
+    await revisar(t, tamano, `${lugar} pidió la tienda`, ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
+    if (salir === "flecha") await toca(s.page, /^Volver$/);
+    else await toca(s.page, /^Cerrar$/);
+    await revisar(t, tamano, "volver dejó en la pregunta de la tienda", ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
+    await revisar(t, tamano, "volver no llevó al inicio", ve(s.page, /Pásame/), () => lista(s.page));
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
+  // 4. Una lista que te pasan: se ve antes de pedir la tienda.
+  {
+    const t = "enlace compartido";
+    const s = await abrir(browser, vp, `/?lista=${LISTA}`);
+    await revisar(t, tamano, "no se ve la lista que te pasaron", s.page.getByText("Te pasaron «Lista de mamá»").count().then((n) => n > 0), () => lista(s.page));
+    // «Compro en otra tienda»: volver se ve sin bajar.
+    await s.page.getByRole("button", { name: "Compro en otra tienda" }).click({ timeout: 5000 });
+    await s.page.waitForTimeout(500);
+    const volverVisible = await s.page
+      .getByRole("button", { name: /Volver a elegir por distrito/ })
+      .evaluate((b) => b.getBoundingClientRect().bottom <= innerHeight)
+      .catch(() => false);
+    await revisar(t, tamano, "«Volver» no se ve sin bajar en la lista de tiendas", volverVisible);
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+}
+
+const browser = await chromium.launch();
+try {
+  for (const tamano of Object.keys(TAMANOS)) {
+    try {
+      await recorrido(browser, tamano);
+    } catch (e) {
+      fallos.push(`[${tamano}] el recorrido se cortó: ${String(e.message).split("\n")[0]}`);
+    }
+  }
+} finally {
+  await browser.close();
+}
+
+console.log(`\nRecorrido en navegador: ${pasos - fallos.length}/${pasos} controles bien`);
+for (const f of fallos) console.log("  ✗ " + f);
+process.exit(fallos.length ? 1 : 0);

@@ -4,6 +4,31 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
+
+Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había
+caminos rotos, errores ni desbordes, y nunca se exige cuenta. Se arregló: **«atrás» del celular**
+cerraba Listaza desde cualquier pantalla u hoja → ahora cada pantalla y hoja es una capa del historial
+(`lib/atras.ts`) y atrás deshace un paso; solo sale desde el inicio. La regla de adónde se vuelve vive
+en `lib/navegacion.ts` (`volver`): volver nunca deja en la pregunta de la tienda si no la pediste (va
+al inicio). La lista que llega por enlace se ve **antes** de pedir la dirección. En Mis compras,
+«Repetir» ya no va dentro de otro botón y el detalle de una compra tiene «Repetir esta compra». En
+«Compro en otra tienda», «Volver» queda arriba. Quedan como evals: 7 casos J y `npm run recorrido`
+(navegador, en cada PR).
+
+## ▶️ Ubicación correcta y dirección escrita (2026-11-30, pedido por la PO)
+
+- Bug: «Usar mi ubicación» ponía en Barranco a quien vive en Surco. El distrito
+  era el del punto de referencia más cercano; desde Surco viejo, el de Barranco
+  queda más cerca. Ahora es el distrito en cuyo límite (IGN) cae el punto, y se
+  muestra en una tarjeta «Estás en … · ¿No es tu distrito? Cámbialo». Si el
+  celular da una ubicación imprecisa (>1 km), se dice.
+- Nuevo: «Escribe tu dirección», con sugerencias mientras se escribe (Photon,
+  OpenStreetMap, gratis). Si no contesta, se dice y queda elegir el distrito.
+- La lista de distritos pasa de 30 a 50 (todos los de Lima y Callao).
+- Evals K (17 casos). Por aprender: ¿cuántas familias escriben la dirección en
+  vez de dar la ubicación? ¿OpenStreetMap encuentra las calles de Lima?
+
 ## ▶️ Inicio nuevo: tu lista primero (2026-11-28, pedido por la PO)
 
 La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué falta en casa?» y muestra

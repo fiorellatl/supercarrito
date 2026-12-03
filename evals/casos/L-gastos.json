@@ -1,9 +1,9 @@
 {
-  "categoria": "K",
+  "categoria": "L",
   "nombre": "Mis gastos",
   "casos": [
     {
-      "id": "K-001",
+      "id": "L-001",
       "titulo": "La categoría de la tienda se dice con palabras de casa",
       "entrada": {
         "funcion": "familia",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "id": "K-002",
+      "id": "L-002",
       "titulo": "Lácteos y huevos aunque la tienda lo llame distinto",
       "entrada": {
         "funcion": "familia",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "id": "K-003",
+      "id": "L-003",
       "titulo": "Manda el primer tramo: un panetón de Abarrotes no es Panadería",
       "entrada": {
         "funcion": "familia",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "id": "K-004",
+      "id": "L-004",
       "titulo": "Una compra de antes, sin categoría, no se adivina",
       "entrada": {
         "funcion": "familia",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "id": "K-005",
+      "id": "L-005",
       "titulo": "Lo que no reconocemos va a «Otras cosas», no a una categoría inventada",
       "entrada": {
         "funcion": "familia",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "id": "K-006",
+      "id": "L-006",
       "titulo": "El mes suma sus categorías, sin un céntimo aparte",
       "entrada": {
         "funcion": "meses",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "id": "K-007",
+      "id": "L-007",
       "titulo": "Sin compras no hay mes: nunca un S/ 0.00",
       "entrada": {
         "funcion": "meses",
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "id": "K-008",
+      "id": "L-008",
       "titulo": "El aceite subió S/ 1.30 desde la compra anterior en la misma cadena",
       "entrada": {
         "funcion": "cambios",
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "id": "K-009",
+      "id": "L-009",
       "titulo": "No compara precios de cadenas distintas",
       "entrada": {
         "funcion": "cambios",
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "id": "K-010",
+      "id": "L-010",
       "titulo": "Sin precio guardado no se deduce de monto ÷ cantidad",
       "entrada": {
         "funcion": "cambios",
@@ -478,7 +478,7 @@
       ]
     },
     {
-      "id": "K-011",
+      "id": "L-011",
       "titulo": "Marcas del mes: manda cuántos productos; con empate, la plata (y «GLORIA» = «Gloria»)",
       "capa": "funciones",
       "alcance": "hoy",
@@ -562,7 +562,7 @@
       }
     },
     {
-      "id": "K-012",
+      "id": "L-012",
       "titulo": "Una compra que no guardó la marca no inventa marcas favoritas",
       "capa": "funciones",
       "alcance": "hoy",

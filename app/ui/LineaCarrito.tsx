@@ -143,7 +143,7 @@ export default function LineaCarrito({
           <Foto src={producto.imagen} alt={producto.nombre ?? ingrediente} apagada={agotado} />
         </a>
       ) : (
-        <Foto src={producto?.imagen} alt={producto?.nombre ?? ingrediente} apagada={agotado} />
+        <Foto src={producto?.imagen} alt={producto?.nombre ?? ingrediente} apagada={agotado} porElegir={faltaElegir && !producto} />
       )}
 
       <div style={{ flex: 1, minWidth: 0 }}>
