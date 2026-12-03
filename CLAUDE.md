@@ -155,6 +155,7 @@ npx tsc --noEmit                    # tipos
 npm run humo                        # prueba de humo (scripts/humo.mts)
 npm run evals                       # evals del producto (evals/README.md), sin red ni costo
 npm run evals:smoke                 # lo que corre en cada PR; falla solo ante regresiones
+npm run recorrido                   # la app real en navegador (atrás, tienda, ancho); necesita la app con CATALOG_PROVIDER=fake
 npm run build                       # build de producción
 DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 ```
@@ -162,9 +163,9 @@ DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`.
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 252 casos (I = porciones y semana; J = navegación) contra el código real;
-CI (`.github/workflows/evals.yml`) corre `evals:smoke` y bloquea solo regresiones
-frente a `evals/linea-base.json`. Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 259 casos (I = porciones y semana; J = navegación, incluido «atrás») contra el código real;
+CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones
+frente a `evals/linea-base.json`, y `npm run recorrido` (`evals/recorrido.mjs`). Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
 375×812 (bienvenida → lista → elegir tienda → revisar y pedir → mis compras →
 repetir). Con wong.pe bloqueado (p. ej. sandbox) usa `CATALOG_PROVIDER=fake`.

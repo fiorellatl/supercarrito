@@ -166,12 +166,14 @@ function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
 }
 
 export default function EligeTienda({
+  recibida,
   tiendas,
   onElegir,
   onDistrito,
   onReintentar,
   onSeguirSin,
 }: {
+  recibida?: { nombre: string; cosas: string[] }; // la lista que te pasaron por enlace
   tiendas: Tienda[] | null;
   onElegir: (t: Tienda) => void;
   onDistrito?: (distrito: string, extra: { nombre: string; punto?: { lat: number; lon: number } }) => void;
@@ -255,6 +257,22 @@ export default function EligeTienda({
       </div>
 
       <div style={{ padding: "20px 0 calc(28px + var(--abajo))", maxWidth: 520, width: "100%", margin: "0 auto", display: "grid", gap: 18 }}>
+        {/* Lo que motivó abrir el enlace va primero; la dirección, después. */}
+        {recibida && (
+          <section
+            aria-label={`Te pasaron «${recibida.nombre}»`}
+            style={{ border: `2px solid ${color.tinta}`, borderRadius: 16, padding: "14px 16px", background: color.blanco }}
+          >
+            <p style={{ margin: 0, fontFamily: fuente, fontWeight: 800, fontSize: 17, color: color.tinta }}>
+              Te pasaron «{recibida.nombre}»
+            </p>
+            <p style={{ ...lapiz, margin: "4px 0 0", fontSize: 14 }}>
+              {recibida.cosas.slice(0, 6).join(" · ")}
+              {recibida.cosas.length > 6 ? ` y ${recibida.cosas.length - 6} más` : ""}
+            </p>
+            <p style={{ ...lapiz, margin: "8px 0 0", fontSize: 13 }}>Dime dónde compras y te la armo con sus precios.</p>
+          </section>
+        )}
         {tiendas === null ? (
           <p className="sc-pulso" style={{ ...lapiz, fontSize: 15 }}>
             Buscando las tiendas…
@@ -281,14 +299,15 @@ export default function EligeTienda({
           </div>
         ) : verTodas ? (
           <>
-            <ListaTiendas tiendas={tiendas} onElegir={onElegir} />
+            {/* Arriba, no al final de 50 tiendas: volver tiene que verse. */}
             <button
               type="button"
               onClick={() => setVerTodas(false)}
-              style={{ border: 0, background: "none", color: color.tinta, fontFamily: fuente, fontSize: 14, textDecoration: "underline", cursor: "pointer", minHeight: 40 }}
+              style={{ justifySelf: "start", border: 0, background: "none", padding: 0, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, cursor: "pointer", minHeight: 40 }}
             >
-              Volver
+              ‹ Volver a elegir por distrito
             </button>
+            <ListaTiendas tiendas={tiendas} onElegir={onElegir} />
           </>
         ) : (
           <>

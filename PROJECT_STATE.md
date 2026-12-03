@@ -4,6 +4,18 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
+
+Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había
+caminos rotos, errores ni desbordes, y nunca se exige cuenta. Se arregló: **«atrás» del celular**
+cerraba Listaza desde cualquier pantalla u hoja → ahora cada pantalla y hoja es una capa del historial
+(`lib/atras.ts`) y atrás deshace un paso; solo sale desde el inicio. La regla de adónde se vuelve vive
+en `lib/navegacion.ts` (`volver`): volver nunca deja en la pregunta de la tienda si no la pediste (va
+al inicio). La lista que llega por enlace se ve **antes** de pedir la dirección. En Mis compras,
+«Repetir» ya no va dentro de otro botón y el detalle de una compra tiene «Repetir esta compra». En
+«Compro en otra tienda», «Volver» queda arriba. Quedan como evals: 7 casos J y `npm run recorrido`
+(navegador, en cada PR).
+
 ## ▶️ Inicio nuevo: tu lista primero (2026-11-28, pedido por la PO)
 
 La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué falta en casa?» y muestra
