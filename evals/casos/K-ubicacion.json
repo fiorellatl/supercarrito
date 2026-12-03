@@ -1,0 +1,452 @@
+{
+ "categoria": "K",
+ "nombre": "Ubicación y dirección",
+ "casos": [
+  {
+   "id": "K-001",
+   "titulo": "Desde la Plaza de Armas de Surco, el distrito es Santiago de Surco (no Barranco)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.1446,
+     -77.0081
+    ]
+   },
+   "esperado": {
+    "valor": "Santiago de Surco"
+   },
+   "por_que": "Bug reportado por la PO (2026-11-30): con «el punto más cercano», Surco salía en Barranco."
+  },
+  {
+   "id": "K-002",
+   "titulo": "El Parque Municipal de Barranco sigue siendo Barranco",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.1494,
+     -77.0215
+    ]
+   },
+   "esperado": {
+    "valor": "Barranco"
+   }
+  },
+  {
+   "id": "K-003",
+   "titulo": "Óvalo Higuereta es Santiago de Surco",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.1307,
+     -77.0002
+    ]
+   },
+   "esperado": {
+    "valor": "Santiago de Surco"
+   }
+  },
+  {
+   "id": "K-004",
+   "titulo": "El Jockey Plaza es Santiago de Surco",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.0857,
+     -76.9772
+    ]
+   },
+   "esperado": {
+    "valor": "Santiago de Surco"
+   }
+  },
+  {
+   "id": "K-005",
+   "titulo": "Parque Kennedy es Miraflores",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.1211,
+     -77.0297
+    ]
+   },
+   "esperado": {
+    "valor": "Miraflores"
+   }
+  },
+  {
+   "id": "K-006",
+   "titulo": "Larcomar es Miraflores, no Barranco",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.1318,
+     -77.0305
+    ]
+   },
+   "esperado": {
+    "valor": "Miraflores"
+   }
+  },
+  {
+   "id": "K-007",
+   "titulo": "La Plaza de Armas de Lima es Cercado de Lima",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.0464,
+     -77.03
+    ]
+   },
+   "esperado": {
+    "valor": "Cercado de Lima"
+   }
+  },
+  {
+   "id": "K-008",
+   "titulo": "Santa Anita (antes no estaba en la lista) se reconoce",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.0566,
+     -76.9696
+    ]
+   },
+   "esperado": {
+    "valor": "Santa Anita"
+   }
+  },
+  {
+   "id": "K-009",
+   "titulo": "Un punto en el mar no es de ningún distrito: se dice, no se adivina",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -12.15,
+     -77.08
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "K-010",
+   "titulo": "Arequipa no es Lima: no se inventa un distrito",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     -16.3989,
+     -71.5369
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "K-011",
+   "titulo": "Coordenadas que no son números no dan distrito",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "robustez"
+   ],
+   "entrada": {
+    "funcion": "distritoDe",
+    "args": [
+     "abc",
+     null
+    ]
+   },
+   "esperado": {
+    "valor": null
+   }
+  },
+  {
+   "id": "K-012",
+   "titulo": "Cada punto de envío cae en su distrito y todo distrito con límite se puede elegir",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "coherenciaDistritos",
+    "args": []
+   },
+   "esperado": {
+    "valor": {
+     "puntosFuera": [],
+     "sinOpcion": []
+    }
+   }
+  },
+  {
+   "id": "K-013",
+   "titulo": "Dirección escrita: calle y número en Surco, con su distrito calculado por nosotros",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "leerPhoton",
+    "args": [
+     {
+      "features": [
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -76.987,
+          -12.129
+         ]
+        },
+        "properties": {
+         "countrycode": "PE",
+         "street": "Avenida Caminos del Inca",
+         "housenumber": "1325",
+         "district": "Chacarilla"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     {
+      "etiqueta": "Avenida Caminos del Inca 1325",
+      "distrito": "Santiago de Surco",
+      "lat": -12.129,
+      "lon": -76.987
+     }
+    ]
+   },
+   "por_que": "El distrito no lo decide el proveedor de mapas: sale de los mismos límites que «Usar mi ubicación»."
+  },
+  {
+   "id": "K-014",
+   "titulo": "Dirección escrita: un lugar con nombre muestra nombre y calle",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "leerPhoton",
+    "args": [
+     {
+      "features": [
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -77.0297,
+          -12.1211
+         ]
+        },
+        "properties": {
+         "countrycode": "PE",
+         "name": "Parque Kennedy",
+         "street": "Avenida José Larco"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     {
+      "etiqueta": "Parque Kennedy · Avenida José Larco",
+      "distrito": "Miraflores",
+      "lat": -12.1211,
+      "lon": -77.0297
+     }
+    ]
+   }
+  },
+  {
+   "id": "K-015",
+   "titulo": "Dirección escrita: resultados fuera de Lima o de otro país no se ofrecen",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "leerPhoton",
+    "args": [
+     {
+      "features": [
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -71.5369,
+          -16.3989
+         ]
+        },
+        "properties": {
+         "countrycode": "PE",
+         "street": "Calle Mercaderes",
+         "housenumber": "100"
+        }
+       },
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -77.0297,
+          -12.1211
+         ]
+        },
+        "properties": {
+         "countrycode": "CL",
+         "name": "Plaza"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": []
+   }
+  },
+  {
+   "id": "K-016",
+   "titulo": "Dirección escrita: la misma calle repetida se ofrece una sola vez",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion"
+   ],
+   "entrada": {
+    "funcion": "leerPhoton",
+    "args": [
+     {
+      "features": [
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -77.0081,
+          -12.1446
+         ]
+        },
+        "properties": {
+         "countrycode": "PE",
+         "street": "Jirón Lima"
+        }
+       },
+       {
+        "type": "Feature",
+        "geometry": {
+         "type": "Point",
+         "coordinates": [
+          -77.0083,
+          -12.1447
+         ]
+        },
+        "properties": {
+         "countrycode": "PE",
+         "street": "Jirón Lima"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     {
+      "etiqueta": "Jirón Lima",
+      "distrito": "Santiago de Surco",
+      "lat": -12.1446,
+      "lon": -77.0081
+     }
+    ]
+   }
+  },
+  {
+   "id": "K-017",
+   "titulo": "Dirección escrita: sin respuesta útil, ninguna dirección (no se inventa)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "leerPhoton",
+    "args": [
+     {}
+    ]
+   },
+   "esperado": {
+    "valor": []
+   }
+  }
+ ]
+}

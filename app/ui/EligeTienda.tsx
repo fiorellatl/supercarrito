@@ -8,7 +8,7 @@
 // 🚪 Salida abierta: si Wong no devuelve la lista de tiendas, no se bloquea a
 // la familia. Puede reintentar o seguir con precios referenciales, dicho así.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Logo from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
 import distritos from "@/data/distritos.json";
@@ -165,6 +165,141 @@ function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
   return Math.sqrt(x * x + y * y) * 6371;
 }
 
+async function distritoDelPunto(p: { lat: number; lon: number }): Promise<string | null> {
+  try {
+    const r = await fetch(`/api/ubicacion?lat=${p.lat}&lon=${p.lon}`);
+    const j = (await r.json()) as { distrito?: string | null };
+    return j.distrito ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// Lo que entendimos, a la vista, antes de elegir la tienda: el distrito decide
+// el envío, así que la familia lo confirma o lo cambia (nunca en silencio).
+function Confirmacion({
+  distrito,
+  origen,
+  onCambiar,
+}: {
+  distrito: string;
+  origen: { etiqueta?: string; precisionM?: number } | null;
+  onCambiar: () => void;
+}) {
+  const aproximada = (origen?.precisionM ?? 0) > 1000;
+  return (
+    <div style={{ borderRadius: 16, border: `2px solid ${color.tinta}`, background: color.blanco, padding: "14px 16px", display: "grid", gap: 4 }}>
+      <span style={{ ...lapiz, fontSize: 13 }}>{origen?.etiqueta ? origen.etiqueta : "📍 Estás en"}</span>
+      <span style={{ fontSize: 20, fontWeight: 800, color: color.tinta, letterSpacing: "-0.02em" }}>{distrito}</span>
+      {aproximada && (
+        <span style={{ ...lapiz, fontSize: 13 }}>
+          Tu celular me dio una ubicación aproximada (±{Math.round((origen!.precisionM ?? 0) / 100) / 10} km). Si no es aquí, cámbiala.
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={onCambiar}
+        style={{ justifySelf: "start", border: 0, background: "none", padding: 0, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, textDecoration: "underline", cursor: "pointer", minHeight: 36 }}
+      >
+        ¿No es tu distrito? Cámbialo
+      </button>
+    </div>
+  );
+}
+
+type Direccion = { etiqueta: string; distrito: string; lat: number; lon: number };
+
+// Escribir la dirección (pedido de la PO, 2026-11-30), para quien no quiere o
+// no puede dar su ubicación, o a quien la ubicación lo pone en otro lado.
+function BuscarDireccion({ onElegir }: { onElegir: (d: Direccion) => void }) {
+  const [texto, setTexto] = useState("");
+  const [estado, setEstado] = useState<"quieto" | "buscando" | "listo" | "fallo">("quieto");
+  const [direcciones, setDirecciones] = useState<Direccion[]>([]);
+
+  useEffect(() => {
+    const q = texto.trim();
+    if (q.length < 3) {
+      setEstado("quieto");
+      setDirecciones([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      setEstado("buscando");
+      try {
+        const r = await fetch(`/api/ubicacion?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        const j = (await r.json()) as { ok: boolean; direcciones: Direccion[] };
+        setDirecciones(j.direcciones ?? []);
+        setEstado(j.ok ? "listo" : "fallo");
+      } catch {
+        if (!ctrl.signal.aborted) setEstado("fallo");
+      }
+    }, 400);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [texto]);
+
+  return (
+    <div style={{ display: "grid", gap: 6 }}>
+      <input
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        className="sc-campo"
+        type="search"
+        enterKeyHint="search"
+        autoComplete="street-address"
+        aria-label="Escribe tu dirección"
+        placeholder="🔎 Escribe tu dirección"
+        style={{
+          fontFamily: fuente,
+          fontSize: 16,
+          fontWeight: 600,
+          color: color.tinta,
+          border: `2px solid ${color.renglon}`,
+          borderRadius: 14,
+          padding: "12px 14px",
+          background: color.blanco,
+        }}
+      />
+      {estado === "buscando" && <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 13 }}>Buscando…</p>}
+      {estado === "fallo" && (
+        <p style={{ ...lapiz, margin: 0, fontSize: 13 }}>No pude buscar direcciones ahora. Elige tu distrito abajo.</p>
+      )}
+      {estado === "listo" && direcciones.length === 0 && (
+        <p style={{ ...lapiz, margin: 0, fontSize: 13 }}>No encontré esa dirección en Lima. Prueba con la calle y el distrito, o elige tu distrito abajo.</p>
+      )}
+      {direcciones.length > 0 && estado !== "fallo" && (
+        <div role="listbox" style={{ display: "grid", border: `2px solid ${color.renglon}`, borderRadius: 14, overflow: "hidden", background: color.blanco }}>
+          {direcciones.map((d, i) => (
+            <button
+              key={`${d.etiqueta}-${i}`}
+              type="button"
+              role="option"
+              aria-selected={false}
+              onClick={() => onElegir(d)}
+              className="sc-boton"
+              style={{
+                textAlign: "left",
+                border: 0,
+                borderTop: i ? `1px solid ${color.renglon}` : 0,
+                background: "none",
+                padding: "11px 14px",
+                fontFamily: fuente,
+                cursor: "pointer",
+              }}
+            >
+              <span style={{ display: "block", fontSize: 15, fontWeight: 700, color: color.tinta }}>{d.etiqueta}</span>
+              <span style={{ ...lapiz, fontSize: 13 }}>{d.distrito}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function EligeTienda({
   recibida,
   tiendas,
@@ -183,26 +318,40 @@ export default function EligeTienda({
   const [distrito, setDistrito] = useState("");
   const [nombre, setNombre] = useState("Mi casa");
   const [punto, setPunto] = useState<{ lat: number; lon: number } | null>(null);
-  const [ubicando, setUbicando] = useState<"no" | "buscando" | "sin-permiso">("no");
+  // Cómo se llegó al punto, para decirlo en la confirmación.
+  const [origen, setOrigen] = useState<{ etiqueta?: string; precisionM?: number } | null>(null);
+  const [ubicando, setUbicando] = useState<"no" | "buscando" | "sin-permiso" | "fuera">("no");
 
   // «Usar mi ubicación» (decisión de la PO, 2026-11-29): el punto exacto elige
-  // la tienda más cercana de verdad, y el distrito más cercano queda para el
-  // envío. Si no hay permiso, el distrito a mano sigue ahí.
+  // la tienda más cercana de verdad. El distrito ya no es «el punto de
+  // referencia más cercano» (una familia de Surco salía en Barranco,
+  // 2026-11-30): es el distrito dentro de cuyos límites cae el punto, y se
+  // muestra para que la familia lo confirme o lo cambie.
   function usarUbicacion() {
     if (!navigator.geolocation) return setUbicando("sin-permiso");
     setUbicando("buscando");
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
+      async (pos) => {
         const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        setPunto(p);
-        let mejor = distritos[0];
-        for (const d of distritos) if (km(p, d) < km(p, mejor)) mejor = d;
-        setDistrito(mejor.nombre);
+        const d = await distritoDelPunto(p);
+        if (!d) return setUbicando("fuera");
+        fijar(p, d, { precisionM: pos.coords.accuracy });
         setUbicando("no");
       },
       () => setUbicando("sin-permiso"),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
     );
+  }
+  function fijar(p: { lat: number; lon: number }, d: string, como: { etiqueta?: string; precisionM?: number }) {
+    setPunto(p);
+    setDistrito(d);
+    setOrigen(como);
+  }
+  // «¿No es tu distrito?»: se suelta el punto y queda el distrito a la vista
+  // para cambiarlo, o para escribir la dirección.
+  function cambiar() {
+    setPunto(null);
+    setOrigen(null);
   }
   const [cadena, setCadena] = useState<string>("wong");
   const [verTodas, setVerTodas] = useState(false);
@@ -311,58 +460,66 @@ export default function EligeTienda({
           </>
         ) : (
           <>
-            <button
-              type="button"
-              onClick={usarUbicacion}
-              className="sc-boton"
-              style={{
-                border: `2px solid ${color.tinta}`,
-                borderRadius: 999,
-                background: punto ? color.papel2 : color.blanco,
-                color: color.tinta,
-                fontFamily: fuente,
-                fontWeight: 800,
-                fontSize: 16,
-                padding: "14px 18px",
-                cursor: "pointer",
-              }}
-            >
-              {ubicando === "buscando" ? "Buscando dónde estás…" : punto ? `📍 Ubicado · ${distrito}` : "📍 Usar mi ubicación"}
-            </button>
-            {ubicando === "sin-permiso" && (
-              <p style={{ ...lapiz, margin: "-8px 0 0", fontSize: 13 }}>No pude ver tu ubicación. Elige tu distrito abajo.</p>
-            )}
+            {punto ? (
+              <Confirmacion distrito={distrito} origen={origen} onCambiar={cambiar} />
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={usarUbicacion}
+                  className="sc-boton"
+                  style={{
+                    border: `2px solid ${color.tinta}`,
+                    borderRadius: 999,
+                    background: color.blanco,
+                    color: color.tinta,
+                    fontFamily: fuente,
+                    fontWeight: 800,
+                    fontSize: 16,
+                    padding: "14px 18px",
+                    cursor: "pointer",
+                  }}
+                >
+                  {ubicando === "buscando" ? "Buscando dónde estás…" : "📍 Usar mi ubicación"}
+                </button>
+                {ubicando === "sin-permiso" && (
+                  <p style={{ ...lapiz, margin: "-8px 0 0", fontSize: 13 }}>No pude ver tu ubicación. Escribe tu dirección o elige tu distrito.</p>
+                )}
+                {ubicando === "fuera" && (
+                  <p style={{ ...lapiz, margin: "-8px 0 0", fontSize: 13 }}>Tu ubicación no cae en Lima ni Callao. Escribe tu dirección o elige tu distrito.</p>
+                )}
 
-            <label style={{ display: "grid", gap: 6 }}>
-              <span style={{ ...lapiz, fontSize: 13 }}>o elige tu distrito</span>
-              <select
-                value={distrito}
-                onChange={(e) => {
-                  setPunto(null);
-                  setDistrito(e.target.value);
-                }}
-                className="sc-campo"
-                style={{
-                  fontFamily: fuente,
-                  fontSize: 16,
-                  fontWeight: 600,
-                  color: distrito ? color.tinta : color.lapiz,
-                  border: `2px solid ${color.renglon}`,
-                  borderRadius: 14,
-                  padding: "12px 14px",
-                  background: color.blanco,
-                }}
-              >
-                <option value="" disabled>
-                  Elige tu distrito
-                </option>
-                {distritos.map((d) => (
-                  <option key={d.nombre} value={d.nombre}>
-                    {d.nombre}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <BuscarDireccion onElegir={(d) => fijar({ lat: d.lat, lon: d.lon }, d.distrito, { etiqueta: d.etiqueta })} />
+
+                <label style={{ display: "grid", gap: 6 }}>
+                  <span style={{ ...lapiz, fontSize: 13 }}>o elige tu distrito</span>
+                  <select
+                    value={distrito}
+                    onChange={(e) => setDistrito(e.target.value)}
+                    className="sc-campo"
+                    style={{
+                      fontFamily: fuente,
+                      fontSize: 16,
+                      fontWeight: 600,
+                      color: distrito ? color.tinta : color.lapiz,
+                      border: `2px solid ${color.renglon}`,
+                      borderRadius: 14,
+                      padding: "12px 14px",
+                      background: color.blanco,
+                    }}
+                  >
+                    <option value="" disabled>
+                      Elige tu distrito
+                    </option>
+                    {distritos.map((d) => (
+                      <option key={d.nombre} value={d.nombre}>
+                        {d.nombre}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
 
             <label style={{ display: "grid", gap: 6 }}>
               <span style={{ ...lapiz, fontSize: 13 }}>Guárdala como</span>

@@ -1,5 +1,5 @@
 {
- "commit": "cbe76fc",
+ "commit": "d4e5eeb",
  "fecha": "2026-12-03",
  "casos": {
   "A-001": "PASS",
@@ -256,6 +256,23 @@
   "J-020": "PASS",
   "J-021": "PASS",
   "J-022": "PASS",
-  "J-023": "PASS"
+  "J-023": "PASS",
+  "K-001": "PASS",
+  "K-002": "PASS",
+  "K-003": "PASS",
+  "K-004": "PASS",
+  "K-005": "PASS",
+  "K-006": "PASS",
+  "K-007": "PASS",
+  "K-008": "PASS",
+  "K-009": "PASS",
+  "K-010": "PASS",
+  "K-011": "PASS",
+  "K-012": "PASS",
+  "K-013": "PASS",
+  "K-014": "PASS",
+  "K-015": "PASS",
+  "K-016": "PASS",
+  "K-017": "PASS"
  }
 }

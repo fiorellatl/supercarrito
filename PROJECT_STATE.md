@@ -16,6 +16,19 @@ al inicio). La lista que llega por enlace se ve **antes** de pedir la dirección
 «Compro en otra tienda», «Volver» queda arriba. Quedan como evals: 7 casos J y `npm run recorrido`
 (navegador, en cada PR).
 
+## ▶️ Ubicación correcta y dirección escrita (2026-11-30, pedido por la PO)
+
+- Bug: «Usar mi ubicación» ponía en Barranco a quien vive en Surco. El distrito
+  era el del punto de referencia más cercano; desde Surco viejo, el de Barranco
+  queda más cerca. Ahora es el distrito en cuyo límite (IGN) cae el punto, y se
+  muestra en una tarjeta «Estás en … · ¿No es tu distrito? Cámbialo». Si el
+  celular da una ubicación imprecisa (>1 km), se dice.
+- Nuevo: «Escribe tu dirección», con sugerencias mientras se escribe (Photon,
+  OpenStreetMap, gratis). Si no contesta, se dice y queda elegir el distrito.
+- La lista de distritos pasa de 30 a 50 (todos los de Lima y Callao).
+- Evals K (17 casos). Por aprender: ¿cuántas familias escriben la dirección en
+  vez de dar la ubicación? ¿OpenStreetMap encuentra las calles de Lima?
+
 ## ▶️ Inicio nuevo: tu lista primero (2026-11-28, pedido por la PO)
 
 La primera pantalla ya no pide el nombre de la casa. Ahora pregunta «¿Qué falta en casa?» y muestra
