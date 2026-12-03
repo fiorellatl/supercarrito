@@ -81,7 +81,6 @@ import { repositorioCasa } from "@/lib/perfil-store";
 
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
-import EligeAqui from "@/app/ui/EligeAqui";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
@@ -866,7 +865,11 @@ export default function App() {
     rutaPrevia.current = ruta;
   }, [ruta]);
 
-  const ir = (r: Ruta) => setRuta(r);
+  const ir = (r: Ruta) => {
+    // Un aviso es de la pantalla donde pasó: no viaja a la siguiente.
+    setAviso(null);
+    setRuta(r);
+  };
 
   // La barra de abajo: cuatro lugares. Semana y Recetas son la misma pantalla
   // (el planificador) abierta en otra pestaña.
@@ -1565,32 +1568,9 @@ export default function App() {
       );
     }
 
-    // Escrito sin marca y sin memoria: las opciones se ven en la lista misma y
-    // se toca una (PO, 2026-11-28). Nada puesto de antemano.
-    if (estado === "pendiente" && it.porElegir && !it.fuera) {
-      const fuera = () =>
-        setItems((xs) =>
-          (xs ?? []).map((x) => (x.lineaId === l.id && x.ingrediente === it.ingrediente ? { ...x, fuera: true } : x))
-        );
-      const sacar = deLaLinea === 1 ? quitarLinea : fuera;
-      return (
-        <EligeAqui
-          key={key}
-          ingrediente={it.ingrediente}
-          opciones={it.candidatos.filter((c) => c.encontrado)}
-          orden={i}
-          onElegir={(p) => corregir(it.ingrediente, p)}
-          onNinguno={() => {
-            sacar();
-            setBorrador(`${it.ingrediente} `);
-            compRef.current?.focus();
-            setAviso({ texto: `Escribe la marca junto a «${it.ingrediente}» y lo busco así.` });
-          }}
-          onQuitar={sacar}
-        />
-      );
-    }
-
+    // Escrito sin marca y sin memoria: la línea queda compacta con su botón
+    // «Elegir», y las opciones se ven de a una en la hoja (auditoría, 2026-12-03:
+    // con todas las rejillas abiertas en la lista, la lista desaparecía).
     const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado);
     const acciones: { texto: string; onClick: () => void }[] = [];
     const propuesta = estado === "pendiente" && !it.fuera ? propuestaDe(it) : undefined;
@@ -1632,11 +1612,11 @@ export default function App() {
         key={key}
         cadena={tuCadena}
         ingrediente={deLaLinea > 1 ? it.ingrediente : l.texto}
-        producto={it.elegido}
+        producto={it.porElegir ? undefined : it.elegido}
         estado={estado}
         faltaElegir={!!it.porElegir}
         cantidad={cantidadDe(it, perfil)}
-        subtotal={it.fuera ? undefined : subtotal}
+        subtotal={it.fuera || it.porElegir ? undefined : subtotal}
         confianza={it.fuera ? undefined : confianzaDe(it, perfil, estado)}
         acciones={acciones}
         atenuada={it.fuera}
@@ -2062,7 +2042,7 @@ export default function App() {
                   </span>
                   {porDecidir.length > 0 ? (
                     <Boton variante="lleno" style={{ whiteSpace: "nowrap" }} onClick={() => setCola({ total: porDecidir.length })}>
-                      {porDecidir.length === 1 ? "Elegir 1 producto" : `Elegir ${porDecidir.length} productos`}
+                      {porDecidir.length === 1 ? "Elegir el que falta" : `Elegir los ${porDecidir.length} que faltan`}
                     </Boton>
                   ) : (
                     <Boton
@@ -2080,7 +2060,7 @@ export default function App() {
                     onClick={() => ir("pedir")}
                     style={{ ...enlaceTexto, fontSize: 12.5, minHeight: 32, marginTop: 4 }}
                   >
-                    Seguir sin elegirlos
+                    Elegir después
                   </button>
                 )}
               </>
@@ -2821,12 +2801,19 @@ export default function App() {
           elegidaSku={itemHoja.porElegir ? undefined : itemHoja.elegido?.sku}
           primeraVez={!!itemHoja.porElegir}
           agotado={
-            itemHoja.elegido?.disponible === false
+            !itemHoja.porElegir && itemHoja.elegido?.disponible === false
               ? { nombre: itemHoja.elegido.nombre ?? itemHoja.ingrediente, tienda: perfil.tienda?.nombre }
               : undefined
           }
           onElegir={(p) => corregir(itemHoja.ingrediente, p)}
           onCerrar={cerrarHoja}
+          onNinguno={() => {
+            const ing = itemHoja.ingrediente;
+            cerrarHoja();
+            setBorrador(`${ing} `);
+            compRef.current?.focus();
+            setAviso({ texto: `Escribe la marca junto a «${ing}» y lo busco así.` });
+          }}
           paso={pasoCola}
         />
       )}
