@@ -14,6 +14,7 @@ import { historialVacio, registrar, type Hecho, type Historial } from "@/lib/his
 import { libretaVacia, type Libreta } from "@/lib/libreta";
 import { casaVacia, type Casa } from "@/lib/casa";
 import type { CarritoGuardado, ItemResuelto } from "@/lib/carrito";
+import { ListasConCuenta } from "@/lib/cuenta";
 
 export interface RepositorioPerfil {
   cargar(): Promise<Perfil>;
@@ -264,7 +265,9 @@ export class ListasLocalStorage implements RepositorioListas {
   }
 }
 
-export const repositorioListas: RepositorioListas = new ListasLocalStorage();
+// Con cuenta (opcional, 2026-11-29), las listas además suben a ella: ver
+// `lib/cuenta.ts`. Sin cuenta configurada se comporta igual que antes.
+export const repositorioListas = new ListasConCuenta(new ListasLocalStorage());
 
 // --- El carrito en curso -----------------------------------------------------
 // Mismo puerto, misma disciplina. Existe por la misma razón que la libreta —"el

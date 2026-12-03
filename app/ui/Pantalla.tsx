@@ -20,7 +20,10 @@ export function Pantalla({
   cuerpo,
   pie,
   sentido = "adelante",
+  accion,
 }: {
+  // Lo que va en la esquina derecha del toldo (tu cuenta). Si no hay, la casa o la papa.
+  accion?: React.ReactNode;
   titulo?: string;
   onVolver?: () => void;
   casa?: () => void; // el monograma: la única puerta a la casa
@@ -110,7 +113,9 @@ export function Pantalla({
           {titulo}
         </h1>
 
-        {casa ? (
+        {accion ? (
+          accion
+        ) : casa ? (
           <button
             onClick={casa}
             aria-label="Mis compras: lo que ya sé de tu casa"

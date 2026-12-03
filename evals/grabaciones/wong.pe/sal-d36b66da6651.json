@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=sal&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:50.557Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "7648",
+    "productName": "Sal de Cocina Marina Emsal Bolsa 1kg",
+    "brand": "Emsal",
+    "linkText": "sal-de-cocina-marina-emsal-bolsa-1kg-59478001",
+    "link": "/sal-de-cocina-marina-emsal-bolsa-1kg-59478001/p",
+    "productReference": "59478001",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "7650",
+      "name": "Sal de Cocina Marina Emsal Bolsa 1kg",
+      "measurementUnit": "un",
+      "ean": "7755019000123",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795196/59478001-1.jpg?v=638965915890300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7655",
+    "productName": "Sal de Mesa Marina Emsal Bolsa 1kg",
+    "brand": "Emsal",
+    "linkText": "sal-de-mesa-marina-emsal-bolsa-1kg-59478002",
+    "link": "/sal-de-mesa-marina-emsal-bolsa-1kg-59478002/p",
+    "productReference": "59478002",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "7657",
+      "name": "Sal de Mesa Marina Emsal Bolsa 1kg",
+      "measurementUnit": "un",
+      "ean": "7755019000147108000",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795197/59478002-1.jpg?v=638965916414270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7664",
+    "productName": "Sal Rosada de Maras Fina Caja 600 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-fina-caja-600-g-425845",
+    "link": "/sal-rosada-de-maras-fina-caja-600-g-425845/p",
+    "productReference": "425845",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "7666",
+      "name": "Sal Rosada de Maras Fina Caja 600 g",
+      "measurementUnit": "un",
+      "ean": "7753226066635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489638/frontal-457.jpg?v=637707808387770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1056155",
+    "productName": "Sal Rosada de Maras Maras Gourmet 1kg",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-maras-gourmet-1kg-1019081",
+    "link": "/sal-rosada-de-maras-maras-gourmet-1kg-1019081/p",
+    "productReference": "1019081",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39292421",
+      "name": "Sal Rosada de Maras Maras Gourmet 1kg",
+      "measurementUnit": "un",
+      "ean": "7753226001360",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715429/SAL-DE-MARAS-GOURMET-FINA-BOL-1KG-1-351677231.jpg?v=638564134279070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7663",
+    "productName": "Sal Rosada de Maras Gruesa Caja 600 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-gruesa-caja-600-g-371913",
+    "link": "/sal-rosada-de-maras-gruesa-caja-600-g-371913/p",
+    "productReference": "371913",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "7665",
+      "name": "Sal Rosada de Maras Gruesa Caja 600 g",
+      "measurementUnit": "un",
+      "ean": "7753226000028",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489639/frontal-458.jpg?v=637707808390270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7654",
+    "productName": "Sal Rosada de Maras Gruesa Frasco 100 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-gruesa-frasco-100-g-371914",
+    "link": "/sal-rosada-de-maras-gruesa-frasco-100-g-371914/p",
+    "productReference": "371914",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "7656",
+      "name": "Sal Rosada de Maras Gruesa Frasco 100 g",
+      "measurementUnit": "un",
+      "ean": "7753226000066",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489640/frontal-467.jpg?v=637707808396070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1071170",
+    "productName": "Sal de Maras Gruesa Maras Gourmet con Moledor 170g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-gruesa-maras-gourmet-con-moledor-170g-1030671",
+    "link": "/sal-de-maras-gruesa-maras-gourmet-con-moledor-170g-1030671/p",
+    "productReference": "1030671",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39306709",
+      "name": "Sal de Maras Gruesa Maras Gourmet con Moledor 170g",
+      "measurementUnit": "un",
+      "ean": "7753226002077",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/741763/Sal-de-Maras-Gruesa-Maras-Gourmet-con-Moledor-170g-1-351687962.jpg?v=638695677789000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1056156",
+    "productName": "Sal Rosada de Maras Maras Gourmet Parrillas 1kg",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-maras-gourmet-parrillas-1kg-1019082",
+    "link": "/sal-rosada-de-maras-maras-gourmet-parrillas-1kg-1019082/p",
+    "productReference": "1019082",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39292422",
+      "name": "Sal Rosada de Maras Maras Gourmet Parrillas 1kg",
+      "measurementUnit": "un",
+      "ean": "7753226001377",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715430/SAL-DE-MARAS-GOURMET-GRUESA-BOL-1KG-1-351677232.jpg?v=638564134282330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1073463",
+    "productName": "Filete de Atún con Sal de Maras en Aceite Girasol Maras Gourmet 140g",
+    "brand": "Maras Gourmet",
+    "linkText": "filete-de-atun-con-sal-de-maras-en-aceite-girasol-maras-gourmet-140g-1032391",
+    "link": "/filete-de-atun-con-sal-de-maras-en-aceite-girasol-maras-gourmet-140g-1032391/p",
+    "productReference": "1032391",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39309000",
+      "name": "Filete de Atún con Sal de Maras en Aceite Girasol Maras Gourmet 140g",
+      "measurementUnit": "un",
+      "ean": "7753226001131",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/746022/Filete-de-At-n-con-Sal-de-Maras-en-Aceite-Girasol-Maras-Gourmet-140g-1-351689757.jpg?v=638717817652500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13484",
+    "productName": "Sal Rosada de Maras Fina Frasco 400 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-rosada-de-maras-fina-frasco-400-g-466942002",
+    "link": "/sal-rosada-de-maras-fina-frasco-400-g-466942002/p",
+    "productReference": "466942002",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "13496",
+      "name": "Sal Rosada de Maras Fina Frasco 400 g",
+      "measurementUnit": "un",
+      "ean": "7753226000134",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489658/466942002-01-76182.jpg?v=637707812253370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.5,
+         "ListPrice": 20.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14840",
+    "productName": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 600 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-600-g-529176",
+    "link": "/sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-600-g-529176/p",
+    "productReference": "529176",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "26579",
+      "name": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 600 g",
+      "measurementUnit": "un",
+      "ean": "7753226000240",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489662/529176-01-86559.jpg?v=637707812399870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14839",
+    "productName": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 100 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-100-g-529175",
+    "link": "/sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-100-g-529175/p",
+    "productReference": "529175",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "26578",
+      "name": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 100 g",
+      "measurementUnit": "un",
+      "ean": "7753226000233",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489660/529175-01-86558.jpg?v=637707812352300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "949986",
+    "productName": "Sal Ahumada 600 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-ahumada-600-g-2",
+    "link": "/sal-ahumada-600-g-2/p",
+    "productReference": "919151",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39191085",
+      "name": "Sal Ahumada 600 g",
+      "measurementUnit": "un",
+      "ean": "7753226001209",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/504880/Sal-Ahumada-600-g-1-197058688.jpg?v=637747783847130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1071169",
+    "productName": "Sal de Maras Especies Maras Gourmet con Moledor 170g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-especies-maras-gourmet-con-moledor-170g-1030672",
+    "link": "/sal-de-maras-especies-maras-gourmet-con-moledor-170g-1030672/p",
+    "productReference": "1030672",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39306708",
+      "name": "Sal de Maras Especies Maras Gourmet con Moledor 170g",
+      "measurementUnit": "un",
+      "ean": "7753226002084",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/741764/Sal-de-Maras-Especies-Maras-Gourmet-con-Moledor-170g-1-351687961.jpg?v=638695677791630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1056154",
+    "productName": "Sal de Maras con Especias Maras Gourmet 1kg",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-con-especias-maras-gourmet-1kg-1019080",
+    "link": "/sal-de-maras-con-especias-maras-gourmet-1kg-1019080/p",
+    "productReference": "1019080",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39292420",
+      "name": "Sal de Maras con Especias Maras Gourmet 1kg",
+      "measurementUnit": "un",
+      "ean": "7753226001278",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/715428/SAL-DE-MARAS-GOURMET-CON-ESPECIAS-BOL1KG-1-351677230.jpg?v=638564134276230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1071171",
+    "productName": "Sal de Maras Ahumada Maras Gourmet con Moledor 170g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-ahumada-maras-gourmet-con-moledor-170g-1030674",
+    "link": "/sal-de-maras-ahumada-maras-gourmet-con-moledor-170g-1030674/p",
+    "productReference": "1030674",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39306710",
+      "name": "Sal de Maras Ahumada Maras Gourmet con Moledor 170g",
+      "measurementUnit": "un",
+      "ean": "7753226002190",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/741766/Sal-de-Maras-Ahumada-Maras-Gourmet-con-Moledor-170g-1-351687963.jpg?v=638695677797730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.5,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15793",
+    "productName": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 400 g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-400-g-529177",
+    "link": "/sal-de-maras-con-hierbas-aromaticas-gruesa-frasco-400-g-529177/p",
+    "productReference": "529177",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "26580",
+      "name": "Sal de Maras con Hierbas Aromáticas Gruesa Frasco 400 g",
+      "measurementUnit": "un",
+      "ean": "7753226000257",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489661/529177-01-112021.jpg?v=637707812397030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.5,
+         "ListPrice": 22.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1071172",
+    "productName": "Sal de Maras Cítrica Maras Gourmet con Moledor 170g",
+    "brand": "Maras Gourmet",
+    "linkText": "sal-de-maras-citrica-maras-gourmet-con-moledor-170g-1030673",
+    "link": "/sal-de-maras-citrica-maras-gourmet-con-moledor-170g-1030673/p",
+    "productReference": "1030673",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39306711",
+      "name": "Sal de Maras Cítrica Maras Gourmet con Moledor 170g",
+      "measurementUnit": "un",
+      "ean": "7753226002176",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/741765/Sal-de-Maras-C-trica-Maras-Gourmet-con-Moledor-170g-1-351687964.jpg?v=638695677795530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "551932",
+    "productName": "Pack Maras Gourmet 3un",
+    "brand": "Maras Gourmet",
+    "linkText": "pack-maras-gourmet-3un-741546",
+    "link": "/pack-maras-gourmet-3un-741546/p",
+    "productReference": "741546",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39149898",
+      "name": "Pack Maras Gourmet 3un",
+      "measurementUnit": "un",
+      "ean": "7753226000356",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692224/Sal-de-Maras-Rosada-Frasco-100-g-Pack-3-unid-1-24426286.jpg?v=638440150467000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "568245",
+    "productName": "Filete de Atún en Agua y Sal Cuisine & Co 140g",
+    "brand": "Cuisine & Co",
+    "linkText": "filete-de-at-n-en-agua-y-sal-cuisine-co-140g-789704",
+    "link": "/filete-de-at-n-en-agua-y-sal-cuisine-co-140g-789704/p",
+    "productReference": "789704",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39166052",
+      "name": "Filete de Atún en Agua y Sal Cuisine & Co 140g",
+      "measurementUnit": "un",
+      "ean": "7807910034896",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690677/Filete-de-At-n-en-Agua-y-Sal-Cuisine-Co-140g-1-145677337.jpg?v=638430969849770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "956309",
+    "productName": "Sal de Maras para Cocina Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "sal-de-maras-para-cocina-cuisine-co-500g-2",
+    "link": "/sal-de-maras-para-cocina-cuisine-co-500g-2/p",
+    "productReference": "953972",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39196895",
+      "name": "Sal de Maras para Cocina Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "2050044093528",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/518185/SAL-DE-MARAS-P-COCINA-500G-CUISINE-CO-1-257097192.jpg?v=637793366783600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "570850",
+    "productName": "Sal de Mesa Cuisine & Co 1kg",
+    "brand": "Cuisine & Co",
+    "linkText": "sal-de-mesa-cuisine-co-1kg-2",
+    "link": "/sal-de-mesa-cuisine-co-1kg-2/p",
+    "productReference": "792374002",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39168754",
+      "name": "Sal de Mesa Cuisine & Co 1kg",
+      "measurementUnit": "un",
+      "ean": "2050044204856",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623899/Sal-de-Mesa-Cuisine-Co-1kg-1-148146834.jpg?v=638151250300770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.2,
+         "ListPrice": 2.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574773",
+    "productName": "Sal de Maras Gruesa Cuisine & Co Frasco 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "sal-de-maras-gruesa-cuisine-co-frasco-100-g-2",
+    "link": "/sal-de-maras-gruesa-cuisine-co-frasco-100-g-2/p",
+    "productReference": "927775",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39172560",
+      "name": "Sal de Maras Gruesa Cuisine & Co Frasco 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043948515",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/441229/Sal-de-Maras-Gruesa-Cuisine-Co-Frasco-100-g-1-203870497.jpg?v=637574962132130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "570849",
+    "productName": "Sal de Cocina Gruesa Cuisine & Co 1kg",
+    "brand": "Cuisine & Co",
+    "linkText": "sal-de-cocina-gruesa-cuisine-co-1kg-2",
+    "link": "/sal-de-cocina-gruesa-cuisine-co-1kg-2/p",
+    "productReference": "792374001",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39168753",
+      "name": "Sal de Cocina Gruesa Cuisine & Co 1kg",
+      "measurementUnit": "un",
+      "ean": "2050044204832",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623898/Sal-de-Cocina-Gruesa-Cuisine-Co-1kg-1-148146833.jpg?v=638151250297470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.2,
+         "ListPrice": 2.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

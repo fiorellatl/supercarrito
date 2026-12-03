@@ -1,0 +1,837 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=choclo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:28.916Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2918",
+    "productName": "Choclo Serrano x unid",
+    "brand": "Genérico",
+    "linkText": "choclo-serrano-x-unid-117222-2",
+    "link": "/choclo-serrano-x-unid-117222-2/p",
+    "productReference": "117222",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "2920",
+      "name": "Choclo Serrano x unid",
+      "measurementUnit": "un",
+      "ean": "29490370",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/161626/Choclo-Serrano-Wong-117222.jpg?v=636111892767870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12166",
+    "productName": "Maíz Morado x kg",
+    "brand": "Wong",
+    "linkText": "maiz-morado-x-kg-4030",
+    "link": "/maiz-morado-x-kg-4030/p",
+    "productReference": "4030",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "12178",
+      "name": "Maíz Morado x kg",
+      "measurementUnit": "kg",
+      "ean": "2540890000004",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179685/Maiz-Morado-Wong-1-43711.jpg?v=636447386057670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574271",
+    "productName": "Choclo Americano Green Food Super Dulce 1kg",
+    "brand": "Fresh Frozen",
+    "linkText": "choclo-americano-green-food-super-dulce-1kg-784402",
+    "link": "/choclo-americano-green-food-super-dulce-1kg-784402/p",
+    "productReference": "784402",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39172056",
+      "name": "Choclo Americano Green Food Super Dulce 1kg",
+      "measurementUnit": "un",
+      "ean": "5413408112216",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/439323/Choclo-Americano-Super-Dulce-Fresh-Frozen-Bolsa-1-Kg-CH-AMGRPRECX1KG-1-126697431.jpg?v=637571436663230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.2,
+         "ListPrice": 16.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1097168",
+    "productName": "Choclo Dulce Americano 2un",
+    "brand": "Genérico",
+    "linkText": "choclo-dulce-americano-2un-1055650",
+    "link": "/choclo-dulce-americano-2un-1055650/p",
+    "productReference": "1055650",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39332727",
+      "name": "Choclo Dulce Americano 2un",
+      "measurementUnit": "un",
+      "ean": "7754415000003",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807390/CHOCLO-DULCE-AMERICANO-x-2-UN-FRESCAS-1-351711421.jpg?v=639016006201130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2877",
+    "productName": "Choclo Desgranado Wong Bandeja 450g",
+    "brand": "Wong",
+    "linkText": "choclo-desgranado-wong-bandeja-450g-16289-2",
+    "link": "/choclo-desgranado-wong-bandeja-450g-16289-2/p",
+    "productReference": "16289",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "2879",
+      "name": "Choclo Desgranado Wong Bandeja 450g",
+      "measurementUnit": "un",
+      "ean": "7757877346856",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/463676/16289-01-7384.jpg?v=637650011602000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39649",
+    "productName": "Choclo Extra Dulce Viva 2un",
+    "brand": "Viva",
+    "linkText": "choclo-extra-dulce-viva-2un-527911",
+    "link": "/choclo-extra-dulce-viva-2un-527911/p",
+    "productReference": "527911",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39563",
+      "name": "Choclo Extra Dulce Viva 2un",
+      "measurementUnit": "un",
+      "ean": "7751021000373",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/811161/Choclo-Extra-Dulce-Viva-Bandeja-2-unid-1-76035.jpg?v=639032421740230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023241",
+    "productName": "Maíz Morado Deshidratado Guva 1kg",
+    "brand": "Guva",
+    "linkText": "ma-z-morado-deshidratado-guva-1kg-984622",
+    "link": "/ma-z-morado-deshidratado-guva-1kg-984622/p",
+    "productReference": "984622",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39259046",
+      "name": "Maíz Morado Deshidratado Guva 1kg",
+      "measurementUnit": "un",
+      "ean": "7756372000171",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690948/Ma-z-Morado-Deshidratado-Guva-1kg-1-351642880.jpg?v=638433669977800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18,
+         "ListPrice": 18,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023242",
+    "productName": "Mix para Chicha Morada Guva 500g",
+    "brand": "Guva",
+    "linkText": "mix-para-chicha-morada-guva-500g-984623",
+    "link": "/mix-para-chicha-morada-guva-500g-984623/p",
+    "productReference": "984623",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39259047",
+      "name": "Mix para Chicha Morada Guva 500g",
+      "measurementUnit": "un",
+      "ean": "7756372000164",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690949/Mix-para-Chicha-Morada-Guva-500g-1-351642881.jpg?v=638433669981200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20,
+         "ListPrice": 20,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50563",
+    "productName": "Choclo Imperial x unid",
+    "brand": "Wong",
+    "linkText": "choclo-imperial-x-unid-390334-2-2",
+    "link": "/choclo-imperial-x-unid-390334-2-2/p",
+    "productReference": "390334",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "49925",
+      "name": "Choclo Imperial x unid",
+      "measurementUnit": "un",
+      "ean": "29719501",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/273156/Choclo-Imperial-x-Unid-1-49668.jpg?v=636846408498270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "568339",
+    "productName": "Maíz Morado Justo al Día 700g",
+    "brand": "Justo al Día",
+    "linkText": "maiz-morado-justo-al-dia-700g-2",
+    "link": "/maiz-morado-justo-al-dia-700g-2/p",
+    "productReference": "903858",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Choclos/"
+    ],
+    "items": [
+     {
+      "itemId": "39166145",
+      "name": "Maíz Morado Justo al Día 700g",
+      "measurementUnit": "un",
+      "ean": "7755935000047",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/418916/Ma-z-Morado-Justo-al-D-a-Bolsa-700-g-1-185999079.jpg?v=637511634137870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.59,
+         "ListPrice": 16.59,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104892",
+    "productName": "Choclo Americano Precocido Practifood 400g",
+    "brand": "Practifood",
+    "linkText": "choclo-americano-precocido-practifood-400g-1063149",
+    "link": "/choclo-americano-precocido-practifood-400g-1063149/p",
+    "productReference": "1063149",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39340451",
+      "name": "Choclo Americano Precocido Practifood 400g",
+      "measurementUnit": "un",
+      "ean": "7757904001215",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819134/CHOCLO-AMERICANO-X-400-GR-PRACTIFOOD-1-351719030.jpg?v=639071301861300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104893",
+    "productName": "Choclo Serrano Precocido Practifood 400g",
+    "brand": "Practifood",
+    "linkText": "choclo-serrano-precocido-practifood-400g-1063150",
+    "link": "/choclo-serrano-precocido-practifood-400g-1063150/p",
+    "productReference": "1063150",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39340452",
+      "name": "Choclo Serrano Precocido Practifood 400g",
+      "measurementUnit": "un",
+      "ean": "7757904001185",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819135/CHOCLO-SERRANO-X-400-GR-PRACTIFOOD-1-351719031.jpg?v=639071301864430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104894",
+    "productName": "Choclo Serrano Precocido Practifood 1kg",
+    "brand": "Practifood",
+    "linkText": "choclo-serrano-precocido-practifood-1kg-1063151",
+    "link": "/choclo-serrano-precocido-practifood-1kg-1063151/p",
+    "productReference": "1063151",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39340453",
+      "name": "Choclo Serrano Precocido Practifood 1kg",
+      "measurementUnit": "un",
+      "ean": "7757904001321",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819136/CHOCLO-SERRANO-X-1-KG-PRACTIFOOD-1-351719032.jpg?v=639071301867500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21,
+         "ListPrice": 21,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2580",
+    "productName": "Choclo Dulce Desgranado Valle Fertil Lata 248 g",
+    "brand": "Valle Fértil",
+    "linkText": "choclo-dulce-desgranado-valle-fertil-lata-248-g-451983",
+    "link": "/choclo-dulce-desgranado-valle-fertil-lata-248-g-451983/p",
+    "productReference": "451983",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2582",
+      "name": "Choclo Dulce Desgranado Valle Fertil Lata 248 g",
+      "measurementUnit": "un",
+      "ean": "7751033000507",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159642/Choclo-Dulce-Desgranado-Valle-Fertil-Lata-248-g-451983.jpg?v=636092791279070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2579",
+    "productName": "Choclo Dulce Desgranado Valle Fértil Lata 432 g",
+    "brand": "Valle Fértil",
+    "linkText": "choclo-dulce-desgranado-valle-fertil-lata-432-g-451980",
+    "link": "/choclo-dulce-desgranado-valle-fertil-lata-432-g-451980/p",
+    "productReference": "451980",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2581",
+      "name": "Choclo Dulce Desgranado Valle Fértil Lata 432 g",
+      "measurementUnit": "un",
+      "ean": "7751033000514",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/156559/Choclo-Dulce-Desgranado-Valle-Fertil-Lata-432-g-451980.jpg?v=636052284808770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2600",
+    "productName": "Choclo Dulce Desgranado Del Monte Lata 432 g",
+    "brand": "Del Monte",
+    "linkText": "choclo-dulce-desgranado-del-monte-lata-432-g-48396001",
+    "link": "/choclo-dulce-desgranado-del-monte-lata-432-g-48396001/p",
+    "productReference": "48396001",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2602",
+      "name": "Choclo Dulce Desgranado Del Monte Lata 432 g",
+      "measurementUnit": "un",
+      "ean": "7591024120865",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159716/Choclo-Dulce-Desgranado-Del-Monte-Lata-432-g-48396001.jpg?v=636092793516200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2527",
+    "productName": "Choclo Dulce Desgranado Del Monte Lata 248 g",
+    "brand": "Del Monte",
+    "linkText": "choclo-dulce-desgranado-del-monte-lata-248-g-37578",
+    "link": "/choclo-dulce-desgranado-del-monte-lata-248-g-37578/p",
+    "productReference": "37578",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2529",
+      "name": "Choclo Dulce Desgranado Del Monte Lata 248 g",
+      "measurementUnit": "un",
+      "ean": "7591024120872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159575/Choclo-Dulce-Desgranado-Del-Monte-Lata-248-g-37578.jpg?v=636092780863800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2582",
+    "productName": "Crema de Choclo Desgranado Valle Fertil Lata 418 g",
+    "brand": "Valle Fértil",
+    "linkText": "crema-de-choclo-desgranado-valle-fertil-lata-418-g-452024",
+    "link": "/crema-de-choclo-desgranado-valle-fertil-lata-418-g-452024/p",
+    "productReference": "452024",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2584",
+      "name": "Crema de Choclo Desgranado Valle Fertil Lata 418 g",
+      "measurementUnit": "un",
+      "ean": "7751033000521",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159643/Crema-de-Choclo-Desgranado-Valle-Fertil-Lata-418-g-452024.jpg?v=636092791307400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047841",
+    "productName": "Crema Instantánea de Choclo Cuisine & Co 70g",
+    "brand": "Cuisine & Co",
+    "linkText": "crema-instantanea-de-choclo-cuisine-co-70g-1009714004",
+    "link": "/crema-instantanea-de-choclo-cuisine-co-70g-1009714004/p",
+    "productReference": "1009714004",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sopas y Cremas/"
+    ],
+    "items": [
+     {
+      "itemId": "39283479",
+      "name": "Crema Instantánea de Choclo Cuisine & Co 70g",
+      "measurementUnit": "un",
+      "ean": "2050044297056",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/699773/Crema-Instant-nea-de-Choclo-Cuisine-Co-70g-1-351667818.jpg?v=638487243296670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.8,
+         "ListPrice": 3.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10975",
+    "productName": "Choclo Cocido x Unid",
+    "brand": "Wong",
+    "linkText": "choclo-cocido-x-unid-2",
+    "link": "/choclo-cocido-x-unid-2/p",
+    "productReference": "201156",
+    "categories": [
+     "/Comidas y Rostizados/Comidas/Comida Fresca/"
+    ],
+    "items": [
+     {
+      "itemId": "10987",
+      "name": "Choclo Cocido x Unid",
+      "measurementUnit": "un",
+      "ean": "29624188",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/360077/CHOCLO-COCIDO-X--UND--48-H--CHOCLO-COCIDO-X-UN-1-34493.jpg?v=637266420609770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1005308",
+    "productName": "Pastel de Choclo con Queso Paria Joopas 8 Porciones",
+    "brand": "Genérico",
+    "linkText": "pastel-de-choclo-con-queso-paria-joopas-8-porciones-971900-2",
+    "link": "/pastel-de-choclo-con-queso-paria-joopas-8-porciones-971900-2/p",
+    "productReference": "971900",
+    "categories": [
+     "/Comidas y Rostizados/Comidas/Comidas Empacadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39242360",
+      "name": "Pastel de Choclo con Queso Paria Joopas 8 Porciones",
+      "measurementUnit": "un",
+      "ean": "2050044160329",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/630449/Pastel-de-Choclo-con-Queso-Paria-Joopas-8-Porciones-PASTEL-DE-CHOCLO-CON-QUESO-PARIA-1-351634183.jpg?v=638186677859530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 62,
+         "ListPrice": 62,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1093408",
+    "productName": "Delicia de Choclo Dulce con Pasas Tamal Tabien 6 Porciones",
+    "brand": "Tamal Tabien",
+    "linkText": "delicia-de-choclo-dulce-con-pasas-tamal-tabien-6-porciones-1051622",
+    "link": "/delicia-de-choclo-dulce-con-pasas-tamal-tabien-6-porciones-1051622/p",
+    "productReference": "1051622",
+    "categories": [
+     "/Panadería y Pastelería/Pastelería/Chifones y Kekes/"
+    ],
+    "items": [
+     {
+      "itemId": "39328959",
+      "name": "Delicia de Choclo Dulce con Pasas Tamal Tabien 6 Porciones",
+      "measurementUnit": "un",
+      "ean": "2050044440070",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807353/Delicia-de-Choclo-Dulce-con-Pasas-Tamal-Tabien-6-Porciones-1-351707923.jpg?v=639016006062670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 54.9,
+         "ListPrice": 54.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1099271",
+    "productName": "Set 8 Pincha Krea Choclo",
+    "brand": "Krea",
+    "linkText": "set-8-pincha-krea-choclo-1057570",
+    "link": "/set-8-pincha-krea-choclo-1057570/p",
+    "productReference": "1057570",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39334829",
+      "name": "Set 8 Pincha Krea Choclo",
+      "measurementUnit": "un",
+      "ean": "7800155175287",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/826790/SET-8-PINCHA-CHOCLO-1-351713518.jpg?v=639117958331470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

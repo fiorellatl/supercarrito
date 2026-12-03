@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=aceite&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:40.177Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1043980",
+    "productName": "Twopack Aceite Vegetal Primor Premium 900ml",
+    "brand": "Primor",
+    "linkText": "twopack-aceite-vegetal-primor-premium-900ml-1011430",
+    "link": "/twopack-aceite-vegetal-primor-premium-900ml-1011430/p",
+    "productReference": "1011430",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39279636",
+      "name": "Twopack Aceite Vegetal Primor Premium 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044298299",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778878/1011430-1.jpg?v=638881945254830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.6,
+         "ListPrice": 22,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108566",
+    "productName": "Tripack Aceite Vegetal Primor Premium Botella 900ml",
+    "brand": "Primor",
+    "linkText": "tripack-aceite-vegetal-primor-premium-botella-900ml-1066931",
+    "link": "/tripack-aceite-vegetal-primor-premium-botella-900ml-1066931/p",
+    "productReference": "1066931",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39344121",
+      "name": "Tripack Aceite Vegetal Primor Premium Botella 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044482193",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827394/Tripack-Aceite-Vegetal-Primor-Premium-Botella-900ml-ACEITE-PRIMOR-PREMIUM-900ML-X3-1-351722617.jpg?v=639201747371570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.6,
+         "ListPrice": 33.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043978",
+    "productName": "Twopack Aceite Vegetal Primor Clásico 900ml",
+    "brand": "Primor",
+    "linkText": "twopack-aceite-vegetal-primor-cl-sico-900ml-1011431",
+    "link": "/twopack-aceite-vegetal-primor-cl-sico-900ml-1011431/p",
+    "productReference": "1011431",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39279634",
+      "name": "Twopack Aceite Vegetal Primor Clásico 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044298305",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778879/1011431-1.jpg?v=638881946017100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.6,
+         "ListPrice": 20,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108567",
+    "productName": "Tripack Aceite Vegetal Primor Clásico Botella 900ml",
+    "brand": "Primor",
+    "linkText": "tripack-aceite-vegetal-primor-cl-sico-botella-900ml-1066932",
+    "link": "/tripack-aceite-vegetal-primor-cl-sico-botella-900ml-1066932/p",
+    "productReference": "1066932",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39344122",
+      "name": "Tripack Aceite Vegetal Primor Clásico Botella 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044482209",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827395/ACEITE-PRIMOR-CLASICO-900ML-X3-1-351722618.jpg?v=639201747762130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.9,
+         "ListPrice": 30.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "940956",
+    "productName": "Aceite Vegetal Primor Clásico Botella 1.8L",
+    "brand": "Primor",
+    "linkText": "aceite-vegetal-primor-cl-sico-botella-1-8l-929686",
+    "link": "/aceite-vegetal-primor-cl-sico-botella-1-8l-929686/p",
+    "productReference": "929686",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39181622",
+      "name": "Aceite Vegetal Primor Clásico Botella 1.8L",
+      "measurementUnit": "un",
+      "ean": "7750243059381",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/762742/Aceite-Vegetal-Primor-Cl-sico-Botella-1-8L-1-206019228.jpg?v=638796549926930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.1,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1053255",
+    "productName": "Chick'n Bites Artisan 350g",
+    "brand": "Artisan",
+    "linkText": "chickn-bites-artisan-350g-993443",
+    "link": "/chickn-bites-artisan-350g-993443/p",
+    "productReference": "993443",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Milanesa y Apanados/"
+    ],
+    "items": [
+     {
+      "itemId": "39289110",
+      "name": "Chick'n Bites Artisan 350g",
+      "measurementUnit": "un",
+      "ean": "7758872001283",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/716663/CHICKEN-BITES-ARTISAN-UN-1-351651552.jpg?v=638572881692030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.33,
+         "ListPrice": 29.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "427",
+    "productName": "Aceite Vegetal Primor Premium Botella 900ml",
+    "brand": "Primor",
+    "linkText": "aceite-vegetal-primor-premium-botella-900ml-3198",
+    "link": "/aceite-vegetal-primor-premium-botella-900ml-3198/p",
+    "productReference": "3198",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "427",
+      "name": "Aceite Vegetal Primor Premium Botella 900ml",
+      "measurementUnit": "un",
+      "ean": "7750243305617",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/762719/frontal1-4525.jpg?v=638796549846870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.3,
+         "ListPrice": 11.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "550779",
+    "productName": "Aceite de Oliva Extra Virgen Cuisine & Co 1L",
+    "brand": "Cuisine & Co",
+    "linkText": "aceite-de-oliva-extra-virgen-cuisine-co-1l-2",
+    "link": "/aceite-de-oliva-extra-virgen-cuisine-co-1l-2/p",
+    "productReference": "769516",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "39148758",
+      "name": "Aceite de Oliva Extra Virgen Cuisine & Co 1L",
+      "measurementUnit": "un",
+      "ean": "2050044372814",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/347883/Aceite-De-Oliva-Extra-Virgen-Cuisine---Co-Botella-1-Litro-1-79774393.jpg?v=637171488269600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 64,
+         "ListPrice": 64,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047237",
+    "productName": "Aceite de Oliva Extra Virgen Filippo Berio 750ml",
+    "brand": "Filippo Berio",
+    "linkText": "aceite-de-oliva-extra-virgen-filippo-berio-750ml-1014186",
+    "link": "/aceite-de-oliva-extra-virgen-filippo-berio-750ml-1014186/p",
+    "productReference": "1014186",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "39282869",
+      "name": "Aceite de Oliva Extra Virgen Filippo Berio 750ml",
+      "measurementUnit": "un",
+      "ean": "8002210111394",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/726357/Aceite-de-Oliva-Extra-Virgen-Filippo-Verio-750ml-1-351672322.jpg?v=638629151619200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 42.9,
+         "ListPrice": 59.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "32779",
+    "productName": "Aceite Oliva Extra Virgen Borges Botella 1 Litro",
+    "brand": "Borges",
+    "linkText": "aceite-oliva-extra-virgen-borges-botella-1-litro-2-2",
+    "link": "/aceite-oliva-extra-virgen-borges-botella-1-litro-2-2/p",
+    "productReference": "701283",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "32629",
+      "name": "Aceite Oliva Extra Virgen Borges Botella 1 Litro",
+      "measurementUnit": "un",
+      "ean": "8410179101118",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/474993/frontal1-145557.jpg?v=637686310846070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 64.9,
+         "ListPrice": 64.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "441",
+    "productName": "Aceite de Oliva Extra Virgen Carbonell Botella 1 Lt",
+    "brand": "Carbonell",
+    "linkText": "aceite-de-oliva-extra-virgen-carbonell-botella-1-lt",
+    "link": "/aceite-de-oliva-extra-virgen-carbonell-botella-1-lt/p",
+    "productReference": "39846",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "441",
+      "name": "Aceite de Oliva Extra Virgen Carbonell Botella 1 Lt",
+      "measurementUnit": "un",
+      "ean": "7751158001441",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/434595/frontal1-4516.jpg?v=637557111880800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 69.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "473",
+    "productName": "Aceite de Oliva Filippo Berio Extra Virgen 500ml",
+    "brand": "Filippo Berio",
+    "linkText": "aceite-de-oliva-filippo-berio-extra-virgen-500ml-336046",
+    "link": "/aceite-de-oliva-filippo-berio-extra-virgen-500ml-336046/p",
+    "productReference": "336046",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "473",
+      "name": "Aceite de Oliva Filippo Berio Extra Virgen 500ml",
+      "measurementUnit": "un",
+      "ean": "8002210500204",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/616352/frontal1-4494.jpg?v=638125227641600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 42.9,
+         "ListPrice": 42.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "955386",
+    "productName": "Aceite de Girasol Cuisine & Co 900ml",
+    "brand": "Cuisine & Co",
+    "linkText": "aceite-de-girasol-cuisine-co-900ml-2",
+    "link": "/aceite-de-girasol-cuisine-co-900ml-2/p",
+    "productReference": "952936",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Canola, Maíz y Girasol/"
+    ],
+    "items": [
+     {
+      "itemId": "39195972",
+      "name": "Aceite de Girasol Cuisine & Co 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044252031",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/687761/Aceite-de-Girasol-Cuisine-Co-900ml-1-254617915.jpg?v=638420927571470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "512",
+    "productName": "Aceite Vegetal PAM Original Spray 170g",
+    "brand": "Pam",
+    "linkText": "aceite-vegetal-pam-original-spray-170g-59484001",
+    "link": "/aceite-vegetal-pam-original-spray-170g-59484001/p",
+    "productReference": "59484001",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "512",
+      "name": "Aceite Vegetal PAM Original Spray 170g",
+      "measurementUnit": "un",
+      "ean": "64144030217",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/847778/59484001-1.jpg?v=639238136566900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "475",
+    "productName": "Aceite de Oliva Filippo Berio Puro Botella 1 L",
+    "brand": "Filippo Berio",
+    "linkText": "aceite-de-oliva-filippo-berio-puro-botella-1-l",
+    "link": "/aceite-de-oliva-filippo-berio-puro-botella-1-l/p",
+    "productReference": "336050",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "475",
+      "name": "Aceite de Oliva Filippo Berio Puro Botella 1 L",
+      "measurementUnit": "un",
+      "ean": "8002210501300",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/158987/Aceite-de-Oliva-Filippo-Berio-Puro-Botella-1-L-336050.jpg?v=636089339838530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 67.9,
+         "ListPrice": 67.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564023",
+    "productName": "Aceite De Canola Borges Botella 2 Litros",
+    "brand": "Borges",
+    "linkText": "aceite-de-canola-borges-botella-2-litros-2",
+    "link": "/aceite-de-canola-borges-botella-2-litros-2/p",
+    "productReference": "793725",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Canola, Maíz y Girasol/"
+    ],
+    "items": [
+     {
+      "itemId": "39161839",
+      "name": "Aceite De Canola Borges Botella 2 Litros",
+      "measurementUnit": "un",
+      "ean": "8410179011394",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/474999/Aceite-De-Canola-Borges-Botella-2-Litros-1-150688948.jpg?v=637686310869630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "471",
+    "productName": "Aceite de Oliva Extra Virgen Carbonell Botella 500 ml",
+    "brand": "Carbonell",
+    "linkText": "aceite-de-oliva-extra-virgen-carbonell-botella-500-ml",
+    "link": "/aceite-de-oliva-extra-virgen-carbonell-botella-500-ml/p",
+    "productReference": "319183",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "471",
+      "name": "Aceite de Oliva Extra Virgen Carbonell Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "8410010226031",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/434594/frontal-4496.jpg?v=637557111877670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "935860",
+    "productName": "Aceite de Oliva Puro Cuisine & Co Botella 1L",
+    "brand": "Cuisine & Co",
+    "linkText": "aceite-de-oliva-puro-cuisine-co-botella-1l-927802",
+    "link": "/aceite-de-oliva-puro-cuisine-co-botella-1l-927802/p",
+    "productReference": "927802",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "39176556",
+      "name": "Aceite de Oliva Puro Cuisine & Co Botella 1L",
+      "measurementUnit": "un",
+      "ean": "8410660096787",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/460384/Aceite-de-Oliva-Cuisine-Co-Botella-1-Lt-1-203870522.jpg?v=637637176635230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 53,
+         "ListPrice": 53,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "436",
+    "productName": "Aceite de Oliva La Española Extra Virgen Botella 1 L",
+    "brand": "La Española",
+    "linkText": "aceite-de-oliva-la-espanola-extra-virgen-botella-1-l",
+    "link": "/aceite-de-oliva-la-espanola-extra-virgen-botella-1-l/p",
+    "productReference": "35315",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "436",
+      "name": "Aceite de Oliva La Española Extra Virgen Botella 1 L",
+      "measurementUnit": "un",
+      "ean": "8410660101054",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/538384/frontal1-4519.jpg?v=637859220042130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 68.9,
+         "ListPrice": 68.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "435",
+    "productName": "Aceite de Oliva El Olivar Extra Virgen 500ml",
+    "brand": "El Olivar",
+    "linkText": "aceite-de-oliva-el-olivar-extra-virgen-500ml",
+    "link": "/aceite-de-oliva-el-olivar-extra-virgen-500ml/p",
+    "productReference": "32783",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "435",
+      "name": "Aceite de Oliva El Olivar Extra Virgen 500ml",
+      "measurementUnit": "un",
+      "ean": "7752414000314",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472950/32783-01-7489.jpg?v=637677675127500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.5,
+         "ListPrice": 38.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "439",
+    "productName": "Aceite de Oliva El Olivar Extra Virgen 1L",
+    "brand": "El Olivar",
+    "linkText": "aceite-de-oliva-el-olivar-extra-virgen-1l",
+    "link": "/aceite-de-oliva-el-olivar-extra-virgen-1l/p",
+    "productReference": "38332",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "439",
+      "name": "Aceite de Oliva El Olivar Extra Virgen 1L",
+      "measurementUnit": "un",
+      "ean": "7752414712446",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472942/frontal1-4518.jpg?v=637677675109200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 53.9,
+         "ListPrice": 68.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "55419",
+    "productName": "Aceite De Canola Borges Botella 1 Litro",
+    "brand": "Borges",
+    "linkText": "aceite-de-canola-borges-botella-1-litro-2",
+    "link": "/aceite-de-canola-borges-botella-1-litro-2/p",
+    "productReference": "746009",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Canola, Maíz y Girasol/"
+    ],
+    "items": [
+     {
+      "itemId": "39137340",
+      "name": "Aceite De Canola Borges Botella 1 Litro",
+      "measurementUnit": "un",
+      "ean": "8410179010809",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/474998/Aceite-De-Canola-Borges-Botella-1-Litro-1-26440837.jpg?v=637686310866370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "557251",
+    "productName": "Aceite Vegetal Cuisine & Co 900ml",
+    "brand": "Cuisine & Co",
+    "linkText": "aceite-vegetal-cuisine-co-900ml-786936",
+    "link": "/aceite-vegetal-cuisine-co-900ml-786936/p",
+    "productReference": "786936",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites Vegetales/"
+    ],
+    "items": [
+     {
+      "itemId": "39155081",
+      "name": "Aceite Vegetal Cuisine & Co 900ml",
+      "measurementUnit": "un",
+      "ean": "2050044358856",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694094/Aceite-Vegetal-Cuisine-Co-Botella-900ml-1-153525744.jpg?v=638455272168900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1072855",
+    "productName": "Aceite de Oliva Extra Virgen Cuisine & Co 2L",
+    "brand": "Cuisine & Co",
+    "linkText": "aceite-de-oliva-extra-virgen-cuisine-co-2l-1031909",
+    "link": "/aceite-de-oliva-extra-virgen-cuisine-co-2l-1031909/p",
+    "productReference": "1031909",
+    "categories": [
+     "/Abarrotes/Aceites/Aceites de Oliva/"
+    ],
+    "items": [
+     {
+      "itemId": "39308396",
+      "name": "Aceite de Oliva Extra Virgen Cuisine & Co 2L",
+      "measurementUnit": "un",
+      "ean": "2050044434581",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/801062/Aceite-de-Oliva-Extra-Virgen-Cuisine-Co-2L-1-351689249.jpg?v=638990193959630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 99,
+         "ListPrice": 99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -24,7 +24,10 @@ export default function Cabecera({
   onCasa,
   onMarchaBlanca,
   cuenta,
+  botonCuenta,
 }: {
+  // Tu cuenta (si está encendida): ocupa la esquina del monograma.
+  botonCuenta?: React.ReactNode;
   cuenta?: number; // productos en la lista: el carrito del logo los cuenta
   monograma: string;
   nombre: string;
@@ -70,6 +73,7 @@ export default function Cabecera({
               </button>
             )}
           </span>
+          {botonCuenta ?? (
           <button
             onClick={onCasa}
             aria-label={`Mis compras: ${nombre}`}
@@ -103,6 +107,7 @@ export default function Cabecera({
               {monograma}
             </span>
           </button>
+          )}
         </div>
 
         <h1

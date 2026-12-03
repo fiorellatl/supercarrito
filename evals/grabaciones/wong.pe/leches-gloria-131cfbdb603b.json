@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=leches%20gloria&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:58.803Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "977437",
+    "productName": "Leche Reconstituida Gloria Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-lata-390g-975288",
+    "link": "/leche-reconstituida-gloria-lata-390g-975288/p",
+    "productReference": "975288",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39214339",
+      "name": "Leche Reconstituida Gloria Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034081",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812176/Leche-Reconstituida-Gloria-Lata-390g-1-349080305.jpg?v=639040953744970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1005844",
+    "productName": "Leche Reconstituida Gloria Light Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-light-lata-390g-976624",
+    "link": "/leche-reconstituida-gloria-light-lata-390g-976624/p",
+    "productReference": "976624",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39242892",
+      "name": "Leche Reconstituida Gloria Light Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271031110",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812178/Leche-Reconstituida-Gloria-Light-Lata-390g-1-351634399.jpg?v=639040953756270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8493",
+    "productName": "Leche Sabor Chocolate Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-sabor-chocolate-gloria-caja-946ml-15196",
+    "link": "/leche-sabor-chocolate-gloria-caja-946ml-15196/p",
+    "productReference": "15196",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8495",
+      "name": "Leche Sabor Chocolate Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036320",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790982/frontal-33.jpg?v=638938245789830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.6,
+         "ListPrice": 7.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8488",
+    "productName": "Leche Entera UHT Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
+    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
+    "productReference": "3230",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8490",
+      "name": "Leche Entera UHT Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036290",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790983/frontal-37.jpg?v=638938245794070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.6,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1048995",
+    "productName": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117",
+    "link": "/leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117/p",
+    "productReference": "1013117",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39284625",
+      "name": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036313",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793344/Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Caja-946ml-1-351672082.jpg?v=638953799830670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8514",
+    "productName": "Leche UHT Gloria Light Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-gloria-light-caja-946ml-59533001",
+    "link": "/leche-uht-gloria-light-caja-946ml-59533001/p",
+    "productReference": "59533001",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8516",
+      "name": "Leche UHT Gloria Light Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271019552",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790978/frontal-17.jpg?v=638938245769600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046254",
+    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113",
+    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113/p",
+    "productReference": "1013113",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281894",
+      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034180",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812179/Leche-Ultrafiltrada-Sin-Lactosa-Gloria-Zero-Lacto-Lata-390g-1-351671514.jpg?v=639040953762670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1042690",
+    "productName": "Leche UHT Descremada Gloria Slim Triple Zero Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-descremada-gloria-slim-triple-zero-caja-946ml-1009053",
+    "link": "/leche-uht-descremada-gloria-slim-triple-zero-caja-946ml-1009053/p",
+    "productReference": "1009053",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39278346",
+      "name": "Leche UHT Descremada Gloria Slim Triple Zero Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036344",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793343/Leche-UHT-Descremada-Gloria-Slim-Triple-Zero-Caja-946ml-1-351666546.jpg?v=638953799820600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8482",
+    "productName": "Leche Parcialmente Descremada Gloria Light Bolsa 800ml",
+    "brand": "Gloria",
+    "linkText": "leche-parcialmente-descremada-gloria-light-bolsa-800ml-127750",
+    "link": "/leche-parcialmente-descremada-gloria-light-bolsa-800ml-127750/p",
+    "productReference": "127750",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8484",
+      "name": "Leche Parcialmente Descremada Gloria Light Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271036252",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790984/frontal-41.jpg?v=638938245798600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1087377",
+    "productName": "Leche Parcialmente Descremada UHT Gloria Zero Lacto",
+    "brand": "Gloria",
+    "linkText": "leche-parcialmente-descremada-uht-gloria-zero-lacto-1045741",
+    "link": "/leche-parcialmente-descremada-uht-gloria-zero-lacto-1045741/p",
+    "productReference": "1045741",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39322926",
+      "name": "Leche Parcialmente Descremada UHT Gloria Zero Lacto",
+      "measurementUnit": "un",
+      "ean": "7751271037709",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781258/Leche-Parcialmente-Descremada-UHT-Gloria-Zero-Lacto-1-351702048.jpg?v=638899474246670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8406",
+    "productName": "Leche en Polvo Gloria Bolsa 96g",
+    "brand": "Gloria",
+    "linkText": "leche-en-polvo-gloria-bolsa-96g-373025",
+    "link": "/leche-en-polvo-gloria-bolsa-96g-373025/p",
+    "productReference": "373025",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8408",
+      "name": "Leche en Polvo Gloria Bolsa 96g",
+      "measurementUnit": "un",
+      "ean": "7751271003735",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859556/373025-1.png?v=639292495976430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10273",
+    "productName": "Leche Condensada Gloria Doy Pack 200 g",
+    "brand": "Gloria",
+    "linkText": "leche-condensada-gloria-doy-pack-200-g-522528",
+    "link": "/leche-condensada-gloria-doy-pack-200-g-522528/p",
+    "productReference": "522528",
+    "categories": [
+     "/Abarrotes/Repostería/Leches Condensadas/"
+    ],
+    "items": [
+     {
+      "itemId": "10286",
+      "name": "Leche Condensada Gloria Doy Pack 200 g",
+      "measurementUnit": "un",
+      "ean": "7751271021678",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/171501/522528-01-31099.jpg?v=636438642923400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1093461",
+    "productName": "Leche Light Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-light-gloria-zero-lacto-lata-390g-1051678",
+    "link": "/leche-light-gloria-zero-lacto-lata-390g-1051678/p",
+    "productReference": "1051678",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39329012",
+      "name": "Leche Light Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271038263",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795378/Leche-Light-Gloria-Zero-Lacto-Lata-390g-1-351707977.jpg?v=638967729887670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8407",
+    "productName": "Leche en Polvo Gloria Lata 800 g",
+    "brand": "Gloria",
+    "linkText": "leche-en-polvo-gloria-lata-800-g",
+    "link": "/leche-en-polvo-gloria-lata-800-g/p",
+    "productReference": "400856",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8409",
+      "name": "Leche en Polvo Gloria Lata 800 g",
+      "measurementUnit": "un",
+      "ean": "7751271013109",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/341511/frontal-85.jpg?v=637140384560770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45.2,
+         "ListPrice": 45.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "30079",
+    "productName": "Leche Condensada Gloria 393g",
+    "brand": "Gloria",
+    "linkText": "gloria-leche-condensada-lata-393-g-701633",
+    "link": "/gloria-leche-condensada-lata-393-g-701633/p",
+    "productReference": "701633",
+    "categories": [
+     "/Abarrotes/Repostería/Leches Condensadas/"
+    ],
+    "items": [
+     {
+      "itemId": "29292",
+      "name": "Leche Condensada Gloria 393g",
+      "measurementUnit": "un",
+      "ean": "7751271024679",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/820224/Leche-Condensada-Gloria-393g-1-146420.jpg?v=639078213921900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 7.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8501",
+    "productName": "Leche con Vitaminas Gloria Niños Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-con-vitaminas-gloria-ni-os-caja-946ml-197928",
+    "link": "/leche-con-vitaminas-gloria-ni-os-caja-946ml-197928/p",
+    "productReference": "197928",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8503",
+      "name": "Leche con Vitaminas Gloria Niños Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036337",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790980/frontal-27.jpg?v=638938245778830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8483",
+    "productName": "Leche Parcialmente Descremada Gloria Sabor Chocolate Bolsa 900ml",
+    "brand": "Gloria",
+    "linkText": "leche-parcialmente-descremada-gloria-sabor-chocolate-bolsa-900ml-127751",
+    "link": "/leche-parcialmente-descremada-gloria-sabor-chocolate-bolsa-900ml-127751/p",
+    "productReference": "127751",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8485",
+      "name": "Leche Parcialmente Descremada Gloria Sabor Chocolate Bolsa 900ml",
+      "measurementUnit": "un",
+      "ean": "7751271036276",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/612308/frontal-40.jpg?v=638101467425800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.1,
+         "ListPrice": 7.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8481",
+    "productName": "Leche Entera UHT Gloria Bolsa 800ml",
+    "brand": "Gloria",
+    "linkText": "leche-entera-uht-gloria-bolsa-800ml-127749",
+    "link": "/leche-entera-uht-gloria-bolsa-800ml-127749/p",
+    "productReference": "127749",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8483",
+      "name": "Leche Entera UHT Gloria Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271036245",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790992/frontal-7987.jpg?v=638938245838670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576881",
+    "productName": "Leche Condensada Gloria Doypack 90 g",
+    "brand": "Gloria",
+    "linkText": "leche-condensada-gloria-doypack-90-g-814535",
+    "link": "/leche-condensada-gloria-doypack-90-g-814535/p",
+    "productReference": "814535",
+    "categories": [
+     "/Abarrotes/Repostería/Leches Condensadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39175270",
+      "name": "Leche Condensada Gloria Doypack 90 g",
+      "measurementUnit": "un",
+      "ean": "7751271028189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/453694/Leche-Condensada-Gloria-Doypack-90-g-1-154695775.jpg?v=637612688781870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.9,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1086752",
+    "productName": "Leche Reconstituida con Quinua Gloria 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-con-quinua-gloria-390g-1045148",
+    "link": "/leche-reconstituida-con-quinua-gloria-390g-1045148/p",
+    "productReference": "1045148",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39322298",
+      "name": "Leche Reconstituida con Quinua Gloria 390g",
+      "measurementUnit": "un",
+      "ean": "7751271037402",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/777450/LECHE-RECONSTITUIDA-GLORIA-QUINUA-390GR-1-351701420.jpg?v=638875283047600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1086755",
+    "productName": "Leche Reconstituida con Quinua , Kiwicha y Cañihua Gloria 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-con-quinua-kiwicha-y-ca-ihua-gloria-390g-1045149",
+    "link": "/leche-reconstituida-con-quinua-kiwicha-y-ca-ihua-gloria-390g-1045149/p",
+    "productReference": "1045149",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39322301",
+      "name": "Leche Reconstituida con Quinua , Kiwicha y Cañihua Gloria 390g",
+      "measurementUnit": "un",
+      "ean": "7751271037419",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/777451/LECHE-REC-QUIN-KIWIC-CANIHU-GLORIA-390GR-1-351701423.jpg?v=638875283050730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108024",
+    "productName": "Leche Gloria Niños Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-gloria-ni-os-lata-390g-1066091",
+    "link": "/leche-gloria-ni-os-lata-390g-1066091/p",
+    "productReference": "1066091",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39343578",
+      "name": "Leche Gloria Niños Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271038904",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/826165/LECHE-EVAP-MIEL-NI-OS-GLORIA-LATA-390GR-1-351722113.jpg?v=639112774413400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047003",
+    "productName": "Leche UHT Sin Lactosa Gloria Zero Lacto Bolsa 800ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-sin-lactosa-gloria-zero-lacto-bolsa-800ml-1013119",
+    "link": "/leche-uht-sin-lactosa-gloria-zero-lacto-bolsa-800ml-1013119/p",
+    "productReference": "1013119",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "1047003",
+      "name": "Leche UHT Sin Lactosa Gloria Zero Lacto Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271036269",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791007/Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Bolsa-800ml-1-351672084.jpg?v=638938245930600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.7,
+         "ListPrice": 5.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8415",
+    "productName": "Leche Reconstituida Gloria Niños Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-ni-os-lata-390g-77783",
+    "link": "/leche-reconstituida-gloria-ni-os-lata-390g-77783/p",
+    "productReference": "77783",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8417",
+      "name": "Leche Reconstituida Gloria Niños Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271022361",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/710462/77783-1.jpg?v=638530274033200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

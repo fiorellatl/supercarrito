@@ -11,7 +11,7 @@
 //   · Al comprar la libreta no se vacía: se RESUELVE. Lo comprado se va; lo que
 //     no, se queda con la marca de por qué sigue ahí.
 
-import { naturalezaDe, sinEncabezado, type Lectura } from "@/lib/contexto";
+import { loQueSaca, naturalezaDe, sinEncabezado, type Lectura } from "@/lib/contexto";
 
 export type OrigenLinea = "escrita" | "pegada" | "captura" | "menu" | "repetida";
 
@@ -117,6 +117,36 @@ export function anotar(
   }));
   if (nuevas.length === 0) return libreta;
   return { ...libreta, lineas: [...libreta.lineas, ...nuevas] };
+}
+
+// «saca la cebolla»: qué líneas de la lista nombra. Se compara lo que se
+// compra (sin cantidad, sin «mami compra», sin tildes), en singular o plural.
+// Nunca se quitan solas: la pantalla pregunta «¿Quito cebolla de tu lista?»
+// (propuesta aprobada por la PO, 2026-11-29).
+const comoSeCompra = (t: string) =>
+  quitarCantidadInicial(sinEncabezado(t) || t)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const singular = (t: string) => t.split(" ").map((w) => w.replace(/(?<=[aeiou])s$|(?<=[^aeiou])es$/, "")).join(" ");
+
+export function lineasQueSaca(libreta: Libreta, ordenId: string): Linea[] {
+  const orden = libreta.lineas.find((l) => l.id === ordenId);
+  const objetivo = orden && loQueSaca(orden.texto);
+  if (!objetivo) return [];
+  const buscado = singular(comoSeCompra(objetivo));
+  return libreta.lineas.filter(
+    (l) => l.id !== ordenId && lecturaDe(l).naturaleza === "compra" && singular(comoSeCompra(l.texto)) === buscado
+  );
+}
+
+// «Sí, quitar»: se van las líneas que nombra y la orden misma, que ya cumplió.
+export function sacar(libreta: Libreta, ordenId: string): Libreta {
+  const fuera = new Set([ordenId, ...lineasQueSaca(libreta, ordenId).map((l) => l.id)]);
+  return { ...libreta, lineas: libreta.lineas.filter((l) => !fuera.has(l.id)) };
 }
 
 export function quitar(libreta: Libreta, id: string): Libreta {

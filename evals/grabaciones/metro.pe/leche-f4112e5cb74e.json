@@ -1,0 +1,873 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=leche&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:51.899Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "8455",
+    "productName": "Leche Entera Pasteurizada Danlac Botella 900ml",
+    "brand": "Danlac",
+    "linkText": "leche-entera-pasteurizada-danlac-botella-900ml",
+    "link": "/leche-entera-pasteurizada-danlac-botella-900ml/p",
+    "productReference": "511086",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8457",
+      "name": "Leche Entera Pasteurizada Danlac Botella 900ml",
+      "measurementUnit": "un",
+      "ean": "7750632004251",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248431/511086-01-56.jpg?v=638173947762730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.1,
+         "ListPrice": 8.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "994698",
+    "productName": "Leche Reconstituida Gloria Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-lata-390g-975288",
+    "link": "/leche-reconstituida-gloria-lata-390g-975288/p",
+    "productReference": "975288",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39233308",
+      "name": "Leche Reconstituida Gloria Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271032773",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/627584/975288-1-138113.jpg?v=639040953788900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "970677",
+    "productName": "Leche Uht Vigor Bolsa 800ml",
+    "brand": "Vigor",
+    "linkText": "leche-uht-vigor-bolsa-800ml-2",
+    "link": "/leche-uht-vigor-bolsa-800ml-2/p",
+    "productReference": "976395",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39209457",
+      "name": "Leche Uht Vigor Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7750632006026",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/393571/Leche-Uht-Vigor-Bolsa-800ml-1-351633601.jpg?v=638180614113630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.3,
+         "ListPrice": 5.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8495",
+    "productName": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478",
+    "link": "/leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478/p",
+    "productReference": "18478",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8497",
+      "name": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7750151318389",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/506912/18478-01-62981.jpg?v=638398245671870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1016804",
+    "productName": "Leche Light Laive Sin Lactosa Botella 390g",
+    "brand": "Laive",
+    "linkText": "leche-light-laive-sin-lactosa-botella-390g-2",
+    "link": "/leche-light-laive-sin-lactosa-botella-390g-2/p",
+    "productReference": "991941",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39256389",
+      "name": "Leche Light Laive Sin Lactosa Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151008150",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/673290/991941-1-237018.jpg?v=639294105686430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080537",
+    "productName": "Leche Parcialmente Descremada UHT Gloria Zero Lacto",
+    "brand": "Gloria",
+    "linkText": "leche-parcialmente-descremada-uht-gloria-zero-lacto-1045741",
+    "link": "/leche-parcialmente-descremada-uht-gloria-zero-lacto-1045741/p",
+    "productReference": "1045741",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39318834",
+      "name": "Leche Parcialmente Descremada UHT Gloria Zero Lacto",
+      "measurementUnit": "un",
+      "ean": "7751271037709",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/598625/Leche-Parcialmente-Descremada-UHT-Gloria-Zero-Lacto-1-298706.jpg?v=638899473660730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 15.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8496",
+    "productName": "Leche Descremada UHT Laive Sbelt Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-descremada-uht-laive-sbelt-caja-946ml-18702",
+    "link": "/leche-descremada-uht-laive-sbelt-caja-946ml-18702/p",
+    "productReference": "18702",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8498",
+      "name": "Leche Descremada UHT Laive Sbelt Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7750151329521",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/506913/18702-01-62980.jpg?v=638398245676530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1014445",
+    "productName": "Leche Deslactosada Danlac Light Botella 900ml",
+    "brand": "Danlac",
+    "linkText": "leche-deslactosada-danlac-light-botella-900ml-986461",
+    "link": "/leche-deslactosada-danlac-light-botella-900ml-986461/p",
+    "productReference": "986461",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39254015",
+      "name": "Leche Deslactosada Danlac Light Botella 900ml",
+      "measurementUnit": "un",
+      "ean": "7750632006668",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/530256/Leche-Deslactosada-Danlac-Light-Botella-900ml-1-170577.jpg?v=638526551456070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032457",
+    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113",
+    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113/p",
+    "productReference": "1013113",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39271605",
+      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034180",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/627585/Leche-Ultrafiltrada-Sin-Lactosa-Gloria-Zero-Lacto-Lata-390g-1-259810.jpg?v=639040953793270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "550100",
+    "productName": "Leche Evaporada Entera Cuisine & Co Lata 410g",
+    "brand": "Cuisine & Co",
+    "linkText": "leche-evaporada-entera-cuisine-co-lata-410g-767256",
+    "link": "/leche-evaporada-entera-cuisine-co-lata-410g-767256/p",
+    "productReference": "767256",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39148085",
+      "name": "Leche Evaporada Entera Cuisine & Co Lata 410g",
+      "measurementUnit": "un",
+      "ean": "7807910032229",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/559576/767256-1-28239.jpg?v=638690386181030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4,
+         "ListPrice": 4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572686",
+    "productName": "Leche Concentrada Sin Lactosa Laive Botella 390g",
+    "brand": "Laive",
+    "linkText": "leche-concentrada-sin-lactosa-laive-botella-390g-923851",
+    "link": "/leche-concentrada-sin-lactosa-laive-botella-390g-923851/p",
+    "productReference": "923851",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39170437",
+      "name": "Leche Concentrada Sin Lactosa Laive Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151007092",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/673287/923851-01-85177.jpg?v=639294105664070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8482",
+    "productName": "Leche Parcialmente Descremada Gloria Light Bolsa 800ml",
+    "brand": "Gloria",
+    "linkText": "leche-parcialmente-descremada-gloria-light-bolsa-800ml-127750",
+    "link": "/leche-parcialmente-descremada-gloria-light-bolsa-800ml-127750/p",
+    "productReference": "127750",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8484",
+      "name": "Leche Parcialmente Descremada Gloria Light Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271002684",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/607559/127750-01-62992.jpg?v=638938245829300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9910",
+    "productName": "Leche Fresca Piamonte Bolsa 950 ml",
+    "brand": "Piamonte",
+    "linkText": "leche-fresca-piamonte-bolsa-950-ml",
+    "link": "/leche-fresca-piamonte-bolsa-950-ml/p",
+    "productReference": "543365",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "9922",
+      "name": "Leche Fresca Piamonte Bolsa 950 ml",
+      "measurementUnit": "un",
+      "ean": "7750289000415",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/245548/543365-01-26367.jpg?v=638173940310200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1100216",
+    "productName": "Leche Evaporada Bella Holandesa Lata 405g",
+    "brand": "Bella Holandesa",
+    "linkText": "leche-evaporada-bella-holandesa-lata-405g-1066917",
+    "link": "/leche-evaporada-bella-holandesa-lata-405g-1066917/p",
+    "productReference": "1066917",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39338454",
+      "name": "Leche Evaporada Bella Holandesa Lata 405g",
+      "measurementUnit": "un",
+      "ean": "8716200680936",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/643882/LECHE-EVAPORADA-BELLA-HOLANDESA-405G-1-366886.jpg?v=639130164824000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8476",
+    "productName": "Leche UHT Laive Bolsa 800ml",
+    "brand": "Laive",
+    "linkText": "leche-uht-laive-bolsa-800ml-24322",
+    "link": "/leche-uht-laive-bolsa-800ml-24322/p",
+    "productReference": "24322",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8478",
+      "name": "Leche UHT Laive Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7750151010351",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/639967/24322-01-29710.jpg?v=639106725999500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.8,
+         "ListPrice": 4.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8488",
+    "productName": "Leche Entera UHT Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
+    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
+    "productReference": "3230",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8490",
+      "name": "Leche Entera UHT Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271019545",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/607560/3230-01-62987.jpg?v=638938245833670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.6,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "997910",
+    "productName": "Leche Reconstituida Gloria Light Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-light-lata-390g-976624",
+    "link": "/leche-reconstituida-gloria-light-lata-390g-976624/p",
+    "productReference": "976624",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39236535",
+      "name": "Leche Reconstituida Gloria Light Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034135",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/627583/9766241-145651.jpg?v=639040953782630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8493",
+    "productName": "Leche Sabor Chocolate Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-sabor-chocolate-gloria-caja-946ml-15196",
+    "link": "/leche-sabor-chocolate-gloria-caja-946ml-15196/p",
+    "productReference": "15196",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8495",
+      "name": "Leche Sabor Chocolate Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271226981",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/607561/15196-01-62982.jpg?v=638938245837730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.2,
+         "ListPrice": 7.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067258",
+    "productName": "Leche UHT Sin Lactosa Deslactosada Vigor Bolsa 800ml",
+    "brand": "Vigor",
+    "linkText": "leche-uht-sin-lactosa-deslactosada-vigor-bolsa-800ml-1032397",
+    "link": "/leche-uht-sin-lactosa-deslactosada-vigor-bolsa-800ml-1032397/p",
+    "productReference": "1032397",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39305564",
+      "name": "Leche UHT Sin Lactosa Deslactosada Vigor Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7750632007702",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/563863/LECHE-UHT-DESLACTOSADA-VIGOR-X-800ML-1-286590.jpg?v=638706262986330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1035112",
+    "productName": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117",
+    "link": "/leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117/p",
+    "productReference": "1013117",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39274017",
+      "name": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271033626",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/608320/Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Caja-1L-Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Caja-946ml-1-260489.jpg?v=638953666669030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096539",
+    "productName": "Leche UHT Milkito Bolsa 800ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-milkito-bolsa-800ml-1062905",
+    "link": "/leche-uht-milkito-bolsa-800ml-1062905/p",
+    "productReference": "1062905",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39334766",
+      "name": "Leche UHT Milkito Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271038836",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633979/LECHE-UHT-ENTERA-MILKITO-BOLSA-800-ML-1-363365.jpg?v=639068601969270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.3,
+         "ListPrice": 4.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8514",
+    "productName": "Leche UHT Gloria Light Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-gloria-light-caja-946ml-59533001",
+    "link": "/leche-uht-gloria-light-caja-946ml-59533001/p",
+    "productReference": "59533001",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8516",
+      "name": "Leche UHT Gloria Light Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271019552",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/607564/59533001-01-62970.jpg?v=638938245854370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1017801",
+    "productName": "Leche Semidescremada UHT Laive Sin Lactosa Light Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-semidescremada-uht-laive-sin-lactosa-light-caja-946ml-998405",
+    "link": "/leche-semidescremada-uht-laive-sin-lactosa-light-caja-946ml-998405/p",
+    "productReference": "998405",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39257365",
+      "name": "Leche Semidescremada UHT Laive Sin Lactosa Light Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7750151008068",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/506926/998405-1-238137.jpg?v=638398245729530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1003050",
+    "productName": "Leche Sabor Chocolate Laive Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-sabor-chocolate-laive-caja-946ml-954245",
+    "link": "/leche-sabor-chocolate-laive-caja-946ml-954245/p",
+    "productReference": "954245",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39241801",
+      "name": "Leche Sabor Chocolate Laive Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7750151008655",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/506923/954245-01-91657.jpg?v=638398245718300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

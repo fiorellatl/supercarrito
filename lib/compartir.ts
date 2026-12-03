@@ -52,3 +52,23 @@ export function listaDeEnlace(valor: string): Omit<ListaGuardada, "id" | "creada
     return null;
   }
 }
+
+// Dos listas son la misma si se llaman igual y llevan lo mismo (nombre,
+// cantidad, unidad de cada línea). Lo usa el enlace —abrirlo dos veces no la
+// duplica— y la cuenta —subir las listas del celular no duplica las que ya
+// estaban—.
+export function huellaDeLista(l: Pick<ListaGuardada, "nombre" | "lineas">): string {
+  return JSON.stringify([l.nombre, l.lineas.map((x) => [x.nombre, x.cantidad, x.unidad])]);
+}
+
+// Juntar las listas del celular con las de la cuenta, sin perder ninguna y sin
+// duplicar. Gana la de la cuenta cuando las dos tienen el mismo id (la cuenta
+// es lo que se vio por última vez en otro celular), y se descarta la del
+// celular que es idéntica a otra de la cuenta aunque tenga otro id. Las más
+// nuevas primero, como en Mis compras.
+export function fusionarListas(celular: ListaGuardada[], cuenta: ListaGuardada[]): ListaGuardada[] {
+  const ids = new Set(cuenta.map((l) => l.id));
+  const huellas = new Set(cuenta.map(huellaDeLista));
+  const soloCelular = celular.filter((l) => !ids.has(l.id) && !huellas.has(huellaDeLista(l)));
+  return [...cuenta, ...soloCelular].sort((a, b) => b.creada - a.creada);
+}

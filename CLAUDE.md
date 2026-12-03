@@ -171,7 +171,7 @@ Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 262 casos (I = porciones y semana; J = navegación; K = ubicación) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 275 casos (I = porciones y semana; J = navegación; K = ubicación) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke` y bloquea solo regresiones
 frente a `evals/linea-base.json`. Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a

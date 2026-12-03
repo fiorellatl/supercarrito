@@ -113,6 +113,12 @@ de la PO: preguntar cuántos panes). Evals: 176 de 181.
 (`alCentimo`, 0,35 × 39,90 = 13,97); «menú 9» inexistente no se busca; «Sí es
 compra» busca la línea entera («lomos de atún en agua y sal» = 1 producto);
 «pan de molde» ya no se castiga como utensilio. Evals: 181 de 181 de hoy.
+**«Saca la cebolla» ofrece quitarla (2026-11-30, propuesta aprobada):** si la
+orden nombra algo de la lista (singular o plural, sin cantidad), sale una
+tarjeta «¿Quito «cebolla» de tu lista?» con «Sí, quitar» / «No, que siga».
+Nada se quita sin el toque. `lineasQueSaca` y `sacar` en `lib/libreta.ts`.
+Grabaciones de Wong rehechas (el buscador pide count=24 desde el PR de
+variedad: 38 casos de tienda daban «sin grabación»).
 **Pendiente de la PO:** si una orden como
 «saca la cebolla» debería ofrecer quitar la línea, y si se gasta (~US$ 1 por
 corrida) en medir el lector de capturas.

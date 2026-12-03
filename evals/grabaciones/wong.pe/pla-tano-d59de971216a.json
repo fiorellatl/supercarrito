@@ -1,0 +1,895 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pl%C3%A1tano&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-11-30T02:21:49.831Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2784",
+    "productName": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+    "brand": "Genérico",
+    "linkText": "pl-tano-de-seda-tipo-exportaci-n-x-kg-110329",
+    "link": "/pl-tano-de-seda-tipo-exportaci-n-x-kg-110329/p",
+    "productReference": "110329",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2786",
+      "name": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+      "measurementUnit": "kg",
+      "ean": "2546590000009",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/661136/Pl-tano-de-Seda-Tipo-Exportaci-n-x-kg-2-3125.jpg?v=638313467449870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 6.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2791",
+    "productName": "Plátano Bizcocho Tipo Exportación x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bizcocho-tipo-exportacion-x-kg-163001",
+    "link": "/platano-bizcocho-tipo-exportacion-x-kg-163001/p",
+    "productReference": "163001",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2793",
+      "name": "Plátano Bizcocho Tipo Exportación x kg",
+      "measurementUnit": "kg",
+      "ean": "2548960000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159347/Platano-Biscocho-Wong-Tipo-Exportacion-163001.jpg?v=636089437991430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.99,
+         "ListPrice": 6.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969533",
+    "productName": "Plátano Isla Wong x kg",
+    "brand": "Genérico",
+    "linkText": "platano-isla-wong-x-kg-968371-2",
+    "link": "/platano-isla-wong-x-kg-968371-2/p",
+    "productReference": "968371",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207364",
+      "name": "Plátano Isla Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2569320000001",
+      "unitMultiplier": 0.17,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547829/Pl-tano-Isla-Wong-x-kg-1-318810613.jpg?v=637896154275230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.49,
+         "ListPrice": 6.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9114",
+    "productName": "Plátano de Seda Wong x kg",
+    "brand": "Genérico",
+    "linkText": "platano-de-seda-wong-x-kg-190507",
+    "link": "/platano-de-seda-wong-x-kg-190507/p",
+    "productReference": "190507",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "9126",
+      "name": "Plátano de Seda Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2449970000002",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/280136/190507-01-21378.jpg?v=636875676258800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.89,
+         "ListPrice": 4.19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939265",
+    "productName": "Plátano Bizcocho Orgánico x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bizcocho-organico-x-kg-903444",
+    "link": "/platano-bizcocho-organico-x-kg-903444/p",
+    "productReference": "903444",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "39179934",
+      "name": "Plátano Bizcocho Orgánico x kg",
+      "measurementUnit": "kg",
+      "ean": "2585170000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722159/Pl-tano-Bizcocho-Org-nico-x-Unid-1-185109279.jpg?v=638605713879730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.89,
+         "ListPrice": 7.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39940",
+    "productName": "Plátano Bellaco x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bellaco-x-kg-67281-2",
+    "link": "/platano-bellaco-x-kg-67281-2/p",
+    "productReference": "67281",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39853",
+      "name": "Plátano Bellaco x kg",
+      "measurementUnit": "kg",
+      "ean": "2544570000001",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/236957/Platano-Bellaco-Metro-x-kg-1-234101.jpg?v=636693487732800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969534",
+    "productName": "Plátano Palillo x kg",
+    "brand": "Genérico",
+    "linkText": "platano-palillo-x-kg-968372-2",
+    "link": "/platano-palillo-x-kg-968372-2/p",
+    "productReference": "968372",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207365",
+      "name": "Plátano Palillo x kg",
+      "measurementUnit": "kg",
+      "ean": "2569350000002",
+      "unitMultiplier": 0.35,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547830/Pl-tano-Palillo-x-kg-1-318810614.jpg?v=637896154276970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.99,
+         "ListPrice": 6.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "41359",
+    "productName": "Plátano Bellaco Orgánico Patt Fresh x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bellaco-organico-patt-fresh-x-kg-564108-2",
+    "link": "/platano-bellaco-organico-patt-fresh-x-kg-564108-2/p",
+    "productReference": "564108",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "41249",
+      "name": "Plátano Bellaco Orgánico Patt Fresh x kg",
+      "measurementUnit": "kg",
+      "ean": "2545800000006",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/245050/Platano-Bellaco-Organico-Patt-Fresh--1-82962.jpg?v=636728899189170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.89,
+         "ListPrice": 6.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969535",
+    "productName": "Plátano Morado x kg",
+    "brand": "Genérico",
+    "linkText": "platano-morado-x-kg-968373-2",
+    "link": "/platano-morado-x-kg-968373-2/p",
+    "productReference": "968373",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39207366",
+      "name": "Plátano Morado x kg",
+      "measurementUnit": "kg",
+      "ean": "2569250000003",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/547831/Pl-tano-Morado-x-kg-1-318810615.jpg?v=637896154279130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.49,
+         "ListPrice": 7.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "19376",
+    "productName": "Plátano de Isla Orgánico Patt Fresh x kg",
+    "brand": "Patt Fresh",
+    "linkText": "pl-tano-de-isla-org-nico-patt-fresh-x-kg-564240",
+    "link": "/pl-tano-de-isla-org-nico-patt-fresh-x-kg-564240/p",
+    "productReference": "564240",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "18055",
+      "name": "Plátano de Isla Orgánico Patt Fresh x kg",
+      "measurementUnit": "kg",
+      "ean": "2548330000003",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179751/Platano-de-isla-Organico-El-Almenar-1-82965.jpg?v=636447386448470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.89,
+         "ListPrice": 6.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2790",
+    "productName": "Plátano de Seda Orgánico x kg",
+    "brand": "Agronorte Dos Marias",
+    "linkText": "platano-de-seda-organico-x-kg-158475",
+    "link": "/platano-de-seda-organico-x-kg-158475/p",
+    "productReference": "158475",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Orgánicas/"
+    ],
+    "items": [
+     {
+      "itemId": "2792",
+      "name": "Plátano de Seda Orgánico x kg",
+      "measurementUnit": "kg",
+      "ean": "2548650000004",
+      "unitMultiplier": 0.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/159344/Platano-de-Seda-Organico-El-Almenar-158475.jpg?v=636089437934430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.99,
+         "ListPrice": 6.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1042513",
+    "productName": "Yogurt Bebible Gloria Fresa Plátano Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-fresa-pl-tano-galonera-1-6kg-110363007",
+    "link": "/yogurt-bebible-gloria-fresa-pl-tano-galonera-1-6kg-110363007/p",
+    "productReference": "110363007",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39278163",
+      "name": "Yogurt Bebible Gloria Fresa Plátano Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271036559",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/861579/Yogurt-Bebible-Gloria-Fresa-Pl-tano-Galonera-1-6kg-1-351656396.jpg?v=639301017762000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Wong Yogurt Gloria del 23al30 Noviembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,34814,27990,5422,5424,39278163"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1040669",
+    "productName": "Yogurt Bebible Gloria Sabor Fresa y Plátano 180g",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-sabor-fresa-y-pl-tano-180g-718015005",
+    "link": "/yogurt-bebible-gloria-sabor-fresa-y-pl-tano-180g-718015005/p",
+    "productReference": "718015005",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39276330",
+      "name": "Yogurt Bebible Gloria Sabor Fresa y Plátano 180g",
+      "measurementUnit": "un",
+      "ean": "7751271033329",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/797121/Yogurt-Bebible-Gloria-Sabor-Fresa-y-Pl-tano-180g-1-351656403.jpg?v=638975397748600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572629",
+    "productName": "Galletas Gerber Nutri Puffs Fresa y Plátano 42g",
+    "brand": "Gerber",
+    "linkText": "galletas-gerber-nutri-puffs-fresa-y-pl-tano-42g-929110",
+    "link": "/galletas-gerber-nutri-puffs-fresa-y-pl-tano-42g-929110/p",
+    "productReference": "929110",
+    "categories": [
+     "/Niños y Bebés/Alimentación del Bebé/Compotas, Colados y Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "39170534",
+      "name": "Galletas Gerber Nutri Puffs Fresa y Plátano 42g",
+      "measurementUnit": "un",
+      "ean": "7891000331620",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717491/Galletas-Gerber-Nutri-Puffs-Fresa-y-Pl-tano-42g-1-205544138.jpg?v=638576122631000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.3,
+         "ListPrice": 19.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "551687",
+    "productName": "Puré de Frutas Orgánico Manzana y Plátano AMA Pouch 90 g",
+    "brand": "AMA",
+    "linkText": "pure-de-frutas-organico-manzana-y-platano-ama-pouch-90-g-2",
+    "link": "/pure-de-frutas-organico-manzana-y-platano-ama-pouch-90-g-2/p",
+    "productReference": "770751",
+    "categories": [
+     "/Niños y Bebés/Alimentación del Bebé/Compotas, Colados y Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "39149651",
+      "name": "Puré de Frutas Orgánico Manzana y Plátano AMA Pouch 90 g",
+      "measurementUnit": "un",
+      "ean": "7804658020044",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/444209/Pur-De-Manzana-Con-Pl-tano-Org-nico-AMA-Contenido-90-g-1-84321178.jpg?v=637584480566200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047290",
+    "productName": "Snack Baby Qfoods Plátano 25g",
+    "brand": "Qfoods",
+    "linkText": "snack-baby-qfoods-pl-tano-25g-1011405",
+    "link": "/snack-baby-qfoods-pl-tano-25g-1011405/p",
+    "productReference": "1011405",
+    "categories": [
+     "/Niños y Bebés/Alimentación del Bebé/Otros Complementos Nutricionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39282925",
+      "name": "Snack Baby Qfoods Plátano 25g",
+      "measurementUnit": "un",
+      "ean": "745853379681",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/698578/Snack-Baby-Qfoods-Pl-tano-25g-1-351672375.jpg?v=638479570205100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.6,
+         "ListPrice": 3.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1040546",
+    "productName": "Barras Energéticas Protein Snack Plátano Chips & Caramel 5un",
+    "brand": "Your Goal",
+    "linkText": "barras-energ-ticas-protein-snack-pl-tano-chips-caramel-5un-986457004-2",
+    "link": "/barras-energ-ticas-protein-snack-pl-tano-chips-caramel-5un-986457004-2/p",
+    "productReference": "986457004",
+    "categories": [
+     "/Desayuno/Cereales y Avenas/Cereales/"
+    ],
+    "items": [
+     {
+      "itemId": "39276207",
+      "name": "Barras Energéticas Protein Snack Plátano Chips & Caramel 5un",
+      "measurementUnit": "un",
+      "ean": "7804609252586",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/758167/Barras-Energ-ticas-Protein-Snack-Pl-tano-Chips-Caramel-5un-1-351661902.jpg?v=638773977769600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572630",
+    "productName": "Galletas Gerber Nutri Puffs Naranja y Plátano 42g",
+    "brand": "Gerber",
+    "linkText": "galletas-gerber-nutri-puffs-naranja-y-pl-tano-42g-929111",
+    "link": "/galletas-gerber-nutri-puffs-naranja-y-pl-tano-42g-929111/p",
+    "productReference": "929111",
+    "categories": [
+     "/Niños y Bebés/Alimentación del Bebé/Compotas, Colados y Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "39170535",
+      "name": "Galletas Gerber Nutri Puffs Naranja y Plátano 42g",
+      "measurementUnit": "un",
+      "ean": "7891000331712",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717492/Galletas-Gerber-Nutri-Puffs-Naranja-y-Pl-tano-42g-1-205544139.jpg?v=638576122634100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.3,
+         "ListPrice": 19.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094934",
+    "productName": "Snacks de Fruta Plátano 25g",
+    "brand": "Kigli",
+    "linkText": "snacks-de-fruta-pl-tano-25g-1053198",
+    "link": "/snacks-de-fruta-pl-tano-25g-1053198/p",
+    "productReference": "1053198",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39330488",
+      "name": "Snacks de Fruta Plátano 25g",
+      "measurementUnit": "un",
+      "ean": "7757977000238",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/797222/SNACK-FRUTA-DESHI-PLATANO-KIGLI-25G-1-351709445.jpg?v=638978853802400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1114137",
+    "productName": "Gel de Baño Palmolive Smoothie Berries, Plátano y Yogurt 760ml",
+    "brand": "Palmolive",
+    "linkText": "gel-de-ba-o-palmolive-smoothie-berries-pl-tano-y-yogurt-760ml-1072794",
+    "link": "/gel-de-ba-o-palmolive-smoothie-berries-pl-tano-y-yogurt-760ml-1072794/p",
+    "productReference": "1072794",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado Personal/Jabón Líquido/"
+    ],
+    "items": [
+     {
+      "itemId": "39349680",
+      "name": "Gel de Baño Palmolive Smoothie Berries, Plátano y Yogurt 760ml",
+      "measurementUnit": "un",
+      "ean": "7509546704463",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845155/SG-PON-SMOOTHIES-BERRIES-760ML-1-351727540.jpg?v=639220018069730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6558",
+    "productName": "Compota de Plátano Heinz Frasco 113 g",
+    "brand": "Heinz",
+    "linkText": "compota-de-platano-heinz-frasco-113-g-48406001",
+    "link": "/compota-de-platano-heinz-frasco-113-g-48406001/p",
+    "productReference": "48406001",
+    "categories": [
+     "/Niños y Bebés/Alimentación del Bebé/Compotas, Colados y Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "6560",
+      "name": "Compota de Plátano Heinz Frasco 113 g",
+      "measurementUnit": "un",
+      "ean": "7591112001403",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/385460/48406001-1.jpg?v=637381191786000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558065",
+    "productName": "Keke de Plátano con Choco Chips Redondo",
+    "brand": "Cuisine & Co",
+    "linkText": "keke-de-platano-con-choco-chips-redondo-456645-2",
+    "link": "/keke-de-platano-con-choco-chips-redondo-456645-2/p",
+    "productReference": "456645",
+    "categories": [
+     "/Panadería y Pastelería/Pastelería/Chifones y Kekes/"
+    ],
+    "items": [
+     {
+      "itemId": "39155875",
+      "name": "Keke de Plátano con Choco Chips Redondo",
+      "measurementUnit": "un",
+      "ean": "29746347",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/655723/Keke-de-Pl-tano-con-Choco-Chips-Redondo-1-222703.jpg?v=638296293969800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043707",
+    "productName": "Yogurt Bebible Gloria Sabor Fresa Plátano Botella 946g",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-sabor-fresa-pl-tano-botella-946g-48255012",
+    "link": "/yogurt-bebible-gloria-sabor-fresa-pl-tano-botella-946g-48255012/p",
+    "productReference": "48255012",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39279237",
+      "name": "Yogurt Bebible Gloria Sabor Fresa Plátano Botella 946g",
+      "measurementUnit": "un",
+      "ean": "7751271036498",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/861580/Yogurt-Bebible-Gloria-Sabor-Fresa-Pl-tano-Botella-946g-1-13701.jpg?v=639301017768930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "959181",
+    "productName": "Suplemento Nutricional en Polvo Ensure Advance Fresa y Plátano 850g",
+    "brand": "Ensure",
+    "linkText": "suplemento-nutricional-en-polvo-ensure-advance-fresa-y-pl-tano-850g-946271",
+    "link": "/suplemento-nutricional-en-polvo-ensure-advance-fresa-y-pl-tano-850g-946271/p",
+    "productReference": "946271",
+    "categories": [
+     "/Desayuno/Suplementos Nutricionales para Adultos/"
+    ],
+    "items": [
+     {
+      "itemId": "39199510",
+      "name": "Suplemento Nutricional en Polvo Ensure Advance Fresa y Plátano 850g",
+      "measurementUnit": "un",
+      "ean": "8427030008011",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/809673/Suplemento-Nutricional-en-Polvo-Ensure-Advance-Fresa-y-Pl-tano-850g-1-233595431.jpg?v=639023674180970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 107.9,
+         "ListPrice": 107.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
