@@ -17,6 +17,7 @@ import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
 import Sello from "@/app/ui/Sello";
+import { referenciaDe } from "@/lib/presentacion";
 
 export default function EligeAqui({
   ingrediente,
@@ -25,6 +26,7 @@ export default function EligeAqui({
   onElegir,
   onNinguno,
   onQuitar,
+  enHoja,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -32,6 +34,8 @@ export default function EligeAqui({
   onElegir: (p: ProductoWong) => void;
   onNinguno: () => void;
   onQuitar?: () => void;
+  // Dentro de la hoja de elegir (de a una): la hoja ya pone el título y el fondo.
+  enHoja?: boolean;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
   // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
@@ -42,23 +46,23 @@ export default function EligeAqui({
     <div
       className="sc-entra"
       style={{
-        padding: "12px 0 10px",
+        padding: enHoja ? 0 : "12px 0 10px",
         marginBottom: 8,
         borderRadius: 16,
-        background: "#FFF4D6",
+        background: enHoja ? "transparent" : "#FFF4D6",
         animationDelay: `${retraso}ms`,
       }}
     >
-      <div style={{ padding: "0 12px" }}>
+      {!enHoja && <div style={{ padding: "0 12px" }}>
         <div style={{ fontSize: 15.5, fontWeight: 800, color: color.tinta, lineHeight: 1.25 }}>
           ¿Cuál “{ingrediente}”?
         </div>
         <div style={{ ...lapiz, fontSize: 12.5, marginTop: 2 }}>
           Eliges tú esta vez; la próxima me acuerdo.
         </div>
-      </div>
+      </div>}
 
-      <div role="list" className="sc-elige-rejilla" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 7, padding: "10px 12px 2px" }}>
+      <div role="list" className="sc-elige-rejilla" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 7, padding: enHoja ? "0 0 2px" : "10px 12px 2px" }}>
         {visibles.map((o) => {
           const agotado = o.disponible === false;
           return (
@@ -106,10 +110,7 @@ export default function EligeAqui({
                 {agotado ? (
                   <Sello tono="problema">hoy no hay</Sello>
                 ) : (
-                  <span style={{ ...plata, fontSize: 13.5 }}>
-                    {o.precio != null ? soles(o.precio) : "—"}
-                    {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
-                  </span>
+                  <Precio o={o} />
                 )}
               </span>
             </button>
@@ -117,14 +118,14 @@ export default function EligeAqui({
         })}
       </div>
       {!todas && opciones.length > 9 && (
-        <div style={{ padding: "8px 12px 0" }}>
+        <div style={{ padding: enHoja ? "8px 0 0" : "8px 12px 0" }}>
           <button type="button" onClick={() => setTodas(true)} style={{ ...enlace, fontWeight: 700 }}>
             Ver {opciones.length - 9} más
           </button>
         </div>
       )}
 
-      <div style={{ display: "flex", gap: 16, padding: "6px 12px 0", fontSize: 13 }}>
+      <div style={{ display: "flex", gap: 16, padding: enHoja ? "10px 0 0" : "6px 12px 0", fontSize: 13 }}>
         <button type="button" onClick={onNinguno} style={enlace}>
           Ninguno de estos
         </button>
@@ -148,3 +149,21 @@ const enlace: React.CSSProperties = {
   textUnderlineOffset: 3,
   cursor: "pointer",
 };
+
+// Tamaño grande y precio por kilo o litro chico (auditoría, 2026-12-03): dos
+// arroces con el mismo nombre solo se comparan si se ve cuánto trae cada uno.
+export function Precio({ o }: { o: ProductoWong }) {
+  const ref = referenciaDe(o);
+  return (
+    <span style={{ display: "grid", gap: 1, justifyItems: "center" }}>
+      {ref.tamano && (
+        <span style={{ fontSize: 12, fontWeight: 700, color: color.tinta }}>{ref.tamano}</span>
+      )}
+      <span style={{ ...plata, fontSize: 13.5 }}>
+        {o.precio != null ? soles(o.precio) : "—"}
+        {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
+      </span>
+      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
+    </span>
+  );
+}

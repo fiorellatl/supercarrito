@@ -634,6 +634,8 @@ nav,
   /* Lo que va debajo de una barra fija se aparta de ella. */
   :root:has(.sc-nav-fija) { --sc-nav: calc(68px + var(--abajo)); }
   :root:has(.sc-nav-fija) .sc-marco { padding-bottom: var(--sc-nav) !important; }
+  /* El total y su botón quedan encima de la barra, no debajo (auditoría, 2026-12-03). */
+  .sc-p-pie-nav { bottom: calc(70px + var(--abajo)) !important; }
 }
 @media (min-width: 900px) {
   /* .sc-p-nav es sticky: arma su propio apilamiento, y la cabecera (z 2) lo tapaba. */

@@ -1,11 +1,12 @@
 "use client";
 
-import { color, lapiz, plata, soles } from "@/app/ui/sistema";
+import { color, lapiz } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
 import Hoja from "@/app/ui/Hoja";
 import Sello from "@/app/ui/Sello";
 import { Dice } from "@/app/ui/Elenco";
+import EligeAqui, { Precio } from "@/app/ui/EligeAqui";
 
 // "Prefiero otra". Es la única puerta al aprendizaje del producto: si nadie
 // entra aquí, el perfil nunca aprende nada.
@@ -26,6 +27,7 @@ export default function HojaOpciones({
   agotado,
   onElegir,
   onCerrar,
+  onNinguno,
   paso,
 }: {
   ingrediente: string;
@@ -39,6 +41,8 @@ export default function HojaOpciones({
   agotado?: { nombre: string; tienda?: string };
   onElegir: (p: ProductoWong) => void;
   onCerrar: () => void;
+  // «Ninguno de estos»: cierra y devuelve la palabra a la caja para la marca.
+  onNinguno?: () => void;
   paso?: string;
 }) {
   return (
@@ -54,9 +58,19 @@ export default function HojaOpciones({
       pie={
         // 🚪 La salida abierta de esta pregunta: si ninguna es, la familia no
         // tiene que elegir una mentira. Se queda como está y se va.
-        <p style={{ ...lapiz, margin: 0 }}>
-          ¿Ninguna es? Ciérrala y escribe la marca en tu lista: la busco así.
-        </p>
+        primeraVez ? (
+          <button
+            type="button"
+            onClick={onCerrar}
+            style={{ ...lapiz, margin: 0, background: "none", border: 0, padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", minHeight: 32 }}
+          >
+            Elegir después
+          </button>
+        ) : (
+          <p style={{ ...lapiz, margin: 0 }}>
+            ¿Ninguna es? Ciérrala y escribe la marca en tu lista: la busco así.
+          </p>
+        )
       }
     >
       {agotado && (
@@ -64,7 +78,18 @@ export default function HojaOpciones({
           Qué piña: {agotado.nombre} se acabó en {agotado.tienda ?? "tu tienda"}. Mira estas otras.
         </Dice>
       )}
-      {opciones.map((o) => {
+      {/* Primera vez: muchas opciones a la vista, en rejilla, de a una pregunta
+          por hoja (auditoría, 2026-12-03: antes se apilaban todas en la lista). */}
+      {primeraVez && (
+        <EligeAqui
+          enHoja
+          ingrediente={ingrediente}
+          opciones={opciones}
+          onElegir={onElegir}
+          onNinguno={onNinguno ?? onCerrar}
+        />
+      )}
+      {!primeraVez && opciones.map((o) => {
         const esta = o.sku === elegidaSku;
         const agotado = o.disponible === false;
         return (
@@ -115,9 +140,7 @@ export default function HojaOpciones({
                 </span>
               )}
             </span>
-            <span style={{ ...plata, fontSize: 14 }}>
-              {o.precio != null ? soles(o.precio) : "—"}
-            </span>
+            <Precio o={o} />
           </button>
         );
       })}

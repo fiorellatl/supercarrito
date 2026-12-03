@@ -110,14 +110,14 @@ async function recorrido(browser, tamano) {
     const s = await abrir(browser, vp);
     await hastaMiLista(s.page);
     await revisar(t, tamano, "no llegó a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
-    await toca(s.page, /Elegir \d productos?/);
+    await toca(s.page, /Elegir (los \d+ que faltan|el que falta)/);
     await revisar(t, tamano, "no se abrió la hoja de elegir", ve(s.page, /¿Cuál/), () => lista(s.page));
     await atras(s.page);
     await revisar(t, tamano, "«atrás» en la hoja sacó de Listaza", enApp(s.page));
     await revisar(t, tamano, "«atrás» no cerró la hoja", ve(s.page, /¿Cuál/).then((x) => !x), () => lista(s.page));
     await revisar(t, tamano, "«atrás» en la hoja no dejó en Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
     // Elegir todo (la primera opción de cada tarjeta) y pasar a revisar.
-    await toca(s.page, /Elegir \d productos?/);
+    await toca(s.page, /Elegir (los \d+ que faltan|el que falta)/);
     for (let k = 0; k < 5; k++) {
       const op = s.page.locator("[role=dialog] button", { hasText: "S/" }).first();
       if (!(await op.count())) break;
