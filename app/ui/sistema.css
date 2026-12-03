@@ -651,3 +651,14 @@ nav,
   .sc-nav-on::before { display: none; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
 }
+
+/* El micrófono escuchando (voz, 2026-12-03): un anillo rojo que se abre y se
+   apaga, como una respiración corta. Sin rebotes ni ondas de colores. */
+@keyframes sc-escucha {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 65, 44, .45); }
+  100% { box-shadow: 0 0 0 16px rgba(232, 65, 44, 0); }
+}
+.sc-escucha { animation: sc-escucha 1.3s var(--curva) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-escucha { animation: none; box-shadow: 0 0 0 5px rgba(232, 65, 44, .3); }
+}

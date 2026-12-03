@@ -89,6 +89,8 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
    │                           → lib/wong.ts (dispatcher) → lib/wongvtex.ts | lib/fakewong.ts
    ├─ /api/tiendas, /precios → lib/tienda.ts  directorio de tiendas + orderForms/simulation
    ├─ /api/importar-captura → lib/extractor.ts → extractor-claude | extractor-muestra
+   ├─ (cliente) voz: app/ui/Microfono.tsx (Web Speech API del navegador) → lib/voz.ts (reglas)
+   │                → HojaDictado (vista previa; nada entra sin «Agregar») · BuscadorRecetas
    ├─ /api/ubicacion → lib/ubicacion.ts (punto → distrito, límites IGN) · lib/direcciones.ts (Photon | muestra)
    └─ (cliente) lib/entrega.ts  deep link /checkout/cart/add?…&sc=70&qcart=1
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)
@@ -149,6 +151,13 @@ Reglas permanentes:
   entera ÷ `rinde`; porciones = (adultos + niños × factor) × días; niño = ½
   (lonchera = 1); piezas hacia arriba y dicho; despensa no se suma sola.
   Recetas propias y semana en el celular (`lib/recetas-store.ts`).
+- **Voz (2026-12-03, PO):** micrófono del navegador (Web Speech API, `es-PE`), sin
+  servicio pago ni clave; lo dicho se entiende con reglas (`lib/voz.ts`), no con
+  IA. Chrome manda la voz a Google y Safari a Apple: se dice en pantalla; Listaza
+  no guarda audio. Donde no hay voz (Firefox, navegador de WhatsApp/Instagram) se
+  dicta con el micrófono del teclado y pasa por la misma vista previa. La voz
+  nunca quita ni agrega sin confirmar. Alternativa descartada por ahora: STT pago
+  (~US$ 0,003–0,008/min).
 - Extracción desde imagen: modelo multimodal, no OCR (`claude-sonnet-5`, estrategia
   `completar`; override `EXTRACTOR_MODELO` / `EXTRACTOR_ESTRATEGIA`). La IA solo
   se usa cuando evita código frágil sin ventaja competitiva.
@@ -164,6 +173,7 @@ npm run humo                        # prueba de humo (scripts/humo.mts)
 npm run evals                       # evals del producto (evals/README.md), sin red ni costo
 npm run evals:smoke                 # lo que corre en cada PR; falla solo ante regresiones
 npm run recorrido                   # la app real en navegador (atrás, tienda, ancho); necesita la app con CATALOG_PROVIDER=fake
+npm run recorrido:voz               # dictar y buscar recetas con micrófono simulado (estados, vista previa, permiso negado)
 npm run build                       # build de producción
 DEBUG_MATCHING=1 npm run dev        # /api/chat devuelve trazas de matching
 ```
@@ -172,7 +182,7 @@ Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 288 casos (I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 314 casos (I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = voz) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones
 frente a `evals/linea-base.json`, y `npm run recorrido` (`evals/recorrido.mjs`). Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a

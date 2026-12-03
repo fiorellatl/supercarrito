@@ -16,6 +16,7 @@
     "evals:grabar": "NODE_USE_ENV_PROXY=1 node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/run.mts --capa tienda --grabar",
     "evals:compare": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/comparar.mts",
     "recorrido": "node evals/recorrido.mjs",
+    "recorrido:voz": "node evals/voz.mjs",
     "evals:reporte": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/reporte.mts"
   },
   "dependencies": {

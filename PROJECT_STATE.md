@@ -4,6 +4,20 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Voz: dictar la lista y buscar recetas hablando (2026-12-03, aprobado por la PO)
+
+Arquitectura elegida por la PO: **micrófono del navegador + reglas propias, S/ 0** (sin servicio
+de transcripción pago ni IA). Mi lista tiene un 🎤 junto al «+»: escucha, muestra lo oído y una
+**vista previa editable** (producto, cantidad, medida); nada entra sin «Agregar». Lo que ya está se
+**suma** si la cuenta existe (1 kg + 2 kg = 3 kg) o se **deja** (nunca se duplica en silencio); lo
+que no tiene cantidad va sin cantidad; medidas raras («un atado») van tal cual con aviso; «saca…»
+dictado no quita nada. «Lo que falta para ají de gallina» trae la receta entera sin lo que ya está
+y con la despensa apagada. Recetas estrena **buscador** (antes solo chips por momento): ingredientes,
+minutos, momento, «sin lácteos»/vegetariano deducidos de los ingredientes; «fácil» y «económica» se
+dicen como «todavía no sé». Evals M (26 casos) y `npm run recorrido:voz` (micrófono simulado, en CI).
+Por aprender: ¿cuántas familias dictan en vez de escribir? ¿Dictan la lista entera de una vez? ¿Qué
+falla más el reconocimiento de Android con palabras peruanas?
+
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
 Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había

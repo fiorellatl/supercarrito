@@ -17,6 +17,7 @@ import datos from "@/data/recetas.json";
 import deAcomer from "@/data/recetas-acomer.json";
 import Hoja from "@/app/ui/Hoja";
 import Boton from "@/app/ui/Boton";
+import BuscadorRecetas from "@/app/ui/BuscadorRecetas";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
 import { repositorioRecetas, repositorioSemana } from "@/lib/recetas-store";
 import {
@@ -169,6 +170,17 @@ export default function Semana({
         {vista === "elegir" ? (
           <>
             <p style={{ ...lapiz, margin: "0 0 14px" }}>Elige platos, para cuántos y qué días. Yo saco los kilos.</p>
+            <BuscadorRecetas
+              recetas={recetas}
+              pintar={(rs) => (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
+                  {rs.map((r) => (
+                    <CardReceta key={r.id} receta={r} dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []} onClick={() => abrir(r)} />
+                  ))}
+                </div>
+              )}
+            >
+              <div style={{ height: 14 }} />
             <Calendario platos={enLaSemana} porReceta={porReceta} onAbrir={(p) => abrir(porReceta.get(p.recetaId)!)} />
 
             <div ref={fila} role="tablist" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "18px 0 12px", paddingBottom: 2 }}>
@@ -201,6 +213,7 @@ export default function Semana({
                 Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
               </p>
             )}
+            </BuscadorRecetas>
           </>
         ) : (
           <Necesito

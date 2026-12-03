@@ -99,6 +99,8 @@ import HojaOpciones from "@/app/ui/HojaOpciones";
 import Semana, { type Pestana } from "@/app/ui/Semana";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
 import { Compositor } from "@/app/ui/Libreta";
+import HojaDictado from "@/app/ui/HojaDictado";
+import { BotonMicrofono } from "@/app/ui/Microfono";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
 import { Pantalla, Seccion, Vacio } from "@/app/ui/Pantalla";
 import {
@@ -373,6 +375,9 @@ export default function App() {
 
   const [items, setItems] = useState<ItemResuelto[] | null>(null);
   const [leyendo, setLeyendo] = useState(false);
+  // Dictar a la lista (voz, 2026-12-03): la hoja escucha y propone; nada entra
+  // sin el toque de «Agregar».
+  const [dictando, setDictando] = useState(false);
   const [aviso, setAviso] = useState<{ texto: string; deshacer?: number; recuperar?: () => void } | null>(null);
   const [menus, setMenus] = useState<MenuResumen[]>([]);
   const [hojaMenus, setHojaMenus] = useState(false);
@@ -1871,8 +1876,10 @@ export default function App() {
                     Buscar
                   </Boton>
                 ) : (
-                  // Lista limpia (PO, 2026-11-29): pegar, foto y menú van detrás
-                  // de un solo «+», no en una fila siempre a la vista.
+                  <>
+                  <BotonMicrofono onClick={() => setDictando(true)} etiqueta="Dictar tu lista" />
+                  {/* Lista limpia (PO, 2026-11-29): pegar, foto y menú van detrás
+                      de un solo «+», no en una fila siempre a la vista. */}
                   <button
                     type="button"
                     aria-label="Más formas de agregar"
@@ -1896,6 +1903,7 @@ export default function App() {
                   >
                     +
                   </button>
+                  </>
                 )}
               </div>
 
@@ -2675,6 +2683,28 @@ export default function App() {
             texto="Sin prisa. Tu captura se queda aquí pase lo que pase."
           />
         </div>
+      )}
+
+      {dictando && (
+        <HojaDictado
+          libreta={libreta}
+          onCerrar={() => setDictando(false)}
+          onConfirmar={(nueva) => {
+            const antes = libreta;
+            const nuevas = nueva.lineas.length - antes.lineas.length;
+            const sumadas = nueva.lineas.filter((l, i) => antes.lineas[i] && antes.lineas[i].texto !== l.texto).length;
+            setLibreta(nueva);
+            setDictando(false);
+            setAviso({
+              texto:
+                [nuevas ? `agregué ${nuevas}` : "", sumadas ? `sumé ${sumadas}` : ""]
+                  .filter(Boolean)
+                  .join(" y ")
+                  .replace(/^./, (c) => c.toUpperCase()) + " a tu lista.",
+              recuperar: () => setLibreta(antes),
+            });
+          }}
+        />
       )}
 
       {hojaGuardar && (
