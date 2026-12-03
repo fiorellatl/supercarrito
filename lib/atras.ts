@@ -21,11 +21,18 @@ type Capa = { id: number; cerrar: () => void };
 const pila: Capa[] = [];
 let siguiente = 0;
 let ignorar = 0;
+// Entradas pedidas mientras un history.back() nuestro todavía no llega. Si se
+// anotaran ya, ese back() se llevaría la entrada nueva y no la vieja, y la
+// siguiente capa en cerrarse sacaría a la familia de la app (pasaba al elegir
+// de a una: se cierra una hoja y se abre la siguiente en el mismo instante).
+let pendientes = 0;
 let escuchando = false;
 
 function alVolver() {
   if (ignorar > 0) {
     ignorar--;
+    if (ignorar === 0)
+      for (; pendientes > 0; pendientes--) window.history.pushState({ listaza: siguiente }, "");
     return;
   }
   pila.pop()?.cerrar();
@@ -39,11 +46,17 @@ export function abrirCapa(cerrar: () => void): () => void {
   }
   const id = ++siguiente;
   pila.push({ id, cerrar });
-  window.history.pushState({ listaza: id }, "");
+  if (ignorar > 0) pendientes++;
+  else window.history.pushState({ listaza: id }, "");
   return () => {
     const i = pila.findIndex((c) => c.id === id);
     if (i === -1) return; // la cerró «atrás»: su entrada ya no está
     pila.splice(i, 1);
+    // Su entrada aún no se anotó: basta con no anotarla.
+    if (pendientes > 0) {
+      pendientes--;
+      return;
+    }
     ignorar++;
     window.history.back();
   };
