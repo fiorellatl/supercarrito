@@ -171,30 +171,16 @@ function Check({ x, y, e, g = 4.4 }: { x: number; y: number; e: number; g?: numb
   );
 }
 
-const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] = [
+const VENTAJAS: { t: string; d: string; dibujo: ReactNode }[] = [
   {
-    t: "Tu carrito, ya armado",
-    d: "Te dejo el carrito lleno en la web de tu supermercado. Tú solo revisas y pagas.",
+    t: "Pega, escribe o toma foto",
+    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
     dibujo: (
       <>
-        {/* La bolsa de la compra, y el check que sale de ella. */}
-        <path d="M7 17 H29 L27 37 H9 Z" />
-        <path d="M12.5 17 V14 a5.5 5.5 0 0 1 11 0 V17" />
-        <Check x={14} y={6} e={0.62} />
-      </>
-    ),
-  },
-  {
-    t: "El más barato, a la vista",
-    d: "Comparo los mismos productos en otros supermercados, con el envío aparte.",
-    dibujo: (
-      <>
-        {/* Dos boletas: la más corta se lleva el check. */}
-        <path d="M4 8 H17 V36 L14.8 34.4 L12.6 36 L10.4 34.4 L8.2 36 L6 34.4 L4 36 Z" />
-        <path d="M8 15 H13 M8 21 H13 M8 27 H11" />
-        <path d="M22 20 H35 V36 L32.8 34.4 L30.6 36 L28.4 34.4 L26.2 36 L24 34.4 L22 36 Z" />
-        <path d="M26 27 H31" />
-        <Check x={19.5} y={5} e={0.5} />
+        {/* El mensaje de WhatsApp que se vuelve lista. */}
+        <path d="M4 9 H31 a3 3 0 0 1 3 3 V26 a3 3 0 0 1 -3 3 H15 L8 35 V29 H7 a3 3 0 0 1 -3 -3 V12 a3 3 0 0 1 3 -3" />
+        <path d="M19 16 H28 M10 23 H28" />
+        <Check x={8.5} y={12.8} e={0.26} g={3.6} />
       </>
     ),
   },
@@ -206,18 +192,6 @@ const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] 
         <rect x="3.5" y="14" width="29" height="20" rx="3.5" />
         <path d="M3.5 20.5 H32.5 M8.5 28 H15" />
         <Check x={18} y={3} e={0.55} />
-      </>
-    ),
-  },
-  {
-    t: "Pega, escribe o toma foto",
-    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
-    dibujo: (
-      <>
-        {/* El mensaje de WhatsApp que se vuelve lista. */}
-        <path d="M4 9 H31 a3 3 0 0 1 3 3 V26 a3 3 0 0 1 -3 3 H15 L8 35 V29 H7 a3 3 0 0 1 -3 -3 V12 a3 3 0 0 1 3 -3" />
-        <path d="M19 16 H28 M10 23 H28" />
-        <Check x={8.5} y={12.8} e={0.26} g={3.6} />
       </>
     ),
   },
@@ -235,35 +209,19 @@ const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] 
     ),
   },
   {
-    t: "Lady Yapa te avisa",
-    d: "Cuando llevar dos o cambiar de marca te ahorra de verdad, te lo dice.",
-    pronto: true,
+    t: "Tu semana de menús",
+    d: "Eliges los platos y cuántos son en casa; yo saco las cantidades.",
     dibujo: (
-      <g transform="translate(1 0) scale(.3)" strokeWidth="5">
-        <path d="M44 30 C70 22 92 36 88 66 C84 100 66 126 40 136 C54 112 56 94 46 74 C38 56 30 36 44 30 Z" fill="#FFB000" />
-        <path d="M42 30 Q62 18 80 30 Q62 38 42 30 Z" fill={K_TINTA} strokeWidth="4.5" />
-        {/* El tallo va en tinta (v2): el verde salió de la marca. */}
-        <path d="M62 24 C60 12 70 4 84 6 C92 7 96 14 92 18" strokeWidth="9" />
-        <ellipse cx="57" cy="54" rx="6" ry="7.5" fill="#fff" strokeWidth="3.4" />
-        <circle cx="58.5" cy="55.5" r="3.4" fill={K_TINTA} stroke="none" />
-        <path d="M70 55 Q76 49 82 55 M61 67 Q66 72 71 66" strokeWidth="3.6" />
-      </g>
+      <>
+        {/* La hoja de la semana, con un día ya resuelto. */}
+        <rect x="4" y="8" width="30" height="27" rx="3.5" />
+        <path d="M4 16 H34 M11.5 4.5 V11 M26.5 4.5 V11" />
+        <Check x={11} y={19.5} e={0.4} />
+      </>
     ),
   },
 ];
 
-const RESUMEN = [
-  { t: "Pasa tu lista", d: "Escrita, de WhatsApp o en foto." },
-  {
-    t: "Elige tu supermercado",
-    d: "Busco cada cosa con los precios de tu tienda.",
-  },
-  {
-    t: "Compara",
-    d: "Mismos productos en otro supermercado, con el envío aparte.",
-  },
-  { t: "Paga en su web", d: "Te dejo el carrito armado. Tú solo pagas." },
-];
 const TOTAL_METRO = 42.1;
 const TOTAL_WONG = 46.3;
 
@@ -691,19 +649,9 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta lo que escribes (cada renglón o coma es una cosa) y,
-  // al bajar, lo que el ejemplo va metiendo al carrito.
-  const escritas = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
-  const delEjemplo =
-    p[2] > 0.15 || p[1] > 0
-      ? PRODUCTOS
-      : p[0] >= 0.7
-        ? PRODUCTOS
-        : RENGLONES.filter(
-            (_, i) =>
-              Math.min(1, p[0] / 0.7) > (i + 0.6) / (RENGLONES.length + 1),
-          ).length;
-  const enCarrito = Math.max(escritas, delEjemplo);
+  // El letrero cuenta solo lo que escribiste (cada renglón o coma es una
+  // cosa); el ejemplo de abajo no suma (PO, 2026-12-04).
+  const enCarrito = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
 
   const atajo = (texto: string, onClick: () => void) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
@@ -879,7 +827,6 @@ export default function Bienvenida({
         <ul className="sc-k-boleta sc-k-rejilla">
           {VENTAJAS.map((v) => (
             <li key={v.t} className="sc-k-ventaja">
-              {v.pronto && <span className="sc-k-pronto">Pronto</span>}
               <svg
                 viewBox="0 0 40 40"
                 aria-hidden
@@ -901,21 +848,8 @@ export default function Bienvenida({
       </section>
 
       <section className="sc-k-cierre">
-        <div className="sc-k-titulo">
-          <h2>Así de fácil.</h2>
-        </div>
+        {/* Sin «Así de fácil»: las tres escenas ya cuentan los pasos (PO, 2026-12-04). */}
         <div>
-          <ol className="sc-k-boleta sc-k-resumen">
-            {RESUMEN.map((r, i) => (
-              <li key={r.t}>
-                <b>{i + 1}</b>
-                <span>
-                  <strong>{r.t}</strong>
-                  {r.d}
-                </span>
-              </li>
-            ))}
-          </ol>
           <button
             type="button"
             className="sc-boton sc-k-armar sc-k-empezar"
@@ -929,7 +863,7 @@ export default function Bienvenida({
               campoRef.current?.focus({ preventScroll: true });
             }}
           >
-            Empezar
+            Empezar mi lista
           </button>
         </div>
       </section>

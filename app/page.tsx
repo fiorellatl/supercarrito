@@ -96,7 +96,7 @@ import { alCambiarSesion, cuentaDisponible, salir, type Sesion } from "@/lib/cue
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import HojaCantidad from "@/app/ui/HojaCantidad";
 import HojaOpciones from "@/app/ui/HojaOpciones";
-import Semana, { type Pestana } from "@/app/ui/Semana";
+import Semana, { type LugarSemana } from "@/app/ui/Semana";
 import EligeTienda, { ListaTiendas } from "@/app/ui/EligeTienda";
 import { Compositor } from "@/app/ui/Libreta";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
@@ -381,7 +381,7 @@ export default function App() {
   // Al abrir el link, siempre el inicio (PO, 2026-11-30): se entra con
   // «Empezar», un atajo o la barra.
   const [abriendo, setAbriendo] = useState(true);
-  const [pestanaSemana, setPestanaSemana] = useState<Pestana>("almuerzo");
+  const [pestanaSemana, setPestanaSemana] = useState<LugarSemana>("semana");
   const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
 
@@ -448,7 +448,7 @@ export default function App() {
   // La tienda solo se pregunta donde hace falta (lib/navegacion.ts): Semana,
   // Recetas y Compras abren sin pedir dirección.
   const lugarActual: Lugar = semanaAbierta
-    ? pestanaSemana === "mias" ? "recetas" : "semana"
+    ? pestanaSemana
     : ruta === "casa" ? "casa" : "lista";
   const pideTienda =
     perfilListo &&
@@ -880,17 +880,17 @@ export default function App() {
   };
 
   // La barra de abajo: cuatro lugares. Semana y Recetas son la misma pantalla
-  // (el planificador) abierta en otra pestaña.
+  // (el planificador) abierta en otra pestaña; se cambian también arriba.
   function irA(l: Lugar) {
     if (l === "semana" || l === "recetas") {
-      setPestanaSemana(l === "recetas" ? "mias" : "almuerzo");
+      setPestanaSemana(l);
       setSemanaAbierta(true);
       return;
     }
     setSemanaAbierta(false);
     ir(l === "lista" ? "lista" : "casa");
   }
-  const lugarSemana: Lugar = pestanaSemana === "mias" ? "recetas" : "semana";
+  const lugarSemana: Lugar = pestanaSemana;
 
   // La lista que llegó por enlace: a quien ya usa la app se le pone en Mi lista;
   // a quien llega por primera vez, entra como lo anotado en el inicio y pasa
@@ -1734,7 +1734,7 @@ export default function App() {
           onEntrar={(entrada) => {
             // Planificar no necesita tienda: se abre ya.
             if (entrada.tipo === "menu") {
-              setPestanaSemana("almuerzo");
+              setPestanaSemana("semana");
               setSemanaAbierta(true);
             } else {
               setPendiente(entrada);
@@ -2861,9 +2861,8 @@ export default function App() {
 
       {semanaAbierta && (
         <Semana
-          key={pestanaSemana}
-          pestanaInicial={pestanaSemana}
-          onCerrar={() => volverAtras(() => setSemanaAbierta(false))}
+          lugar={pestanaSemana}
+          onLugar={setPestanaSemana}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
             // cuenta: el supermercado decide el envase en Mi lista.
