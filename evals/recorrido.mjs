@@ -285,6 +285,31 @@ async function recorrido(browser, tamano) {
     await revisar(t, tamano, "quien entra no ve lo anotado", page.getByText("Leche").count().then((n) => n > 0));
     await sano(t, tamano, { page, errores });
     await ctx.close();
+
+    // 7. Una lista, una puerta (W5): lo que la casa anotó y no está en Mi lista
+    // se ve en Mi lista y se trae con un toque; lo que ya está no se repite.
+    {
+      const t = "la casa anotó → Mi lista";
+      const s = await abrir(browser, vp);
+      await hastaMiLista(s.page);
+      await toca(s.page, /^Compras/);
+      await toca(s.page, "Crear la de mi casa");
+      await s.page.getByPlaceholder("Tu nombre").fill("Fiore");
+      await toca(s.page, "Copiar el enlace");
+      for (const x of ["Pan", "leche"]) {
+        await s.page.getByLabel("Anota algo que falta").fill(x);
+        await s.page.getByLabel("Anota algo que falta").press("Enter");
+        await s.page.waitForTimeout(200);
+      }
+      await atras(s.page);
+      await toca(s.page, /^Mi lista/);
+      await revisar(t, tamano, "Mi lista no avisa lo que anotó la casa", s.page.getByText("La casa anotó 1 cosa").count().then((n) => n > 0));
+      await toca(s.page, "Traer");
+      await s.page.waitForTimeout(1500);
+      await revisar(t, tamano, "«Traer» no pasó el pan a Mi lista", s.page.getByText("La casa anotó").count().then((n) => n === 0));
+      await sano(t, tamano, s);
+      await s.ctx.close();
+    }
   }
 }
 
