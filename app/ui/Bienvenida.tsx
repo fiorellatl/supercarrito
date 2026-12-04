@@ -718,7 +718,8 @@ export default function Bienvenida({
         <div className="sc-k-ondas" aria-hidden />
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
-            <Listaza px={20} />
+            {/* Al abrir, el check cae sobre la i: el único momento de marca del inicio. */}
+            <Listaza px={20} momento="entra" />
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {botonCuenta}
@@ -729,10 +730,9 @@ export default function Bienvenida({
 
       <section className="sc-k-hero">
         <div className="sc-k-hero-texto">
-          <div className="sc-k-marca">
-            <Listaza px={52} momento="entra" />
-            <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
-          </div>
+          {/* El logo vive solo en el toldo (PO, 2026-12-04: dos veces sobraba);
+              aquí queda el lema. */}
+          <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
           <h1>
             Pásame
             <br />
