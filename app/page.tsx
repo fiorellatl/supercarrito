@@ -1492,7 +1492,17 @@ export default function App() {
     if (!cola || hoja) return;
     if (!siguiente) {
       setCola(null);
-      setAviso({ texto: "Listo: todo lo de tu lista ya suma." });
+      // Solo se festeja lo que es verdad: si algo no está en la tienda, se
+      // dice cuánto suma y cuánto falta (revisión de diseño, 2026-12-03).
+      const faltan = sinEncontrar.length + agotados.length;
+      setAviso({
+        texto:
+          faltan === 0
+            ? "Listo: todo lo de tu lista ya suma."
+            : `Suman ${activos.length - faltan} de ${activos.length}. ${faltan} ${
+                faltan === 1 ? "no está" : "no están"
+              } en ${tuCadena}.`,
+      });
       return;
     }
     setHoja({
@@ -1966,6 +1976,34 @@ export default function App() {
                 );
               })}
 
+              {/* Lo que no está en la tienda se dice arriba: la lista sigue en el
+                  orden en que se escribió, pero lo que falta no queda escondido
+                  al fondo, debajo de la barra del total. */}
+              {!vacia && buscandoIds.size === 0 && sinEncontrar.length + agotados.length > 0 && (
+                <div
+                  role="note"
+                  style={{
+                    marginTop: 14,
+                    padding: "12px 14px",
+                    borderRadius: 14,
+                    border: `1.5px solid ${color.ladrillo}`,
+                    background: color.papel,
+                    display: "grid",
+                    gap: 2,
+                  }}
+                >
+                  <b style={{ fontSize: 15, color: color.tinta }}>
+                    {sinEncontrar.length + agotados.length === 1
+                      ? `1 cosa no está en ${tuCadena}`
+                      : `${sinEncontrar.length + agotados.length} cosas no están en ${tuCadena}`}
+                  </b>
+                  <span style={{ ...lapiz, fontSize: 13.5 }}>
+                    {[...sinEncontrar, ...agotados].map((i) => i.ingrediente).join(", ")}. No suman al total;
+                    las ves más abajo para cambiarlas o quitarlas.
+                  </span>
+                </div>
+              )}
+
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
               <div style={{ marginTop: vacia ? 0 : 14 }}>
@@ -2263,13 +2301,16 @@ export default function App() {
       {ruta === "entregado" && (
         <PantallaCalma
           estado="listo"
-          sello
+          // El sello festeja solo una compra que cruzó entera.
+          sello={(ultimaCompra?.quedaron ?? 0) === 0}
           titulo={`Tu compra está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
             ultimaCompra?.n === 1 ? "producto" : "productos"
           }.`}
           texto={
             (ultimaCompra?.quedaron ?? 0) > 0
-              ? "Allá eliges el horario de entrega y pagas. Lo que no cruzó sigue anotado aquí para la próxima."
+              ? `Allá eliges el horario de entrega y pagas. ${ultimaCompra?.quedaron} ${
+                  ultimaCompra?.quedaron === 1 ? "cosa no cruzó: sigue anotada" : "cosas no cruzaron: siguen anotadas"
+                } en tu lista.`
               : "Allá eliges el horario de entrega y pagas. Tu lista quedó limpia."
           }
           accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
