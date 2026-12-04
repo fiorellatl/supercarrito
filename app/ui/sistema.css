@@ -682,3 +682,24 @@ nav,
 .sc-receta { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px 8px 8px; border: 1px solid var(--renglon, #E2E0D9); border-radius: 16px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
 .sc-receta-icono { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; background: var(--fondo, #F2F2EE); display: grid; place-items: center; }
 @media (min-width: 700px) { .sc-recetario { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- Tu cuenta: menú que cae del avatar (MenuCuenta.tsx, 2026-12-04) --------
+   Escritorio: tarjeta de 320 px colgada del avatar, alineada a su borde derecho.
+   Celular: la misma tarjeta a lo ancho, justo bajo el toldo. Sin velo ni blur:
+   un borde y una sombra corta bastan para separarla del papel. */
+.sc-cuenta { position: relative; display: inline-flex; pointer-events: auto; }
+.sc-cuenta-menu { position: absolute; top: calc(100% + 10px); right: 0; width: 320px; z-index: 60; background: var(--boleta, #fff); border: 1px solid #E2E1DB; border-radius: 16px; box-shadow: 0 12px 32px -12px rgba(0,0,0,.35); padding: 6px; box-sizing: border-box; animation: sc-cae .14s ease-out; transform-origin: top right; text-align: left; }
+.sc-cuenta-cab { display: flex; align-items: center; gap: 12px; padding: 12px 12px 10px; }
+.sc-cuenta-cab b { display: block; font-size: 16px; }
+.sc-cuenta-cab small { display: block; font-size: 13px; color: #5F5B55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.sc-cuenta-nota { margin: 0; padding: 0 12px 12px; font-size: 14px; line-height: 1.4; color: #5F5B55; }
+.sc-cuenta-linea { height: 1px; background: #E2E1DB; margin: 2px 6px; }
+.sc-cuenta-renglon { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; text-align: left; box-sizing: border-box; }
+.sc-cuenta-renglon:hover, .sc-cuenta-renglon:focus-visible { background: #F2F2EE; outline: none; }
+.sc-cuenta-renglon:focus-visible { box-shadow: inset 0 0 0 2px #141414; }
+@keyframes sc-cae { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-cuenta-menu { animation: none; } }
+@media (max-width: 559px) {
+  .sc-cuenta { position: static; }
+  .sc-cuenta-menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; width: auto; }
+}
