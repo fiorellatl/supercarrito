@@ -77,11 +77,25 @@ export function Yuca({ px = 46 }: { px?: number }) {
 
 // Un personaje que dice una sola frase y se va. La frase la escribe quien lo
 // usa: aquí no hay copy, solo la forma.
-export function Dice({ quien, children }: { quien: "pina" | "yuca"; children: React.ReactNode }) {
+// Identidad v2 (PO, 2026-12-03): fuera los personajes de comida; solo queda
+// Lady Yapa. `quien` se mantiene para no tocar a quien lo llama, pero ya no
+// dibuja a nadie: la frase sola, en voz de Listaza.
+export function Dice({ children }: { quien?: "pina" | "yuca"; children: React.ReactNode }) {
+  return <p style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.45, color: "#3D3A36" }}>{children}</p>;
+}
+
+// Lady Yapa: el ají amarillo que avisa (sin manos, el rayo en el ojo).
+export function LadyYapa({ px = 40 }: { px?: number }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 12px" }}>
-      {quien === "pina" ? <Pina px={48} /> : <Yuca px={52} />}
-      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.4, color: "#15301F" }}>{children}</p>
-    </div>
+    <svg width={px} height={px * 1.3} viewBox="20 0 80 140" aria-hidden style={{ flex: "0 0 auto" }}>
+      <g stroke={"#141414"} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        <path d="M44 30 C70 22 92 36 88 66 C84 100 66 126 40 136 C54 112 56 94 46 74 C38 56 30 36 44 30 Z" fill={"#FFD23F"} />
+        <path d="M62 24 C60 12 70 4 84 6" strokeWidth="8" />
+        <ellipse cx="55" cy="54" rx="6" ry="7.5" fill="#fff" strokeWidth="3.4" />
+        <circle cx="56.5" cy="55.5" r="3.4" fill={"#141414"} stroke="none" />
+        <path d="M74 46 L69 55 L75 55 L70 64" strokeWidth="3.4" />
+        <path d="M58 70 Q64 75 70 69" strokeWidth="3.6" />
+      </g>
+    </svg>
   );
 }

@@ -6,9 +6,7 @@ import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
 import { etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
-import Papa from "@/app/ui/Papa";
 import Foto from "@/app/ui/Foto";
-import { Pina, Yuca } from "@/app/ui/Elenco";
 import Sello from "@/app/ui/Sello";
 
 // Una línea del carrito. Es la pantalla donde se gana o se pierde la confianza,
@@ -85,14 +83,11 @@ export default function LineaCarrito({
   // encontrar. Se dice en primera persona y se deja su palabra intacta.
   // Recién anotada: la línea ya está en su sitio, con sus palabras, mientras
   // Wong contesta. Nada salta ni se reordena cuando llega el producto.
-  // La papa saca la lupa mientras tanto (PO, 2026-11-26: «buscando» tenía que
-  // ser más divertido que un texto que parpadea).
+  // (v2: sin la papa con lupa; el «buscando…» que respira basta.)
   if (estado === "buscando") {
     return (
       <Fila retraso={retraso}>
-        <span style={{ width: 46, height: 46, flex: "0 0 auto", display: "grid", placeItems: "center" }}>
-          <Papa px={42} momento="busca" />
-        </span>
+        <Foto alt={ingrediente} apagada />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
@@ -109,13 +104,7 @@ export default function LineaCarrito({
   if (estado === "sin-resultado") {
     return (
       <Fila retraso={retraso}>
-        {personaje === "yuca" ? (
-          <Yuca px={46} />
-        ) : personaje === "pina" ? (
-          <Pina px={46} />
-        ) : (
-          <Foto alt={ingrediente} apagada />
-        )}
+        <Foto alt={ingrediente} apagada />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
@@ -235,7 +224,7 @@ export default function LineaCarrito({
               fontWeight: 700,
             }}
           >
-            💳 con tu {conTarjeta.tarjeta}:{" "}
+            Con tu {conTarjeta.tarjeta}:{" "}
             <span style={{ whiteSpace: "nowrap" }}>
               {soles(conTarjeta.precio)}
               {etiquetaUnitaria(producto?.unidadVenta ?? "un")}

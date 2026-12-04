@@ -116,7 +116,7 @@ import {
 } from "@/app/ui/Revisar";
 import type { LineaAComparar } from "@/lib/comparar";
 import PantallaCalma from "@/app/ui/PantallaCalma";
-import Papaya, { type Pepa } from "@/app/ui/Papaya";
+import Chequeo, { type Pepa } from "@/app/ui/Chequeo";
 
 // Rediseño del flujo (2026-11-26, PO): dos pasos y no cinco. La lista ES el
 // carrito —cada línea se convierte en su producto al anotarla— y «pedir» es el
@@ -1448,7 +1448,7 @@ export default function App() {
   });
   const siguiente = porDecidir[0];
 
-  // «¿Qué tan papaya está tu compra?» Cuatro condiciones que se pueden comprobar
+  // Antes de pedir: cuatro condiciones que se pueden comprobar
   // con lo que ya sabemos; ninguna promete ahorro. Mientras Wong esté contestando
   // no se opina: un veredicto que cambia solo un segundo después enseña a no creerle.
   const nombrar = (lista: ItemResuelto[]) =>
@@ -1910,7 +1910,7 @@ export default function App() {
                   { clave: "menu", texto: "Planificar la semana", onClick: () => irA("semana") },
                   ...listas.slice(0, 4).map((x) => ({
                     clave: `lista-${x.id}`,
-                    texto: `📋 ${x.nombre}`,
+                    texto: x.nombre,
                     onClick: () => {
                       setListaActualId(x.id);
                       repetir({ lineas: x.lineas.filter((y) => y.activa) });
@@ -2217,8 +2217,8 @@ export default function App() {
           pie={
             entrega.url ? (
               <>
-                {/* La Papaya opina aquí, al final, no mientras armas la lista. */}
-                {opinaPapaya && <Papaya pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
+                {/* El chequeo va aquí, al final, no mientras armas la lista. */}
+                {opinaPapaya && <Chequeo pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
                 <a
                   href={entrega.url}
                   target="_blank"

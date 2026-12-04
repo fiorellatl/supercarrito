@@ -25,7 +25,7 @@ export const color = {
   tinta: "#141414", // TODO lo que escribe la familia, y todo botón lleno (tinta de Listaza)
   tinta2: "#3D3A36", // lo pegado por la familia, un paso atrás
   lapiz: "#5F5B55", // TODO lo que dice SuperCarrito
-  lapiz2: "#7A766F", // lo que dice y casi no importa
+  lapiz2: "#6B675F", // lo que dice y casi no importa
   renglon: "#E2E1DB", // todo borde
   pino: "#141414", // confirmar y elegido. Era verde; desde la v2 es tinta.
   papaya: "#E8412C", // el rojo de la marca: rellenos, el check, el toldo. Nunca texto.
@@ -102,11 +102,13 @@ export const plata: CSSProperties = {
 };
 
 // El rótulo de una sección. Nunca compite con lo escrito.
+// El rótulo de una sección. v2 (2026-12-03): en minúsculas y con la letra de la
+// casa; las mayúsculas espaciadas sonaban a plantilla.
 export const rotulo: CSSProperties = {
-  fontSize: 11,
-  letterSpacing: "0.13em",
-  textTransform: "uppercase",
-  color: color.lapiz2,
+  fontSize: 13,
+  fontWeight: 700,
+  letterSpacing: "-0.005em",
+  color: color.lapiz,
 };
 
 // --- Superficies -------------------------------------------------------------

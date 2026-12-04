@@ -1,7 +1,6 @@
 "use client";
 
 import { color, lapiz } from "@/app/ui/sistema";
-import Papa from "@/app/ui/Papa";
 
 // El armazón de cualquier lugar de la aplicación: cabecera, cuerpo que respira,
 // y un pie que no se mueve.
@@ -139,10 +138,7 @@ export function Pantalla({
               <path d="M4 11l8-7 8 7M6 10v9h12v-9" />
             </svg>
           </button>
-        ) : (
-          // La papa acompaña en chico: es la casera que te lleva de un lado a otro.
-          <Papa px={36} />
-        )}
+        ) : null}
       </div>
       <div className="sc-toldo" aria-hidden />
       </header>
@@ -186,10 +182,6 @@ export function Pantalla({
 export function Vacio({ titulo, texto, accion }: { titulo: string; texto?: string; accion?: React.ReactNode }) {
   return (
     <div style={{ paddingTop: 34, maxWidth: "27ch" }}>
-      {/* Un vacío nunca es una pantalla muerta: la papa espera con su carrito. */}
-      <div style={{ marginBottom: 12 }}>
-        <Papa px={64} momento="reposo" />
-      </div>
       <div style={{ fontSize: 19, fontWeight: 600, color: color.tinta, letterSpacing: "-0.025em", lineHeight: 1.35 }}>
         {titulo}
       </div>
@@ -204,10 +196,9 @@ export function Seccion({ children }: { children: React.ReactNode }) {
   return (
     <div
       style={{
-        fontSize: 11,
-        letterSpacing: "0.13em",
-        textTransform: "uppercase",
-        color: color.lapiz2,
+        fontSize: 13,
+        fontWeight: 700,
+        color: color.lapiz,
         padding: "18px 0 6px",
       }}
     >

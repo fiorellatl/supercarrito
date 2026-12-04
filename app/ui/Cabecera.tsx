@@ -49,29 +49,10 @@ export default function Cabecera({
       <div style={{ background: color.papaya, color: "#fff", padding: "calc(12px + env(safe-area-inset-top, 0px)) 22px 14px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Logo tamano="chico" claro cuenta={cuenta} />
-            {/* Marcha blanca (2026-11-26): el producto sale a la calle sabiendo
-                que recién empieza, y prefiere que la familia lo sepa. */}
-            {onMarchaBlanca && (
-              <button
-                onClick={onMarchaBlanca}
-                className="sc-boton"
-                style={{
-                  border: "1px solid rgba(255,255,255,.55)",
-                  background: "none",
-                  borderRadius: 999,
-                  padding: "3px 9px",
-                  minHeight: 28,
-                  color: "#fff",
-                  fontFamily: fuente,
-                  fontSize: 11.5,
-                  fontWeight: 500,
-                  cursor: "pointer",
-                }}
-              >
-                marcha blanca
-              </button>
-            )}
+            {/* v2 (2026-12-03): sin contador junto al logo (ya lo lleva «Mi lista» en
+                la barra de abajo) ni el botón «marcha blanca»: la cabecera solo
+                dice dónde estás y de qué tienda son los precios. */}
+            <Logo tamano="chico" claro />
           </span>
           {botonCuenta ?? (
           <button
@@ -172,14 +153,14 @@ export default function Cabecera({
             }}
           >
             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {guardada ? `✓ ${guardada}` : "☆ Guardar lista"}
+              {guardada ? `Guardada: ${guardada}` : "Guardar lista"}
             </span>
           </button>
         )}
         </div>
         {tarjeta && (
           <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 600, opacity: 0.95 }}>
-            💳 {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}
+            {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}
           </div>
         )}
       </div>

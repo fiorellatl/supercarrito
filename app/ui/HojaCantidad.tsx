@@ -68,7 +68,7 @@ export default function HojaCantidad({
       pie={
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <span>
-            <span style={{ ...lapiz, display: "block", fontSize: 11, letterSpacing: "0.13em", textTransform: "uppercase" }}>
+            <span style={{ ...lapiz, display: "block", fontSize: 13, fontWeight: 700 }}>
               Falta la cantidad
             </span>
             <span style={{ ...plata, fontSize: 24, color: color.lapiz, letterSpacing: "-0.03em" }}>
