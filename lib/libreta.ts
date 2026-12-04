@@ -13,7 +13,7 @@
 
 import { loQueSaca, naturalezaDe, sinEncabezado, type Lectura } from "@/lib/contexto";
 
-export type OrigenLinea = "escrita" | "pegada" | "captura" | "menu" | "repetida";
+export type OrigenLinea = "escrita" | "pegada" | "captura" | "menu" | "repetida" | "dictada";
 
 export type Linea = {
   id: string;
@@ -132,6 +132,12 @@ const comoSeCompra = (t: string) =>
     .replace(/\s+/g, " ")
     .trim();
 const singular = (t: string) => t.split(" ").map((w) => w.replace(/(?<=[aeiou])s$|(?<=[^aeiou])es$/, "")).join(" ");
+
+// La misma comparación, para quien necesita saber si «papas» ya está en la
+// lista como «2 kg de papa» (lo dictado, lib/voz.ts).
+export function claveDeCompra(texto: string): string {
+  return singular(comoSeCompra(texto));
+}
 
 export function lineasQueSaca(libreta: Libreta, ordenId: string): Linea[] {
   const orden = libreta.lineas.find((l) => l.id === ordenId);
@@ -312,5 +318,7 @@ export function origenLegible(origen: OrigenLinea): string {
         ? "del menú"
         : origen === "repetida"
           ? "de tu compra anterior"
+          : origen === "dictada"
+            ? "lo dictaste tú"
         : "lo escribiste tú";
 }

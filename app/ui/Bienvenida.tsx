@@ -23,6 +23,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Listaza } from "@/app/ui/Logo";
+import { useDictarEnCaja } from "@/app/ui/DictarEnCaja";
 import { color, fuente, soles } from "@/app/ui/sistema";
 
 // Con quién trabajamos (PO, 2026-11-28: logos oficiales). SVG de la web de cada
@@ -607,6 +608,11 @@ export default function Bienvenida({
   const campoRef = useRef<HTMLTextAreaElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const { refs, p } = useEscenas();
+  // Dictar (voz, 2026-12-04): lo dicho se escribe en la caja y se corrige ahí.
+  const dictar = useDictarEnCaja(
+    (t) => setLista((l) => (l.trim() ? `${l.trimEnd()}, ${t}` : t)),
+    () => campoRef.current?.focus(),
+  );
   // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
   // letrero, para que no se coma la pantalla del celular (2026-12-04).
   const [chico, setChico] = useState(false);
@@ -703,7 +709,12 @@ export default function Bienvenida({
               onPaste={() => setPegada(true)}
               placeholder={"pan, leche gloria, 2 kg de papa,\nhuevos…"}
               rows={4}
+              style={{ paddingRight: 52 }}
             />
+            <div style={{ position: "relative", height: 0 }}>
+              <div style={{ position: "absolute", right: 0, bottom: 6 }}>{dictar.boton}</div>
+            </div>
+            {dictar.aviso}
             <div className="sc-k-atajos">
               {atajo("Pegar WhatsApp", () => void pegar())}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}

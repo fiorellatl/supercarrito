@@ -24,6 +24,20 @@ marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se
 (`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
 Queda W5 (una lista, una puerta) para después del PR 25.
 
+## ▶️ Voz: dictar la lista y buscar recetas hablando (2026-12-03, aprobado por la PO)
+
+Arquitectura elegida por la PO: **micrófono del navegador + reglas propias, S/ 0** (sin servicio
+de transcripción pago ni IA). Mi lista tiene un 🎤 junto al «+»: escucha, muestra lo oído y una
+**vista previa editable** (producto, cantidad, medida); nada entra sin «Agregar». Lo que ya está se
+**suma** si la cuenta existe (1 kg + 2 kg = 3 kg) o se **deja** (nunca se duplica en silencio); lo
+que no tiene cantidad va sin cantidad; medidas raras («un atado») van tal cual con aviso; «saca…»
+dictado no quita nada. «Lo que falta para ají de gallina» trae la receta entera sin lo que ya está
+y con la despensa apagada. Recetas estrena **buscador** (antes solo chips por momento): ingredientes,
+minutos, momento, «sin lácteos»/vegetariano deducidos de los ingredientes; «fácil» y «económica» se
+dicen como «todavía no sé». Evals N (29 casos) y `npm run recorrido:voz` (micrófono simulado, en CI).
+Por aprender: ¿cuántas familias dictan en vez de escribir? ¿Dictan la lista entera de una vez? ¿Qué
+falla más el reconocimiento de Android con palabras peruanas?
+
 ## ▶️ Lista de la casa y recetas en la cuenta (2026-12-03, aprobado por la PO)
 
 - **Lista de la casa**: UNA lista viva por casa, la misma en todos los celulares (antes el enlace de

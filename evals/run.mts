@@ -2,7 +2,7 @@
 //
 //   npm run evals                          todo
 //   npm run evals:smoke                    solo lo que el producto ya promete (alcance «hoy»)
-//   npm run evals -- --categoria D         una categoría (A..L)
+//   npm run evals -- --categoria D         una categoría (A..N)
 //   npm run evals -- --caso C-007,E-004    casos sueltos
 //   npm run evals -- --capa tienda         una capa
 //   npm run evals -- --etiqueta "prompt v2" nombre para comparar después
