@@ -162,7 +162,7 @@ function Sello({ children, tono = "pino" }: { children: React.ReactNode; tono?: 
         padding: "4px 10px",
         borderRadius: 999,
         fontSize: 12.5,
-        fontWeight: 800,
+        fontWeight: 700,
         background: tono === "pino" ? color.pino : color.aji,
         color: tono === "pino" ? "#fff" : color.tinta,
         whiteSpace: "nowrap",
@@ -231,7 +231,7 @@ export function TuTienda({
     <div style={tarjeta(true)}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
         <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>
+          <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>
             {tienda?.nombre ?? cadena}
           </span>
           <span style={{ ...lapiz, display: "block" }}>
@@ -263,7 +263,7 @@ export function TuTienda({
               style={{
                 font: "inherit",
                 fontSize: 14,
-                fontWeight: 600,
+                fontWeight: 500,
                 minHeight: 36,
                 maxWidth: 140,
                 padding: "4px 6px",
@@ -309,7 +309,7 @@ export function TuTienda({
         </p>
       )}
       {envio.tipo === "no-llega" && distrito !== OTRO_DISTRITO && (
-        <p style={{ ...lapiz, margin: "0 0 2px" }}>{cadena} no despacha ahí: recoger en tienda es gratis.</p>
+        <p style={{ ...lapiz, margin: "0 0 2px" }}>{cadena} no llega a tu dirección. Puedes recogerlo gratis en la tienda.</p>
       )}
 
       <div style={{ borderTop: `1px dashed ${color.renglon}`, margin: "8px 0 2px" }} />
@@ -317,7 +317,7 @@ export function TuTienda({
         fuerte
         izquierda="Total"
         derecha={
-          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.03em" }}>
+          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.02em" }}>
             {monto > 0 ? soles(redondo(monto + cobroEnvio)) : "S/ —"}
           </span>
         }
@@ -351,7 +351,7 @@ export function TuTienda({
         >
           <Fila
             izquierda={<span style={{ fontWeight: 700 }}>Con tu {conTarjeta.tarjeta}</span>}
-            derecha={<span style={{ ...plata, fontWeight: 800 }}>−{soles(conTarjeta.ahorro)}</span>}
+            derecha={<span style={{ ...plata, fontWeight: 700 }}>−{soles(conTarjeta.ahorro)}</span>}
           />
           <p style={{ ...lapiz, margin: 0 }}>
             En {conTarjeta.productos} {conTarjeta.productos === 1 ? "producto" : "productos"} con precio especial.{" "}
@@ -517,7 +517,7 @@ export function OtraTienda({
     return (
       <div style={tarjeta(true)}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 800 }}>{destino.tienda.nombre}</span>
+          <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
           <Sello>{etiqueta}</Sello>
         </div>
         {cuenta}
@@ -612,7 +612,7 @@ export function Desplegable({
         }}
       >
         <span>{titulo}</span>
-        <span style={{ ...lapiz, fontWeight: 600, whiteSpace: "nowrap" }}>
+        <span style={{ ...lapiz, fontWeight: 500, whiteSpace: "nowrap" }}>
           {resumen} {abierto ? "▴" : "▾"}
         </span>
       </button>
@@ -651,7 +651,7 @@ export function FilaPago({
       }}
     >
       <span>{pago ? "Tu forma de pago" : "¿Tienes tarjeta con descuento?"}</span>
-      <span style={{ ...lapiz, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+      <span style={{ ...lapiz, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
         {pago ? (dichas.length ? dichas.join(" · ") : "Ninguna") : ""} ›
       </span>
     </button>
@@ -853,7 +853,7 @@ export function TottusCard({
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <Punto on={false} />
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>Tottus</span>
+            <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>Tottus</span>
             <span style={{ ...lapiz, display: "block" }}>Solo para comparar · precios online de Lima</span>
           </span>
           {/* Sin envío no hay «Ahorras»: el ahorro realista lo cuenta. */}
@@ -881,7 +881,7 @@ export function TottusCard({
           <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total)}</span>
           {totalCmr != null && totalCmr < total && (
             <>
-              <span>💳 con CMR</span>
+              <span>con CMR</span>
               <span />
               <span style={{ textAlign: "right", color: color.tinta }}>{soles(totalCmr)}</span>
             </>
@@ -952,7 +952,7 @@ function AvisoTottus() {
     >
       {/* La Yuca: lo difícil, pero con salida. El aviso sigue igual de visible. */}
       <Dice quien="yuca">Con Tottus te toca un poco más de trabajo, pero se puede.</Dice>
-      <strong style={{ display: "block", fontSize: 14.5, marginBottom: 4 }}>⚠️ Ojo con Tottus</strong>
+      <strong style={{ display: "block", fontSize: 14.5, marginBottom: 4 }}>Ojo con Tottus</strong>
       <span style={{ display: "block" }}>
         <strong>Su carrito no se llena solo:</strong> agregas cada producto a mano en su web.
       </span>

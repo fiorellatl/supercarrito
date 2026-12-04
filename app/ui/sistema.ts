@@ -43,19 +43,19 @@ export const color = {
   apagado: "#BDBDBD",
 } as const;
 
-// Una sola familia, sin serif (decisión de la PO): Bricolage Grotesque, la del
-// letrero pintado del puesto. Se carga con `display=swap` y cae a la redondeada
-// del sistema si no llega.
+// Una sola familia, sin serif: Bricolage Grotesque. La PO probó Archivo,
+// Schibsted, Familjen y Gabarito (2026-12-04) y se quedó con esta: «me gusta
+// más ese estilo con más personalidad». Títulos en 800 y apretados; el texto,
+// en 400–500.
 export const fuente =
   "'Bricolage Grotesque', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif";
+
+// El logo usa la misma letra en 800.
+export const fuenteLogo = fuente;
 
 // La letra de la boleta: monoespaciada, como la ticketera del supermercado.
 // Solo para renglones de boleta y sellos; nunca para lo que escribe la familia.
 export const fuenteBoleta = "'Space Mono', ui-monospace, Menlo, monospace";
-
-// La marca, y solo la marca: «SUPER / CARRITO» apilado en Lilita One, gordita
-// y de cartel (decisión de la PO, 2026-11-26, junto con la papa).
-export const fuenteMarca = "'Lilita One', 'Bricolage Grotesque', system-ui, sans-serif";
 
 // El renglón. Todo lo que vive en la libreta cae en él o en un múltiplo.
 export const RENGLON = 38;
@@ -97,7 +97,7 @@ export const lapiz: CSSProperties = {
 // una columna que no se puede comparar de un vistazo.
 export const plata: CSSProperties = {
   fontVariantNumeric: "tabular-nums",
-  fontWeight: 600,
+  fontWeight: 500,
   color: color.tinta,
 };
 

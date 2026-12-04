@@ -59,7 +59,7 @@ export default function Foto({
           }}
         />
       ) : porElegir ? (
-        <span aria-hidden style={{ fontSize: lado * 0.38, fontWeight: 800, color: color.tinta, lineHeight: 1 }}>?</span>
+        <span aria-hidden style={{ fontSize: lado * 0.38, fontWeight: 700, color: color.tinta, lineHeight: 1 }}>?</span>
       ) : (
         // Sin imagen no dibujamos un icono de "roto": dejamos el hueco con la
         // forma final, igual que el esqueleto. Nada salta cuando llega.

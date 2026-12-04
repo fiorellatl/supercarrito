@@ -97,8 +97,8 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
           style={{
             ...plata,
             fontSize: 40,
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             marginTop: 2,
           }}
@@ -119,7 +119,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
               </>
             ) : (
               <>
-                <span style={{ color: diferencia > 0 ? color.rojo : color.tinta, fontWeight: 600 }}>
+                <span style={{ color: diferencia > 0 ? color.rojo : color.tinta, fontWeight: 500 }}>
                   {soles(Math.abs(diferencia))} {diferencia > 0 ? "más" : "menos"}
                 </span>{" "}
                 que en {previo.mes} ({soles(previo.total)})
@@ -150,7 +150,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
                   }}
                 >
                   <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                    <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: color.tinta }}>{c.nombre}</span>
+                    <span style={{ flex: 1, fontSize: 15, fontWeight: 500, color: color.tinta }}>{c.nombre}</span>
                     <span style={{ ...plata, fontSize: 15 }}>{soles(c.monto)}</span>
                     <span
                       aria-hidden
@@ -238,7 +238,7 @@ function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
   const resto = marcas.slice(3, 9);
   return (
     <section aria-label="Tus marcas del mes" style={{ border: `1.5px solid ${color.renglon}`, borderRadius: 22, padding: 14 }}>
-      <div style={{ fontSize: 17, fontWeight: 800, color: color.tinta, letterSpacing: "-0.01em" }}>
+      <div style={{ fontSize: 17, fontWeight: 700, color: color.tinta, letterSpacing: "-0.01em" }}>
         Tus marcas de {mes}
       </div>
       <div
@@ -268,7 +268,7 @@ function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
             <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.rojo : color.lapiz2 }}>
               {k === 0 ? "✓ N.º 1" : `N.º ${k + 1}`}
             </span>
-            <span style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
+            <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
             <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: "tabular-nums" }}>
               {m.productos} {m.productos === 1 ? "producto" : "productos"}
               <br />
@@ -324,7 +324,7 @@ function CambiaronDePrecio({ cambios }: { cambios: CambioDePrecio[] }) {
               borderBottom: k < visibles.length - 1 ? `1px solid ${color.renglon}` : "none",
             }}
           >
-            <span style={{ fontSize: 15, fontWeight: 600, color: color.tinta, minWidth: 0 }}>{c.nombre}</span>
+            <span style={{ fontSize: 15, fontWeight: 500, color: color.tinta, minWidth: 0 }}>{c.nombre}</span>
             <span
               style={{
                 ...plata,
