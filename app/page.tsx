@@ -65,6 +65,7 @@ import {
   marcarCompra,
   partir,
   quitar,
+  quitarCantidadInicial,
   sacar,
   type Libreta,
   type Linea,
@@ -367,7 +368,6 @@ export default function App() {
   // DESPUÉS del salto a Wong, sobre la compra que acaba de cruzar.
   const [listas, setListas] = useState<ListaGuardada[]>([]);
   const [verListaId, setVerListaId] = useState<string | null>(null);
-  const [compraRecien, setCompraRecien] = useState<CompraCerrada | null>(null);
   const [nombreLista, setNombreLista] = useState("");
   const [renombrando, setRenombrando] = useState(false);
   const verLista = listas.find((l) => l.id === verListaId) ?? null;
@@ -1258,20 +1258,6 @@ export default function App() {
     });
   }
 
-  function guardarLista(c: CompraCerrada, nombre: string) {
-    const lista: ListaGuardada = {
-      id: `l${c.ts}`,
-      nombre: nombre.trim(),
-      creada: Date.now(),
-      desdeCompra: c.ts,
-      lineas: c.lineas.map((x) => ({ nombre: x.nombre, cantidad: x.cantidad, unidad: x.unidad, activa: true })),
-    };
-    cambiarListas((ls) => [lista, ...ls.filter((l) => l.id !== lista.id)]);
-    setCompraRecien(null);
-    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
-    ofrecerCuenta();
-  }
-
   // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
   // línea se guarda con el producto que quedó elegido (su nombre exacto es la
   // búsqueda que mejor acierta) y su cantidad; si aún no hay producto, con lo
@@ -1387,7 +1373,6 @@ export default function App() {
     };
     void repositorioCompras.agregar(compra);
     setCompras((cs) => [compra, ...cs]);
-    setCompraRecien(compra);
     setNombreLista("");
 
     // La lista no se vacía: se resuelve. Se va la línea cuyos productos
@@ -1493,17 +1478,12 @@ export default function App() {
     if (!cola || hoja) return;
     if (!siguiente) {
       setCola(null);
-      // Solo se festeja lo que es verdad: si algo no está en la tienda, se
-      // dice cuánto suma y cuánto falta (revisión de diseño, 2026-12-03).
+      // Solo se festeja lo que es verdad (revisión de diseño, 2026-12-03). Si
+      // algo no está en la tienda, NO va otro aviso flotante: ya lo dicen la
+      // tarjeta de arriba y la barra del total («Suman 4 de 8»). Antes se decía
+      // tres veces y el aviso tapaba la lista (mapa del viaje, 2026-12-04).
       const faltan = sinEncontrar.length + agotados.length;
-      setAviso({
-        texto:
-          faltan === 0
-            ? "Listo: todo lo de tu lista ya suma."
-            : `Suman ${activos.length - faltan} de ${activos.length}. ${faltan} ${
-                faltan === 1 ? "no está" : "no están"
-              } en ${tuCadena}.`,
-      });
+      if (faltan === 0) setAviso({ texto: "Listo: todo lo de tu lista ya suma." });
       return;
     }
     setHoja({
@@ -1756,6 +1736,7 @@ export default function App() {
           }}
           onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
           botonCuenta={botonCuenta}
+          enMiLista={lineasCompra.length}
         />
         {hojaCuenta && (
           <HojaCuenta titulo="Entra a tu cuenta" onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
@@ -1764,6 +1745,7 @@ export default function App() {
         {!hojaCuenta && (
         <Navegacion
           fija
+          cuantos={(vivos.length || lineasCompra.length) || undefined}
           onIr={(l) => {
             // Desde el inicio, la barra también entra: crea la casa como
             // «Empezar» y va directo al lugar. Solo Mi lista pide tienda.
@@ -2361,7 +2343,11 @@ export default function App() {
           estado="listo"
           // El sello festeja solo una compra que cruzó entera.
           sello={(ultimaCompra?.quedaron ?? 0) === 0}
-          titulo={`Tu compra está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
+          // «Carrito», no «compra»: todavía falta entrar, elegir horario y pagar
+          // allá, y no sabemos si lo hizo (mapa del viaje, 2026-12-04). Tampoco
+          // se pide un nombre: la compra ya quedó en Mis compras para repetirla,
+          // y la PO decidió no darle tareas a la familia (2026-12-03).
+          titulo={`Tu carrito está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
             ultimaCompra?.n === 1 ? "producto" : "productos"
           }.`}
           texto={
@@ -2369,52 +2355,10 @@ export default function App() {
               ? `Allá eliges el horario de entrega y pagas. ${ultimaCompra?.quedaron} ${
                   ultimaCompra?.quedaron === 1 ? "cosa no cruzó: sigue anotada" : "cosas no cruzaron: siguen anotadas"
                 } en tu lista.`
-              : "Allá eliges el horario de entrega y pagas. Tu lista quedó limpia."
+              : "Allá eliges el horario de entrega y pagas. Queda en Mis compras para repetirlo."
           }
           accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
-        >
-          {compraRecien && compraRecien.lineas.length > 0 && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (nombreLista.trim()) guardarLista(compraRecien, nombreLista);
-              }}
-              style={{ width: "100%", maxWidth: 340, display: "grid", gap: 8, marginTop: 6, textAlign: "left" }}
-            >
-              <label htmlFor="nombre-lista" style={{ fontSize: 15, fontWeight: 600, color: color.tinta }}>
-                ¿Le pones nombre para repetirla?
-              </label>
-              <input
-                id="nombre-lista"
-                value={nombreLista}
-                onChange={(e) => setNombreLista(e.target.value)}
-                placeholder="Compra del domingo"
-                maxLength={40}
-                style={{
-                  font: "inherit",
-                  fontSize: 16,
-                  padding: "12px 14px",
-                  borderRadius: 14,
-                  border: `1.5px solid ${color.renglon}`,
-                  background: color.papel,
-                  color: color.tinta,
-                }}
-              />
-              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                <Boton variante="lleno" chico disabled={!nombreLista.trim()}>
-                  Guardar
-                </Boton>
-                <button
-                  type="button"
-                  onClick={() => setCompraRecien(null)}
-                  style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 40 }}
-                >
-                  Ahora no
-                </button>
-              </div>
-            </form>
-          )}
-        </PantallaCalma>
+        />
       )}
 
       {ruta === "casa" && (
@@ -2435,6 +2379,11 @@ export default function App() {
               <Vacio
                 titulo="Todavía no sé nada de tu casa."
                 texto="Aquí irán apareciendo tu tienda, tus marcas y tus compras, solo de verte comprar. No hay nada que llenar."
+                accion={
+                  <Boton variante="lleno" onClick={() => irA("lista")}>
+                    Armar mi primera lista
+                  </Boton>
+                }
               />
             ) : (
               <>
@@ -2542,7 +2491,7 @@ export default function App() {
                   <>
                     <Seccion>Lo que ya sé de tu casa</Seccion>
                     {Object.entries(perfil.preferencias).map(([clave, pref]) => (
-                      <Fila key={clave} titulo={fraseDe(clave, pref)} nota={motivoDe(pref)} />
+                      <Fila key={clave} titulo={fraseDe(clave, pref, nombreDelSku(compras, pref.skuElegido))} nota={motivoDe(pref)} />
                     ))}
                   </>
                 )}
@@ -3021,8 +2970,22 @@ export default function App() {
 // El perfil es opinión derivada, y una opinión se escribe en frases de casa.
 // Si esto pareciera una base de datos, la familia dejaría de sentirlo suyo.
 
-function fraseDe(clave: string, pref: Preferencia): string {
-  const cosa = clave.charAt(0).toUpperCase() + clave.slice(1);
+// El nombre del producto que eligió, tal como lo vio en su compra. La clave es
+// el texto guardado por dentro («arroz costeno 5 kg», sin tildes): mostrarla
+// enseñaba cómo guardamos, no lo que la familia sabe (mapa del viaje, 2026-12-04).
+function nombreDelSku(compras: CompraCerrada[], sku?: string): string | undefined {
+  if (!sku) return undefined;
+  for (const c of compras) for (const l of c.lineas) if (l.sku === sku && l.nombre) return l.nombre;
+  return undefined;
+}
+
+function fraseDe(clave: string, pref: Preferencia, producto?: string): string {
+  if (producto) {
+    const conMarca = pref.marca && !producto.toLowerCase().includes(pref.marca.toLowerCase()) ? `${producto} ${pref.marca}` : producto;
+    return pref.formato ? `${conMarca}, ${pref.formato}` : conMarca;
+  }
+  const limpia = quitarCantidadInicial(clave).trim() || clave;
+  const cosa = limpia.charAt(0).toUpperCase() + limpia.slice(1);
   if (pref.marca && pref.formato) return `${cosa} es ${pref.marca}, ${pref.formato}`;
   if (pref.marca) return `${cosa} es ${pref.marca}`;
   if (pref.sensibilidadPrecio === "mas_barato") return `${cosa}, siempre lo más barato`;

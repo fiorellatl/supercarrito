@@ -4,6 +4,18 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
+
+Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:
+**«leche gloria 6»** ya son 6 y «huevos 15» busca huevos (el número al final, como en WhatsApp; no
+se toca «talla 4», «etapa 3», «menú 2» ni «5 kg» de presentación; evals C-037…041). El final dice
+**«Tu carrito está en X»** (no «compra») y ya no pide nombre: la compra queda en Mis compras. El
+letrero del inicio cuenta Mi lista (al volver decía «0 en tu carrito»). Lo que no está en la tienda
+se dice una vez (tarjeta + barra), sin aviso flotante. Con solo el distrito: «despacha a Surco», sin
+«tu casa» ni metros. «Lo que ya sé» muestra el producto elegido, no el texto guardado; «Tus marcas»
+desde la 2.ª compra; Compras vacía con «Armar mi primera lista». Sigue: W1 comparar antes de
+arreglar, W2 lista compacta, W3 portada de regreso, W4 «¿Llegó todo?».
+
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
 Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había

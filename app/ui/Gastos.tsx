@@ -224,7 +224,8 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
         </div>
       </section>
 
-      {mes.marcas.length > 0 && <TusMarcas mes={mes.mes} marcas={mes.marcas} />}
+      {/* Un podio con una sola compra no dice nada: desde la segunda (mapa del viaje, 2026-12-04). */}
+      {mes.marcas.length > 0 && mes.compras >= 2 && <TusMarcas mes={mes.mes} marcas={mes.marcas} />}
 
       {i === 0 && cambios.length > 0 && <CambiaronDePrecio cambios={cambios} />}
     </div>

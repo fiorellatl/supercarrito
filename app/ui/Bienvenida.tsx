@@ -615,8 +615,12 @@ export default function Bienvenida({
   onEntrar,
   onCuenta,
   botonCuenta,
+  enMiLista = 0,
 }: {
   onEntrar: (entrada: Entrada) => void;
+  // Lo que ya está en Mi lista: quien vuelve no tiene que ver «0 en tu carrito»
+  // con su lista llena (mapa del viaje, 2026-12-04).
+  enMiLista?: number;
   // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
   // celular entra y recupera sus listas.
   onCuenta?: () => void;
@@ -649,9 +653,10 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta solo lo que escribiste (cada renglón o coma es una
-  // cosa); el ejemplo de abajo no suma (PO, 2026-12-04).
-  const enCarrito = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
+  // El letrero cuenta solo lo tuyo: lo que ya está en Mi lista más lo que
+  // escribes aquí (cada renglón o coma es una cosa); el ejemplo de abajo no
+  // suma (PO, 2026-12-04).
+  const enCarrito = enMiLista + lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
 
   const atajo = (texto: string, onClick: () => void) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">

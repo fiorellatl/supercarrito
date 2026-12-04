@@ -782,6 +782,112 @@
     ]
    },
    "por_que": "Una bolsa no dice cuántos panes: se pregunta (decisión de la PO, 2026-11-29)."
+  },
+  {
+   "id": "C-037",
+   "titulo": "Número al final: «leche gloria 6» son 6",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "leche gloria 6"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "leche gloria",
+      "cantidad": 6,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Mapa del viaje (2026-12-04): el número al final, como se escribe en WhatsApp, se perdía en silencio."
+  },
+  {
+   "id": "C-038",
+   "titulo": "Número al final: «huevos 15» busca huevos, 15",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "huevos 15"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 15,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Mapa del viaje (2026-12-04): el número al final, como se escribe en WhatsApp, se perdía en silencio. Con el 15 pegado no se encontraba."
+  },
+  {
+   "id": "C-039",
+   "titulo": "Número y envase al final: «pan 10 und»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "pan 10 und"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pan",
+      "cantidad": 10,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Mapa del viaje (2026-12-04): el número al final, como se escribe en WhatsApp, se perdía en silencio."
+  },
+  {
+   "id": "C-040",
+   "titulo": "«pañales talla 4» no es una cantidad",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "pañales talla 4"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pañales talla 4"
+     }
+    ]
+   },
+   "por_que": "La talla es parte del producto: no se adivina una cantidad."
+  },
+  {
+   "id": "C-041",
+   "titulo": "«arroz costeño 5 kg» al final es la presentación, no se toca",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "arroz costeño 5 kg"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "arroz costeño 5 kg"
+     }
+    ]
+   },
+   "por_que": "Un peso al final suele ser el tamaño de la bolsa; leerlo como 5 kg de arroz sería inventar."
   }
  ]
 }
