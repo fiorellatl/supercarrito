@@ -117,7 +117,7 @@ async function recorrido(browser, tamano) {
         .click({ timeout: 3000 })
         .then(async () => {
           await s.page.waitForTimeout(600);
-          return ve(s.page, /cuenta|aparatos/i);
+          return ve(s.page, /cuenta|aparatos|Entrar a Listaza/i);
         })
         .catch(() => false);
       await revisar(t, tamano, "«Entrar» del toldo no abre la hoja de entrar", abrio, () => lista(s.page));

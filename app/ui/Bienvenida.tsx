@@ -737,14 +737,8 @@ export default function Bienvenida({
               {pista}
             </p>
           )}
-          <p
-            className="sc-k-nota"
-            style={{ marginTop: 12, textAlign: "center" }}
-          >
-            No necesitas cuenta. Tu lista se queda en tu celular.
-          </p>
           {onCuenta && (
-            <p className="sc-k-nota" style={{ marginTop: 6, textAlign: "center" }}>
+            <p className="sc-k-nota" style={{ marginTop: 12, textAlign: "center" }}>
               ¿Ya tienes cuenta?{" "}
               <button
                 type="button"
