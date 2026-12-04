@@ -865,6 +865,11 @@ export default function Bienvenida({
           <ul className="sc-k-pie-datos">
             <li>Sin cuenta obligatoria: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
+            <li>
+              <a href="/privacidad" style={{ color: "inherit" }}>
+                Privacidad
+              </a>
+            </li>
             <li>© {new Date().getFullYear()} Listaza</li>
           </ul>
         </div>

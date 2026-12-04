@@ -24,6 +24,25 @@ marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se
 (`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
 Queda W5 (una lista, una puerta) para después del PR 25.
 
+## ▶️ Lista de la casa y recetas en la cuenta (2026-12-03, aprobado por la PO)
+
+- **Lista de la casa**: UNA lista viva por casa, la misma en todos los celulares (antes el enlace de
+  WhatsApp mandaba una copia). Vive en Compras, arriba. **Decisión de la PO: cualquiera con el enlace
+  anota, sin cuenta**: la clave larga del enlace es el permiso; «Cambiar el enlace» deja fuera a quien
+  tenía el anterior. Quien la abre pone su nombre (opcional) y entra sin que se le pida dirección.
+  Cada producto dice quién lo anotó; «Armar el carrito con esto» la pasa a Mi lista; al tocar
+  «Comprar en X», lo que cruzó queda **«Ya comprado» para todos**. Los cambios viajan como
+  operaciones (anotar, marcar, quitar), así dos personas que anotan a la vez no se pisan; sin red se
+  anota igual y se sube al volver; abierta, se refresca cada 5 s. `lib/lista-casa.ts` (reglas) ·
+  `lib/lista-casa-store.ts` (Supabase o muestra local, `NEXT_PUBLIC_LISTA_CASA`).
+- **Recetas propias y semana en la cuenta**: suben solas con sesión de Google y se juntan por id la
+  primera vez (gana la cuenta, nada se pierde). En Mis recetas, sin cuenta, una línea para entrar.
+- Supabase: tablas `listas_de_casa` (sin políticas: solo por funciones que piden la clave) y
+  `recetas_de_usuario` (cada quien la suya), en `supabase/esquema.sql`.
+- Evals M (16 casos) + paso 5 del recorrido en navegador. Fuera: correo, recetas públicas, avisos.
+- Por aprender: ¿cuántas casas tienen 2+ personas anotando en la primera semana? ¿«Ya comprado»
+  evita compras dobles? Primera prueba: Fiore y Wenz.
+
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
 Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había

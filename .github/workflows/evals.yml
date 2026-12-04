@@ -37,6 +37,7 @@ jobs:
     timeout-minutes: 10
     env:
       CATALOG_PROVIDER: fake
+      NEXT_PUBLIC_LISTA_CASA: muestra
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
