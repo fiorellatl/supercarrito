@@ -50,7 +50,7 @@ export default function Editar() {
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16 }}>
-        <h1 style={{ fontSize: 21, fontWeight: 600, letterSpacing: "-0.03em", margin: 0 }}>
+        <h1 style={{ fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em", margin: 0 }}>
           Menús y recetas
         </h1>
         <Link href="/" style={{ ...lapiz, color: color.lapiz, textDecoration: "none" }}>

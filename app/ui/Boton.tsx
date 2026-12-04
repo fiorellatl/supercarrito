@@ -19,7 +19,7 @@ type Variante = "lleno" | "fantasma" | "suave";
 const base: CSSProperties = {
   fontFamily: fuente,
   fontSize: 14,
-  fontWeight: 600,
+  fontWeight: 500,
   letterSpacing: "-0.01em",
   borderRadius: radio.boton,
   padding: "12px 18px",
@@ -36,7 +36,7 @@ const formas: Record<Variante, CSSProperties> = {
     border: 0,
     background: color.tinta,
     color: "#fff",
-    fontWeight: 800,
+    fontWeight: 700,
     fontSize: 15.5,
     padding: "14px 22px",
     boxShadow: `0 4px 0 ${color.papaya}`,

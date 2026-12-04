@@ -34,10 +34,13 @@ type Super = {
   logo: string;
   soloComparar?: boolean;
   fondo?: string;
+  // Altura del logo relativa a la de la tarjeta: los SVG traen aire distinto
+  // (Metro es un círculo chico), así se ven del mismo tamaño (2026-12-04).
+  escala?: number;
 };
 const SUPERS: Super[] = [
   { nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
-  { nombre: "Metro", logo: "/supers/metro.svg" },
+  { nombre: "Metro", logo: "/supers/metro.svg", escala: 1.5 },
   { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
   { nombre: "Makro", logo: "/supers/makro.svg" },
   { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
@@ -50,14 +53,15 @@ function Letrero({ s }: { s: Super }) {
     <li
       className={`sc-k-tienda${s.soloComparar ? " sc-k-solo" : ""}`}
       style={{
-        background: s.soloComparar ? "transparent" : (s.fondo ?? color.boleta),
+        background: s.fondo ?? color.boleta,
+        borderColor: s.fondo ?? undefined,
       }}
     >
       {sinLogo ? (
         <span
           style={{
-            fontSize: 15,
-            fontWeight: 800,
+            fontSize: 16,
+            fontWeight: 700,
             letterSpacing: "-0.02em",
             color: s.fondo ? "#fff" : color.carbon,
             textAlign: "center",
@@ -75,7 +79,7 @@ function Letrero({ s }: { s: Super }) {
           onError={() => setSinLogo(true)}
           style={{
             maxWidth: "100%",
-            maxHeight: s.soloComparar ? 24 : 38,
+            height: `calc(var(--logo) * ${s.escala ?? 1})`,
             objectFit: "contain",
             display: "block",
           }}
@@ -374,7 +378,8 @@ function LetreroCarrito({ n }: { n: number }) {
 }
 
 function Escena1({ p }: { p: number }) {
-  const hasta = Math.min(1, p / 0.7);
+  // Arranca con dos renglones impresos: la escena nunca se ve vacía (2026-12-04).
+  const hasta = 0.32 + 0.68 * Math.min(1, p / 0.7);
   return (
     <div className="sc-k-ticketera">
       <div className="sc-k-ranura" aria-hidden />
@@ -411,104 +416,71 @@ function Escena1({ p }: { p: number }) {
   );
 }
 
-// La etiqueta de la boleta más barata: chica, arriba de la boleta y sin tapar
-// ningún número (PO, 2026-11-29: el sello encima «se veía feo y no se leía»).
-function EtiquetaBarato({ monto, ve }: { monto: number; ve: boolean }) {
-  return (
-    <span className={`sc-k-etiqueta${ve ? " sc-k-ve" : ""}`} aria-hidden={!ve}>
-      <b>★ Más barato</b>
-      <span>{soles(monto)} menos</span>
-    </span>
-  );
-}
-
+// Comparo (2026-12-04): una sola boleta, el mismo producto en una fila y el
+// precio de cada supermercado al lado. El más barato de cada fila va en rojo y,
+// al final, cuánto ahorras en soles. Arranca con dos filas: nunca un total en
+// S/ 0.00; el total y el ahorro salen recién cuando ya está todo sumado.
 function Escena2({ p }: { p: number }) {
   const e = Math.min(1, p / 0.62);
-  // Cada renglón entra a la vez en las dos boletas y el total lo va sumando.
   const filas = RENGLONES.length + 1;
-  const entra = (i: number) => tramo(e, (i + 0.3) / (filas + 0.3), 0.07);
+  const entra = (i: number) =>
+    i < 2 ? 1 : tramo(e, (i - 1.7) / (filas - 1.7), 0.08);
   const resto = entra(RENGLONES.length);
-  const boleta = (
-    nombre: string,
-    items: { n: string; c: string; monto: number }[],
-    total: number,
-    giro: string,
-    gana: boolean,
-    ve: boolean,
-  ) => {
-    const visto = items.reduce(
-      (a, it, i) => a + (entra(i) > 0.5 ? it.monto : 0),
-      0,
-    );
-    const suma = resto > 0.5 ? total : visto;
-    const cuantos =
-      items.filter((_, i) => entra(i) > 0.5).length + (resto > 0.5 ? 1 : 0);
-    return (
-      <div className={gana ? "sc-k-gana" : "sc-k-pierde"}>
-        <div className="sc-k-cadena">{nombre}</div>
-        <div className="sc-k-etiqueta-sitio">
-          {gana && <EtiquetaBarato monto={TOTAL_WONG - TOTAL_METRO} ve={ve} />}
-        </div>
-        <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
-          {items.map((it, i) => {
-            const o = entra(i);
-            return (
-              <div
-                key={it.n}
-                className="sc-k-fila"
-                style={{
-                  opacity: o,
-                  transform: `translateY(${((1 - o) * 5).toFixed(1)}px)`,
-                }}
-              >
-                <span>{it.n}</span>
-                <b>{soles(it.monto)}</b>
-                <small>{it.c}</small>
-              </div>
-            );
-          })}
-          <div className="sc-k-fila" style={{ opacity: resto }}>
-            <span>+ {PRODUCTOS - RENGLONES.length} más</span>
-            <b>{soles(total - items.reduce((a, it) => a + it.monto, 0))}</b>
-          </div>
-          <div className="sc-k-total">
-            <span>TOTAL</span>
-            <span key={cuantos} className={cuantos ? "sc-k-suma" : undefined}>
-              {soles(suma)}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  };
-  const ve = p > 0.7;
+  const sumado = resto > 0.5;
+  const restoM = TOTAL_METRO - RENGLONES.reduce((a, r) => a + r.m, 0);
+  const restoW = TOTAL_WONG - RENGLONES.reduce((a, r) => a + r.w, 0);
+  const ahorro = TOTAL_WONG - TOTAL_METRO;
   return (
     <>
-      <div className={`sc-k-comparo${ve ? " sc-k-elegida" : ""}`}>
-        <div className="sc-k-par">
-          {boleta(
-            "Metro",
-            RENGLONES.map((r) => ({
-              n: r.n,
-              c: r.c.replace("S/ ", ""),
-              monto: r.m,
-            })),
-            TOTAL_METRO,
-            "rotate(-1.5deg)",
-            true,
-            ve,
-          )}
-          {boleta(
-            "Wong",
-            RENGLONES.map((r) => ({ n: r.n, c: r.cw, monto: r.w })),
-            TOTAL_WONG,
-            "rotate(1.5deg) translateY(10px)",
-            false,
-            ve,
-          )}
+      <div className="sc-k-boleta sc-k-compara">
+        <div className="sc-k-cmp sc-k-cmp-cab">
+          <span>Producto</span>
+          <span>Metro</span>
+          <span>Wong</span>
+        </div>
+        {RENGLONES.map((r, i) => {
+          const o = entra(i);
+          return (
+            <div
+              key={r.n}
+              className="sc-k-cmp"
+              style={{
+                // Lo que aún no entra no ocupa lugar: la boleta crece al
+                // imprimirse y nunca se ve un hueco en blanco.
+                display: o > 0.01 ? undefined : "none",
+                opacity: o,
+                transform: `translateY(${((1 - o) * 6).toFixed(1)}px)`,
+              }}
+            >
+              <span>
+                {r.n}
+                <small>{r.c.split(" × ")[0]}</small>
+              </span>
+              <b className={r.m <= r.w ? "sc-k-barato" : undefined}>
+                {soles(r.m).replace("S/ ", "")}
+              </b>
+              <b className={r.w < r.m ? "sc-k-barato" : undefined}>
+                {soles(r.w).replace("S/ ", "")}
+              </b>
+            </div>
+          );
+        })}
+        <div className="sc-k-cmp" style={{ opacity: resto, display: resto > 0.01 ? undefined : "none" }}>
+          <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
+          <b>{soles(restoM).replace("S/ ", "")}</b>
+          <b>{soles(restoW).replace("S/ ", "")}</b>
+        </div>
+        <div className={`sc-k-cmp sc-k-cmp-total${sumado ? " sc-k-ve" : ""}`}>
+          <span>Total</span>
+          <b>{soles(TOTAL_METRO).replace("S/ ", "")}</b>
+          <b>{soles(TOTAL_WONG).replace("S/ ", "")}</b>
+        </div>
+        <div className={`sc-k-ahorro${sumado ? " sc-k-ve" : ""}`}>
+          <span>Ahorras en Metro</span>
+          <b>{soles(ahorro)}</b>
         </div>
       </div>
-      <p className="sc-k-nota" style={{ marginTop: 18 }}>
+      <p className="sc-k-nota" style={{ marginTop: 16 }}>
         Mismos productos, precios de tu tienda. El envío va aparte y se ve.
       </p>
     </>
@@ -517,7 +489,7 @@ function Escena2({ p }: { p: number }) {
 
 // La web del supermercado, tal como la vas a ver: tu carrito se llena solo.
 function Escena3({ p }: { p: number }) {
-  const k = Math.max(0, Math.min(1, (p - 0.15) / 0.55));
+  const k = Math.max(0.1, Math.min(1, (p - 0.15) / 0.55));
   const visibles = RENGLONES.filter(
     (_, i) => k > (i + 0.5) / (RENGLONES.length + 1),
   );
@@ -585,13 +557,16 @@ function Escena3({ p }: { p: number }) {
               <span>Subtotal</span>
               <span>{soles(subtotal)}</span>
             </div>
-            <div className="sc-k-pagar">Finalizar compra</div>
+            {/* Es el botón de Metro, no nuestro: se ve, pero no se toca. */}
+            <div className="sc-k-pagar" aria-hidden>
+              Finalizar compra
+            </div>
           </div>
         </div>
         <div className={`sc-k-pegatina${p > 0.75 ? " sc-k-ve" : ""}`}>
-          ARMADO POR
+          Armado por
           <br />
-          LISTAZA
+          Listaza
         </div>
       </div>
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
@@ -628,6 +603,15 @@ export default function Bienvenida({
   const campoRef = useRef<HTMLTextAreaElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const { refs, p } = useEscenas();
+  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
+  // letrero, para que no se coma la pantalla del celular (2026-12-04).
+  const [chico, setChico] = useState(false);
+  useEffect(() => {
+    const mira = () => setChico(window.scrollY > 40);
+    mira();
+    window.addEventListener("scroll", mira, { passive: true });
+    return () => window.removeEventListener("scroll", mira);
+  }, []);
 
   // «Pegar WhatsApp» pega de verdad en la libreta. Si el navegador no deja
   // leer el portapapeles, deja la caja lista para pegar a mano.
@@ -661,7 +645,7 @@ export default function Bienvenida({
 
   return (
     <div className="sc-kiosko">
-      <header className="sc-k-toldo">
+      <header className={`sc-k-toldo${chico ? " sc-k-toldo-chico" : ""}`}>
         <div className="sc-k-franjas" aria-hidden />
         <div className="sc-k-ondas" aria-hidden />
         <div className="sc-k-toldo-in">
@@ -695,11 +679,16 @@ export default function Bienvenida({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (lista.trim()) onEntrar({ tipo: "texto", texto: lista, pegada });
+            if (lista.trim()) {
+              onEntrar({ tipo: "texto", texto: lista, pegada });
+              return;
+            }
+            setPista("Escribe lo que falta, uno por renglón o con comas: pan, leche, huevos.");
+            campoRef.current?.focus();
           }}
         >
           <div className="sc-k-boleta sc-k-libreta">
-            <div className="sc-k-cab">LO QUE FALTA EN CASA</div>
+            <div className="sc-k-cab">Lo que falta en casa</div>
             <textarea
               ref={campoRef}
               aria-label="Lo que falta en casa"
@@ -725,11 +714,7 @@ export default function Bienvenida({
                 }}
               />
             </div>
-            <button
-              type="submit"
-              className="sc-boton sc-k-armar"
-              disabled={!lista.trim()}
-            >
+            <button type="submit" className="sc-boton sc-k-armar">
               Armar mi carrito
             </button>
           </div>
@@ -764,7 +749,6 @@ export default function Bienvenida({
       </section>
 
       <section className="sc-k-supers">
-        <span className="sc-k-paso">Trabajamos con estos supermercados</span>
         <h2>Te dejo el carrito listo en:</h2>
         <ul>
           {SUPERS.map((s) => (
@@ -776,12 +760,11 @@ export default function Bienvenida({
       <section
         ref={refs[0]}
         className="sc-k-escena"
-        style={{ height: "240vh" }}
+        style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">1 de 3</span>
-            <h2>Me pasas tu lista.</h2>
+            <h2>Escríbela como te salga.</h2>
           </div>
           <div className="sc-k-visual">
             <Escena1 p={p[0]} />
@@ -791,11 +774,10 @@ export default function Bienvenida({
       <section
         ref={refs[1]}
         className="sc-k-escena"
-        style={{ height: "220vh" }}
+        style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">2 de 3</span>
             <h2>Comparo los supermercados.</h2>
           </div>
           <div className="sc-k-visual">
@@ -806,11 +788,10 @@ export default function Bienvenida({
       <section
         ref={refs[2]}
         className="sc-k-escena"
-        style={{ height: "250vh" }}
+        style={{ height: "170vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">3 de 3</span>
             <h2>Te dejo el carrito armado.</h2>
           </div>
           <div className="sc-k-visual">

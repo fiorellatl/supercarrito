@@ -105,7 +105,7 @@ export default function PantallaCalma({
       <div
         style={{
           fontSize: 21,
-          fontWeight: 600,
+          fontWeight: 500,
           color: color.tinta,
           letterSpacing: "-0.025em",
           lineHeight: 1.3,
