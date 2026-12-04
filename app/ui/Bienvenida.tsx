@@ -23,6 +23,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Listaza } from "@/app/ui/Logo";
+import { useDictarEnCaja } from "@/app/ui/DictarEnCaja";
 import { color, fuente, soles } from "@/app/ui/sistema";
 
 // Con quién trabajamos (PO, 2026-11-28: logos oficiales). SVG de la web de cada
@@ -590,8 +591,12 @@ export default function Bienvenida({
   onEntrar,
   onCuenta,
   botonCuenta,
+  enMiLista = 0,
 }: {
   onEntrar: (entrada: Entrada) => void;
+  // Lo que ya está en Mi lista: quien vuelve no tiene que ver «0 en tu carrito»
+  // con su lista llena (mapa del viaje, 2026-12-04).
+  enMiLista?: number;
   // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
   // celular entra y recupera sus listas.
   onCuenta?: () => void;
@@ -603,6 +608,11 @@ export default function Bienvenida({
   const campoRef = useRef<HTMLTextAreaElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const { refs, p } = useEscenas();
+  // Dictar (voz, 2026-12-04): lo dicho se escribe en la caja y se corrige ahí.
+  const dictar = useDictarEnCaja(
+    (t) => setLista((l) => (l.trim() ? `${l.trimEnd()}, ${t}` : t)),
+    () => campoRef.current?.focus(),
+  );
   // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
   // letrero, para que no se coma la pantalla del celular (2026-12-04).
   const [chico, setChico] = useState(false);
@@ -633,9 +643,10 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta solo lo que escribiste (cada renglón o coma es una
-  // cosa); el ejemplo de abajo no suma (PO, 2026-12-04).
-  const enCarrito = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
+  // El letrero cuenta solo lo tuyo: lo que ya está en Mi lista más lo que
+  // escribes aquí (cada renglón o coma es una cosa); el ejemplo de abajo no
+  // suma (PO, 2026-12-04).
+  const enCarrito = enMiLista + lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
 
   const atajo = (texto: string, onClick: () => void) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
@@ -698,7 +709,12 @@ export default function Bienvenida({
               onPaste={() => setPegada(true)}
               placeholder={"pan, leche gloria, 2 kg de papa,\nhuevos…"}
               rows={4}
+              style={{ paddingRight: 52 }}
             />
+            <div style={{ position: "relative", height: 0 }}>
+              <div style={{ position: "absolute", right: 0, bottom: 6 }}>{dictar.boton}</div>
+            </div>
+            {dictar.aviso}
             <div className="sc-k-atajos">
               {atajo("Pegar WhatsApp", () => void pegar())}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}
@@ -726,14 +742,8 @@ export default function Bienvenida({
               {pista}
             </p>
           )}
-          <p
-            className="sc-k-nota"
-            style={{ marginTop: 12, textAlign: "center" }}
-          >
-            No necesitas cuenta. Tu lista se queda en tu celular.
-          </p>
           {onCuenta && (
-            <p className="sc-k-nota" style={{ marginTop: 6, textAlign: "center" }}>
+            <p className="sc-k-nota" style={{ marginTop: 12, textAlign: "center" }}>
               ¿Ya tienes cuenta?{" "}
               <button
                 type="button"
@@ -860,6 +870,11 @@ export default function Bienvenida({
           <ul className="sc-k-pie-datos">
             <li>Sin cuenta obligatoria: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
+            <li>
+              <a href="/privacidad" style={{ color: "inherit" }}>
+                Privacidad
+              </a>
+            </li>
             <li>© {new Date().getFullYear()} Listaza</li>
           </ul>
         </div>

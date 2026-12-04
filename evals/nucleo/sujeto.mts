@@ -32,6 +32,10 @@ import { parentesco } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
 import { distritoDe } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
+import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/libreta.ts";
+import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
+import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
+import { juntarPorId } from "../../lib/compartir.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
 import limites from "../../data/distritos-limites.json" with { type: "json" };
 
@@ -230,6 +234,53 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         (mesesDeGasto(compras)[0]?.marcas ?? []).map((m) => ({ marca: m.marca, productos: m.productos, monto: m.monto })),
       cambios: (compras) =>
         cambiosDePrecio(compras).map((c) => ({ nombre: c.nombre, antes: c.antes, ahora: c.ahora, diferencia: c.diferencia })),
+      // Voz (lib/voz.ts): lo dictado a Mi lista, como lo ve la familia en la
+      // vista previa, y la lista después de tocar «Agregar» sin cambiar nada.
+      dictado: (texto: string, lista: string[] = [], propias: Receta[] = []) => {
+        const libreta = lista.reduce((l, t) => anotarVoz(l, t), libretaVaciaVoz());
+        const e = entenderParaLista(texto, libreta, [...recetasDelProducto(), ...propias.map((r) => ({ ...r, propia: true }))]);
+        if (e.tipo !== "productos" && e.tipo !== "receta") {
+          return e.tipo === "elegirReceta" ? { tipo: e.tipo, opciones: e.opciones.length } : e.tipo === "quitar" ? { tipo: e.tipo, producto: e.producto } : { tipo: e.tipo };
+        }
+        const agrega = e.propuestas.filter((p) => seAgrega(p) && p.decision === "agregar").map(textoDeLinea);
+        const suma = e.propuestas.filter((p) => seAgrega(p) && p.decision === "sumar").map((p) => p.producto);
+        const deja = e.propuestas.filter((p) => p.incluir && p.decision === "dejar").map((p) => p.producto);
+        const apagadas = e.propuestas.filter((p) => !p.incluir).map((p) => p.producto || p.dicho);
+        const avisos = e.propuestas.filter((p) => p.aviso).length;
+        return { tipo: e.tipo, agrega, suma, deja, apagadas, avisos };
+      },
+      dictadoAplicado: (texto: string, lista: string[] = []) => {
+        const libreta = lista.reduce((l, t) => anotarVoz(l, t), libretaVaciaVoz());
+        const e = entenderParaLista(texto, libreta, recetasDelProducto());
+        const final = e.tipo === "productos" || e.tipo === "receta" ? aplicarPropuesta(libreta, e.propuestas) : libreta;
+        return final.lineas.map((l) => l.texto);
+      },
+      buscarReceta: (texto: string, propias: Receta[] = []) => {
+        const b = entenderBusqueda(texto);
+        const r = buscarRecetas([...recetasDelProducto(), ...propias], b);
+        return {
+          filtros: fichas(b).map((f) => f.texto),
+          noSe: b.noSe,
+          cuantas: r.recetas.length,
+          ...(r.cerca ? { cerca: r.cerca.sinFiltro } : {}),
+        };
+      },
+      recetasEncontradas: (texto: string, propias: Receta[] = []) =>
+        buscarRecetas([...recetasDelProducto(), ...propias], entenderBusqueda(texto)).recetas.map((r) => r.nombre),
+      // La Lista de la casa (lib/lista-casa.ts): lo que ve cada celular tras
+      // aplicar las operaciones de todos.
+      casa: (lista, ops) => {
+        const l = aplicarEnCasa(lista, ops);
+        return {
+          faltan: porComprar(l).map((x) => x.nombre),
+          compradas: yaComprado(l).map((x) => x.nombre),
+          personas: l.personas.map((x) => x.nombre),
+        };
+      },
+      casaAnota: (lista, nombre) => opAnotar(lista, nombre, "yo", 1) != null,
+      casaAlComprar: (lista, textos) => opsAlComprar(lista, textos, "yo", 9).map((o) => (o as { id: string }).id),
+      claveDeEnlace: (busqueda) => claveDeEnlace(busqueda),
+      juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {

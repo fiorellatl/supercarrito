@@ -546,7 +546,7 @@ export default function EligeTienda({
             )}
 
             {lugar && preguntando && !cercana && (
-              <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a tu casa…</p>
+              <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a {punto ? "tu casa" : distrito}…</p>
             )}
             {cercana && (
               <div style={{ display: "flex", alignItems: "center", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
@@ -555,7 +555,18 @@ export default function EligeTienda({
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: color.tinta }}>{cercana.t.nombre}</span>
-                  <span style={{ ...lapiz, fontSize: 13 }}>{cercana.despacha ? "es la que despacha a tu casa" : "la más cerca de tu casa"}, a {cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`}</span>
+                  <span style={{ ...lapiz, fontSize: 13 }}>
+                    {/* Con solo el distrito no sabemos dónde está tu casa: no se
+                        dice «tu casa» ni metros, que serían al centro del distrito
+                        (revisión 2026-12-03, mapa del viaje 2026-12-04). */}
+                    {punto
+                      ? `${cercana.despacha ? "es la que despacha a tu casa" : "la más cerca de tu casa"}, a ${
+                          cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`
+                        }`
+                      : cercana.despacha
+                        ? `despacha a ${distrito}`
+                        : `la más cerca de ${distrito}`}
+                  </span>
                 </span>
               </div>
             )}

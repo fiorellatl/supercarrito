@@ -22,6 +22,170 @@ drop policy if exists "cada quien cambia sus listas" on public.listas_de_usuario
 create policy "cada quien cambia sus listas" on public.listas_de_usuario
   for update using (auth.uid() = usuario) with check (auth.uid() = usuario);
 
+-- ---------------------------------------------------------------------------
+-- Recetas propias y semana en la cuenta (2026-12-03). Mismas reglas que las
+-- listas: cada quien lee y escribe solo su fila.
+
+create table if not exists public.recetas_de_usuario (
+  usuario uuid primary key default auth.uid() references auth.users on delete cascade,
+  recetas jsonb not null default '[]'::jsonb,
+  semana jsonb not null default '[]'::jsonb,
+  actualizada timestamptz not null default now()
+);
+
+alter table public.recetas_de_usuario enable row level security;
+
+drop policy if exists "cada quien ve sus recetas" on public.recetas_de_usuario;
+create policy "cada quien ve sus recetas" on public.recetas_de_usuario
+  for select using (auth.uid() = usuario);
+
+drop policy if exists "cada quien crea sus recetas" on public.recetas_de_usuario;
+create policy "cada quien crea sus recetas" on public.recetas_de_usuario
+  for insert with check (auth.uid() = usuario);
+
+drop policy if exists "cada quien cambia sus recetas" on public.recetas_de_usuario;
+create policy "cada quien cambia sus recetas" on public.recetas_de_usuario
+  for update using (auth.uid() = usuario) with check (auth.uid() = usuario);
+
+-- ---------------------------------------------------------------------------
+-- La Lista de la casa (2026-12-03, decisión de la PO: «cualquiera con el
+-- enlace», sin cuenta). La clave larga del enlace es el permiso.
+-- La tabla NO tiene políticas: nadie la lee ni la escribe directo (así nadie
+-- puede listar las listas de otros). Solo se usa por estas funciones, que piden
+-- la clave exacta. Las reglas son las mismas que `aplicar` en lib/lista-casa.ts.
+
+create table if not exists public.listas_de_casa (
+  clave text primary key check (clave ~ '^[A-Za-z0-9_-]{20,64}$'),
+  nombre text not null default 'Lista de la casa',
+  lineas jsonb not null default '[]'::jsonb,
+  personas jsonb not null default '[]'::jsonb,
+  creada timestamptz not null default now(),
+  actualizada timestamptz not null default now()
+);
+
+alter table public.listas_de_casa enable row level security;
+revoke all on public.listas_de_casa from anon, authenticated;
+
+create or replace function public.casa_vista(l public.listas_de_casa)
+returns jsonb language sql immutable as $$
+  select jsonb_build_object('nombre', l.nombre, 'lineas', l.lineas, 'personas', l.personas)
+$$;
+
+create or replace function public.casa_crear(p_clave text, p_lista jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  insert into listas_de_casa (clave, nombre, personas)
+  values (p_clave, left(coalesce(p_lista->>'nombre', 'Lista de la casa'), 40), '[]'::jsonb);
+  perform casa_aplicar(p_clave,
+    coalesce((select jsonb_agg(jsonb_build_object('tipo', 'persona', 'persona', e))
+              from jsonb_array_elements(coalesce(p_lista->'personas', '[]'::jsonb)) e), '[]'::jsonb)
+    || coalesce((select jsonb_agg(jsonb_build_object('tipo', 'anotar', 'linea', e))
+              from jsonb_array_elements(coalesce(p_lista->'lineas', '[]'::jsonb)) e), '[]'::jsonb));
+  return true;
+end $$;
+
+create or replace function public.casa_leer(p_clave text)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select casa_vista(l) from listas_de_casa l where l.clave = p_clave
+$$;
+
+-- Aplica operaciones (anotar, marcar, quitar, persona) y devuelve la lista como
+-- quedó para todos. Lo que no aplica se ignora, como en lib/lista-casa.ts.
+create or replace function public.casa_aplicar(p_clave text, p_ops jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  l listas_de_casa;
+  op jsonb;
+  linea jsonb;
+  persona jsonb;
+begin
+  select * into l from listas_de_casa where clave = p_clave for update;
+  if not found then return null; end if;
+  if jsonb_typeof(p_ops) <> 'array' or jsonb_array_length(p_ops) > 300 then return casa_vista(l); end if;
+  for op in select * from jsonb_array_elements(p_ops) loop
+    if op->>'tipo' = 'anotar' then
+      linea := op->'linea';
+      if jsonb_typeof(linea) = 'object'
+         and length(trim(coalesce(linea->>'nombre', ''))) between 1 and 120
+         and length(coalesce(linea->>'id', '')) between 1 and 40
+         and jsonb_array_length(l.lineas) < 200
+         and not exists (select 1 from jsonb_array_elements(l.lineas) e where e->>'id' = linea->>'id') then
+        l.lineas := l.lineas || jsonb_build_array(
+          jsonb_strip_nulls(jsonb_build_object(
+            'id', linea->>'id',
+            'nombre', trim(linea->>'nombre'),
+            'cantidad', case when jsonb_typeof(linea->'cantidad') = 'number' then linea->'cantidad' end,
+            'unidad', case when linea->>'unidad' in ('kg', 'un') then linea->>'unidad' end,
+            'quien', left(linea->>'quien', 40),
+            'creada', case when jsonb_typeof(linea->'creada') = 'number' then linea->'creada' end,
+            'comprada', case when jsonb_typeof(linea->'comprada') = 'number' then linea->'comprada' end,
+            'compradaPor', left(linea->>'compradaPor', 40))));
+      end if;
+    elsif op->>'tipo' = 'marcar' then
+      l.lineas := coalesce((
+        select jsonb_agg(
+          case when e->>'id' = op->>'id' then
+            case when jsonb_typeof(op->'comprada') = 'number'
+              then jsonb_strip_nulls((e - 'comprada' - 'compradaPor')
+                   || jsonb_build_object('comprada', op->'comprada', 'compradaPor', left(op->>'por', 40)))
+              else e - 'comprada' - 'compradaPor' end
+          else e end order by n)
+        from jsonb_array_elements(l.lineas) with ordinality t(e, n)), '[]'::jsonb);
+    elsif op->>'tipo' = 'quitar' then
+      l.lineas := coalesce((
+        select jsonb_agg(e order by n) from jsonb_array_elements(l.lineas) with ordinality t(e, n)
+        where e->>'id' <> op->>'id'), '[]'::jsonb);
+    elsif op->>'tipo' = 'persona' then
+      persona := op->'persona';
+      if jsonb_typeof(persona) = 'object' and length(coalesce(persona->>'id', '')) between 1 and 40 then
+        persona := jsonb_build_object('id', persona->>'id', 'nombre', left(trim(coalesce(persona->>'nombre', '')), 30));
+        if exists (select 1 from jsonb_array_elements(l.personas) e where e->>'id' = persona->>'id') then
+          l.personas := (select jsonb_agg(case when e->>'id' = persona->>'id' then persona else e end order by n)
+                         from jsonb_array_elements(l.personas) with ordinality t(e, n));
+        elsif jsonb_array_length(l.personas) < 12 then
+          l.personas := l.personas || jsonb_build_array(persona);
+        end if;
+      end if;
+    end if;
+  end loop;
+  update listas_de_casa set lineas = l.lineas, personas = l.personas, actualizada = now() where clave = p_clave;
+  return casa_vista(l);
+end $$;
+
+-- «Cambiar el enlace»: el anterior deja de servir.
+create or replace function public.casa_cambiar_clave(p_clave text, p_nueva text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  update listas_de_casa set clave = p_nueva, actualizada = now() where clave = p_clave;
+  return found;
+end $$;
+
+revoke all on function public.casa_vista(public.listas_de_casa) from public, anon, authenticated;
+grant execute on function public.casa_crear(text, jsonb) to anon, authenticated;
+grant execute on function public.casa_leer(text) to anon, authenticated;
+grant execute on function public.casa_aplicar(text, jsonb) to anon, authenticated;
+grant execute on function public.casa_cambiar_clave(text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- «Borrar mi cuenta» (2026-12-03, Ley 29733: derecho de supresión). Borra al
+-- usuario que llama y, en cascada, sus listas y recetas guardadas en la cuenta.
+-- La Lista de la casa no se toca: es de toda la casa y no está a su nombre.
+
+create or replace function public.borrar_mi_cuenta()
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  yo uuid := auth.uid();
+begin
+  if yo is null then return false; end if;
+  delete from public.listas_de_usuario where usuario = yo;
+  delete from public.recetas_de_usuario where usuario = yo;
+  delete from auth.users where id = yo;
+  return true;
+end $$;
+
+revoke all on function public.borrar_mi_cuenta() from public, anon;
+grant execute on function public.borrar_mi_cuenta() to authenticated;
+
 -- Además, en el panel de Supabase:
 -- 1. (Cuando haya dominio y Resend) Authentication → SMTP: el de Resend, y
 --    luego NEXT_PUBLIC_CUENTA_CORREO=1 en netlify.toml. Sin SMTP propio Supabase

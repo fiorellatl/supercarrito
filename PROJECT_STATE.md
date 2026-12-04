@@ -4,6 +4,59 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
+
+Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:
+**«leche gloria 6»** ya son 6 y «huevos 15» busca huevos (el número al final, como en WhatsApp; no
+se toca «talla 4», «etapa 3», «menú 2» ni «5 kg» de presentación; evals C-037…041). El final dice
+**«Tu carrito está en X»** (no «compra») y ya no pide nombre: la compra queda en Mis compras. El
+letrero del inicio cuenta Mi lista (al volver decía «0 en tu carrito»). Lo que no está en la tienda
+se dice una vez (tarjeta + barra), sin aviso flotante. Con solo el distrito: «despacha a Surco», sin
+«tu casa» ni metros. «Lo que ya sé» muestra el producto elegido, no el texto guardado; «Tus marcas»
+desde la 2.ª compra; Compras vacía con «Armar mi primera lista». 
+**W1–W4 (mismo PR 33):** en el celular Mi lista compara sola (tras 1,5 s quieta) y la barra dice
+«En Metro te sale S/ X menos, con envío ›»; lo que no está en tu tienda dice «en Metro sí hay» y
+ofrece cambiar de supermercado. Al bajar por Mi lista queda una franja con título y tienda. Quien
+vuelve con lista o compras ve **«Hola de nuevo»** (su lista, su última compra con Repetir y
+«Empezar una lista nueva» para el inicio largo; cambia la decisión del PR 18 solo para quien ya
+usó la app). Una vez por compra (3 h a 21 días después): **«¿Llegó todo?»** Sí · Faltó algo (lo
+marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se guarda aparte
+(`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
+Queda W5 (una lista, una puerta) para después del PR 25.
+
+## ▶️ Voz: dictar la lista y buscar recetas hablando (2026-12-03, aprobado por la PO)
+
+Arquitectura elegida por la PO: **micrófono del navegador + reglas propias, S/ 0** (sin servicio
+de transcripción pago ni IA). Mi lista tiene un 🎤 junto al «+»: escucha, muestra lo oído y una
+**vista previa editable** (producto, cantidad, medida); nada entra sin «Agregar». Lo que ya está se
+**suma** si la cuenta existe (1 kg + 2 kg = 3 kg) o se **deja** (nunca se duplica en silencio); lo
+que no tiene cantidad va sin cantidad; medidas raras («un atado») van tal cual con aviso; «saca…»
+dictado no quita nada. «Lo que falta para ají de gallina» trae la receta entera sin lo que ya está
+y con la despensa apagada. Recetas estrena **buscador** (antes solo chips por momento): ingredientes,
+minutos, momento, «sin lácteos»/vegetariano deducidos de los ingredientes; «fácil» y «económica» se
+dicen como «todavía no sé». Evals N (29 casos) y `npm run recorrido:voz` (micrófono simulado, en CI).
+Por aprender: ¿cuántas familias dictan en vez de escribir? ¿Dictan la lista entera de una vez? ¿Qué
+falla más el reconocimiento de Android con palabras peruanas?
+
+## ▶️ Lista de la casa y recetas en la cuenta (2026-12-03, aprobado por la PO)
+
+- **Lista de la casa**: UNA lista viva por casa, la misma en todos los celulares (antes el enlace de
+  WhatsApp mandaba una copia). Vive en Compras, arriba. **Decisión de la PO: cualquiera con el enlace
+  anota, sin cuenta**: la clave larga del enlace es el permiso; «Cambiar el enlace» deja fuera a quien
+  tenía el anterior. Quien la abre pone su nombre (opcional) y entra sin que se le pida dirección.
+  Cada producto dice quién lo anotó; «Armar el carrito con esto» la pasa a Mi lista; al tocar
+  «Comprar en X», lo que cruzó queda **«Ya comprado» para todos**. Los cambios viajan como
+  operaciones (anotar, marcar, quitar), así dos personas que anotan a la vez no se pisan; sin red se
+  anota igual y se sube al volver; abierta, se refresca cada 5 s. `lib/lista-casa.ts` (reglas) ·
+  `lib/lista-casa-store.ts` (Supabase o muestra local, `NEXT_PUBLIC_LISTA_CASA`).
+- **Recetas propias y semana en la cuenta**: suben solas con sesión de Google y se juntan por id la
+  primera vez (gana la cuenta, nada se pierde). En Mis recetas, sin cuenta, una línea para entrar.
+- Supabase: tablas `listas_de_casa` (sin políticas: solo por funciones que piden la clave) y
+  `recetas_de_usuario` (cada quien la suya), en `supabase/esquema.sql`.
+- Evals M (16 casos) + paso 5 del recorrido en navegador. Fuera: correo, recetas públicas, avisos.
+- Por aprender: ¿cuántas casas tienen 2+ personas anotando en la primera semana? ¿«Ya comprado»
+  evita compras dobles? Primera prueba: Fiore y Wenz.
+
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
 Un robot tocó ~1.000 botones y enlaces (5 tipos de visitante, celular y escritorio, sin IA). No había

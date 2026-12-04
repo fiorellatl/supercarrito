@@ -72,3 +72,10 @@ export function fusionarListas(celular: ListaGuardada[], cuenta: ListaGuardada[]
   const soloCelular = celular.filter((l) => !ids.has(l.id) && !huellas.has(huellaDeLista(l)));
   return [...cuenta, ...soloCelular].sort((a, b) => b.creada - a.creada);
 }
+
+// Recetas propias y platos de la semana (2026-12-03): se juntan por id. Gana la
+// versión de la cuenta; lo que solo estaba en el celular se suma. Nada se pierde.
+export function juntarPorId<T extends { id: string }>(celular: T[], cuenta: T[]): T[] {
+  const ids = new Set(cuenta.map((x) => x.id));
+  return [...cuenta, ...celular.filter((x) => !ids.has(x.id))];
+}

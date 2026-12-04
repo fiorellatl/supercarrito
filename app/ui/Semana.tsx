@@ -18,6 +18,7 @@ import deAcomer from "@/data/recetas-acomer.json";
 import Hoja from "@/app/ui/Hoja";
 import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
+import BuscadorRecetas from "@/app/ui/BuscadorRecetas";
 import IconoPlato from "@/app/ui/IconoPlato";
 import { MarcaCheck } from "@/app/ui/Logo";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
@@ -66,9 +67,15 @@ export default function Semana({
   lugar,
   onLugar,
   onPasar,
+  conCuenta = false,
+  onEntrar,
 }: {
   lugar: LugarSemana;
   onLugar: (l: LugarSemana) => void;
+  // Con sesión, las recetas propias y la semana también viven en la cuenta.
+  conCuenta?: boolean;
+  // Sin sesión (y con cuenta disponible): una línea para entrar, nunca un muro.
+  onEntrar?: () => void;
   onPasar: (l: LineaDeSemana[]) => void;
 }) {
   const [filtro, setFiltro] = useState<Filtro>("todas");
@@ -253,6 +260,22 @@ export default function Semana({
                 </Boton>
               </div>
             )}
+            <BuscadorRecetas
+              recetas={recetas}
+              pintar={(rs) => (
+                <ul className="sc-recetario">
+                  {rs.map((r) => (
+                    <FilaReceta
+                      key={r.id}
+                      receta={r}
+                      dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []}
+                      onClick={() => abrir(r, paraDia)}
+                    />
+                  ))}
+                </ul>
+              )}
+            >
+              <div style={{ height: 12 }} />
             <div ref={fila} role="tablist" aria-label="Qué recetas ver" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "0 0 12px", paddingBottom: 2 }}>
               {[{ clave: "todas" as const, nombre: "Todas" }, ...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
                 <Chip key={m.clave} activo={filtro === m.clave} onClick={() => setFiltro(m.clave)}>
@@ -275,10 +298,30 @@ export default function Semana({
             {filtro === "mias" && propias.length === 0 && (
               <div style={{ display: "grid", gap: 10, justifyItems: "start", marginTop: 4 }}>
                 <p style={{ ...lapiz, margin: 0 }}>
-                  Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
+                  Anota la receta de la casa con sus cantidades y para cuántos rinde.{" "}
+                  {conCuenta ? "Se guarda en tu cuenta." : "Se guarda en este celular."}
                 </p>
                 <Boton variante="lleno" chico onClick={() => setEditor(borradorVacio())}>Crear mi receta</Boton>
               </div>
+            )}
+            </BuscadorRecetas>
+            {filtro === "mias" && propias.length > 0 && (conCuenta || onEntrar) && (
+              <p style={{ ...lapiz, fontSize: 13, marginTop: 12 }}>
+                {conCuenta ? (
+                  "✓ Guardadas en tu cuenta: las ves en cualquier celular."
+                ) : (
+                  <>
+                    Tus recetas viven en este celular.{" "}
+                    <button
+                      onClick={onEntrar}
+                      style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", textDecoration: "underline", cursor: "pointer", fontWeight: 700 }}
+                    >
+                      Entrar con Google
+                    </button>{" "}
+                    para tenerlas en otro.
+                  </>
+                )}
+              </p>
             )}
           </>
         )}
