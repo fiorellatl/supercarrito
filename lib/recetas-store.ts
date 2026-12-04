@@ -1,11 +1,12 @@
 // Dónde viven la semana y las recetas propias de la familia.
 //
-// Igual que `perfil-store.ts`: hoy en el celular (localStorage), detrás de una
-// interfaz async. El día que haya cuentas (hilo del login, 2026-11-29), otra
-// implementación de estas mismas interfaces las guarda en el servidor y ni la
-// pantalla ni `lib/semana.ts` cambian.
+// Igual que `perfil-store.ts`: en el celular (localStorage), detrás de una
+// interfaz async. Con cuenta (opcional, 2026-12-03) además suben a ella y se
+// ven en otro celular (`lib/cuenta.ts`); ni la pantalla ni `lib/semana.ts`
+// cambian. Sin sesión, subir no hace nada.
 
 import type { Plato, Receta } from "@/lib/semana";
+import { sincronizarRecetas, subirRecetasYSemana } from "@/lib/cuenta";
 
 export interface RepositorioRecetas {
   cargar(): Promise<Receta[]>;
@@ -51,6 +52,7 @@ export const repositorioRecetas: RepositorioRecetas = {
   },
   async guardar(recetas) {
     escribir(CLAVE_RECETAS, recetas);
+    await subirRecetasYSemana(recetas, leer(CLAVE_SEMANA, esPlato));
   },
 };
 
@@ -60,5 +62,16 @@ export const repositorioSemana: RepositorioSemana = {
   },
   async guardar(platos) {
     escribir(CLAVE_SEMANA, platos);
+    await subirRecetasYSemana(leer(CLAVE_RECETAS, esReceta), platos);
   },
 };
+
+// Al entrar a la cuenta: junta lo del celular con lo de la cuenta y deja la
+// misma versión en los dos lados. false si no se pudo hablar con la cuenta.
+export async function sincronizarRecetasConCuenta(): Promise<boolean> {
+  const final = await sincronizarRecetas({ recetas: leer(CLAVE_RECETAS, esReceta), semana: leer(CLAVE_SEMANA, esPlato) });
+  if (!final) return false;
+  escribir(CLAVE_RECETAS, final.recetas.filter(esReceta));
+  escribir(CLAVE_SEMANA, final.semana.filter(esPlato));
+  return true;
+}
