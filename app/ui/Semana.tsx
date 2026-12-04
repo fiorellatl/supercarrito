@@ -16,6 +16,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import datos from "@/data/recetas.json";
 import deAcomer from "@/data/recetas-acomer.json";
 import Hoja from "@/app/ui/Hoja";
+import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
 import { repositorioRecetas, repositorioSemana } from "@/lib/recetas-store";
@@ -153,7 +154,7 @@ export default function Semana({
     <div
       role="dialog"
       aria-label="Planificar la semana"
-      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.papel, overflowY: "auto", fontFamily: fuente }}
+      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.fondo, overflowY: "auto", fontFamily: fuente }}
     >
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 16px 120px" }}>
         <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
@@ -620,7 +621,7 @@ function Necesito({
       {semana.despensa.length > 0 && (
         <div style={{ marginTop: 16, padding: 14, borderRadius: 20, background: color.aji, color: color.carbon }}>
           <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-            <span aria-hidden style={{ fontSize: 28, lineHeight: 1 }}>🌶️</span>
+            <LadyYapa px={30} />
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 700 }}>Lady Yapa: lo de la despensa no lo sumé</div>
               <div style={{ fontSize: 13, marginTop: 2 }}>Casi siempre hay en casa. Marca lo que te falta y lo anoto.</div>

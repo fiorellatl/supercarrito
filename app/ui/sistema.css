@@ -2,13 +2,13 @@
    renglón del papel. Se importa una sola vez, en el layout. */
 
 :root {
-  --papel: #ffffff;
-  --papel-2: #f3f7ef;
-  --tinta: #15301f;
-  --lapiz: #4d6656;
-  --lapiz-2: #8a9c90;
-  --renglon: #e1e9dc;
-  --pino: #2f9e44;
+  --papel: #f2f2ee; /* fondo de pantalla (color.fondo) */
+  --papel-2: #f6f6f2;
+  --tinta: #141414;
+  --lapiz: #5f5b55;
+  --lapiz-2: #6b675f;
+  --renglon: #e2e1db;
+  --pino: #141414;
   --papaya: #e8412c;
   --ladrillo: #b8321f;
   --aji: #ffd23f;
@@ -442,15 +442,15 @@ nav,
 }
 
 /* ── Inicio «kiosko y boleta» (PO, 2026-11-29) ──────────────────────────────
+   (v2, 2026-12-03: el mostrador pasa de kraft con puntitos al papel de boleta
+   #F2F2EE de toda la app; la variable se sigue llamando --kraft.)
    Mostrador de papel kraft a lo ancho de la ventana; arriba, fijo, el toldo
    con el letrero «N en tu carrito». Todo lo que imprime SuperCarrito es una
    boleta con borde dentado. Las tres escenas se quedan fijas mientras bajas. */
 .sc-kiosko {
-  --kraft: #D6B78C; --boleta: #FFFDF6; --carbon: #141414; --rojo: #E23B2A; --crema: #FFF3E0;
+  --kraft: #F2F2EE; --boleta: #FFFFFF; --carbon: #141414; --rojo: #E8412C; --crema: #FFFFFF;
   margin: 0 -22px; padding: 0 22px;
   background: var(--kraft);
-  background-image: radial-gradient(rgba(80,50,20,.10) 1px, transparent 1.2px), radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.2px);
-  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
   box-shadow: 0 0 0 100vmax var(--kraft); clip-path: inset(0 -100vmax);
   color: var(--carbon); min-height: 100dvh;
 }
@@ -475,11 +475,11 @@ nav,
 .sc-k-lema { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; line-height: 1.2; opacity: .75; }
 .sc-k-hero h1 { font-size: clamp(60px, 19vw, 112px); }
 .sc-k-bajada { font-size: 19px; line-height: 1.3; font-weight: 600; max-width: 30ch; margin: 0; }
-.sc-k-nota { font-size: 13px; line-height: 1.4; color: #4A3B28; margin: 0; }
+.sc-k-nota { font-size: 13px; line-height: 1.4; color: #5F5B55; margin: 0; }
 
 .sc-k-boleta {
   background: var(--boleta); font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.5;
-  padding: 16px 16px 26px; position: relative; box-shadow: 0 10px 18px -8px rgba(60,35,10,.35);
+  padding: 16px 16px 26px; position: relative; box-shadow: 0 10px 18px -8px rgba(20,20,20,.35);
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 }
@@ -488,18 +488,18 @@ nav,
 .sc-k-libreta textarea { width: 100%; box-sizing: border-box; border: 0; outline: none; resize: none; padding: 0; background: repeating-linear-gradient(transparent 0 25px, #E7E0D1 25px 26px); font: 400 16px/26px 'Space Mono', ui-monospace, Menlo, monospace; color: var(--carbon); min-height: 104px; }
 .sc-k-libreta textarea::placeholder { color: #9C9384; }
 .sc-k-atajos { display: flex; flex-wrap: wrap; gap: 8px; }
-.sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 6px; padding: 7px 10px; font: 700 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; min-height: 36px; }
+.sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 6px; padding: 7px 10px; font: 700 14px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; min-height: 38px; }
 .sc-k-armar { width: 100%; background: var(--carbon); color: var(--boleta); border: 0; border-radius: 10px; padding: 16px; font: 800 20px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 5px 0 var(--rojo); }
 .sc-k-armar:disabled { opacity: 1; background: #BDBDBD; box-shadow: none; cursor: default; }
 .sc-k-armar:focus-visible, .sc-k-atajo:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
 
-.sc-k-paso { display: block; margin-bottom: 10px; font: 400 12px 'Space Mono', ui-monospace, Menlo, monospace; letter-spacing: 1.4px; text-transform: uppercase; color: #5D4A32; }
+.sc-k-paso { display: block; margin-bottom: 10px; font: 700 14px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; color: #5F5B55; }
 .sc-k-supers { padding-bottom: 48px; }
 .sc-k-supers h2 { font-size: clamp(34px, 9.5vw, 52px); margin-bottom: 16px; }
 .sc-k-supers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.sc-k-tienda { border-radius: 10px; height: 78px; display: grid; place-items: center; padding: 12px; box-sizing: border-box; box-shadow: 0 4px 0 rgba(60,35,10,.25); min-width: 0; }
+.sc-k-tienda { border-radius: 10px; height: 78px; display: grid; place-items: center; padding: 12px; box-sizing: border-box; box-shadow: 0 4px 0 rgba(20,20,20,.25); min-width: 0; }
 .sc-k-solo { border: 2px dashed var(--carbon); box-shadow: none; align-content: center; gap: 4px; }
-.sc-k-solo small { font: 700 10px 'Space Mono', ui-monospace, Menlo, monospace; text-transform: uppercase; text-align: center; letter-spacing: .5px; }
+.sc-k-solo small { font: 700 12px 'Bricolage Grotesque', system-ui, sans-serif; text-align: center; }
 
 .sc-k-fija { position: sticky; top: 76px; height: calc(100svh - 76px); overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding: 14px 0; box-sizing: border-box; }
 .sc-k-escena h2 { font-size: clamp(34px, min(12vw, 8svh), 72px); margin-bottom: 18px; }
@@ -516,7 +516,7 @@ nav,
 .sc-k-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; padding: 3px 0; line-height: 1.25; }
 .sc-k-fila span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-k-fila b { font-variant-numeric: tabular-nums; }
-.sc-k-fila small { grid-column: 1 / -1; font-size: 10px; color: #8A8072; }
+.sc-k-fila small { grid-column: 1 / -1; font-size: 11px; color: #6B675F; }
 .sc-k-suma { display: inline-block; animation: sc-k-suma .35s cubic-bezier(.3,1.6,.5,1); }
 @keyframes sc-k-suma { 0% { transform: translateY(-5px) scale(1.12); color: var(--rojo); } 100% { transform: none; } }
 .sc-k-pierde { transition: opacity .4s .2s, filter .4s .2s; }
@@ -528,7 +528,7 @@ nav,
 .sc-k-etiqueta b { font: 800 14px 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.01em; }
 .sc-k-etiqueta span { font: 700 12px 'Space Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 
-.sc-k-web { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 30px -12px rgba(60,35,10,.45); border: 1px solid rgba(0,0,0,.08); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #222; }
+.sc-k-web { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 30px -12px rgba(20,20,20,.45); border: 1px solid rgba(0,0,0,.08); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #222; }
 .sc-k-barra { background: #F1F1F1; padding: 8px 10px; }
 .sc-k-url { background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; display: flex; gap: 6px; align-items: center; color: #333; overflow: hidden; white-space: nowrap; }
 .sc-k-url b { font-weight: 600; }
@@ -551,22 +551,29 @@ nav,
 .sc-k-pagas.sc-k-ve { opacity: 1; }
 
 .sc-k-cierre { padding: 40px 0 8px; display: grid; gap: 18px; }
-/* «Hasta la lista, baby.»: seis cards de papel de boleta; en el celular, una por fila con el dibujo al costado. */
-.sc-k-ventajas { padding: 48px 0 8px; display: grid; gap: 18px; }
+/* «Hasta la lista, baby.» (v2, 2026-12-03): no son seis cards sueltas, es una
+   sola boleta con seis renglones, como las de arriba. Letra de la casa (la de
+   máquina queda solo para lo que imprime la ticketera) y renglones separados
+   con la línea punteada de la boleta. En el escritorio, tres columnas. */
+.sc-k-ventajas { padding: 56px 0 8px; display: grid; gap: 20px; }
 .sc-k-ventajas h2 { font-size: clamp(40px, 11vw, 72px); margin: 0 0 6px; }
-.sc-k-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.sc-k-ventaja { position: relative; background: var(--boleta); border-radius: 10px; padding: 14px; box-shadow: 0 2px 0 rgba(27,23,18,.18); display: flex; gap: 12px; align-items: flex-start; }
-.sc-k-ventaja svg { width: 34px; height: 34px; flex: 0 0 auto; }
-.sc-k-ventaja div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.sc-k-ventaja h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; padding-right: 56px; }
-.sc-k-ventaja p { margin: 0; font: 400 12.5px/1.45 'Space Mono', ui-monospace, Menlo, monospace; color: #4A3B28; }
-.sc-k-pronto { position: absolute; top: 12px; right: 12px; font: 700 11px/1 'Space Mono', ui-monospace, Menlo, monospace; background: #FFB000; color: var(--carbon); border: 1.5px solid var(--carbon); border-radius: 999px; padding: 3px 8px; }
+.sc-k-rejilla { list-style: none; margin: 0; padding: 6px 20px 30px; display: grid; grid-template-columns: minmax(0, 1fr); font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.4; }
+.sc-k-ventaja { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1.5px dashed #CFC9BD; }
+.sc-k-ventaja:first-child { border-top: 0; }
+.sc-k-ventaja svg { width: 44px; height: 44px; overflow: visible; }
+.sc-k-ventaja div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-k-ventaja h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; padding-right: 64px; text-wrap: balance; }
+.sc-k-ventaja p { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.45; color: #5F5B55; max-width: 34ch; }
+.sc-k-pronto { position: absolute; top: 18px; right: 0; font: 700 12px/1 'Bricolage Grotesque', system-ui, sans-serif; background: #FFD23F; color: var(--carbon); border-radius: 999px; padding: 5px 9px; }
 @media (min-width: 900px) {
-  .sc-k-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .sc-k-ventaja { flex-direction: column; gap: 8px; padding: 18px 18px 20px; }
-  .sc-k-ventaja svg { width: 40px; height: 40px; }
-  .sc-k-ventaja h3 { font-size: 19px; padding-right: 0; margin-top: 4px; }
-  .sc-k-ventaja p { font-size: 13px; }
+  .sc-kiosko > section.sc-k-ventajas { max-width: 1080px; }
+  .sc-k-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 8px 34px; }
+  .sc-k-ventaja { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 26px 28px; border-top: 0; border-left: 1.5px dashed #CFC9BD; }
+  .sc-k-ventaja:nth-child(3n+1) { border-left: 0; }
+  .sc-k-ventaja:nth-child(n+4) { border-top: 1.5px dashed #CFC9BD; }
+  .sc-k-ventaja svg { width: 52px; height: 52px; }
+  .sc-k-ventaja h3 { font-size: 21px; padding-right: 0; }
+  .sc-k-pronto { top: 28px; right: 26px; }
 }
 .sc-k-cierre h2 { font-size: clamp(44px, 13vw, 80px); }
 .sc-k-resumen { list-style: none; margin: 0; display: grid; gap: 0; padding: 8px 16px 26px; }
