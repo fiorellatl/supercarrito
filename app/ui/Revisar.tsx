@@ -375,6 +375,20 @@ export function comparable(e: EstadoComparar): boolean {
   );
 }
 
+// La cuenta de «cuánto menos» contra otra cadena, con el envío solo si se
+// conoce en los DOS lados (ahorro realista). Una sola regla para la fila de
+// Revisar y para el aviso de la barra de Mi lista (mapa del viaje, 2026-12-04).
+export function cuentaConOtra(origen: Lado, destino: Lado, conDistrito: boolean, tarjetas?: string[]) {
+  const conEnvio =
+    conDistrito && !!origen.envio?.hay && !!destino.envio?.hay &&
+    origen.envio.precio != null && destino.envio.precio != null;
+  // Wong Prime (lib/prime.ts): el envío de Wong es gratis desde S/ 79.90.
+  const prime = (l: Lado) => primeEnEnvio(l.tienda.cadena, tarjetas, l.total);
+  const cobro = (l: Lado) => (conEnvio && !prime(l)?.aplica ? l.envio!.precio! : 0);
+  const total = (l: Lado) => redondo((l.total ?? 0) + cobro(l));
+  return { conEnvio, prime, total, diferencia: redondo(total(origen) - total(destino)) };
+}
+
 // --- La otra cadena: tocarla es pedir allá ------------------------------------
 
 export function OtraTienda({
@@ -421,15 +435,7 @@ export function OtraTienda({
       </div>
     );
 
-  // El envío solo cuenta si se conoce en los DOS lados.
-  const conEnvio =
-    conDistrito && !!origen.envio?.hay && !!destino.envio?.hay &&
-    origen.envio.precio != null && destino.envio.precio != null;
-  // Wong Prime (lib/prime.ts): el envío de Wong es gratis desde S/ 79.90.
-  const prime = (l: Lado) => primeEnEnvio(l.tienda.cadena, tarjetas, l.total);
-  const cobro = (l: Lado) => (conEnvio && !prime(l)?.aplica ? l.envio!.precio! : 0);
-  const total = (l: Lado) => redondo((l.total ?? 0) + cobro(l));
-  const diferencia = redondo(total(origen) - total(destino));
+  const { conEnvio, prime, total, diferencia } = cuentaConOtra(origen, destino, conDistrito, tarjetas);
   const masBarata = diferencia > 0;
   const envioDe = (l: Lado) =>
     prime(l)?.aplica && l.envio!.precio! > 0 ? "gratis con Prime" : l.envio!.precio! > 0 ? soles(l.envio!.precio!) : "gratis";

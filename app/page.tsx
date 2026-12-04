@@ -111,6 +111,7 @@ import {
   OtraTienda,
   TottusCard,
   comparable,
+  cuentaConOtra,
   TuTienda,
   type EstadoComparar,
   type EstadoTottus,
@@ -612,10 +613,14 @@ export default function App() {
     return () => m.removeEventListener("change", f);
   }, []);
   const alLado = esEscritorio && ruta === "lista" && !semanaAbierta && !abriendo;
-  const comparar = ruta === "pedir" || alLado;
-  // Al costado, la lista cambia mientras se escribe: se pregunta a los
+  // En el celular también se compara desde Mi lista, para que la barra del
+  // total diga si en otro supermercado sale menos ANTES de arreglar nada (mapa
+  // del viaje, W1, 2026-12-04). La cuenta completa sigue en «Revisar y pedir».
+  const enListaCelular = !esEscritorio && ruta === "lista" && !semanaAbierta && !abriendo;
+  const comparar = ruta === "pedir" || alLado || enListaCelular;
+  // En Mi lista, la lista cambia mientras se escribe: se pregunta a los
   // supermercados cuando la lista se queda quieta, no con cada tecla.
-  const espera = alLado ? 1500 : 0;
+  const espera = alLado || enListaCelular ? 1500 : 0;
 
   // La misma compra en la otra cadena (bloque B). Solo con tienda elegida, solo
   // en «Revisar y pedir» y solo con lo que tiene cantidad: lo mismo que viajaría.
@@ -1469,6 +1474,56 @@ export default function App() {
   const agotados = vivos.filter((i) => !i.porElegir && i.elegido?.disponible === false);
   const sinCantidad = vivos.filter((i) => estadoDe(i, subtotalDe(i, perfil)) === "pendiente");
   const sinElegir = sinCantidad.filter((i) => i.porElegir);
+
+  // Lo que no está en tu tienda, ¿está en otra? Se pregunta antes de pedirle a
+  // la familia que lo escriba distinto: quizá no le conviene esta tienda (mapa
+  // del viaje, W1, 2026-12-04). Solo un aviso; la cuenta es de Revisar y pedir.
+  const [enOtras, setEnOtras] = useState<Record<string, { cadena: string; nombre: string; precio?: number } | null>>({});
+  const faltantes = [...sinEncontrar, ...agotados].map((i) => i.ingrediente).slice(0, 6);
+  const firmaFaltantes = `${perfil.tienda?.cadena ?? ""}|${faltantes.join("|")}`;
+  useEffect(() => {
+    if (ruta !== "lista" || !perfil.tienda || faltantes.length === 0) return;
+    const propia = cadenaDe(perfil.tienda.cadena).id;
+    const otras = cadenasDisponibles()
+      .filter((c) => c.id !== propia && ["wong", "metro", "plazavea"].includes(c.id))
+      .map((c) => c.id);
+    const nuevos = faltantes.filter((f) => !(`${propia}|${f}` in enOtras));
+    if (nuevos.length === 0 || otras.length === 0) return;
+    let vivo = true;
+    const reloj = setTimeout(() => {
+      for (const f of nuevos) {
+        void (async () => {
+          let hallado: { cadena: string; nombre: string; precio?: number } | null = null;
+          for (const c of otras) {
+            try {
+              const d = await (
+                await fetch("/api/chat", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ mensaje: f, cadena: c }),
+                })
+              ).json();
+              const it = (d.items ?? []).find((x: ProductoWong) => x.encontrado && x.disponible !== false);
+              if (it) {
+                hallado = { cadena: c, nombre: it.nombre ?? f, precio: it.precio };
+                break;
+              }
+            } catch {
+              // Sin respuesta no se dice nada: ni «sí hay» ni «no hay».
+            }
+          }
+          if (vivo) setEnOtras((m) => ({ ...m, [`${propia}|${f}`]: hallado }));
+        })();
+      }
+    }, 1500);
+    return () => {
+      vivo = false;
+      clearTimeout(reloj);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ruta, firmaFaltantes]);
+  const enOtraDe = (ingrediente: string) =>
+    perfil.tienda ? enOtras[`${cadenaDe(perfil.tienda.cadena).id}|${ingrediente}`] ?? null : null;
   const preciosSuyos = preciosDeTienda === true && !esperandoTienda;
   const pepas: Pepa[] = [
     {
@@ -2200,6 +2255,25 @@ export default function App() {
                     {[...sinEncontrar, ...agotados].map((i) => i.ingrediente).join(", ")}. No suman al total;
                     las ves más abajo para cambiarlas o quitarlas.
                   </span>
+                  {/* Antes de escribirlo distinto: ¿hay en otro supermercado? */}
+                  {[...sinEncontrar, ...agotados]
+                    .map((i) => ({ i, o: enOtraDe(i.ingrediente) }))
+                    .filter((x) => x.o)
+                    .map(({ i, o }) => (
+                      <span key={i.ingrediente} style={{ fontSize: 13.5, color: color.tinta, marginTop: 4 }}>
+                        <b>{i.ingrediente}</b>: en {cadenaDe(o!.cadena).nombre} sí hay
+                        {o!.precio != null ? ` (${o!.nombre}, ${soles(o!.precio)})` : ` (${o!.nombre})`}
+                      </span>
+                    ))}
+                  {[...sinEncontrar, ...agotados].some((i) => enOtraDe(i.ingrediente)) && (
+                    <button
+                      type="button"
+                      onClick={abrirTienda}
+                      style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 36, justifySelf: "start" }}
+                    >
+                      Cambiar de supermercado ›
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -2345,6 +2419,31 @@ export default function App() {
                     Elegir después
                   </button>
                 )}
+                {/* En el celular, la comparación se asoma en la barra antes de
+                    arreglar nada (mapa del viaje, W1, 2026-12-04): si otro
+                    supermercado sale menos, se dice cuánto y se va a verlo. */}
+                {enListaCelular && porDecidir.length === 0 && (() => {
+                  const conDistrito = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
+                  const mejor = comparaciones
+                    .filter((c) => comparable(c.estado))
+                    .map((c) => {
+                      const e = c.estado as Extract<EstadoComparar, { tipo: "listo" }>;
+                      return { id: c.id, ...cuentaConOtra(e.origen, e.destino, conDistrito, perfil.pago?.tarjetas) };
+                    })
+                    .filter((c) => c.diferencia > 0)
+                    .sort((a, b) => b.diferencia - a.diferencia)[0];
+                  if (!mejor) return null;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => ir("pedir")}
+                      style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 36, marginTop: 6, textAlign: "left" }}
+                    >
+                      En {cadenaDe(mejor.id).nombre} te sale {soles(mejor.diferencia)} menos
+                      {mejor.conEnvio ? ", con envío" : " en productos"} ›
+                    </button>
+                  );
+                })()}
                 {/* En la computadora, «Dónde te conviene» vive aquí al lado: no
                     hay paso aparte. Se compara cuando ya no queda nada por elegir. */}
                 {alLado &&
