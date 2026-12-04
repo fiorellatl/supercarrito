@@ -1919,7 +1919,6 @@ export default function App() {
       {contenidoMiCuenta}
     </MenuCuenta>
   ) : undefined;
-  const hojaDeMiCuenta = null;
 
   const hojasDeCasa = (
     <>
@@ -2007,7 +2006,6 @@ export default function App() {
         {hojaCuenta && (
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
         )}
-        {hojaDeMiCuenta}
         {hojasDeCasa}
         {!hojaCuenta && !invitacion && !invitacionFallida && (
         <Navegacion
@@ -3167,7 +3165,6 @@ export default function App() {
         </Hoja>
       )}
 
-      {hojaDeMiCuenta}
       {hojasDeCasa}
       {hojaCuenta && (
         <HojaCuenta
