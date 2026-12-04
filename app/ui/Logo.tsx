@@ -14,7 +14,7 @@
 // Con `prefers-reduced-motion` no se mueve nada (ver sistema.css).
 
 import { useEffect, useRef, useState } from "react";
-import { color, fuente } from "@/app/ui/sistema";
+import { color, fuente, fuenteLogo } from "@/app/ui/sistema";
 
 type MomentoMarca = "quieta" | "entra" | "crece" | "achica";
 
@@ -70,7 +70,7 @@ export function Listaza({
       aria-label="Listaza"
       role="img"
       style={{
-        fontFamily: fuente,
+        fontFamily: fuenteLogo,
         fontSize: px,
         fontWeight: 800,
         fontVariationSettings: "'opsz' 96",
@@ -144,7 +144,7 @@ export default function Logo({
             border: `1.5px solid ${color.tinta}`,
             fontFamily: fuente,
             fontSize: Math.max(11, px * 0.55),
-            fontWeight: 800,
+            fontWeight: 700,
             lineHeight: `${px * 0.9 - 3}px`,
             textAlign: "center",
             boxSizing: "border-box",

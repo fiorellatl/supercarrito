@@ -189,7 +189,7 @@ export default function Semana({
         {vista === "necesito" ? (
           <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
             <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
-            <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.03em", color: color.tinta }}>Para tu semana</h1>
+            <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.02em", color: color.tinta }}>Para tu semana</h1>
           </header>
         ) : (
           <Pestanas lugar={lugar} onLugar={onLugar} />
@@ -245,7 +245,7 @@ export default function Semana({
                   border: `2px solid ${color.tinta}`,
                 }}
               >
-                <span style={{ flex: 1, fontWeight: 600, color: color.tinta, fontSize: 15 }}>
+                <span style={{ flex: 1, fontWeight: 500, color: color.tinta, fontSize: 15 }}>
                   Elige el plato del {DIAS_LARGOS[paraDia]}
                 </span>
                 <Boton variante="fantasma" chico onClick={() => { setParaDia(null); onLugar("semana"); }}>
@@ -367,8 +367,8 @@ function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSe
               padding: "4px 0 6px",
               font: "inherit",
               fontSize: 26,
-              fontWeight: 800,
-              letterSpacing: "-0.03em",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
               color: activa ? color.tinta : color.lapiz2,
               borderBottom: `3px solid ${activa ? color.rojo : "transparent"}`,
               cursor: "pointer",
@@ -427,7 +427,7 @@ function Dias({
                     style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "4px 8px", border: 0, borderRadius: 10, background: "none", font: "inherit", textAlign: "left", cursor: "pointer" }}
                   >
                     <IconoPlato emoji={r.emoji} propia={r.propia} px={24} />
-                    <span style={{ fontWeight: 600, color: color.tinta, fontSize: 15, lineHeight: 1.2 }}>{r.nombre}</span>
+                    <span style={{ fontWeight: 500, color: color.tinta, fontSize: 15, lineHeight: 1.2 }}>{r.nombre}</span>
                   </button>
                 );
               })}
@@ -464,7 +464,7 @@ function FilaReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; on
           <IconoPlato emoji={receta.emoji} propia={receta.propia} px={30} />
         </span>
         <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-          <span style={{ fontWeight: 600, color: color.tinta, fontSize: 16, lineHeight: 1.2 }}>{receta.nombre}</span>
+          <span style={{ fontWeight: 500, color: color.tinta, fontSize: 16, lineHeight: 1.2 }}>{receta.nombre}</span>
           <span style={{ ...lapiz, fontSize: 13 }}>{puesto ? `En tu semana: ${dias.length === 1 ? DIAS_LARGOS[dias[0]] : diasLegibles(dias)}` : datos}</span>
         </span>
         {puesto && (
@@ -629,7 +629,7 @@ function Ingredientes({ receta }: { receta: Receta }) {
         <div style={{ ...lapiz, marginBottom: 8 }}>
           Receta de{" "}
           {receta.fuente.url ? (
-            <a href={receta.fuente.url} target="_blank" rel="noopener noreferrer" style={{ color: color.tinta, fontWeight: 600 }}>
+            <a href={receta.fuente.url} target="_blank" rel="noopener noreferrer" style={{ color: color.tinta, fontWeight: 500 }}>
               {receta.fuente.nombre} ↗
             </a>
           ) : (
@@ -698,7 +698,7 @@ function Necesito({
               style={{ ...tarjeta, padding: "12px 14px", cursor: "pointer" }}
             >
               <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                <span style={{ flex: 1, fontWeight: 600, color: color.tinta, fontSize: 15.5 }}>{n.producto}</span>
+                <span style={{ flex: 1, fontWeight: 500, color: color.tinta, fontSize: 15.5 }}>{n.producto}</span>
                 <span style={{ ...plata, fontSize: 17 }}>{pedidoLegible(n.pedido)}</span>
               </div>
               {abiertaEsta ? (
@@ -836,7 +836,7 @@ function EditorReceta({
         placeholder="Nombre (p. ej. Pollo al horno de la abuela)"
         value={b.nombre}
         onChange={(e) => setB({ ...b, nombre: e.target.value })}
-        style={{ ...campo, width: "100%", fontSize: 17, fontWeight: 600 }}
+        style={{ ...campo, width: "100%", fontSize: 17, fontWeight: 500 }}
       />
       <div style={{ display: "flex", gap: 6, margin: "10px 0" }}>
         {MOMENTOS.map((m) => (
@@ -938,7 +938,7 @@ function Contador({
   };
   return (
     <div style={{ display: "flex", alignItems: "center", padding: "10px 0", borderBottom: `1px solid ${color.renglon}` }}>
-      <span style={{ flex: 1, fontWeight: 600, color: color.tinta, fontSize: 16 }}>{etiqueta}</span>
+      <span style={{ flex: 1, fontWeight: 500, color: color.tinta, fontSize: 16 }}>{etiqueta}</span>
       <div style={{ display: "flex", alignItems: "center", border: `1.5px solid ${color.renglon}`, borderRadius: 99 }}>
         <button aria-label={`Menos ${etiqueta.toLowerCase()}`} style={boton} onClick={() => onCambio(Math.max(minimo, valor - 1))}>
           −
@@ -981,7 +981,7 @@ function Chip({
         background: activo ? color.tinta : sobreAji ? "rgba(255,255,255,.55)" : color.papel,
         color: activo ? "#fff" : color.tinta,
         font: "inherit",
-        fontWeight: 600,
+        fontWeight: 500,
         fontSize: chico ? 13 : 14.5,
         cursor: "pointer",
         whiteSpace: "nowrap",
