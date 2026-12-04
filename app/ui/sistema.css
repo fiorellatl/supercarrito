@@ -29,13 +29,12 @@ html {
   text-size-adjust: 100%;
 }
 
-h1, h2 { font-stretch: 112%; }
-
 body {
   margin: 0;
   background: var(--papel);
   color: var(--tinta);
-  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Bricolage Grotesque", ui-rounded, "SF Pro Rounded", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* El rebote elástico al final de la lista delata que esto es una página. */
@@ -456,7 +455,7 @@ nav,
   --kraft: #F2F2EE; --boleta: #FFFFFF; --carbon: #141414; --rojo: #E8412C; --crema: #FFFFFF;
   --rojo-texto: #C8321F; --gris: #5C5A55; --linea: #D6D3CB;
   --t-meta: 12px; --t-sec: 14px; --t-cuerpo: 16px; --t-sub: 20px;
-  --t-h2: clamp(32px, 8.5vw, 48px); --t-h1: clamp(48px, 14vw, 72px);
+  --t-h2: clamp(36px, 10vw, 52px); --t-h1: clamp(60px, 18vw, 96px);
   --toldo: 64px; --logo: 32px;
   margin: 0 -22px; padding: 0 22px;
   background: var(--kraft);
@@ -465,9 +464,10 @@ nav,
   font-size: var(--t-cuerpo); line-height: 1.55;
 }
 .sc-kiosko h1, .sc-kiosko h2 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
-/* Archivo ancha en los titulares del inicio: el cartel de precio del mercado. */
-.sc-kiosko h1, .sc-kiosko h2 { font-stretch: 125%; }
-.sc-k-armar, .sc-k-ventaja h3, .sc-k-pagas { font-stretch: 112%; }
+/* La personalidad está en los titulares (PO, 2026-12-04): Bricolage 800 con la
+   interletra apretada y el interlineado justo, como estaba. Es la única
+   excepción a los 3 pesos del sistema. */
+.sc-kiosko h1, .sc-kiosko h2 { font-weight: 800; letter-spacing: -0.045em; line-height: .95; font-variation-settings: 'opsz' 96; }
 .sc-kiosko > section { max-width: 520px; margin-left: auto; margin-right: auto; }
 
 /* El toldo: entero arriba; al bajar, una franja fina con logo y letrero. */
@@ -494,7 +494,7 @@ nav,
 .sc-k-hero { padding: 24px 0 48px; display: grid; gap: 16px; }
 .sc-k-hero-texto { display: grid; gap: 16px; }
 .sc-k-lema { font-weight: 500; font-size: var(--t-cuerpo); line-height: 1.4; color: var(--gris); }
-.sc-k-hero h1 { font-size: var(--t-h1); line-height: 1.05; }
+.sc-k-hero h1 { font-size: var(--t-h1); line-height: .9; }
 .sc-k-bajada { font-size: var(--t-sub); line-height: 1.4; font-weight: 500; max-width: 30ch; margin: 0; }
 .sc-k-nota { font-size: var(--t-sec); line-height: 1.5; color: var(--gris); margin: 0; }
 
@@ -604,7 +604,7 @@ nav,
 
 /* Escritorio: el kiosko ocupa todo el ancho; cada bloque en dos columnas. */
 @media (min-width: 900px) {
-  .sc-kiosko { margin: 0 calc(50% - 50vw); padding: 0 max(40px, calc(50vw - 600px)); --t-h1: clamp(64px, 6vw, 88px); --t-h2: clamp(40px, 4vw, 56px); --logo: 48px; }
+  .sc-kiosko { margin: 0 calc(50% - 50vw); padding: 0 max(40px, calc(50vw - 600px)); --t-h1: clamp(88px, 8vw, 120px); --t-h2: clamp(48px, 5vw, 64px); --logo: 48px; }
   .sc-k-pie-in { max-width: 1200px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 48px 24px 0; }
   .sc-k-pie-datos { border-top: 0; padding: 0; text-align: right; }
   .sc-kiosko > section { max-width: 1200px; }
@@ -620,7 +620,7 @@ nav,
   .sc-kiosko > section.sc-k-cierre { width: 100%; max-width: 520px; margin: 0 auto; padding-top: 64px; }
 }
 @media (min-width: 900px) and (max-width: 1100px) {
-  .sc-kiosko { --t-h1: 64px; }
+  .sc-kiosko { --t-h1: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

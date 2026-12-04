@@ -43,16 +43,15 @@ export const color = {
   apagado: "#BDBDBD",
 } as const;
 
-// Una sola familia, sin serif: Archivo (PO, 2026-12-04, camino «Cartel»). Ancha
-// y firme en los títulos, como los carteles de precio del mercado; normal en el
-// texto. Reemplaza a Bricolage Grotesque, que se leía como «hecho por IA».
+// Una sola familia, sin serif: Bricolage Grotesque. La PO probó Archivo,
+// Schibsted, Familjen y Gabarito (2026-12-04) y se quedó con esta: «me gusta
+// más ese estilo con más personalidad». Títulos en 800 y apretados; el texto,
+// en 400–500.
 export const fuente =
-  "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif";
+  "'Bricolage Grotesque', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif";
 
-// El logo, y solo el logo, sigue en Bricolage 800 (identidad v2 aprobada el
-// 2026-12-03): la marca no cambia con la letra de la interfaz.
-export const fuenteLogo =
-  "'Bricolage Grotesque', 'Archivo', system-ui, sans-serif";
+// El logo usa la misma letra en 800.
+export const fuenteLogo = fuente;
 
 // La letra de la boleta: monoespaciada, como la ticketera del supermercado.
 // Solo para renglones de boleta y sellos; nunca para lo que escribe la familia.

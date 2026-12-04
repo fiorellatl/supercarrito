@@ -76,8 +76,8 @@ export default function Papa({ px = 48, momento = "quieta" }: { px?: number; mom
           <circle cx="103" cy="26" r="10" fill={CREMA} fillOpacity=".35" stroke={T} strokeWidth="2.8" />
           <path d="M98 21a6 6 0 0 1 5-2" stroke={CREMA} strokeWidth="2" strokeLinecap="round" fill="none" />
         </g>
-        <text className="p-signo p-duda" x="58" y="-16" fontFamily="Archivo, sans-serif" fontSize="26" fill={T}>?</text>
-        <text className="p-signo p-alerta" x="88" y="-14" fontFamily="Archivo, sans-serif" fontSize="22" fill={T}>!</text>
+        <text className="p-signo p-duda" x="58" y="-16" fontFamily="Bricolage Grotesque, sans-serif" fontSize="26" fill={T}>?</text>
+        <text className="p-signo p-alerta" x="88" y="-14" fontFamily="Bricolage Grotesque, sans-serif" fontSize="22" fill={T}>!</text>
         <g className="p-mareo" fill="#FFD23F" stroke={T} strokeWidth="1.4">
           <path d="M30 -14l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" />
           <path d="M80 -22l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" />
