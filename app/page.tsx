@@ -1524,10 +1524,10 @@ export default function App() {
       setAviso({
         texto:
           faltan === 0
-            ? "Listo: todo lo de tu lista ya suma."
-            : `Suman ${activos.length - faltan} de ${activos.length}. ${faltan} ${
-                faltan === 1 ? "no está" : "no están"
-              } en ${tuCadena}.`,
+            ? "Listo. Ya tienes el precio de todo."
+            : `Listo. No encontré ${faltan === 1 ? "1 cosa" : `${faltan} cosas`} en ${tuCadena}, así que el total es solo de ${
+                activos.length - faltan === 1 ? "la otra" : `las otras ${activos.length - faltan}`
+              }.`,
       });
       return;
     }
@@ -2324,7 +2324,7 @@ export default function App() {
                             ? "Falta elegir"
                             : "Aún no suma"
                           : pendientes > 0
-                            ? `Suman ${cuentan} de ${vivos.length}`
+                            ? `${cuentan} de ${vivos.length} con precio`
                             : `${cuentan} ${cuentan === 1 ? "producto" : "productos"}`}
                     </span>
                     <span
