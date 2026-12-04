@@ -76,6 +76,15 @@ export default function Privacidad() {
         cuenta. Lo del celular se borra limpiando los datos del navegador. Puedes ejercer tus derechos de acceso,
         rectificación, cancelación y oposición (Ley 29733) desde ahí mismo.
       </p>
+
+      <h2 style={s.h2}>Contacto</h2>
+      <p>
+        Para cualquier pregunta o pedido sobre tus datos, escríbenos a{" "}
+        <a href="mailto:fiorellatl@gmail.com" style={{ color: "#141414" }}>
+          fiorellatl@gmail.com
+        </a>
+        .
+      </p>
     </main>
   );
 }
