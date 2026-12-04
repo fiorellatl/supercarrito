@@ -401,6 +401,14 @@ nav,
   }
   .sc-p-nav { grid-area: nav; display: block; position: sticky; top: 260px; }
   .sc-p-nav nav { position: static !important; border: 0 !important; background: none !important; margin-top: 8px; }
+  /* Mi lista con «Dónde te conviene» al costado: la cuenta y la comparación,
+     fijas mientras bajas por la lista y con su propio scroll si no caben. */
+  .sc-p-pie:has(.sc-conviene-lado) {
+    max-height: calc(100vh - 48px);
+    bottom: auto !important; /* si no, el sticky de abajo la sube sobre el letrero */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 
   .sc-bv-letrero { margin: 0 calc(50% - 50vw) !important; }
   .sc-bv-letrero > div:first-child { padding: 56px max(40px, calc(50vw - 500px)) 40px !important; }
