@@ -461,6 +461,8 @@ nav,
 .sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 34px, var(--crema) 34px 68px); height: calc(58px + env(safe-area-inset-top, 0px)); box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); }
 .sc-k-ondas { height: 18px; background: radial-gradient(circle at 17px 0, var(--rojo) 16.5px, transparent 17px) 0 0 / 68px 18px repeat-x, radial-gradient(circle at 51px 0, var(--crema) 16.5px, transparent 17px) 0 0 / 68px 18px repeat-x; filter: drop-shadow(0 4px 2px rgba(0,0,0,.15)); }
 .sc-k-toldo-in { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 58px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+/* El toldo deja pasar los toques (pointer-events: none); lo que se toca en él los vuelve a recibir. */
+.sc-k-toldo-in button { pointer-events: auto; }
 .sc-k-logo { pointer-events: auto; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; background: var(--boleta); padding: 5px 12px 5px 8px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
 .sc-k-letrero { pointer-events: auto; position: relative; background: var(--carbon); color: var(--boleta); border-radius: 6px; padding: 6px 12px; font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 15px; display: flex; align-items: baseline; gap: 6px; transform-origin: 50% -14px; margin-top: 22px; font-variant-numeric: tabular-nums; }
 .sc-k-letrero::before, .sc-k-letrero::after { content: ""; position: absolute; top: -14px; width: 2px; height: 14px; background: var(--carbon); }
