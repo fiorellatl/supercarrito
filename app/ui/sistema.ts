@@ -36,7 +36,7 @@ export const color = {
   // Kiosko y boleta (PO, 2026-11-29): el mostrador es papel kraft y lo que
   // imprime SuperCarrito es una boleta. El rojo del toldo sigue siendo `papaya`.
   kraft: "#D6B78C",
-  boleta: "#FFFDF6",
+  boleta: "#FFFFFF",
   carbon: "#141414", // tinta de ticketera: el letrero, la ranura, el botón
   // Botones (PO, 2026-11-30): uno solo en toda la app. Lleno = tinta con la
   // base roja; apagado = gris neutro, nunca marrón ni verde.
