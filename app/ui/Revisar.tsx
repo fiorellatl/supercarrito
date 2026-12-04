@@ -309,7 +309,7 @@ export function TuTienda({
         </p>
       )}
       {envio.tipo === "no-llega" && distrito !== OTRO_DISTRITO && (
-        <p style={{ ...lapiz, margin: "0 0 2px" }}>{cadena} no despacha ahí: recoger en tienda es gratis.</p>
+        <p style={{ ...lapiz, margin: "0 0 2px" }}>{cadena} no llega a tu dirección. Puedes recogerlo gratis en la tienda.</p>
       )}
 
       <div style={{ borderTop: `1px dashed ${color.renglon}`, margin: "8px 0 2px" }} />

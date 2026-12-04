@@ -1879,8 +1879,8 @@ export default function App() {
               {/* En Android la app de Wong se come el enlace: la copia es el
                   único camino, y tiene que estar ANTES del salto. */}
               <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
-                {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
+                El horario y el pago los eliges en {tuCadena}.
+                {perfil.tienda ? ` Para que te cobren lo mismo, elige ${perfil.tienda.nombre}.` : ""}{" "}
                 {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
                 <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
                   {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
@@ -1940,7 +1940,7 @@ export default function App() {
                   )}
                   {sinComparar.length > 0 && (
                     <p style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length || comparando ? `1px solid ${color.renglon}` : 0 }}>
-                      No pude comparar {listaConNi(sinComparar)}: no contestaron o no venden lo de tu lista.
+                      No pude comparar {listaConNi(sinComparar)}. No contestaron o no tienen lo de tu lista.
                     </p>
                   )}
                 </div>
@@ -2365,8 +2365,8 @@ export default function App() {
                   (porDecidir.length > 0 ? (
                     <p style={{ ...lapiz, margin: "12px 0 0" }}>
                       {porDecidir.length === 1
-                        ? "Elige el que falta y aquí verás dónde te conviene comprar."
-                        : `Elige los ${porDecidir.length} que faltan y aquí verás dónde te conviene comprar.`}
+                        ? "Elige el que falta y aquí te digo dónde te sale más barato."
+                        : `Elige los ${porDecidir.length} que faltan y aquí te digo dónde te sale más barato.`}
                     </p>
                   ) : (
                     <div className="sc-conviene-lado">{conviene}</div>
