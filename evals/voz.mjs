@@ -147,6 +147,23 @@ const textosDeLista = (page) =>
 async function voz(browser, tamano) {
   const vp = TAMANOS[tamano];
 
+  // 0. En el inicio: lo dictado se escribe en la caja, ya ordenado, y se corrige ahí.
+  {
+    const t = "dictar en el inicio";
+    const s = await abrir(browser, vp, { modo: "ok", frases: ["agrega dos kilos de papa, un litro de leche, seis huevos y detergente"] });
+    await s.page.locator("textarea").first().fill("pan");
+    await toca(s.page, /Dictar tu lista/);
+    await revisar(t, tamano, "no dice que está escuchando", hay(s.page, "Te escucho…"));
+    await s.page.waitForTimeout(700);
+    await foto(s.page, tamano, "0-inicio-escuchando");
+    await toca(s.page, /^Listo$/);
+    const v = await s.page.locator("textarea").first().inputValue();
+    await revisar(t, tamano, `la caja quedó «${v}»`, Promise.resolve(v === "pan, 2 kg de papa, 1 l de leche, 6 huevos, detergente"));
+    await foto(s.page, tamano, "0-inicio-dictado");
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
   // 1. Dictar a Mi lista: escuchar → Listo → vista previa → Cancelar no cambia nada → Agregar sí.
   {
     const t = "dictar a Mi lista";

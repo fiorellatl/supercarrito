@@ -546,3 +546,15 @@ export function sinFicha(b: Busqueda, clave: string): Busqueda {
   if (clave === "m") return { ...b, momento: undefined };
   return b;
 }
+
+// --- La caja del inicio -----------------------------------------------------
+
+// Lo dictado en la caja del inicio entra como texto que se ve y se corrige ahí
+// mismo: «agrega dos kilos de papa y detergente» → «2 kg de papa, detergente».
+// No hay lista todavía, así que no hay nada que sumar ni dejar. Lo que no es
+// una lista de productos (una receta, «saca…») entra tal cual lo dijo.
+export function textoParaLaCaja(dicho: string): string {
+  const e = entenderParaLista(dicho, { version: 1, lineas: [] });
+  if (e.tipo !== "productos") return dicho.trim();
+  return e.propuestas.map((p) => (p.producto ? textoDeLinea(p) : p.dicho)).join(", ");
+}
