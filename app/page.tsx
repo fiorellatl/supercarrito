@@ -109,6 +109,7 @@ import {
   OTRO_DISTRITO,
   OtraTienda,
   TottusCard,
+  comparable,
   TuTienda,
   type EstadoComparar,
   type EstadoTottus,
@@ -2122,56 +2123,141 @@ export default function App() {
           onVolver={() => volverAtras(() => ir("lista"))}
           cuerpo={
             <>
-              <Pasos actual={2} cadena={tuCadena} />
-              <h2 style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.03em", margin: "10px 0 10px", color: color.tinta }}>
-                ¿Dónde lo pides?
+              {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
+                  botón dentro; las demás, una fila cada una. Lo que no se pudo
+                  comparar se nombra una sola vez. */}
+              <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", margin: "14px 0 10px", color: color.tinta }}>
+                Dónde te conviene
               </h2>
-              <div style={{ display: "grid", gap: 10 }}>
-                <TuTienda
-                  tienda={perfil.tienda}
-                  cadena={tuCadena}
-                  actualizado={horaPrecios ? hora(horaPrecios) : undefined}
-                  productos={entrega.viajan.length}
-                  monto={montoEntrega}
-                  precioDeTienda={!!perfil.tienda && montoDeTienda != null}
-                  distrito={perfil.envio?.distrito}
-                  onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
-                  envio={envio}
-                  conTarjeta={conTuTarjeta}
-                  prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}
-                  onCambiarTienda={abrirTienda}
-                />
-                {/* La que más ahorra, primero. Cada una con SU lista de iguales. */}
-                {[...comparaciones]
-                  .sort((a, b) => ahorroDe(b.estado) - ahorroDe(a.estado))
-                  .map(({ id, estado }) => (
-                    <OtraTienda
-                      key={id}
-                      estado={estado}
+              {(() => {
+                const ordenadas = [...comparaciones].sort((x, y) => ahorroDe(y.estado) - ahorroDe(x.estado));
+                const conCuenta = ordenadas.filter((c) => comparable(c.estado));
+                const mejor = conCuenta.find((c) => ahorroDe(c.estado) > 0);
+                const filas = conCuenta.filter((c) => c !== mejor);
+                const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
+                // Tottus va en la misma línea cuando no hay nada que mostrar de él.
+                const tottusSinCuenta =
+                  tottus.tipo === "sin-respuesta" ||
+                  (tottus.tipo === "listo" && (tottus.comparados === 0 || tottus.origen.total == null));
+                const sinComparar = [
+                  ...comparaciones
+                    .filter((c) => c.estado.tipo === "sin-respuesta" || (c.estado.tipo === "listo" && !comparable(c.estado)))
+                    .map((c) => cadenaDe(c.id).nombre),
+                  ...(tottusSinCuenta ? ["Tottus"] : []),
+                ];
+                // El botón para pedir, con la copia del enlace al lado: en Android la
+                // app se come el enlace y la copia tiene que estar ANTES del salto.
+                const pedir = (variante: "lleno" | "fantasma") =>
+                  entrega.url ? (
+                    <>
+                      <a
+                        href={entrega.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          entregar();
+                          const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
+                          if (web !== entrega.url) {
+                            e.preventDefault();
+                            window.location.href = web;
+                          }
+                        }}
+                        style={{ textDecoration: "none", display: "block" }}
+                      >
+                        <Boton variante={variante} style={{ width: "100%" }}>
+                          Abrir mi carrito en {tuCadena}
+                        </Boton>
+                      </a>
+                      {/* En Android la app de Wong se come el enlace: la copia es el
+                          único camino, y tiene que estar ANTES del salto. */}
+                      <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
+                        En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
+                        {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
+                        {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
+                        <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
+                          {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
+                        </button>
+                      </p>
+                    </>
+                  ) : null;
+                const otra = (id: string, estado: EstadoComparar, modo: "destacada" | "fila") => (
+                  <OtraTienda
+                    key={id}
+                    modo={modo}
+                    estado={estado}
                       conDistrito={!!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO}
                       nombreCadena={(t) => cadenaDe(t.cadena).nombre}
                       tarjetas={perfil.pago?.tarjetas}
                       onPedirAlla={() => {
                         if (estado.tipo === "listo") pedirAlla(estado.destino.tienda, estado.equivalentes);
                       }}
+                  />
+                );
+                const tuya = (
+                  <TuTienda
+                    tienda={perfil.tienda}
+                    cadena={tuCadena}
+                    actualizado={horaPrecios ? hora(horaPrecios) : undefined}
+                    productos={entrega.viajan.length}
+                    monto={montoEntrega}
+                    precioDeTienda={!!perfil.tienda && montoDeTienda != null}
+                    distrito={perfil.envio?.distrito}
+                    onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
+                    envio={envio}
+                    conTarjeta={conTuTarjeta}
+                    prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}
+                    onCambiarTienda={abrirTienda}
+                  >
+                    {pedir(mejor ? "fantasma" : "lleno")}
+                  </TuTienda>
+                );
+                return (
+                  <div style={{ display: "grid", gap: 10 }}>
+                    {mejor ? otra(mejor.id, mejor.estado, "destacada") : tuya}
+                    {mejor && (
+                      <>
+                        <Seccion>Tu tienda</Seccion>
+                        {tuya}
+                      </>
+                    )}
+                    {(filas.length > 0 || comparando > 0 || sinComparar.length > 0) && (
+                      <div style={{ marginTop: 8 }}>
+                        <Seccion>Comparado con</Seccion>
+                        <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "0 16px", overflow: "hidden" }}>
+                          <div style={{ marginTop: -1 }}>{filas.map((c) => otra(c.id, c.estado, "fila"))}</div>
+                          {comparando > 0 && (
+                            <p className="sc-pulso" style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length ? `1px solid ${color.renglon}` : 0 }}>
+                              Comparando con {comparando === 1 ? "otro supermercado" : `${comparando} supermercados`}…
+                            </p>
+                          )}
+                          {sinComparar.length > 0 && (
+                            <p style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length || comparando ? `1px solid ${color.renglon}` : 0 }}>
+                              No pude comparar {listaConNi(sinComparar)}: no contestaron o no venden lo de tu lista.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                    {!tottusSinCuenta && (
+                    <TottusCard
+                      estado={tottus}
+                      nombreOrigen={tuCadena}
+                      conCmr={
+                        (perfil.pago?.tarjetas ?? []).some((t) => /cmr/i.test(t)) || /cmr/i.test(perfil.pago?.otra ?? "")
+                      }
+                      onPasoAPaso={() => {
+                        try {
+                          setMarcadosTottus(JSON.parse(localStorage.getItem("sc-tottus-marcados") ?? "[]"));
+                        } catch {
+                          setMarcadosTottus([]);
+                        }
+                        setHojaTottus(true);
+                      }}
                     />
-                  ))}
-                <TottusCard
-                  estado={tottus}
-                  nombreOrigen={tuCadena}
-                  conCmr={
-                    (perfil.pago?.tarjetas ?? []).some((t) => /cmr/i.test(t)) || /cmr/i.test(perfil.pago?.otra ?? "")
-                  }
-                  onPasoAPaso={() => {
-                    try {
-                      setMarcadosTottus(JSON.parse(localStorage.getItem("sc-tottus-marcados") ?? "[]"));
-                    } catch {
-                      setMarcadosTottus([]);
-                    }
-                    setHojaTottus(true);
-                  }}
-                />
-              </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
                 <Desplegable
@@ -2211,44 +2297,16 @@ export default function App() {
                   ))}
                 </Desplegable>
                 <FilaPago pago={perfil.pago} onAbrir={() => setHojaPago(true)} />
+                {opinaPapaya && (
+                  <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "12px 16px 2px" }}>
+                    <Chequeo pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />
+                  </div>
+                )}
               </div>
             </>
           }
           pie={
-            entrega.url ? (
-              <>
-                {/* El chequeo va aquí, al final, no mientras armas la lista. */}
-                {opinaPapaya && <Chequeo pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />}
-                <a
-                  href={entrega.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    entregar();
-                    const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
-                    if (web !== entrega.url) {
-                      e.preventDefault();
-                      window.location.href = web;
-                    }
-                  }}
-                  style={{ textDecoration: "none", display: "block" }}
-                >
-                  <Boton variante="lleno" style={{ width: "100%" }}>
-                    Abrir mi carrito en {tuCadena}
-                  </Boton>
-                </a>
-                {/* En Android la app de Wong se come el enlace: la copia es el
-                    único camino, y tiene que estar ANTES del salto. */}
-                <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                  En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
-                  {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
-                  {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
-                  <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
-                    {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
-                  </button>
-                </p>
-              </>
-            ) : (
+            entrega.url ? undefined : (
               <p style={{ ...lapiz, textAlign: "center" }}>
                 Todavía no hay nada que llevar: dime cuánto llevas de algo en tu lista.
               </p>
@@ -2339,26 +2397,58 @@ export default function App() {
               />
             ) : (
               <>
-                {compras.length > 0 && <Gastos compras={compras} />}
+                {/* «Repetir» arriba (PO, 2026-12-04): volver cada semana empieza
+                    por la última compra, no por los gastos. */}
+                {compras[0] && (() => {
+                  const c = compras[0];
+                  return (
+                    <div style={{ background: color.papel, border: `2px solid ${color.tinta}`, borderRadius: 18, padding: "14px 16px 16px", marginTop: 6 }}>
+                      <div style={{ ...lapiz, fontWeight: 700 }}>Tu última compra</div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVerCompra(c);
+                          ir("boleta");
+                        }}
+                        style={{ all: "unset", display: "block", width: "100%", cursor: "pointer", margin: "4px 0 12px" }}
+                      >
+                        <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                          <span style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.025em", color: color.tinta }}>{cuando(c.ts)}</span>
+                          <span style={{ ...plata, fontSize: 17 }}>{soles(c.total)}</span>
+                        </span>
+                        <span style={{ ...lapiz, display: "block", marginTop: 2 }}>
+                          {c.lineas.length} {c.lineas.length === 1 ? "cosa" : "cosas"} · {c.tienda ?? "Wong"} · ver la boleta
+                        </span>
+                      </button>
+                      <Boton variante="lleno" style={{ width: "100%" }} onClick={() => repetir(c)}>
+                        Repetir esta compra
+                      </Boton>
+                    </div>
+                  );
+                })()}
 
-                {perfil.tienda && (
+                {compras.length > 1 && (
                   <>
-                    <Seccion>Dónde compras</Seccion>
-                    <Fila
-                      titulo={perfil.tienda.nombre}
-                      nota={`${perfil.tienda.distrito ? perfil.tienda.distrito + " · " : ""}precios y productos de esta tienda`}
-                      derecha={
-                        <Boton onClick={abrirTienda}>Cambiar</Boton>
-                      }
-                    />
-                  </>
-                )}
-
-                {nPrefs > 0 && (
-                  <>
-                    <Seccion>Lo que ya sé de tu casa</Seccion>
-                    {Object.entries(perfil.preferencias).map(([clave, pref]) => (
-                      <Fila key={clave} titulo={fraseDe(clave, pref)} nota={motivoDe(pref)} />
+                    <Seccion>Compras anteriores</Seccion>
+                    {/* La fila (ver la compra) y «Repetir» van lado a lado: un
+                        botón dentro de otro es HTML inválido y un lector de
+                        pantalla los anuncia como uno solo. */}
+                    {compras.slice(1).map((c) => (
+                      <div key={c.ts} style={{ display: "flex", alignItems: "center", gap: 10, borderBottom: `1px solid ${color.renglon}` }}>
+                        <Fila
+                          style={{ flex: 1, minWidth: 0, borderBottom: 0 }}
+                          titulo={cuando(c.ts)}
+                          nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
+                          derecha={<span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>}
+                          onTocar={() => {
+                            setVerCompra(c);
+                            ir("boleta");
+                          }}
+                        />
+                        <Boton variante="fantasma" chico onClick={() => repetir(c)}>
+                          Repetir
+                        </Boton>
+                      </div>
                     ))}
                   </>
                 )}
@@ -2384,6 +2474,35 @@ export default function App() {
                         />
                       );
                     })}
+                  </>
+                )}
+
+                {compras.length > 0 && (
+                  <>
+                    <Seccion>Mis gastos</Seccion>
+                    <Gastos compras={compras} />
+                  </>
+                )}
+
+                {perfil.tienda && (
+                  <>
+                    <Seccion>Dónde compras</Seccion>
+                    <Fila
+                      titulo={perfil.tienda.nombre}
+                      nota={`${perfil.tienda.distrito ? perfil.tienda.distrito + " · " : ""}precios y productos de esta tienda`}
+                      derecha={
+                        <Boton onClick={abrirTienda}>Cambiar</Boton>
+                      }
+                    />
+                  </>
+                )}
+
+                {nPrefs > 0 && (
+                  <>
+                    <Seccion>Lo que ya sé de tu casa</Seccion>
+                    {Object.entries(perfil.preferencias).map(([clave, pref]) => (
+                      <Fila key={clave} titulo={fraseDe(clave, pref)} nota={motivoDe(pref)} />
+                    ))}
                   </>
                 )}
 
@@ -2418,32 +2537,6 @@ export default function App() {
                         }
                       />
                     )}
-                  </>
-                )}
-
-                {compras.length > 0 && (
-                  <>
-                    <Seccion>Tus compras</Seccion>
-                    {/* La fila (ver la compra) y «Repetir» van lado a lado: un
-                        botón dentro de otro es HTML inválido y un lector de
-                        pantalla los anuncia como uno solo. */}
-                    {compras.map((c) => (
-                      <div key={c.ts} style={{ display: "flex", alignItems: "center", gap: 10, borderBottom: `1px solid ${color.renglon}` }}>
-                        <Fila
-                          style={{ flex: 1, minWidth: 0, borderBottom: 0 }}
-                          titulo={cuando(c.ts)}
-                          nota={`${c.lineas.length} ${c.lineas.length === 1 ? "cosa" : "cosas"} · ${c.tienda ?? "Wong"}`}
-                          derecha={<span style={{ ...plata, fontSize: 14 }}>{soles(c.total)}</span>}
-                          onTocar={() => {
-                            setVerCompra(c);
-                            ir("boleta");
-                          }}
-                        />
-                        <Boton variante="fantasma" chico onClick={() => repetir(c)}>
-                          Repetir
-                        </Boton>
-                      </div>
-                    ))}
                   </>
                 )}
 
@@ -2947,70 +3040,9 @@ const enlaceTexto: React.CSSProperties = {
   cursor: "pointer",
 };
 
-// Los tres pasos, siempre a la vista. La familia sabe dónde está y qué falta,
-// sin que nadie se lo explique.
-function Pasos({ actual, cadena = "Wong" }: { actual: 1 | 2 | 3; cadena?: string }) {
-  const pasos = ["Arma tu lista", "Revisa", `Pide en ${cadena}`];
-  return (
-    <ol
-      aria-label="Pasos"
-      style={{
-        listStyle: "none",
-        display: "flex",
-        gap: 6,
-        padding: 0,
-        margin: "0 0 12px",
-        fontFamily: fuente,
-      }}
-    >
-      {pasos.map((p, i) => {
-        const n = (i + 1) as 1 | 2 | 3;
-        const on = n === actual;
-        const hecho = n < actual;
-        return (
-          <li
-            key={p}
-            aria-current={on ? "step" : undefined}
-            style={{
-              flex: 1,
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "6px 8px",
-              borderRadius: 10,
-              border: `1px solid ${on ? color.tinta : color.renglon}`,
-              background: on ? color.blanco : "transparent",
-              color: on || hecho ? color.tinta : color.lapiz,
-              fontSize: 11.5,
-              fontWeight: on ? 600 : 500,
-              lineHeight: 1.2,
-              minWidth: 0,
-            }}
-          >
-            <span
-              aria-hidden
-              style={{
-                flex: "0 0 auto",
-                width: 18,
-                height: 18,
-                borderRadius: 999,
-                display: "grid",
-                placeItems: "center",
-                fontSize: 10.5,
-                fontWeight: 600,
-                background: on ? color.tinta : hecho ? color.renglon : "transparent",
-                color: on ? color.blanco : color.tinta,
-                border: on || hecho ? "none" : `1px solid ${color.renglon}`,
-              }}
-            >
-              {hecho ? "✓" : n}
-            </span>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{p}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
+// «Makro, Metro ni Flora y Fauna»: una lista de nombres dicha como se habla.
+function listaConNi(xs: string[]): string {
+  return xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} ni ${xs[xs.length - 1]}`;
 }
 
 // Formas de empezar, en pequeño y debajo de la caja: la caja es la puerta
