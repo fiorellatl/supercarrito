@@ -12,8 +12,8 @@ import { color, fuente } from "@/app/ui/sistema";
 type Tono = "confirmado" | "sabido" | "pendiente" | "problema";
 
 const tonos: Record<Tono, { fondo: string; texto: string }> = {
-  confirmado: { fondo: "rgba(46,93,75,.10)", texto: color.pino },
-  sabido: { fondo: "rgba(21,48,31,.07)", texto: color.tinta2 },
+  confirmado: { fondo: "rgba(20,20,20,.07)", texto: color.pino },
+  sabido: { fondo: "rgba(20,20,20,.05)", texto: color.tinta2 },
   pendiente: { fondo: "rgba(224,134,75,.12)", texto: "#8A5426" },
   problema: { fondo: "rgba(168,80,60,.10)", texto: color.ladrillo },
 };
@@ -25,7 +25,7 @@ export default function Sello({ tono, children }: { tono: Tono; children: React.
       style={{
         fontFamily: fuente,
         fontSize: 11,
-        fontWeight: 600,
+        fontWeight: 500,
         letterSpacing: "0.01em",
         padding: "3px 9px",
         borderRadius: 999,

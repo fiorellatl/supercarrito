@@ -97,8 +97,9 @@ const tarjeta = (activa: boolean): React.CSSProperties => ({
   textAlign: "left",
   padding: "14px 16px",
   borderRadius: radio.fila,
-  border: `2px solid ${activa ? color.tinta : "transparent"}`,
-  background: activa ? color.papel : color.papel2,
+  // Sobre el fondo de boleta, toda tarjeta es blanca; la elegida, con borde de tinta.
+  border: `${activa ? 2 : 1}px solid ${activa ? color.tinta : color.renglon}`,
+  background: color.papel,
   fontFamily: fuente,
   color: color.tinta,
 });
@@ -161,7 +162,7 @@ function Sello({ children, tono = "pino" }: { children: React.ReactNode; tono?: 
         padding: "4px 10px",
         borderRadius: 999,
         fontSize: 12.5,
-        fontWeight: 800,
+        fontWeight: 700,
         background: tono === "pino" ? color.pino : color.aji,
         color: tono === "pino" ? "#fff" : color.tinta,
         whiteSpace: "nowrap",
@@ -187,7 +188,11 @@ export function TuTienda({
   conTarjeta,
   prime,
   onCambiarTienda,
+  children,
 }: {
+  // El botón para pedir va dentro de la tarjeta (2026-12-04): fijo abajo tapaba
+  // la comparación.
+  children?: React.ReactNode;
   // Wong Prime de la familia (lib/prime.ts): gratis desde S/ 79.90, y se dice.
   prime?: ConPrime;
   tienda?: { nombre: string };
@@ -225,9 +230,8 @@ export function TuTienda({
   return (
     <div style={tarjeta(true)}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-        <Punto on />
         <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>
+          <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>
             {tienda?.nombre ?? cadena}
           </span>
           <span style={{ ...lapiz, display: "block" }}>
@@ -245,6 +249,11 @@ export function TuTienda({
       />
       <Fila
         izquierda={
+          // La dirección se pregunta una sola vez, al empezar (PO, 2026-12-03):
+          // aquí solo se dice. El selector queda para quien llegó sin distrito.
+          distrito && distrito !== OTRO_DISTRITO ? (
+            <span style={{ whiteSpace: "nowrap" }}>Envío a {distrito}</span>
+          ) : (
           <label style={{ display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
             Envío a
             <select
@@ -254,7 +263,7 @@ export function TuTienda({
               style={{
                 font: "inherit",
                 fontSize: 14,
-                fontWeight: 600,
+                fontWeight: 500,
                 minHeight: 36,
                 maxWidth: 140,
                 padding: "4px 6px",
@@ -275,6 +284,7 @@ export function TuTienda({
               <option value={OTRO_DISTRITO}>{OTRO_DISTRITO}</option>
             </select>
           </label>
+          )
         }
         derecha={
           conPrime ? (
@@ -307,19 +317,26 @@ export function TuTienda({
         fuerte
         izquierda="Total"
         derecha={
-          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.03em" }}>
+          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.02em" }}>
             {monto > 0 ? soles(redondo(monto + cobroEnvio)) : "S/ —"}
           </span>
         }
       />
       <p style={{ ...lapiz, margin: 0, textAlign: "right" }}>
+        {/* Nunca «Sin cargo de envío» al lado de «no llega» (2026-12-04). */}
         {cobroEnvio > 0
           ? `${soles(monto)} + ${soles(cobroEnvio)} de envío`
           : conPrime
             ? "Envío gratis con tu Prime"
-            : distrito && distrito !== OTRO_DISTRITO
-            ? "Sin cargo de envío"
-            : "Sin envío: elige tu distrito"}
+            : !distrito
+              ? "Sin envío: elige tu distrito"
+              : envio.tipo === "no-llega" && distrito !== OTRO_DISTRITO
+                ? "Sin envío"
+                : conEnvio && envio.tipo === "listo" && envio.precio === 0
+                  ? "Envío gratis"
+                  : envio.tipo === "cargando"
+                    ? "Calculando el envío…"
+                    : "El envío lo ves al pagar"}
         {!precioDeTienda && " · lo confirma la tienda"}
       </p>
       {conTarjeta && (
@@ -328,13 +345,13 @@ export function TuTienda({
             marginTop: 10,
             padding: "10px 12px",
             borderRadius: 12,
-            background: "#FFF7D6",
-            border: `1.5px dashed ${color.aji}`,
+            background: color.papel2,
+            border: `1.5px dashed ${color.renglon}`,
           }}
         >
           <Fila
-            izquierda={<span style={{ fontWeight: 700 }}>💳 Con tu {conTarjeta.tarjeta}</span>}
-            derecha={<span style={{ ...plata, fontWeight: 800 }}>−{soles(conTarjeta.ahorro)}</span>}
+            izquierda={<span style={{ fontWeight: 700 }}>Con tu {conTarjeta.tarjeta}</span>}
+            derecha={<span style={{ ...plata, fontWeight: 700 }}>−{soles(conTarjeta.ahorro)}</span>}
           />
           <p style={{ ...lapiz, margin: 0 }}>
             En {conTarjeta.productos} {conTarjeta.productos === 1 ? "producto" : "productos"} con precio especial.{" "}
@@ -342,7 +359,19 @@ export function TuTienda({
           </p>
         </div>
       )}
+      {children && <div style={{ marginTop: 14 }}>{children}</div>}
     </div>
+  );
+}
+
+// ¿Esta comparación dice algo? Si la otra cadena no contestó o no vende nada de
+// la lista, no hay tarjeta: se nombra en una sola línea al final.
+export function comparable(e: EstadoComparar): boolean {
+  return (
+    e.tipo === "listo" &&
+    e.comparados + (e.parecidos?.length ?? 0) > 0 &&
+    e.origen.total != null &&
+    e.destino.total != null
   );
 }
 
@@ -354,7 +383,11 @@ export function OtraTienda({
   nombreCadena,
   tarjetas,
   onPedirAlla,
+  modo = "fila",
 }: {
+  // «destacada»: la que te conviene, arriba y con su botón. «fila»: una línea
+  // con el total y la diferencia; se abre para ver la cuenta (2026-12-04).
+  modo?: "destacada" | "fila";
   estado: EstadoComparar;
   conDistrito: boolean;
   tarjetas?: string[]; // las de la familia: Wong Prime cambia el envío de Wong
@@ -362,6 +395,7 @@ export function OtraTienda({
   onPedirAlla: () => void;
 }) {
   const [verFuera, setVerFuera] = useState(false);
+  const [abierta, setAbierta] = useState(false);
   if (estado.tipo === "nada") return null;
 
   if (estado.tipo !== "listo")
@@ -401,19 +435,32 @@ export function OtraTienda({
     prime(l)?.aplica && l.envio!.precio! > 0 ? "gratis con Prime" : l.envio!.precio! > 0 ? soles(l.envio!.precio!) : "gratis";
   const todos = comparados + parecidos.length + fuera.length;
 
-  const contenido = (
-    <>
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <Punto on={false} />
-        <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 800 }}>{destino.tienda.nombre}</span>
-        {masBarata ? (
-          // Con parecidos no es la misma compra: se dice «menos», no «ahorras».
-          <Sello>{parecidos.length ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`}</Sello>
-        ) : (
-          <Sello tono="aji">{diferencia === 0 ? "Igual" : `${soles(-diferencia)} más`}</Sello>
-        )}
-      </div>
+  const etiqueta = masBarata
+    ? // Con parecidos no es la misma compra: se dice «menos», no «ahorras».
+      parecidos.length ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`
+    : diferencia === 0
+      ? "Igual"
+      : `+${soles(-diferencia)}`;
 
+  const sinComparar = fuera.length > 0 && (
+    <div style={{ paddingTop: 6 }}>
+      <button onClick={() => setVerFuera((x) => !x)} aria-expanded={verFuera} style={{ ...enlace, ...lapiz, minHeight: 36 }}>
+        Sin comparar ({fuera.length}) {verFuera ? "▴" : "▾"}
+      </button>
+      {verFuera &&
+        fuera.map((f) => (
+          <p key={f.nombre} style={{ ...lapiz, margin: "2px 0" }}>
+            {f.nombre} · {f.motivo}
+          </p>
+        ))}
+      {masBarata && verFuera && (
+        <p style={{ ...lapiz, margin: "4px 0 0" }}>Si pides en {otra}, esos los vuelvo a buscar allá.</p>
+      )}
+    </div>
+  );
+
+  const cuenta = (
+    <>
       {/* La cuenta, en dos columnas: los mismos productos en las dos. */}
       <div
         style={{
@@ -463,54 +510,73 @@ export function OtraTienda({
         <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total(destino))}</span>
       </div>
 
-      {masBarata && (
-        <span
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: 10,
-            fontSize: 14,
-            fontWeight: 700,
-          }}
-        >
-          Pedir en {otra}
-          <span aria-hidden>›</span>
-        </span>
-      )}
     </>
   );
 
+  if (modo === "destacada")
+    return (
+      <div style={tarjeta(true)}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
+          <Sello>{etiqueta}</Sello>
+        </div>
+        {cuenta}
+        {sinComparar}
+        <div style={{ marginTop: 14 }}>
+          <Boton variante="lleno" style={{ width: "100%" }} onClick={onPedirAlla}>
+            Pedir en {otra}
+          </Boton>
+        </div>
+      </div>
+    );
+
+  // Una fila: el nombre, el total con envío y la diferencia. Se abre al tocarla.
   return (
-    <>
-      {masBarata ? (
-        <button type="button" onClick={onPedirAlla} className="sc-boton" style={{ ...tarjeta(false), cursor: "pointer" }}>
-          {contenido}
-        </button>
-      ) : (
-        <div style={tarjeta(false)}>{contenido}</div>
-      )}
-      {fuera.length > 0 && (
-        <div style={{ padding: "2px 4px 0" }}>
-          <button onClick={() => setVerFuera((x) => !x)} aria-expanded={verFuera} style={{ ...enlace, ...lapiz, minHeight: 36 }}>
-            Sin comparar ({fuera.length}) {verFuera ? "▴" : "▾"}
-          </button>
-          {verFuera &&
-            fuera.map((f) => (
-              <p key={f.nombre} style={{ ...lapiz, margin: "2px 0" }}>
-                {f.nombre} · {f.motivo}
-              </p>
-            ))}
-          {masBarata && verFuera && (
-            <p style={{ ...lapiz, margin: "4px 0 0" }}>Si pides en {otra}, esos los vuelvo a buscar allá.</p>
+    <div style={{ borderTop: `1px solid ${color.renglon}` }}>
+      <button
+        type="button"
+        onClick={() => setAbierta((x) => !x)}
+        aria-expanded={abierta}
+        className="sc-boton"
+        style={{
+          all: "unset",
+          boxSizing: "border-box",
+          width: "100%",
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr) auto auto auto",
+          alignItems: "center",
+          columnGap: 10,
+          minHeight: 48,
+          cursor: "pointer",
+          fontFamily: fuente,
+          fontVariantNumeric: "tabular-nums",
+        }}
+      >
+        <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          {destino.tienda.nombre}
+        </span>
+        <span style={{ fontSize: 15, color: color.tinta }}>{soles(total(destino))}</span>
+        <span style={{ fontSize: 13, fontWeight: 700, color: masBarata ? color.tinta : color.lapiz, minWidth: 52, textAlign: "right" }}>
+          {etiqueta}
+        </span>
+        <span aria-hidden style={{ ...lapiz, display: "inline-block", transform: abierta ? "rotate(90deg)" : undefined }}>›</span>
+      </button>
+      {abierta && (
+        <div style={{ paddingBottom: 12 }}>
+          {cuenta}
+          {sinComparar}
+          {masBarata && (
+            <div style={{ marginTop: 10 }}>
+              <Boton variante="fantasma" chico onClick={onPedirAlla}>
+                Pedir en {otra}
+              </Boton>
+            </div>
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }
-
-// --- Filas que se abren: lo que va y la tarjeta de pago -----------------------
 
 export function Desplegable({
   titulo,
@@ -546,7 +612,7 @@ export function Desplegable({
         }}
       >
         <span>{titulo}</span>
-        <span style={{ ...lapiz, fontWeight: 600, whiteSpace: "nowrap" }}>
+        <span style={{ ...lapiz, fontWeight: 500, whiteSpace: "nowrap" }}>
           {resumen} {abierto ? "▴" : "▾"}
         </span>
       </button>
@@ -585,7 +651,7 @@ export function FilaPago({
       }}
     >
       <span>{pago ? "Tu forma de pago" : "¿Tienes tarjeta con descuento?"}</span>
-      <span style={{ ...lapiz, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+      <span style={{ ...lapiz, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
         {pago ? (dichas.length ? dichas.join(" · ") : "Ninguna") : ""} ›
       </span>
     </button>
@@ -757,6 +823,7 @@ export function TottusCard({
   onPasoAPaso: () => void;
 }) {
   const [verFuera, setVerFuera] = useState(false);
+  const [abierta, setAbierta] = useState(false);
   if (estado.tipo === "nada") return null;
   if (estado.tipo !== "listo")
     return (
@@ -786,7 +853,7 @@ export function TottusCard({
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <Punto on={false} />
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: "block", fontSize: 16, fontWeight: 800 }}>Tottus</span>
+            <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>Tottus</span>
             <span style={{ ...lapiz, display: "block" }}>Solo para comparar · precios online de Lima</span>
           </span>
           {/* Sin envío no hay «Ahorras»: el ahorro realista lo cuenta. */}
@@ -814,7 +881,7 @@ export function TottusCard({
           <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total)}</span>
           {totalCmr != null && totalCmr < total && (
             <>
-              <span>💳 con CMR</span>
+              <span>con CMR</span>
               <span />
               <span style={{ textAlign: "right", color: color.tinta }}>{soles(totalCmr)}</span>
             </>
@@ -885,7 +952,7 @@ function AvisoTottus() {
     >
       {/* La Yuca: lo difícil, pero con salida. El aviso sigue igual de visible. */}
       <Dice quien="yuca">Con Tottus te toca un poco más de trabajo, pero se puede.</Dice>
-      <strong style={{ display: "block", fontSize: 14.5, marginBottom: 4 }}>⚠️ Ojo con Tottus</strong>
+      <strong style={{ display: "block", fontSize: 14.5, marginBottom: 4 }}>Ojo con Tottus</strong>
       <span style={{ display: "block" }}>
         <strong>Su carrito no se llena solo:</strong> agregas cada producto a mano en su web.
       </span>

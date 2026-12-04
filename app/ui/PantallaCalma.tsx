@@ -1,8 +1,7 @@
 "use client";
 
-import { color, fuenteMarca, lapiz } from "@/app/ui/sistema";
+import { color, lapiz } from "@/app/ui/sistema";
 import Boton from "@/app/ui/Boton";
-import { DibujoPapaya } from "@/app/ui/Papaya";
 
 // Las tres pantallas donde el producto le pide tiempo a la familia, o le cuenta
 // algo que salió mal. Comparten forma a propósito: nada de aquí es una alarma.
@@ -29,8 +28,8 @@ export default function PantallaCalma({
   titulo: string;
   texto?: string;
   accion?: { texto: string; onClick: () => void };
-  // La compra quedó en Wong: la Papaya cae con su ¡plaf! (marca aprobada por la
-  // PO el 2026-11-27). Es el único momento de celebración del producto, y aun
+  // La compra quedó en el supermercado: el check suelto se dibuja grande. Es el
+  // único momento de celebración del producto, y aun
   // así el título sigue siendo un dato, no una exclamación.
   sello?: boolean;
   children?: React.ReactNode; // lo que se ofrece antes de volver (p. ej. nombrar la lista)
@@ -63,9 +62,21 @@ export default function PantallaCalma({
       )}
 
       {estado === "listo" && sello && (
-        <span className="sc-plaf" style={{ display: "inline-block" }}>
-          <DibujoPapaya pepas={4} px={96} />
-        </span>
+        // El check suelto de la marca, grande, que se dibuja (v2: sin la Papaya).
+        <svg width="88" height="75" viewBox="0 0 40 34" aria-hidden style={{ overflow: "visible" }}>
+          <path
+            d="M6 18.5 L15 27.5 L34.5 6"
+            fill="none"
+            stroke={color.papaya}
+            strokeWidth="9.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset="1"
+            style={{ animation: "sc-trazo 520ms cubic-bezier(.22,.61,.36,1) 120ms forwards" }}
+          />
+        </svg>
       )}
 
       {estado === "listo" && !sello && (
@@ -94,7 +105,7 @@ export default function PantallaCalma({
       <div
         style={{
           fontSize: 21,
-          fontWeight: 600,
+          fontWeight: 500,
           color: color.tinta,
           letterSpacing: "-0.025em",
           lineHeight: 1.3,
@@ -105,10 +116,6 @@ export default function PantallaCalma({
       </div>
 
       {texto && <div style={{ ...lapiz, fontSize: 13, maxWidth: "30ch" }}>{texto}</div>}
-
-      {sello && (
-        <div style={{ fontFamily: fuenteMarca, fontSize: 18, color: color.papaya }}>Más papaya, imposible.</div>
-      )}
 
       {children}
 

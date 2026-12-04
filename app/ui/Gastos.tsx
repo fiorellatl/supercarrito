@@ -18,6 +18,7 @@ import { useMemo, useState } from "react";
 import { cambiosDePrecio, mesAnterior, mesesDeGasto, SIN_CLASIFICAR, type CambioDePrecio, type MarcaDelMes } from "@/lib/gastos";
 import type { CompraCerrada } from "@/lib/perfil-store";
 import { etiquetaUnitaria } from "@/lib/cantidades";
+import { LadyYapa } from "@/app/ui/Elenco";
 import { color, fuenteBoleta, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 
 const MES_CORTO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
@@ -96,8 +97,8 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
           style={{
             ...plata,
             fontSize: 40,
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             marginTop: 2,
           }}
@@ -118,7 +119,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
               </>
             ) : (
               <>
-                <span style={{ color: diferencia > 0 ? color.papaya : color.tinta, fontWeight: 600 }}>
+                <span style={{ color: diferencia > 0 ? color.rojo : color.tinta, fontWeight: 500 }}>
                   {soles(Math.abs(diferencia))} {diferencia > 0 ? "más" : "menos"}
                 </span>{" "}
                 que en {previo.mes} ({soles(previo.total)})
@@ -149,7 +150,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
                   }}
                 >
                   <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                    <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: color.tinta }}>{c.nombre}</span>
+                    <span style={{ flex: 1, fontSize: 15, fontWeight: 500, color: color.tinta }}>{c.nombre}</span>
                     <span style={{ ...plata, fontSize: 15 }}>{soles(c.monto)}</span>
                     <span
                       aria-hidden
@@ -237,7 +238,7 @@ function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
   const resto = marcas.slice(3, 9);
   return (
     <section aria-label="Tus marcas del mes" style={{ border: `1.5px solid ${color.renglon}`, borderRadius: 22, padding: 14 }}>
-      <div style={{ fontSize: 17, fontWeight: 800, color: color.tinta, letterSpacing: "-0.01em" }}>
+      <div style={{ fontSize: 17, fontWeight: 700, color: color.tinta, letterSpacing: "-0.01em" }}>
         Tus marcas de {mes}
       </div>
       <div
@@ -264,10 +265,10 @@ function TusMarcas({ mes, marcas }: { mes: string; marcas: MarcaDelMes[] }) {
               minWidth: 0,
             }}
           >
-            <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.papaya : color.lapiz2 }}>
+            <span style={{ fontFamily: fuenteBoleta, fontSize: 11, color: k === 0 ? color.rojo : color.lapiz2 }}>
               {k === 0 ? "✓ N.º 1" : `N.º ${k + 1}`}
             </span>
-            <span style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
+            <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.15, overflowWrap: "break-word" }}>{m.marca}</span>
             <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: "tabular-nums" }}>
               {m.productos} {m.productos === 1 ? "producto" : "productos"}
               <br />
@@ -323,13 +324,13 @@ function CambiaronDePrecio({ cambios }: { cambios: CambioDePrecio[] }) {
               borderBottom: k < visibles.length - 1 ? `1px solid ${color.renglon}` : "none",
             }}
           >
-            <span style={{ fontSize: 15, fontWeight: 600, color: color.tinta, minWidth: 0 }}>{c.nombre}</span>
+            <span style={{ fontSize: 15, fontWeight: 500, color: color.tinta, minWidth: 0 }}>{c.nombre}</span>
             <span
               style={{
                 ...plata,
                 fontSize: 15,
                 fontWeight: 700,
-                color: c.diferencia > 0 ? color.papaya : color.tinta,
+                color: c.diferencia > 0 ? color.rojo : color.tinta,
               }}
             >
               {conSigno(c.diferencia)}
@@ -365,18 +366,3 @@ function CambiaronDePrecio({ cambios }: { cambios: CambioDePrecio[] }) {
   );
 }
 
-// Lady Yapa: el ají amarillo que avisa (sin manos, el rayo en el ojo).
-function LadyYapa() {
-  return (
-    <svg width="40" height="52" viewBox="20 0 80 140" aria-hidden style={{ flex: "0 0 auto" }}>
-      <g stroke={color.carbon} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        <path d="M44 30 C70 22 92 36 88 66 C84 100 66 126 40 136 C54 112 56 94 46 74 C38 56 30 36 44 30 Z" fill={color.aji} />
-        <path d="M62 24 C60 12 70 4 84 6" strokeWidth="8" />
-        <ellipse cx="55" cy="54" rx="6" ry="7.5" fill="#fff" strokeWidth="3.4" />
-        <circle cx="56.5" cy="55.5" r="3.4" fill={color.carbon} stroke="none" />
-        <path d="M74 46 L69 55 L75 55 L70 64" strokeWidth="3.4" />
-        <path d="M58 70 Q64 75 70 69" strokeWidth="3.6" />
-      </g>
-    </svg>
-  );
-}

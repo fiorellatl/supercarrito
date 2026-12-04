@@ -34,10 +34,13 @@ type Super = {
   logo: string;
   soloComparar?: boolean;
   fondo?: string;
+  // Altura del logo relativa a la de la tarjeta: los SVG traen aire distinto
+  // (Metro es un círculo chico), así se ven del mismo tamaño (2026-12-04).
+  escala?: number;
 };
 const SUPERS: Super[] = [
   { nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
-  { nombre: "Metro", logo: "/supers/metro.svg" },
+  { nombre: "Metro", logo: "/supers/metro.svg", escala: 1.5 },
   { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
   { nombre: "Makro", logo: "/supers/makro.svg" },
   { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
@@ -50,14 +53,15 @@ function Letrero({ s }: { s: Super }) {
     <li
       className={`sc-k-tienda${s.soloComparar ? " sc-k-solo" : ""}`}
       style={{
-        background: s.soloComparar ? "transparent" : (s.fondo ?? color.boleta),
+        background: s.fondo ?? color.boleta,
+        borderColor: s.fondo ?? undefined,
       }}
     >
       {sinLogo ? (
         <span
           style={{
-            fontSize: 15,
-            fontWeight: 800,
+            fontSize: 16,
+            fontWeight: 700,
             letterSpacing: "-0.02em",
             color: s.fondo ? "#fff" : color.carbon,
             textAlign: "center",
@@ -75,7 +79,7 @@ function Letrero({ s }: { s: Super }) {
           onError={() => setSinLogo(true)}
           style={{
             maxWidth: "100%",
-            maxHeight: s.soloComparar ? 24 : 38,
+            height: `calc(var(--logo) * ${s.escala ?? 1})`,
             objectFit: "contain",
             display: "block",
           }}
@@ -149,33 +153,38 @@ const RENGLONES: {
 const PRODUCTOS = 14;
 
 // El paso a paso del final (PO, 2026-11-29: reemplaza «Más papaya»).
-// «Hasta la lista, baby.» (PO, 2026-11-29): lo que Listaza hace por tu compra,
-// en seis cards. Solo funciones que la app cumple hoy; Lady Yapa va marcada
-// «Pronto» porque es lo siguiente que se construye. Dibujos de tinta con el
-// rojo del check, quietos: las escenas de arriba ya se mueven.
+// «Hasta la lista, baby.» (PO, 2026-11-29): lo que Listaza hace por tu compra.
+// Solo funciones que la app cumple hoy; Lady Yapa va marcada «Pronto».
+// Identidad v2 (PO, 2026-12-03): los dibujos son de la casa, no un set de
+// íconos. Objetos de la compra en tinta, trazo grueso y redondo como la letra,
+// y en cada uno el check suelto del logo, en rojo y más grueso: es la firma.
 const K_TINTA = "#141414";
 const K_ROJO = "#E8412C";
-const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] = [
+
+// El check del logo (M6 18.5 L15 27.5 L34.5 6, caja 40×34) puesto en (x, y)
+// con escala `e`. Mismo dibujo que la marca, nunca uno parecido.
+// `g` es el grosor ya en la caja del dibujo: siempre más que la tinta (2.8).
+function Check({ x, y, e, g = 4.4 }: { x: number; y: number; e: number; g?: number }) {
+  return (
+    <path
+      d="M6 18.5 L15 27.5 L34.5 6"
+      transform={`translate(${x} ${y}) scale(${e})`}
+      stroke={K_ROJO}
+      strokeWidth={g / e}
+    />
+  );
+}
+
+const VENTAJAS: { t: string; d: string; dibujo: ReactNode }[] = [
   {
-    t: "Tu carrito, ya armado",
-    d: "Te dejo el carrito lleno en la web de tu supermercado. Tú solo revisas y pagas.",
+    t: "Pega, escribe o toma foto",
+    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
     dibujo: (
       <>
-        <path d="M8 12 H32 L29 32 H11 Z" />
-        <path d="M14 12 V9 a6 6 0 0 1 12 0 V12" />
-        <circle cx="20" cy="22" r="6.5" fill={K_ROJO} stroke={K_ROJO} />
-        <path d="M16.8 22 L19 24.3 L23.4 19.6" stroke="#fff" strokeWidth="2.4" />
-      </>
-    ),
-  },
-  {
-    t: "El más barato, a la vista",
-    d: "Comparo los mismos productos en otros supermercados, con el envío aparte.",
-    dibujo: (
-      <>
-        <path d="M6 30 V16 H16 V30 M24 30 V10 H34 V30" />
-        <path d="M4 30 H36" />
-        <path d="M21 6 l3 -3 l3 3 M24 3 V8" stroke={K_ROJO} />
+        {/* El mensaje de WhatsApp que se vuelve lista. */}
+        <path d="M4 9 H31 a3 3 0 0 1 3 3 V26 a3 3 0 0 1 -3 3 H15 L8 35 V29 H7 a3 3 0 0 1 -3 -3 V12 a3 3 0 0 1 3 -3" />
+        <path d="M19 16 H28 M10 23 H28" />
+        <Check x={8.5} y={12.8} e={0.26} g={3.6} />
       </>
     ),
   },
@@ -184,20 +193,9 @@ const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] 
     d: "Si tienes Tarjeta Cencosud o Sip, te muestro cuánto te toca pagar con ella.",
     dibujo: (
       <>
-        <rect x="5" y="10" width="30" height="20" rx="3" />
-        <path d="M5 16 H35 M10 24 H18" />
-        <circle cx="29" cy="25" r="3" fill={K_ROJO} stroke={K_ROJO} />
-      </>
-    ),
-  },
-  {
-    t: "Pega, escribe o toma foto",
-    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
-    dibujo: (
-      <>
-        <rect x="9" y="7" width="22" height="28" rx="3" />
-        <path d="M15 7 V5 H25 V7 M14 16 H26 M14 21 H26 M14 26 H21" />
-        <path d="M24 26 l2 2 l4 -5" stroke={K_ROJO} />
+        <rect x="3.5" y="14" width="29" height="20" rx="3.5" />
+        <path d="M3.5 20.5 H32.5 M8.5 28 H15" />
+        <Check x={18} y={3} e={0.55} />
       </>
     ),
   },
@@ -206,41 +204,28 @@ const VENTAJAS: { t: string; d: string; pronto?: boolean; dibujo: ReactNode }[] 
     d: "Eliges una vez la leche que te gusta y la próxima vez ya está.",
     dibujo: (
       <>
-        <path d="M13 8 H27 V14 L30 19 V34 H10 V19 L13 14 Z M13 14 H27" />
-        <path d="M16 25 l3 3 l6 -7" stroke={K_ROJO} />
+        {/* La lata de leche de siempre. */}
+        <path d="M8 12 V33 a10 3.5 0 0 0 20 0 V12" />
+        <ellipse cx="18" cy="12" rx="10" ry="3.5" />
+        <path d="M8 19 a10 3.5 0 0 0 20 0" />
+        <Check x={20} y={20} e={0.46} />
       </>
     ),
   },
   {
-    t: "Lady Yapa te avisa",
-    d: "Cuando llevar dos o cambiar de marca te ahorra de verdad, te lo dice.",
-    pronto: true,
+    t: "Tu semana de menús",
+    d: "Eliges los platos y cuántos son en casa; yo saco las cantidades.",
     dibujo: (
-      <g transform="translate(2 1) scale(.3)" strokeWidth="5">
-        <path d="M44 30 C70 22 92 36 88 66 C84 100 66 126 40 136 C54 112 56 94 46 74 C38 56 30 36 44 30 Z" fill="#FFB000" />
-        <path d="M42 30 Q62 18 80 30 Q62 38 42 30 Z" fill="#5BAE4F" strokeWidth="4.5" />
-        <path d="M62 24 C60 12 70 4 84 6" strokeWidth="10" />
-        <path d="M62 24 C60 12 70 4 84 6" stroke="#5BAE4F" strokeWidth="5" />
-        <ellipse cx="57" cy="54" rx="6" ry="7.5" fill="#fff" strokeWidth="3.4" />
-        <circle cx="58.5" cy="55.5" r="3.4" fill={K_TINTA} stroke="none" />
-        <path d="M70 55 Q76 49 82 55 M61 67 Q66 72 71 66" strokeWidth="3.6" />
-      </g>
+      <>
+        {/* La hoja de la semana, con un día ya resuelto. */}
+        <rect x="4" y="8" width="30" height="27" rx="3.5" />
+        <path d="M4 16 H34 M11.5 4.5 V11 M26.5 4.5 V11" />
+        <Check x={11} y={19.5} e={0.4} />
+      </>
     ),
   },
 ];
 
-const RESUMEN = [
-  { t: "Pasa tu lista", d: "Escrita, de WhatsApp o en foto." },
-  {
-    t: "Elige tu supermercado",
-    d: "Busco cada cosa con los precios de tu tienda.",
-  },
-  {
-    t: "Compara",
-    d: "Mismos productos en otro supermercado, con el envío aparte.",
-  },
-  { t: "Paga en su web", d: "Te dejo el carrito armado. Tú solo pagas." },
-];
 const TOTAL_METRO = 42.1;
 const TOTAL_WONG = 46.3;
 
@@ -393,7 +378,8 @@ function LetreroCarrito({ n }: { n: number }) {
 }
 
 function Escena1({ p }: { p: number }) {
-  const hasta = Math.min(1, p / 0.7);
+  // Arranca con dos renglones impresos: la escena nunca se ve vacía (2026-12-04).
+  const hasta = 0.32 + 0.68 * Math.min(1, p / 0.7);
   return (
     <div className="sc-k-ticketera">
       <div className="sc-k-ranura" aria-hidden />
@@ -430,104 +416,71 @@ function Escena1({ p }: { p: number }) {
   );
 }
 
-// La etiqueta de la boleta más barata: chica, arriba de la boleta y sin tapar
-// ningún número (PO, 2026-11-29: el sello encima «se veía feo y no se leía»).
-function EtiquetaBarato({ monto, ve }: { monto: number; ve: boolean }) {
-  return (
-    <span className={`sc-k-etiqueta${ve ? " sc-k-ve" : ""}`} aria-hidden={!ve}>
-      <b>★ Más barato</b>
-      <span>{soles(monto)} menos</span>
-    </span>
-  );
-}
-
+// Comparo (2026-12-04): una sola boleta, el mismo producto en una fila y el
+// precio de cada supermercado al lado. El más barato de cada fila va en rojo y,
+// al final, cuánto ahorras en soles. Arranca con dos filas: nunca un total en
+// S/ 0.00; el total y el ahorro salen recién cuando ya está todo sumado.
 function Escena2({ p }: { p: number }) {
   const e = Math.min(1, p / 0.62);
-  // Cada renglón entra a la vez en las dos boletas y el total lo va sumando.
   const filas = RENGLONES.length + 1;
-  const entra = (i: number) => tramo(e, (i + 0.3) / (filas + 0.3), 0.07);
+  const entra = (i: number) =>
+    i < 2 ? 1 : tramo(e, (i - 1.7) / (filas - 1.7), 0.08);
   const resto = entra(RENGLONES.length);
-  const boleta = (
-    nombre: string,
-    items: { n: string; c: string; monto: number }[],
-    total: number,
-    giro: string,
-    gana: boolean,
-    ve: boolean,
-  ) => {
-    const visto = items.reduce(
-      (a, it, i) => a + (entra(i) > 0.5 ? it.monto : 0),
-      0,
-    );
-    const suma = resto > 0.5 ? total : visto;
-    const cuantos =
-      items.filter((_, i) => entra(i) > 0.5).length + (resto > 0.5 ? 1 : 0);
-    return (
-      <div className={gana ? "sc-k-gana" : "sc-k-pierde"}>
-        <div className="sc-k-cadena">{nombre}</div>
-        <div className="sc-k-etiqueta-sitio">
-          {gana && <EtiquetaBarato monto={TOTAL_WONG - TOTAL_METRO} ve={ve} />}
-        </div>
-        <div className="sc-k-boleta sc-k-chica" style={{ transform: giro }}>
-          {items.map((it, i) => {
-            const o = entra(i);
-            return (
-              <div
-                key={it.n}
-                className="sc-k-fila"
-                style={{
-                  opacity: o,
-                  transform: `translateY(${((1 - o) * 5).toFixed(1)}px)`,
-                }}
-              >
-                <span>{it.n}</span>
-                <b>{soles(it.monto)}</b>
-                <small>{it.c}</small>
-              </div>
-            );
-          })}
-          <div className="sc-k-fila" style={{ opacity: resto }}>
-            <span>+ {PRODUCTOS - RENGLONES.length} más</span>
-            <b>{soles(total - items.reduce((a, it) => a + it.monto, 0))}</b>
-          </div>
-          <div className="sc-k-total">
-            <span>TOTAL</span>
-            <span key={cuantos} className={cuantos ? "sc-k-suma" : undefined}>
-              {soles(suma)}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  };
-  const ve = p > 0.7;
+  const sumado = resto > 0.5;
+  const restoM = TOTAL_METRO - RENGLONES.reduce((a, r) => a + r.m, 0);
+  const restoW = TOTAL_WONG - RENGLONES.reduce((a, r) => a + r.w, 0);
+  const ahorro = TOTAL_WONG - TOTAL_METRO;
   return (
     <>
-      <div className={`sc-k-comparo${ve ? " sc-k-elegida" : ""}`}>
-        <div className="sc-k-par">
-          {boleta(
-            "Metro",
-            RENGLONES.map((r) => ({
-              n: r.n,
-              c: r.c.replace("S/ ", ""),
-              monto: r.m,
-            })),
-            TOTAL_METRO,
-            "rotate(-1.5deg)",
-            true,
-            ve,
-          )}
-          {boleta(
-            "Wong",
-            RENGLONES.map((r) => ({ n: r.n, c: r.cw, monto: r.w })),
-            TOTAL_WONG,
-            "rotate(1.5deg) translateY(10px)",
-            false,
-            ve,
-          )}
+      <div className="sc-k-boleta sc-k-compara">
+        <div className="sc-k-cmp sc-k-cmp-cab">
+          <span>Producto</span>
+          <span>Metro</span>
+          <span>Wong</span>
+        </div>
+        {RENGLONES.map((r, i) => {
+          const o = entra(i);
+          return (
+            <div
+              key={r.n}
+              className="sc-k-cmp"
+              style={{
+                // Lo que aún no entra no ocupa lugar: la boleta crece al
+                // imprimirse y nunca se ve un hueco en blanco.
+                display: o > 0.01 ? undefined : "none",
+                opacity: o,
+                transform: `translateY(${((1 - o) * 6).toFixed(1)}px)`,
+              }}
+            >
+              <span>
+                {r.n}
+                <small>{r.c.split(" × ")[0]}</small>
+              </span>
+              <b className={r.m <= r.w ? "sc-k-barato" : undefined}>
+                {soles(r.m).replace("S/ ", "")}
+              </b>
+              <b className={r.w < r.m ? "sc-k-barato" : undefined}>
+                {soles(r.w).replace("S/ ", "")}
+              </b>
+            </div>
+          );
+        })}
+        <div className="sc-k-cmp" style={{ opacity: resto, display: resto > 0.01 ? undefined : "none" }}>
+          <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
+          <b>{soles(restoM).replace("S/ ", "")}</b>
+          <b>{soles(restoW).replace("S/ ", "")}</b>
+        </div>
+        <div className={`sc-k-cmp sc-k-cmp-total${sumado ? " sc-k-ve" : ""}`}>
+          <span>Total</span>
+          <b>{soles(TOTAL_METRO).replace("S/ ", "")}</b>
+          <b>{soles(TOTAL_WONG).replace("S/ ", "")}</b>
+        </div>
+        <div className={`sc-k-ahorro${sumado ? " sc-k-ve" : ""}`}>
+          <span>Ahorras en Metro</span>
+          <b>{soles(ahorro)}</b>
         </div>
       </div>
-      <p className="sc-k-nota" style={{ marginTop: 18 }}>
+      <p className="sc-k-nota" style={{ marginTop: 16 }}>
         Mismos productos, precios de tu tienda. El envío va aparte y se ve.
       </p>
     </>
@@ -536,7 +489,7 @@ function Escena2({ p }: { p: number }) {
 
 // La web del supermercado, tal como la vas a ver: tu carrito se llena solo.
 function Escena3({ p }: { p: number }) {
-  const k = Math.max(0, Math.min(1, (p - 0.15) / 0.55));
+  const k = Math.max(0.1, Math.min(1, (p - 0.15) / 0.55));
   const visibles = RENGLONES.filter(
     (_, i) => k > (i + 0.5) / (RENGLONES.length + 1),
   );
@@ -604,13 +557,16 @@ function Escena3({ p }: { p: number }) {
               <span>Subtotal</span>
               <span>{soles(subtotal)}</span>
             </div>
-            <div className="sc-k-pagar">Finalizar compra</div>
+            {/* Es el botón de Metro, no nuestro: se ve, pero no se toca. */}
+            <div className="sc-k-pagar" aria-hidden>
+              Finalizar compra
+            </div>
           </div>
         </div>
         <div className={`sc-k-pegatina${p > 0.75 ? " sc-k-ve" : ""}`}>
-          ARMADO POR
+          Armado por
           <br />
-          LISTAZA
+          Listaza
         </div>
       </div>
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
@@ -647,6 +603,15 @@ export default function Bienvenida({
   const campoRef = useRef<HTMLTextAreaElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const { refs, p } = useEscenas();
+  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
+  // letrero, para que no se coma la pantalla del celular (2026-12-04).
+  const [chico, setChico] = useState(false);
+  useEffect(() => {
+    const mira = () => setChico(window.scrollY > 40);
+    mira();
+    window.addEventListener("scroll", mira, { passive: true });
+    return () => window.removeEventListener("scroll", mira);
+  }, []);
 
   // «Pegar WhatsApp» pega de verdad en la libreta. Si el navegador no deja
   // leer el portapapeles, deja la caja lista para pegar a mano.
@@ -668,19 +633,9 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta lo que escribes (cada renglón o coma es una cosa) y,
-  // al bajar, lo que el ejemplo va metiendo al carrito.
-  const escritas = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
-  const delEjemplo =
-    p[2] > 0.15 || p[1] > 0
-      ? PRODUCTOS
-      : p[0] >= 0.7
-        ? PRODUCTOS
-        : RENGLONES.filter(
-            (_, i) =>
-              Math.min(1, p[0] / 0.7) > (i + 0.6) / (RENGLONES.length + 1),
-          ).length;
-  const enCarrito = Math.max(escritas, delEjemplo);
+  // El letrero cuenta solo lo que escribiste (cada renglón o coma es una
+  // cosa); el ejemplo de abajo no suma (PO, 2026-12-04).
+  const enCarrito = lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
 
   const atajo = (texto: string, onClick: () => void) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
@@ -690,12 +645,13 @@ export default function Bienvenida({
 
   return (
     <div className="sc-kiosko">
-      <header className="sc-k-toldo">
+      <header className={`sc-k-toldo${chico ? " sc-k-toldo-chico" : ""}`}>
         <div className="sc-k-franjas" aria-hidden />
         <div className="sc-k-ondas" aria-hidden />
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
-            <Listaza px={20} />
+            {/* Al abrir, el check cae sobre la i: el único momento de marca del inicio. */}
+            <Listaza px={20} momento="entra" />
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {botonCuenta}
@@ -706,10 +662,9 @@ export default function Bienvenida({
 
       <section className="sc-k-hero">
         <div className="sc-k-hero-texto">
-          <div className="sc-k-marca">
-            <Listaza px={52} momento="entra" />
-            <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
-          </div>
+          {/* El logo vive solo en el toldo (PO, 2026-12-04: dos veces sobraba);
+              aquí queda el lema. */}
+          <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
           <h1>
             Pásame
             <br />
@@ -724,11 +679,16 @@ export default function Bienvenida({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (lista.trim()) onEntrar({ tipo: "texto", texto: lista, pegada });
+            if (lista.trim()) {
+              onEntrar({ tipo: "texto", texto: lista, pegada });
+              return;
+            }
+            setPista("Escribe lo que falta, uno por renglón o con comas: pan, leche, huevos.");
+            campoRef.current?.focus();
           }}
         >
           <div className="sc-k-boleta sc-k-libreta">
-            <div className="sc-k-cab">LO QUE FALTA EN CASA</div>
+            <div className="sc-k-cab">Lo que falta en casa</div>
             <textarea
               ref={campoRef}
               aria-label="Lo que falta en casa"
@@ -754,11 +714,7 @@ export default function Bienvenida({
                 }}
               />
             </div>
-            <button
-              type="submit"
-              className="sc-boton sc-k-armar"
-              disabled={!lista.trim()}
-            >
+            <button type="submit" className="sc-boton sc-k-armar">
               Armar mi carrito
             </button>
           </div>
@@ -793,7 +749,6 @@ export default function Bienvenida({
       </section>
 
       <section className="sc-k-supers">
-        <span className="sc-k-paso">Trabajamos con estos supermercados</span>
         <h2>Te dejo el carrito listo en:</h2>
         <ul>
           {SUPERS.map((s) => (
@@ -805,12 +760,11 @@ export default function Bienvenida({
       <section
         ref={refs[0]}
         className="sc-k-escena"
-        style={{ height: "240vh" }}
+        style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">1 de 3</span>
-            <h2>Me pasas tu lista.</h2>
+            <h2>Escríbela como te salga.</h2>
           </div>
           <div className="sc-k-visual">
             <Escena1 p={p[0]} />
@@ -820,11 +774,10 @@ export default function Bienvenida({
       <section
         ref={refs[1]}
         className="sc-k-escena"
-        style={{ height: "220vh" }}
+        style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">2 de 3</span>
             <h2>Comparo los supermercados.</h2>
           </div>
           <div className="sc-k-visual">
@@ -835,11 +788,10 @@ export default function Bienvenida({
       <section
         ref={refs[2]}
         className="sc-k-escena"
-        style={{ height: "250vh" }}
+        style={{ height: "170vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
-            <span className="sc-k-paso">3 de 3</span>
             <h2>Te dejo el carrito armado.</h2>
           </div>
           <div className="sc-k-visual">
@@ -853,16 +805,15 @@ export default function Bienvenida({
           <h2>Hasta la lista, baby.</h2>
           <p className="sc-k-bajada">Todo lo que Listaza hace por tu compra de la semana.</p>
         </div>
-        <div className="sc-k-rejilla">
+        <ul className="sc-k-boleta sc-k-rejilla">
           {VENTAJAS.map((v) => (
-            <article key={v.t} className="sc-k-ventaja">
-              {v.pronto && <span className="sc-k-pronto">Pronto</span>}
+            <li key={v.t} className="sc-k-ventaja">
               <svg
                 viewBox="0 0 40 40"
                 aria-hidden
                 fill="none"
                 stroke={K_TINTA}
-                strokeWidth="2.6"
+                strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -872,27 +823,14 @@ export default function Bienvenida({
                 <h3>{v.t}</h3>
                 <p>{v.d}</p>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="sc-k-cierre">
-        <div className="sc-k-titulo">
-          <h2>Así de fácil.</h2>
-        </div>
+        {/* Sin «Así de fácil»: las tres escenas ya cuentan los pasos (PO, 2026-12-04). */}
         <div>
-          <ol className="sc-k-boleta sc-k-resumen">
-            {RESUMEN.map((r, i) => (
-              <li key={r.t}>
-                <b>{i + 1}</b>
-                <span>
-                  <strong>{r.t}</strong>
-                  {r.d}
-                </span>
-              </li>
-            ))}
-          </ol>
           <button
             type="button"
             className="sc-boton sc-k-armar sc-k-empezar"
@@ -906,7 +844,7 @@ export default function Bienvenida({
               campoRef.current?.focus({ preventScroll: true });
             }}
           >
-            Empezar
+            Empezar mi lista
           </button>
         </div>
       </section>

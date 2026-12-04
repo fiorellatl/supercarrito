@@ -6,9 +6,7 @@ import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
 import { etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
-import Papa from "@/app/ui/Papa";
 import Foto from "@/app/ui/Foto";
-import { Pina, Yuca } from "@/app/ui/Elenco";
 import Sello from "@/app/ui/Sello";
 
 // Una línea del carrito. Es la pantalla donde se gana o se pierde la confianza,
@@ -85,14 +83,11 @@ export default function LineaCarrito({
   // encontrar. Se dice en primera persona y se deja su palabra intacta.
   // Recién anotada: la línea ya está en su sitio, con sus palabras, mientras
   // Wong contesta. Nada salta ni se reordena cuando llega el producto.
-  // La papa saca la lupa mientras tanto (PO, 2026-11-26: «buscando» tenía que
-  // ser más divertido que un texto que parpadea).
+  // (v2: sin la papa con lupa; el «buscando…» que respira basta.)
   if (estado === "buscando") {
     return (
       <Fila retraso={retraso}>
-        <span style={{ width: 46, height: 46, flex: "0 0 auto", display: "grid", placeItems: "center" }}>
-          <Papa px={42} momento="busca" />
-        </span>
+        <Foto alt={ingrediente} apagada />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
@@ -109,13 +104,7 @@ export default function LineaCarrito({
   if (estado === "sin-resultado") {
     return (
       <Fila retraso={retraso}>
-        {personaje === "yuca" ? (
-          <Yuca px={46} />
-        ) : personaje === "pina" ? (
-          <Pina px={46} />
-        ) : (
-          <Foto alt={ingrediente} apagada />
-        )}
+        <Foto alt={ingrediente} apagada />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
@@ -162,7 +151,7 @@ export default function LineaCarrito({
             cursor: "pointer",
             fontFamily: "inherit",
             fontSize: 15,
-            fontWeight: 600,
+            fontWeight: 500,
             color: color.tinta,
             lineHeight: 1.25,
             textWrap: "pretty",
@@ -235,7 +224,7 @@ export default function LineaCarrito({
               fontWeight: 700,
             }}
           >
-            💳 con tu {conTarjeta.tarjeta}:{" "}
+            Con tu {conTarjeta.tarjeta}:{" "}
             <span style={{ whiteSpace: "nowrap" }}>
               {soles(conTarjeta.precio)}
               {etiquetaUnitaria(producto?.unidadVenta ?? "un")}
@@ -395,12 +384,12 @@ function Cartelito({ texto, onClick }: { texto: string; onClick: () => void }) {
         border: 0,
         borderRadius: 999,
         background: color.noche,
-        color: color.aji,
+        color: "#fff",
         padding: "8px 12px",
         minHeight: 34,
         font: "inherit",
         fontSize: 12.5,
-        fontWeight: 800,
+        fontWeight: 700,
         cursor: "pointer",
         whiteSpace: "nowrap",
       }}
@@ -431,7 +420,9 @@ function Fila({
         padding: "10px 12px",
         marginBottom: 8,
         borderRadius: 16,
-        background: pendiente ? "#FFF4D6" : color.papel2,
+        // Sobre el fondo de boleta, cada línea es una tarjeta blanca. Lo que falta
+        // elegir ya se nota por el «?» y el botón: sin amarillo (es de Lady Yapa).
+        background: color.papel,
         // Lo que se deja anotado no se borra ni se esconde: se apaga. Sigue a
         // la vista para poder volver a ponerlo sin buscarlo.
         opacity: atenuada ? 0.45 : 1,
@@ -450,7 +441,7 @@ function Monto({ children, apagado }: { children: React.ReactNode; apagado?: boo
       style={{
         ...plata,
         fontSize: 15,
-        fontWeight: 800,
+        fontWeight: 700,
         color: apagado ? color.lapiz2 : color.tinta,
         paddingTop: 1,
         flex: "0 0 auto",

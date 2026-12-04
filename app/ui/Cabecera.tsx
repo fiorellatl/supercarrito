@@ -49,29 +49,10 @@ export default function Cabecera({
       <div style={{ background: color.papaya, color: "#fff", padding: "calc(12px + env(safe-area-inset-top, 0px)) 22px 14px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Logo tamano="chico" claro cuenta={cuenta} />
-            {/* Marcha blanca (2026-11-26): el producto sale a la calle sabiendo
-                que recién empieza, y prefiere que la familia lo sepa. */}
-            {onMarchaBlanca && (
-              <button
-                onClick={onMarchaBlanca}
-                className="sc-boton"
-                style={{
-                  border: "1px solid rgba(255,255,255,.55)",
-                  background: "none",
-                  borderRadius: 999,
-                  padding: "3px 9px",
-                  minHeight: 28,
-                  color: "#fff",
-                  fontFamily: fuente,
-                  fontSize: 11.5,
-                  fontWeight: 500,
-                  cursor: "pointer",
-                }}
-              >
-                marcha blanca
-              </button>
-            )}
+            {/* v2 (2026-12-03): sin contador junto al logo (ya lo lleva «Mi lista» en
+                la barra de abajo) ni el botón «marcha blanca»: la cabecera solo
+                dice dónde estás y de qué tienda son los precios. */}
+            <Logo tamano="chico" claro />
           </span>
           {botonCuenta ?? (
           <button
@@ -98,10 +79,10 @@ export default function Cabecera({
                 placeItems: "center",
                 borderRadius: 999,
                 background: "#fff",
-                color: color.papaya,
+                color: color.rojo,
                 fontFamily: fuente,
                 fontSize: 13,
-                fontWeight: 800,
+                fontWeight: 700,
               }}
             >
               {monograma}
@@ -115,8 +96,8 @@ export default function Cabecera({
             margin: "10px 0 0",
             fontFamily: fuente,
             fontSize: 34,
-            fontWeight: 800,
-            letterSpacing: "-0.04em",
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
             lineHeight: 1.02,
             textWrap: "balance",
           }}
@@ -140,7 +121,7 @@ export default function Cabecera({
             minHeight: 34,
             fontFamily: fuente,
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 500,
             cursor: "pointer",
             maxWidth: "100%",
           }}
@@ -160,26 +141,26 @@ export default function Cabecera({
               gap: 6,
               border: 0,
               background: guardada ? "rgba(255,255,255,.18)" : "#fff",
-              color: guardada ? "#fff" : color.papaya,
+              color: guardada ? "#fff" : color.rojo,
               borderRadius: 999,
               padding: "6px 12px",
               minHeight: 34,
               fontFamily: fuente,
               fontSize: 13,
-              fontWeight: 800,
+              fontWeight: 700,
               cursor: "pointer",
               maxWidth: "100%",
             }}
           >
             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {guardada ? `✓ ${guardada}` : "☆ Guardar lista"}
+              {guardada ? `Guardada: ${guardada}` : "Guardar lista"}
             </span>
           </button>
         )}
         </div>
         {tarjeta && (
-          <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 600, opacity: 0.95 }}>
-            💳 {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}
+          <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 500, opacity: 0.95 }}>
+            {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}
           </div>
         )}
       </div>

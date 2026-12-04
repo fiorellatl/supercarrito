@@ -20,14 +20,18 @@ import { color, fuente } from "@/app/ui/sistema";
 export type { Lugar } from "@/lib/navegacion";
 import type { Lugar } from "@/lib/navegacion";
 
+// Íconos dibujados para Listaza (2026-12-04), no los de un kit: la lista es
+// una boleta con su borde dentado, Semana un calendario con sus días, Recetas
+// una olla y Compras una bolsa. Un solo grosor (2.25) y puntas redondas. El
+// lugar activo lleva encima el check rojo del logo.
 const LUGARES: { k: Lugar; nombre: string; dibujo: React.ReactNode }[] = [
   {
     k: "lista",
     nombre: "Mi lista",
     dibujo: (
       <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M9 8h6M9 12h6M9 16h3" />
+        <path d="M5 2.5h14v17l-2.33 2-2.34-2-2.33 2-2.33-2-2.34 2L5 19.5Z" />
+        <path d="M8.5 8h7M8.5 12h7M8.5 16h4" />
       </>
     ),
   },
@@ -36,20 +40,24 @@ const LUGARES: { k: Lugar; nombre: string; dibujo: React.ReactNode }[] = [
     nombre: "Semana",
     dibujo: (
       <>
-        <rect x="3" y="5" width="18" height="16" rx="2" />
-        <path d="M3 10h18M8 3v4M16 3v4" />
+        <path d="M4 6.5h16V20H4Z" />
+        <path d="M4 10.5h16M8.5 4v4M15.5 4v4M8 15h2M12 15h2M16 15h.01" />
       </>
     ),
   },
   {
     k: "recetas",
     nombre: "Recetas",
-    dibujo: <path d="M4 12h16a8 8 0 0 1-16 0Z M9 4c0 2 2 2 2 4M13 4c0 2 2 2 2 4" />,
+    dibujo: (
+      <path d="M3.5 11h17M5 11v6.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V11M1.5 11h2M20.5 11h2M9.5 8V7a2.5 2.5 0 0 1 5 0v1" />
+    ),
   },
   {
     k: "casa",
     nombre: "Compras",
-    dibujo: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z M9 8h6M9 12h6" />,
+    dibujo: (
+      <path d="M5 8h14l-1.2 12.5H6.2ZM9 8V6.5a3 3 0 0 1 6 0V8" />
+    ),
   },
 ];
 
@@ -83,13 +91,18 @@ export default function Navegacion({
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={2}
+              strokeWidth={2.25}
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden
             >
               {l.dibujo}
             </svg>
+            {on && (
+              <svg className="sc-nav-check" viewBox="0 0 16 12" aria-hidden>
+                <path d="M2 6.5l3.5 3.5L14 2" />
+              </svg>
+            )}
             <span>{l.nombre}</span>
             {l.k === "lista" && cuantos ? (
               <b aria-label={`${cuantos} en tu lista`} style={{ background: color.papaya }}>
