@@ -317,7 +317,7 @@ export function TuTienda({
         fuerte
         izquierda="Total"
         derecha={
-          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.03em" }}>
+          <span key={monto} className="sc-monto" style={{ ...plata, fontSize: 22, letterSpacing: "-0.02em" }}>
             {monto > 0 ? soles(redondo(monto + cobroEnvio)) : "S/ —"}
           </span>
         }

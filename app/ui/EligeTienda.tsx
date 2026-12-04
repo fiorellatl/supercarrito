@@ -415,7 +415,7 @@ export default function EligeTienda({
               fontFamily: fuente,
               fontSize: "clamp(32px, 5vw, 48px)",
               fontWeight: 700,
-              letterSpacing: "-0.045em",
+              letterSpacing: "-0.02em",
               lineHeight: 1,
               margin: "22px 0 0",
             }}

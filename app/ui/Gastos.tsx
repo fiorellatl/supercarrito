@@ -98,7 +98,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
             ...plata,
             fontSize: 40,
             fontWeight: 700,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             marginTop: 2,
           }}

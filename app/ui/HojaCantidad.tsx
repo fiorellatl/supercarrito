@@ -71,7 +71,7 @@ export default function HojaCantidad({
             <span style={{ ...lapiz, display: "block", fontSize: 13, fontWeight: 700 }}>
               Falta la cantidad
             </span>
-            <span style={{ ...plata, fontSize: 24, color: color.lapiz, letterSpacing: "-0.03em" }}>
+            <span style={{ ...plata, fontSize: 24, color: color.lapiz, letterSpacing: "-0.02em" }}>
               S/ —
             </span>
           </span>

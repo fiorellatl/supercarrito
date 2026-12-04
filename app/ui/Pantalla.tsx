@@ -104,7 +104,7 @@ export function Pantalla({
             fontSize: 24,
             fontWeight: 700,
             color: "#fff",
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.15,
             textWrap: "balance",
           }}

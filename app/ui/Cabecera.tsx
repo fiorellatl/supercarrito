@@ -97,7 +97,7 @@ export default function Cabecera({
             fontFamily: fuente,
             fontSize: 34,
             fontWeight: 700,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.02,
             textWrap: "balance",
           }}

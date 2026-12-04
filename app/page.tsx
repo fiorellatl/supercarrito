@@ -2078,7 +2078,7 @@ export default function App() {
                     <span
                       key={esperandoTienda ? "esperando" : cuentan === 0 ? "vacio" : total}
                       className="sc-monto"
-                      style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em", display: "block" }}
+                      style={{ ...plata, fontSize: 25, letterSpacing: "-0.02em", display: "block" }}
                     >
                       {esperandoTienda || cuentan === 0 ? "S/ —" : soles(total)}
                     </span>
@@ -2126,7 +2126,7 @@ export default function App() {
               {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
                   botón dentro; las demás, una fila cada una. Lo que no se pudo
                   comparar se nombra una sola vez. */}
-              <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", margin: "14px 0 10px", color: color.tinta }}>
+              <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em", margin: "14px 0 10px", color: color.tinta }}>
                 Dónde te conviene
               </h2>
               {(() => {
@@ -2722,7 +2722,7 @@ export default function App() {
             <>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <span style={rotulo}>Total</span>
-                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
+                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.02em" }}>
                   {soles(verCompra.total)}
                 </span>
               </div>

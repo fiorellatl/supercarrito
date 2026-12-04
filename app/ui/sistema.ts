@@ -43,11 +43,16 @@ export const color = {
   apagado: "#BDBDBD",
 } as const;
 
-// Una sola familia, sin serif (decisión de la PO): Bricolage Grotesque, la del
-// letrero pintado del puesto. Se carga con `display=swap` y cae a la redondeada
-// del sistema si no llega.
+// Una sola familia, sin serif: Archivo (PO, 2026-12-04, camino «Cartel»). Ancha
+// y firme en los títulos, como los carteles de precio del mercado; normal en el
+// texto. Reemplaza a Bricolage Grotesque, que se leía como «hecho por IA».
 export const fuente =
-  "'Bricolage Grotesque', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif";
+  "'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+// El logo, y solo el logo, sigue en Bricolage 800 (identidad v2 aprobada el
+// 2026-12-03): la marca no cambia con la letra de la interfaz.
+export const fuenteLogo =
+  "'Bricolage Grotesque', 'Archivo', system-ui, sans-serif";
 
 // La letra de la boleta: monoespaciada, como la ticketera del supermercado.
 // Solo para renglones de boleta y sellos; nunca para lo que escribe la familia.

@@ -445,6 +445,9 @@ function Escena2({ p }: { p: number }) {
               key={r.n}
               className="sc-k-cmp"
               style={{
+                // Lo que aún no entra no ocupa lugar: la boleta crece al
+                // imprimirse y nunca se ve un hueco en blanco.
+                display: o > 0.01 ? undefined : "none",
                 opacity: o,
                 transform: `translateY(${((1 - o) * 6).toFixed(1)}px)`,
               }}
@@ -462,7 +465,7 @@ function Escena2({ p }: { p: number }) {
             </div>
           );
         })}
-        <div className="sc-k-cmp" style={{ opacity: resto }}>
+        <div className="sc-k-cmp" style={{ opacity: resto, display: resto > 0.01 ? undefined : "none" }}>
           <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
           <b>{soles(restoM).replace("S/ ", "")}</b>
           <b>{soles(restoW).replace("S/ ", "")}</b>
