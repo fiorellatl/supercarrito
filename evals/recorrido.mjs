@@ -81,8 +81,10 @@ async function hastaMiLista(page) {
   const v = await sel.evaluate((s) => [...s.options].find((o) => /Miraflores/.test(o.text))?.value);
   await sel.selectOption(v);
   await page.waitForTimeout(300);
-  await toca(page, /^Metro/);
-  await toca(page, /Ver mi lista/);
+  // Sin fila de supermercados (2026-12-03): la tienda es la que despacha a la
+  // dirección, y preguntarlo a las cadenas puede tardar unos segundos.
+  await page.getByRole("button", { name: /Ver mi lista/ }).click({ timeout: 25000 });
+  await page.waitForTimeout(700);
   await page.waitForTimeout(2000);
 }
 
@@ -152,13 +154,14 @@ async function recorrido(browser, tamano) {
   }
 
   // 3. Sin tienda: Compras y Semana no piden tienda, y volver lleva al inicio (no a la pregunta).
-  for (const [lugar, salir] of [["Compras", "flecha"], ["Semana", "cerrar"]]) {
+  for (const [lugar, salir] of [["Compras", "flecha"], ["Semana", "atras"]]) {
     const t = `sin tienda: inicio → ${lugar} → volver`;
     const s = await abrir(browser, vp);
     await toca(s.page, new RegExp(`^${lugar}`));
     await revisar(t, tamano, `${lugar} pidió la tienda`, ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
     if (salir === "flecha") await toca(s.page, /^Volver$/);
-    else await toca(s.page, /^Cerrar$/);
+    // Semana y Recetas son pestañas, sin X (PO, 2026-12-04): se sale con «atrás».
+    else await atras(s.page);
     await revisar(t, tamano, "volver dejó en la pregunta de la tienda", ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
     await revisar(t, tamano, "volver no llevó al inicio", ve(s.page, /Pásame/), () => lista(s.page));
     await sano(t, tamano, s);
@@ -189,7 +192,7 @@ try {
     try {
       await recorrido(browser, tamano);
     } catch (e) {
-      fallos.push(`[${tamano}] el recorrido se cortó: ${String(e.message).split("\n")[0]}`);
+      fallos.push(`[${tamano}] el recorrido se cortó: ${String(e.message).split("\n").slice(0,2).join(" ")}`);
     }
   }
 } finally {

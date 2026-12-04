@@ -118,16 +118,16 @@ const foto = async (page, tamano, nombre) => {
   if (CAPTURAS && tamano === "celular") await page.screenshot({ path: `${CAPTURAS}/${nombre}.png` });
 };
 
-async function hastaMiLista(page) {
-  await page.locator("textarea").first().fill("pollo, arroz, 2 leche");
+async function hastaMiLista(page, texto = "pollo, arroz, 2 leche") {
+  await page.locator("textarea").first().fill(texto);
   await toca(page, /Armar mi carrito/);
   const sel = page.locator("select").first();
   const v = await sel.evaluate((s) => [...s.options].find((o) => /Miraflores/.test(o.text))?.value);
   await sel.selectOption(v);
   await page.waitForTimeout(300);
-  await toca(page, /^Metro/);
-  await toca(page, /Ver mi lista/);
-  await page.waitForTimeout(1500);
+  // La tienda es la que despacha a la dirección (igual que evals/recorrido.mjs).
+  await page.getByRole("button", { name: /Ver mi lista/ }).click({ timeout: 25000 });
+  await page.waitForTimeout(2000);
 }
 
 const textosDeLista = (page) =>
@@ -218,13 +218,7 @@ async function voz(browser, tamano) {
   {
     const t = "sumar y receta";
     const s = await abrir(browser, vp, { modo: "ok", frases: ["agrega un kilo de pollo", "lo que falta para preparar ají de gallina"] });
-    await s.page.locator("textarea").first().fill("2 kg de pollo, arroz");
-    await toca(s.page, /Armar mi carrito/);
-    const sel = s.page.locator("select").first();
-    await sel.selectOption(await sel.evaluate((x) => [...x.options].find((o) => /Miraflores/.test(o.text))?.value));
-    await toca(s.page, /^Metro/);
-    await toca(s.page, /Ver mi lista/);
-    await s.page.waitForTimeout(1200);
+    await hastaMiLista(s.page, "2 kg de pollo, arroz");
     await toca(s.page, /Dictar tu lista/);
     await s.page.waitForTimeout(800);
     await toca(s.page, /^Listo$/);

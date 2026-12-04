@@ -2,8 +2,8 @@
 
 // La identidad del producto (decisión de la PO, 2026-11-29): se llama
 // **Listaza**, una lista enorme y alguien bien lista. «listaza» va en minúsculas,
-// con la letra de la casa, y el punto de la i es un check rojo: la lista ya
-// resuelta. El ícono del teléfono es solo ese check. Sin carrito: la PO lo
+// con la letra de la casa, y el punto de la i es un check rojo suelto: la
+// lista ya resuelta. El ícono del teléfono es solo ese check. Sin carrito: la PO lo
 // descartó por genérico.
 //
 // Se mueve poco y con intención:
@@ -18,10 +18,11 @@ import { color, fuente } from "@/app/ui/sistema";
 
 type MomentoMarca = "quieta" | "entra" | "crece" | "achica";
 
-// El check en su caja de 34×34. `claro` = círculo blanco con check rojo (sobre
-// el rojo del toldo); si no, círculo rojo con check blanco.
+// El check suelto (identidad v2, PO 2026-12-03, camino A): sin círculo y con el
+// mismo grosor que el palo de la i. Rojo sobre claro; blanco sobre el rojo del
+// toldo (`claro`). Sin `px` ocupa el ancho de su caja.
 export function MarcaCheck({
-  px = 30,
+  px,
   claro = false,
   momento = "quieta",
 }: {
@@ -32,21 +33,19 @@ export function MarcaCheck({
   return (
     <svg
       className={`sc-marca-check sc-mc-${momento}`}
-      width={px}
-      height={px}
-      viewBox="0 0 34 34"
+      width={px ?? "100%"}
+      viewBox="0 0 40 34"
       aria-hidden
       style={{ display: "block", overflow: "visible", flex: "0 0 auto" }}
     >
       <g className="mc-check">
-        <circle cx="17" cy="17" r="16" fill={claro ? "#FFFFFF" : color.papaya} />
         <path
           className="mc-visto"
           pathLength={1}
-          d="M9.5 17.5 L15 23 L25 11.5"
+          d="M6 18.5 L15 27.5 L34.5 6"
           fill="none"
-          stroke={claro ? color.papaya : "#FFFFFF"}
-          strokeWidth="4.2"
+          stroke={claro ? "#FFFFFF" : color.papaya}
+          strokeWidth="9.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -55,7 +54,8 @@ export function MarcaCheck({
   );
 }
 
-// «listaza» con el check de punto de la i. `px` es el tamaño de la letra.
+// «listaza» con la ı sin punto de la propia letra y el check encima: el vértice
+// cae sobre el eje de la i. `px` es el tamaño de la letra.
 export function Listaza({
   px = 36,
   claro = false,
@@ -73,31 +73,21 @@ export function Listaza({
         fontFamily: fuente,
         fontSize: px,
         fontWeight: 800,
-        letterSpacing: "-0.055em",
+        fontVariationSettings: "'opsz' 96",
+        letterSpacing: "-0.045em",
         lineHeight: 1,
-        // La tinta de la marca es negra, no el verde de la libreta.
-        color: claro ? "#fff" : "#141414",
+        color: claro ? "#fff" : color.tinta,
         display: "inline-flex",
         alignItems: "baseline",
-        paddingTop: "0.14em",
+        paddingTop: "0.3em",
         whiteSpace: "nowrap",
       }}
     >
       <span aria-hidden>l</span>
-      <span
-        aria-hidden
-        style={{
-          position: "relative",
-          display: "inline-block",
-          width: "0.165em",
-          height: "0.53em",
-          background: "currentColor",
-          borderRadius: "0.02em",
-          margin: "0 0.055em 0 0.045em",
-        }}
-      >
-        <span style={{ position: "absolute", left: "50%", top: "-0.44em", width: "0.34em", height: "0.34em", marginLeft: "-0.11em" }}>
-          <MarcaCheck px={px * 0.34} claro={claro} momento={momento} />
+      <span aria-hidden style={{ position: "relative", display: "inline-block" }}>
+        ı
+        <span style={{ position: "absolute", width: "0.5em", left: "50%", marginLeft: "-0.1875em", top: "-0.27em" }}>
+          <MarcaCheck claro={claro} momento={momento} />
         </span>
       </span>
       <span aria-hidden>staza</span>
@@ -148,7 +138,8 @@ export default function Logo({
             height: px * 0.9,
             padding: "0 4px",
             borderRadius: 999,
-            background: color.aji,
+            // Blanco con tinta: el amarillo es solo de Lady Yapa.
+            background: "#fff",
             color: color.tinta,
             border: `1.5px solid ${color.tinta}`,
             fontFamily: fuente,

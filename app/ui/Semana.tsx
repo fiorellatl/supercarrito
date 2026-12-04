@@ -16,12 +16,16 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import datos from "@/data/recetas.json";
 import deAcomer from "@/data/recetas-acomer.json";
 import Hoja from "@/app/ui/Hoja";
+import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
 import BuscadorRecetas from "@/app/ui/BuscadorRecetas";
+import IconoPlato from "@/app/ui/IconoPlato";
+import { MarcaCheck } from "@/app/ui/Logo";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
 import { repositorioRecetas, repositorioSemana } from "@/lib/recetas-store";
 import {
   DIAS,
+  DIAS_LARGOS,
   FACTORES_NINO,
   MOMENTOS,
   cantidadCocina,
@@ -47,30 +51,34 @@ const BASE = [...(datos as { recetas: Receta[] }).recetas, ...(deAcomer as { rec
 
 export type LineaDeSemana = { texto: string; cantidad?: number; unidad?: UnidadPedida };
 
-export type Pestana = Momento | "mias";
 
 let contador = 0;
 const nuevoId = (pre: string) => `${pre}${Date.now().toString(36)}${(contador++).toString(36)}`;
 
 const fraccion = (f: number) => (f === 0.5 ? "½" : f === 0.75 ? "¾" : f === 1 ? "1" : numero(f));
 
+// Semana y Recetas son dos pestañas de la misma pantalla (PO, 2026-12-04): se
+// cambia arriba, sin una X que cierre algo que en realidad es una pestaña. Se
+// sale con la barra de abajo o con «atrás».
+export type LugarSemana = "semana" | "recetas";
+type Filtro = "todas" | Momento | "mias";
+
 export default function Semana({
-  onCerrar,
+  lugar,
+  onLugar,
   onPasar,
-  pestanaInicial = "almuerzo",
 }: {
-  onCerrar: () => void;
+  lugar: LugarSemana;
+  onLugar: (l: LugarSemana) => void;
   onPasar: (l: LineaDeSemana[]) => void;
-  // Para entrar directo a «Mis recetas» desde la navegación.
-  pestanaInicial?: Pestana;
 }) {
-  const [pestana, setPestana] = useState<Pestana>(pestanaInicial);
-  // Entrando por «Recetas» la pestaña activa es la última: en un celular
-  // angosto quedaba cortada a la derecha. Se lleva a la vista.
+  const [filtro, setFiltro] = useState<Filtro>("todas");
+  // El día desde el que se tocó «+»: el plato que se elija entra ese día.
+  const [paraDia, setParaDia] = useState<Dia | null>(null);
   const fila = useRef<HTMLDivElement>(null);
   useEffect(() => {
     fila.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: "nearest", block: "nearest" });
-  }, [pestana]);
+  }, [filtro]);
   const [platos, setPlatos] = useState<Plato[]>([]);
   const [propias, setPropias] = useState<Receta[]>([]);
   const [cargado, setCargado] = useState(false);
@@ -90,34 +98,56 @@ export default function Semana({
   useEffect(() => {
     if (cargado) void repositorioSemana.guardar(platos);
   }, [platos, cargado]);
+  // Volver a la semana suelta el día pendiente.
+  // Cambiar de pestaña (arriba o en la barra) vuelve a elegir platos.
+  useEffect(() => {
+    if (lugar === "semana") setParaDia(null);
+    setVista("elegir");
+  }, [lugar]);
 
   const recetas = useMemo(() => [...BASE, ...propias], [propias]);
   const semana = useMemo(() => planificar(platos, recetas), [platos, recetas]);
   const porReceta = useMemo(() => new Map(recetas.map((r) => [r.id, r])), [recetas]);
 
-  const visibles = pestana === "mias" ? propias : recetas.filter((r) => r.momento === pestana);
+  const visibles =
+    filtro === "mias" ? propias : filtro === "todas" ? recetas : recetas.filter((r) => r.momento === filtro);
 
-  function abrir(receta: Receta) {
+  function abrir(receta: Receta, dia: Dia | null = null) {
     const ya = platos.find((p) => p.recetaId === receta.id);
     // Lo último que se usó es la mejor apuesta de cuántos son en casa.
     const ultimo = [...platos].reverse().find((p) => porReceta.get(p.recetaId)?.momento !== "lonchera");
     const lonchera = receta.momento === "lonchera";
+    const conDia = (dias: Dia[]) => (dia == null || dias.includes(dia) ? dias : ([...dias, dia].sort() as Dia[]));
     setAbierto({
       receta,
-      plato: ya ?? {
-        id: nuevoId("p"),
-        recetaId: receta.id,
-        adultos: lonchera ? 0 : (ultimo?.adultos ?? 2),
-        ninos: lonchera ? Math.max(1, ultimo?.ninos ?? 1) : (ultimo?.ninos ?? 0),
-        factorNino: factorNinoPorDefecto(receta.momento),
-        dias: [],
-      },
+      plato: ya
+        ? { ...ya, dias: conDia(ya.dias) }
+        : {
+            id: nuevoId("p"),
+            recetaId: receta.id,
+            adultos: lonchera ? 0 : (ultimo?.adultos ?? 2),
+            ninos: lonchera ? Math.max(1, ultimo?.ninos ?? 1) : (ultimo?.ninos ?? 0),
+            factorNino: factorNinoPorDefecto(receta.momento),
+            dias: conDia([]),
+          },
     });
   }
 
   function ponerEnSemana(plato: Plato) {
     setPlatos((xs) => (xs.some((p) => p.id === plato.id) ? xs.map((p) => (p.id === plato.id ? plato : p)) : [...xs, plato]));
     setAbierto(null);
+    // Si vino desde un día, se vuelve a la semana a verlo puesto.
+    if (paraDia != null) {
+      setParaDia(null);
+      onLugar("semana");
+    }
+  }
+
+  function elegirPara(dia: Dia) {
+    setParaDia(dia);
+    setFiltro("todas");
+    onLugar("recetas");
+    window.scrollTo?.({ top: 0 });
   }
 
   async function guardarReceta(r: Receta) {
@@ -125,7 +155,7 @@ export default function Semana({
     setPropias(nuevas);
     await repositorioRecetas.guardar(nuevas);
     setEditor(null);
-    setPestana("mias");
+    setFiltro("mias");
   }
 
   async function borrarReceta(id: string) {
@@ -153,69 +183,20 @@ export default function Semana({
   return (
     <div
       role="dialog"
-      aria-label="Planificar la semana"
-      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.papel, overflowY: "auto", fontFamily: fuente }}
+      aria-label={lugar === "recetas" ? "Recetas" : "Planificar la semana"}
+      style={{ position: "fixed", inset: 0, zIndex: 30, background: color.fondo, overflowY: "auto", fontFamily: fuente }}
     >
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 16px 120px" }}>
-        <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-          {vista === "necesito" ? (
+        {vista === "necesito" ? (
+          <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
             <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
-          ) : null}
-          <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.03em", color: color.tinta }}>
-            {vista === "elegir" ? "Tu semana" : "Para tu semana"}
-          </h1>
-          <BotonRedondo etiqueta="Cerrar" onClick={onCerrar}>✕</BotonRedondo>
-        </header>
-
-        {vista === "elegir" ? (
-          <>
-            <p style={{ ...lapiz, margin: "0 0 14px" }}>Elige platos, para cuántos y qué días. Yo saco los kilos.</p>
-            <BuscadorRecetas
-              recetas={recetas}
-              pintar={(rs) => (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
-                  {rs.map((r) => (
-                    <CardReceta key={r.id} receta={r} dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []} onClick={() => abrir(r)} />
-                  ))}
-                </div>
-              )}
-            >
-              <div style={{ height: 14 }} />
-            <Calendario platos={enLaSemana} porReceta={porReceta} onAbrir={(p) => abrir(porReceta.get(p.recetaId)!)} />
-
-            <div ref={fila} role="tablist" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "18px 0 12px", paddingBottom: 2 }}>
-              {[...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
-                <Chip key={m.clave} activo={pestana === m.clave} onClick={() => setPestana(m.clave)}>
-                  {m.nombre}
-                </Chip>
-              ))}
-            </div>
-
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
-              {visibles.map((r) => (
-                <CardReceta key={r.id} receta={r} dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []} onClick={() => abrir(r)} />
-              ))}
-              {pestana === "mias" && (
-                <button
-                  className="sc-boton"
-                  onClick={() => setEditor(borradorVacio())}
-                  style={{ ...tarjeta, borderStyle: "dashed", minHeight: 170, display: "grid", placeItems: "center", color: color.tinta }}
-                >
-                  <span style={{ textAlign: "center" }}>
-                    <span style={{ fontSize: 30, display: "block" }}>＋</span>
-                    <span style={{ fontWeight: 600 }}>Crear mi receta</span>
-                  </span>
-                </button>
-              )}
-            </div>
-            {pestana === "mias" && propias.length === 0 && (
-              <p style={{ ...lapiz, marginTop: 10 }}>
-                Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
-              </p>
-            )}
-            </BuscadorRecetas>
-          </>
+            <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.03em", color: color.tinta }}>Para tu semana</h1>
+          </header>
         ) : (
+          <Pestanas lugar={lugar} onLugar={onLugar} />
+        )}
+
+        {vista === "necesito" ? (
           <Necesito
             semana={semana}
             faltan={faltan}
@@ -223,10 +204,105 @@ export default function Semana({
             abierta={cuentaAbierta}
             onAbrir={(p) => setCuentaAbierta((x) => (x === p ? null : p))}
           />
+        ) : lugar === "semana" ? (
+          <>
+            <p style={{ ...lapiz, margin: "0 0 14px" }}>
+              {enLaSemana.length
+                ? `${enLaSemana.length} ${enLaSemana.length === 1 ? "plato" : "platos"} · ${numero(semana.porciones)} porciones. Yo saco los kilos.`
+                : "Pon un plato en cada día. Yo saco los kilos."}
+            </p>
+            <Dias platos={enLaSemana} porReceta={porReceta} onAbrir={(p) => abrir(porReceta.get(p.recetaId)!)} onMas={elegirPara} />
+            {enLaSemana.length > 0 && (
+              <>
+                <div style={{ ...rotulo, margin: "20px 0 8px" }}>Tus platos de la semana</div>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {enLaSemana.map((p) => {
+                    const r = porReceta.get(p.recetaId)!;
+                    return (
+                      <Chip key={p.id} onClick={() => abrir(r)}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                          <IconoPlato emoji={r.emoji} propia={r.propia} px={20} />
+                          {r.nombre}
+                        </span>
+                      </Chip>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            {paraDia != null && (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "10px 12px 10px 14px",
+                  margin: "0 0 12px",
+                  borderRadius: 14,
+                  background: color.papel,
+                  border: `2px solid ${color.tinta}`,
+                }}
+              >
+                <span style={{ flex: 1, fontWeight: 600, color: color.tinta, fontSize: 15 }}>
+                  Elige el plato del {DIAS_LARGOS[paraDia]}
+                </span>
+                <Boton variante="fantasma" chico onClick={() => { setParaDia(null); onLugar("semana"); }}>
+                  Cancelar
+                </Boton>
+              </div>
+            )}
+            <BuscadorRecetas
+              recetas={recetas}
+              pintar={(rs) => (
+                <ul className="sc-recetario">
+                  {rs.map((r) => (
+                    <FilaReceta
+                      key={r.id}
+                      receta={r}
+                      dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []}
+                      onClick={() => abrir(r, paraDia)}
+                    />
+                  ))}
+                </ul>
+              )}
+            >
+              <div style={{ height: 12 }} />
+            <div ref={fila} role="tablist" aria-label="Qué recetas ver" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "0 0 12px", paddingBottom: 2 }}>
+              {[{ clave: "todas" as const, nombre: "Todas" }, ...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
+                <Chip key={m.clave} activo={filtro === m.clave} onClick={() => setFiltro(m.clave)}>
+                  {m.nombre}
+                </Chip>
+              ))}
+              <Chip onClick={() => setEditor(borradorVacio())}>+ Nueva</Chip>
+            </div>
+
+            <ul className="sc-recetario">
+              {visibles.map((r) => (
+                <FilaReceta
+                  key={r.id}
+                  receta={r}
+                  dias={platos.find((p) => p.recetaId === r.id)?.dias ?? []}
+                  onClick={() => abrir(r, paraDia)}
+                />
+              ))}
+            </ul>
+            {filtro === "mias" && propias.length === 0 && (
+              <div style={{ display: "grid", gap: 10, justifyItems: "start", marginTop: 4 }}>
+                <p style={{ ...lapiz, margin: 0 }}>
+                  Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
+                </p>
+                <Boton variante="lleno" chico onClick={() => setEditor(borradorVacio())}>Crear mi receta</Boton>
+              </div>
+            )}
+            </BuscadorRecetas>
+          </>
         )}
       </div>
 
-      {enLaSemana.length > 0 && (
+      {enLaSemana.length > 0 && paraDia == null && (
         <div
           style={{
             position: "fixed",
@@ -289,50 +365,135 @@ export default function Semana({
   );
 }
 
-// --- La semana de un vistazo -----------------------------------------------------
+// --- Las dos pestañas -------------------------------------------------------------
 
-function Calendario({ platos, porReceta, onAbrir }: { platos: Plato[]; porReceta: Map<string, Receta>; onAbrir: (p: Plato) => void }) {
+function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSemana) => void }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4 }}>
-      {DIAS.map((d, i) => {
-        const delDia = platos.filter((p) => p.dias.includes(i as Dia));
+    <div role="tablist" aria-label="Semana o recetas" style={{ display: "flex", gap: 22, margin: "2px 0 10px" }}>
+      {(["semana", "recetas"] as const).map((l) => {
+        const activa = lugar === l;
         return (
-          <div
-            key={d}
+          <button
+            key={l}
+            role="tab"
+            aria-selected={activa}
+            onClick={() => onLugar(l)}
+            className="sc-boton"
             style={{
-              minHeight: 74,
-              borderRadius: 14,
-              background: delDia.length ? color.boleta : color.papel2,
-              border: `1px solid ${delDia.length ? color.tinta : color.renglon}`,
-              padding: "6px 2px",
-              textAlign: "center",
+              border: 0,
+              background: "none",
+              padding: "4px 0 6px",
+              font: "inherit",
+              fontSize: 26,
+              fontWeight: 800,
+              letterSpacing: "-0.03em",
+              color: activa ? color.tinta : color.lapiz2,
+              borderBottom: `3px solid ${activa ? color.rojo : "transparent"}`,
+              cursor: "pointer",
             }}
           >
-            <div style={{ ...rotulo, fontSize: 10.5, color: delDia.length ? color.tinta : color.lapiz2, fontWeight: 700 }}>{d}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1, marginTop: 4 }}>
-              {delDia.map((p) => {
-                const r = porReceta.get(p.recetaId)!;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => onAbrir(p)}
-                    title={r.nombre}
-                    aria-label={`${r.nombre}, ${DIAS[i]}`}
-                    style={{ border: 0, background: "none", padding: 0, fontSize: 19, lineHeight: 1.2, cursor: "pointer" }}
-                  >
-                    {r.emoji ?? "🍽️"}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            {l === "semana" ? "Semana" : "Recetas"}
+          </button>
         );
       })}
     </div>
   );
 }
 
-// --- Las cards --------------------------------------------------------------------
+// --- La semana, día por día -------------------------------------------------------
+
+function Dias({
+  platos,
+  porReceta,
+  onAbrir,
+  onMas,
+}: {
+  platos: Plato[];
+  porReceta: Map<string, Receta>;
+  onAbrir: (p: Plato) => void;
+  onMas: (d: Dia) => void;
+}) {
+  const vacia = platos.length === 0;
+  return (
+    <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+      {DIAS_LARGOS.map((nombre, i) => {
+        const d = i as Dia;
+        const delDia = platos.filter((p) => p.dias.includes(d));
+        return (
+          <li key={nombre} style={{ display: "grid", gridTemplateColumns: "44px minmax(0, 1fr)", alignItems: "start", gap: 8 }}>
+            <span style={{ ...rotulo, paddingTop: 14, color: delDia.length ? color.tinta : color.lapiz2, textTransform: "capitalize" }}>
+              {nombre.slice(0, 3)}
+            </span>
+            <div
+              style={{
+                borderRadius: 14,
+                background: color.papel,
+                border: delDia.length ? `1px solid ${color.renglon}` : `1.5px dashed ${color.renglon}`,
+                padding: 4,
+                display: "grid",
+                gap: 2,
+              }}
+            >
+              {delDia.map((p) => {
+                const r = porReceta.get(p.recetaId)!;
+                return (
+                  <button
+                    key={p.id}
+                    className="sc-boton"
+                    onClick={() => onAbrir(p)}
+                    aria-label={`${r.nombre}, ${nombre}`}
+                    style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "4px 8px", border: 0, borderRadius: 10, background: "none", font: "inherit", textAlign: "left", cursor: "pointer" }}
+                  >
+                    <IconoPlato emoji={r.emoji} propia={r.propia} px={24} />
+                    <span style={{ fontWeight: 600, color: color.tinta, fontSize: 15, lineHeight: 1.2 }}>{r.nombre}</span>
+                  </button>
+                );
+              })}
+              <button
+                className="sc-boton"
+                onClick={() => onMas(d)}
+                aria-label={`Poner un plato el ${nombre}`}
+                style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "4px 8px", border: 0, borderRadius: 10, background: "none", font: "inherit", textAlign: "left", cursor: "pointer", color: color.lapiz }}
+              >
+                <span aria-hidden style={{ width: 24, textAlign: "center", fontSize: 22, lineHeight: 1, color: color.tinta }}>+</span>
+                {vacia && i === 0 && <span style={{ fontSize: 14.5 }}>Toca para elegir el plato de este día</span>}
+              </button>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// --- El recetario -----------------------------------------------------------------
+
+function FilaReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; onClick: () => void }) {
+  const puesto = dias.length > 0;
+  const datos = [
+    `${numero(receta.rinde)} ${receta.rinde === 1 ? "porción" : "porciones"}`,
+    receta.minutos ? `${receta.minutos} min` : null,
+    receta.propia ? "tuya" : (receta.fuente?.nombre ?? null),
+  ].filter(Boolean).join(" · ");
+  return (
+    <li>
+      <button className="sc-boton sc-receta" onClick={onClick}>
+        <span className="sc-receta-icono">
+          <IconoPlato emoji={receta.emoji} propia={receta.propia} px={30} />
+        </span>
+        <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
+          <span style={{ fontWeight: 600, color: color.tinta, fontSize: 16, lineHeight: 1.2 }}>{receta.nombre}</span>
+          <span style={{ ...lapiz, fontSize: 13 }}>{puesto ? `En tu semana: ${dias.length === 1 ? DIAS_LARGOS[dias[0]] : diasLegibles(dias)}` : datos}</span>
+        </span>
+        {puesto && (
+          <span role="img" aria-label="En tu semana" style={{ marginLeft: "auto", flex: "0 0 auto" }}>
+            <MarcaCheck px={18} />
+          </span>
+        )}
+      </button>
+    </li>
+  );
+}
 
 const tarjeta: CSSProperties = {
   position: "relative",
@@ -344,53 +505,6 @@ const tarjeta: CSSProperties = {
   cursor: "pointer",
   font: "inherit",
 };
-
-function CardReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; onClick: () => void }) {
-  const puesto = dias.length > 0;
-  return (
-    <button className="sc-boton" onClick={onClick} style={{ ...tarjeta, borderColor: puesto ? color.tinta : color.renglon }}>
-      <div
-        style={{
-          height: 96,
-          borderRadius: 14,
-          display: "grid",
-          placeItems: "center",
-          fontSize: 50,
-          background: puesto ? color.boleta : color.papel2,
-        }}
-      >
-        <span aria-hidden>{receta.emoji ?? "🍽️"}</span>
-      </div>
-      {puesto && (
-        <span
-          aria-hidden
-          style={{
-            position: "absolute",
-            top: 16,
-            right: 16,
-            width: 26,
-            height: 26,
-            borderRadius: 99,
-            background: color.papaya,
-            color: "#fff",
-            display: "grid",
-            placeItems: "center",
-            fontWeight: 800,
-            fontSize: 15,
-          }}
-        >
-          ✓
-        </span>
-      )}
-      <div style={{ fontWeight: 600, color: color.tinta, fontSize: 15, lineHeight: 1.2, marginTop: 8 }}>{receta.nombre}</div>
-      <div style={{ ...lapiz, fontSize: 11.5, marginTop: 2 }}>
-        {puesto
-          ? diasLegibles(dias)
-          : [receta.minutos ? `${receta.minutos} min` : null, receta.propia ? "tuya" : null, receta.fuente?.nombre ?? null].filter(Boolean).join(" · ") || " "}
-      </div>
-    </button>
-  );
-}
 
 // --- La hoja del plato ----------------------------------------------------------
 
@@ -633,7 +747,7 @@ function Necesito({
       {semana.despensa.length > 0 && (
         <div style={{ marginTop: 16, padding: 14, borderRadius: 20, background: color.aji, color: color.carbon }}>
           <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-            <span aria-hidden style={{ fontSize: 28, lineHeight: 1 }}>🌶️</span>
+            <LadyYapa px={30} />
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 700 }}>Lady Yapa: lo de la despensa no lo sumé</div>
               <div style={{ fontSize: 13, marginTop: 2 }}>Casi siempre hay en casa. Marca lo que te falta y lo anoto.</div>

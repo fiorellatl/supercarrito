@@ -75,6 +75,10 @@ export interface CatalogoDeTienda {
   tiendas(): Promise<Tienda[]>;
   precios(lineas: LineaAValorar[], tienda: Tienda): Promise<PreciosDeTienda>;
   envio(lineas: LineaAValorar[], lugar: Lugar): Promise<EnvioDeTienda>;
+  // Qué tienda despacha a esa dirección, según la propia cadena (PO, 2026-12-03:
+  // «con tu ubicación se elige el supermercado que abastece tu dirección»).
+  // Devuelve el código de su almacén («T115»), o null si no despacha ahí.
+  despacha(lugar: Lugar): Promise<string | null>;
 }
 
 // --- Implementación Wong ------------------------------------------------------
@@ -303,7 +307,60 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
     if (!res.ok) throw new Error(`simulation ${res.status}`);
     return leerEnvio(await res.json());
   },
+
+  // Medido el 2026-12-03 en wong.pe y metro.pe: la simulación con la dirección
+  // trae, en el despacho a domicilio, el almacén que lo atiende
+  // (`deliveryIds[].warehouseId` = «T115-Comun» → Wong Aldabas). Hace falta un
+  // producto cualquiera para simular: se toma el primero que dé el buscador.
+  async despacha(lugar) {
+    const busqueda = await fetch(
+      `${base}/api/io/_v/api/intelligent-search/product_search/?query=arroz&count=1&locale=es-PE`,
+      { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) }
+    );
+    if (!busqueda.ok) throw new Error(`busqueda ${busqueda.status}`);
+    const sku = (await busqueda.json())?.products?.[0]?.items?.[0]?.itemId as string | undefined;
+    if (!sku) return null;
+    const res = await fetch(`${base}/api/checkout/pub/orderForms/simulation?sc=${canal}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        items: [{ id: sku, quantity: 1, seller }],
+        country: "PER",
+        ...(zona === "coordenadas" ? { geoCoordinates: [lugar.lon, lugar.lat] } : { postalCode: lugar.codigoPostal }),
+        shippingData: {
+          address: {
+            addressType: "residential",
+            country: "PER",
+            geoCoordinates: [lugar.lon, lugar.lat],
+            ...(zona === "codigoPostal" ? { postalCode: lugar.codigoPostal } : {}),
+          },
+        },
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`simulation ${res.status}`);
+    return almacenQueDespacha(await res.json());
+  },
   };
+}
+
+export function almacenQueDespacha(d: unknown): string | null {
+  const info = (d as { logisticsInfo?: { slas?: (SlaVtex & { deliveryIds?: { warehouseId?: string }[] })[] }[] })?.logisticsInfo ?? [];
+  for (const li of info)
+    for (const sla of li.slas ?? []) {
+      if (sla.deliveryChannel !== "delivery") continue;
+      const w = sla.deliveryIds?.[0]?.warehouseId;
+      if (w) return w.split("-")[0];
+    }
+  return null;
+}
+
+/** La tienda del directorio que corresponde a ese almacén («T115» → …_T115). */
+export function tiendaDelAlmacen(tiendas: Tienda[], cadena: string, codigo: string): Tienda | undefined {
+  const c = codigo.toLowerCase();
+  return tiendas.find(
+    (t) => (t.cadena ?? "wong") === cadena && (t.id.toLowerCase().endsWith(`_${c}`) || t.id.toLowerCase().includes(`${c}wio`) || t.id.toLowerCase().includes(`pp002${c}`))
+  );
 }
 
 type FranjaVtex = { startDateUtc?: string; endDateUtc?: string; price?: number };

@@ -93,7 +93,7 @@ export default function Hoja({
         />
 
         {paso && (
-          <div style={{ fontSize: 12.5, fontWeight: 800, color: color.papaya, marginBottom: 4, fontVariantNumeric: "tabular-nums" }}>
+          <div style={{ fontSize: 12.5, fontWeight: 800, color: color.rojo, marginBottom: 4, fontVariantNumeric: "tabular-nums" }}>
             {paso}
           </div>
         )}
