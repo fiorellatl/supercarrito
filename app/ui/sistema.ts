@@ -53,10 +53,6 @@ export const fuente =
 // Solo para renglones de boleta y sellos; nunca para lo que escribe la familia.
 export const fuenteBoleta = "'Space Mono', ui-monospace, Menlo, monospace";
 
-// La marca, y solo la marca: «SUPER / CARRITO» apilado en Lilita One, gordita
-// y de cartel (decisión de la PO, 2026-11-26, junto con la papa).
-export const fuenteMarca = "'Lilita One', 'Bricolage Grotesque', system-ui, sans-serif";
-
 // El renglón. Todo lo que vive en la libreta cae en él o en un múltiplo.
 export const RENGLON = 38;
 
@@ -97,7 +93,7 @@ export const lapiz: CSSProperties = {
 // una columna que no se puede comparar de un vistazo.
 export const plata: CSSProperties = {
   fontVariantNumeric: "tabular-nums",
-  fontWeight: 600,
+  fontWeight: 500,
   color: color.tinta,
 };
 

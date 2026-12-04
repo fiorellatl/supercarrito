@@ -151,7 +151,7 @@ export default function LineaCarrito({
             cursor: "pointer",
             fontFamily: "inherit",
             fontSize: 15,
-            fontWeight: 600,
+            fontWeight: 500,
             color: color.tinta,
             lineHeight: 1.25,
             textWrap: "pretty",
@@ -389,7 +389,7 @@ function Cartelito({ texto, onClick }: { texto: string; onClick: () => void }) {
         minHeight: 34,
         font: "inherit",
         fontSize: 12.5,
-        fontWeight: 800,
+        fontWeight: 700,
         cursor: "pointer",
         whiteSpace: "nowrap",
       }}
@@ -441,7 +441,7 @@ function Monto({ children, apagado }: { children: React.ReactNode; apagado?: boo
       style={{
         ...plata,
         fontSize: 15,
-        fontWeight: 800,
+        fontWeight: 700,
         color: apagado ? color.lapiz2 : color.tinta,
         paddingTop: 1,
         flex: "0 0 auto",

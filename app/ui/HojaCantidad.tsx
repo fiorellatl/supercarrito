@@ -92,7 +92,7 @@ export default function HojaCantidad({
       >
         <Foto src={producto.imagen} alt={producto.nombre ?? ingrediente} grande />
         <div>
-          <div style={{ fontSize: 15, fontWeight: 600, color: color.tinta, letterSpacing: "-0.01em" }}>
+          <div style={{ fontSize: 15, fontWeight: 500, color: color.tinta, letterSpacing: "-0.01em" }}>
             ¿Cuánto compras normalmente?
           </div>
           <div style={{ ...lapiz, marginTop: 3 }}>Lo recordaré y no te lo vuelvo a preguntar.</div>

@@ -102,7 +102,7 @@ export function Pantalla({
             minWidth: 0,
             margin: 0,
             fontSize: 24,
-            fontWeight: 800,
+            fontWeight: 700,
             color: "#fff",
             letterSpacing: "-0.04em",
             lineHeight: 1.15,
@@ -182,7 +182,7 @@ export function Pantalla({
 export function Vacio({ titulo, texto, accion }: { titulo: string; texto?: string; accion?: React.ReactNode }) {
   return (
     <div style={{ paddingTop: 34, maxWidth: "27ch" }}>
-      <div style={{ fontSize: 19, fontWeight: 600, color: color.tinta, letterSpacing: "-0.025em", lineHeight: 1.35 }}>
+      <div style={{ fontSize: 19, fontWeight: 500, color: color.tinta, letterSpacing: "-0.025em", lineHeight: 1.35 }}>
         {titulo}
       </div>
       {texto && <div style={{ ...lapiz, marginTop: 8 }}>{texto}</div>}

@@ -2126,7 +2126,7 @@ export default function App() {
               {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
                   botón dentro; las demás, una fila cada una. Lo que no se pudo
                   comparar se nombra una sola vez. */}
-              <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", margin: "14px 0 10px", color: color.tinta }}>
+              <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", margin: "14px 0 10px", color: color.tinta }}>
                 Dónde te conviene
               </h2>
               {(() => {
@@ -2340,7 +2340,7 @@ export default function App() {
               }}
               style={{ width: "100%", maxWidth: 340, display: "grid", gap: 8, marginTop: 6, textAlign: "left" }}
             >
-              <label htmlFor="nombre-lista" style={{ fontSize: 15, fontWeight: 600, color: color.tinta }}>
+              <label htmlFor="nombre-lista" style={{ fontSize: 15, fontWeight: 500, color: color.tinta }}>
                 ¿Le pones nombre para repetirla?
               </label>
               <input
@@ -2413,7 +2413,7 @@ export default function App() {
                         style={{ all: "unset", display: "block", width: "100%", cursor: "pointer", margin: "4px 0 12px" }}
                       >
                         <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-                          <span style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.025em", color: color.tinta }}>{cuando(c.ts)}</span>
+                          <span style={{ fontSize: 19, fontWeight: 700, letterSpacing: "-0.025em", color: color.tinta }}>{cuando(c.ts)}</span>
                           <span style={{ ...plata, fontSize: 17 }}>{soles(c.total)}</span>
                         </span>
                         <span style={{ ...lapiz, display: "block", marginTop: 2 }}>
@@ -3069,7 +3069,7 @@ function Atajos({ atajos }: { atajos: { clave: string; texto: string; onClick: (
             color: color.tinta,
             fontFamily: fuente,
             fontSize: 13.5,
-            fontWeight: 600,
+            fontWeight: 500,
             cursor: "pointer",
           }}
         >

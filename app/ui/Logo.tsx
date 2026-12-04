@@ -72,7 +72,7 @@ export function Listaza({
       style={{
         fontFamily: fuente,
         fontSize: px,
-        fontWeight: 800,
+        fontWeight: 700,
         fontVariationSettings: "'opsz' 96",
         letterSpacing: "-0.045em",
         lineHeight: 1,
@@ -144,7 +144,7 @@ export default function Logo({
             border: `1.5px solid ${color.tinta}`,
             fontFamily: fuente,
             fontSize: Math.max(11, px * 0.55),
-            fontWeight: 800,
+            fontWeight: 700,
             lineHeight: `${px * 0.9 - 3}px`,
             textAlign: "center",
             boxSizing: "border-box",

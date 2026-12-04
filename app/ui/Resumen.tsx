@@ -51,7 +51,7 @@ export default function Resumen({
         style={{
           fontFamily: fuente,
           fontSize: primeraVez ? 24 : 21,
-          fontWeight: 600,
+          fontWeight: 500,
           color: color.tinta,
           letterSpacing: "-0.03em",
           lineHeight: 1.22,

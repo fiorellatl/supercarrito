@@ -82,7 +82,7 @@ export function ListaTiendas({
                   color: on ? color.blanco : color.tinta,
                   fontFamily: fuente,
                   fontSize: 16,
-                  fontWeight: 800,
+                  fontWeight: 700,
                   cursor: "pointer",
                 }}
               >
@@ -141,7 +141,7 @@ export function ListaTiendas({
                 <span style={{ display: "block", fontSize: 15.5, fontWeight: 700, color: color.tinta }}>{t.nombre}</span>
                 {t.distrito && <span style={{ ...lapiz, display: "block", fontSize: 12.5 }}>{t.distrito}</span>}
               </span>
-              <span aria-hidden style={{ fontWeight: 800, color: on ? color.pino : color.lapiz2 }}>
+              <span aria-hidden style={{ fontWeight: 700, color: on ? color.pino : color.lapiz2 }}>
                 {on ? "✓" : "›"}
               </span>
             </button>
@@ -189,8 +189,8 @@ function Confirmacion({
   const aproximada = (origen?.precisionM ?? 0) > 1000;
   return (
     <div style={{ borderRadius: 16, border: `2px solid ${color.tinta}`, background: color.blanco, padding: "14px 16px", display: "grid", gap: 4 }}>
-      <span style={{ ...lapiz, fontSize: 13 }}>{origen?.etiqueta ? origen.etiqueta : "📍 Estás en"}</span>
-      <span style={{ fontSize: 20, fontWeight: 800, color: color.tinta, letterSpacing: "-0.02em" }}>{distrito}</span>
+      <span style={{ ...lapiz, fontSize: 13 }}>{origen?.etiqueta ? origen.etiqueta : "Estás en"}</span>
+      <span style={{ fontSize: 20, fontWeight: 700, color: color.tinta, letterSpacing: "-0.02em" }}>{distrito}</span>
       {aproximada && (
         <span style={{ ...lapiz, fontSize: 13 }}>
           Tu celular me dio una ubicación aproximada (±{Math.round((origen!.precisionM ?? 0) / 100) / 10} km). Si no es aquí, cámbiala.
@@ -251,11 +251,11 @@ function BuscarDireccion({ onElegir }: { onElegir: (d: Direccion) => void }) {
         enterKeyHint="search"
         autoComplete="street-address"
         aria-label="Escribe tu dirección"
-        placeholder="🔎 Escribe tu dirección"
+        placeholder="Escribe tu dirección"
         style={{
           fontFamily: fuente,
           fontSize: 16,
-          fontWeight: 600,
+          fontWeight: 500,
           color: color.tinta,
           border: `2px solid ${color.renglon}`,
           borderRadius: 14,
@@ -414,7 +414,7 @@ export default function EligeTienda({
             style={{
               fontFamily: fuente,
               fontSize: "clamp(32px, 5vw, 48px)",
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: "-0.045em",
               lineHeight: 1,
               margin: "22px 0 0",
@@ -436,7 +436,7 @@ export default function EligeTienda({
             aria-label={`Te pasaron «${recibida.nombre}»`}
             style={{ border: `2px solid ${color.tinta}`, borderRadius: 16, padding: "14px 16px", background: color.blanco }}
           >
-            <p style={{ margin: 0, fontFamily: fuente, fontWeight: 800, fontSize: 17, color: color.tinta }}>
+            <p style={{ margin: 0, fontFamily: fuente, fontWeight: 700, fontSize: 17, color: color.tinta }}>
               Te pasaron «{recibida.nombre}»
             </p>
             <p style={{ ...lapiz, margin: "4px 0 0", fontSize: 14 }}>
@@ -452,12 +452,12 @@ export default function EligeTienda({
           </p>
         ) : tiendas.length === 0 ? (
           <div style={{ display: "grid", gap: 12 }}>
-            <p style={{ fontSize: 16, fontWeight: 600, color: color.tinta, margin: 0 }}>No me llegó la lista de tiendas.</p>
+            <p style={{ fontSize: 16, fontWeight: 500, color: color.tinta, margin: 0 }}>No me llegó la lista de tiendas.</p>
             <button
               type="button"
               onClick={onReintentar}
               className="sc-boton"
-              style={{ border: 0, borderRadius: 999, background: color.tinta, color: "#fff", fontFamily: fuente, fontWeight: 800, fontSize: 15.5, padding: "14px 22px", cursor: "pointer", boxShadow: `0 4px 0 ${color.papaya}` }}
+              style={{ border: 0, borderRadius: 999, background: color.tinta, color: "#fff", fontFamily: fuente, fontWeight: 700, fontSize: 15.5, padding: "14px 22px", cursor: "pointer", boxShadow: `0 4px 0 ${color.papaya}` }}
             >
               Intentar de nuevo
             </button>
@@ -498,13 +498,13 @@ export default function EligeTienda({
                     background: color.blanco,
                     color: color.tinta,
                     fontFamily: fuente,
-                    fontWeight: 800,
+                    fontWeight: 700,
                     fontSize: 16,
                     padding: "14px 18px",
                     cursor: "pointer",
                   }}
                 >
-                  {ubicando === "buscando" ? "Buscando dónde estás…" : "📍 Usar mi ubicación"}
+                  {ubicando === "buscando" ? "Buscando dónde estás…" : "Usar mi ubicación"}
                 </button>
                 {ubicando === "sin-permiso" && (
                   <p style={{ ...lapiz, margin: "-8px 0 0", fontSize: 13 }}>No pude ver tu ubicación. Escribe tu dirección o elige tu distrito.</p>
@@ -524,7 +524,7 @@ export default function EligeTienda({
                     style={{
                       fontFamily: fuente,
                       fontSize: 16,
-                      fontWeight: 600,
+                      fontWeight: 500,
                       color: distrito ? color.tinta : color.lapiz,
                       border: `2px solid ${color.renglon}`,
                       borderRadius: 14,
@@ -550,11 +550,11 @@ export default function EligeTienda({
             )}
             {cercana && (
               <div style={{ display: "flex", alignItems: "center", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
-                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800 }}>
+                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>
                   ✓
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: "block", fontSize: 16, fontWeight: 800, color: color.tinta }}>{cercana.t.nombre}</span>
+                  <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: color.tinta }}>{cercana.t.nombre}</span>
                   <span style={{ ...lapiz, fontSize: 13 }}>{cercana.despacha ? "es la que despacha a tu casa" : "la más cerca de tu casa"}, a {cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`}</span>
                 </span>
               </div>
@@ -576,7 +576,7 @@ export default function EligeTienda({
                 boxShadow: cercana ? `0 4px 0 ${color.papaya}` : "none",
                 color: "#fff",
                 fontFamily: fuente,
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: 16,
                 padding: "15px 22px",
                 cursor: cercana ? "pointer" : "default",

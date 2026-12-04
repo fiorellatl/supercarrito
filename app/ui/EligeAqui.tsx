@@ -54,7 +54,7 @@ export default function EligeAqui({
       }}
     >
       {!enHoja && <div style={{ padding: "0 12px" }}>
-        <div style={{ fontSize: 15.5, fontWeight: 800, color: color.tinta, lineHeight: 1.25 }}>
+        <div style={{ fontSize: 15.5, fontWeight: 700, color: color.tinta, lineHeight: 1.25 }}>
           ¿Cuál “{ingrediente}”?
         </div>
         <div style={{ ...lapiz, fontSize: 12.5, marginTop: 2 }}>
