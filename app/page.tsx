@@ -46,6 +46,8 @@ import { alCentimo, cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } fr
 import {
   repositorioCarrito,
   repositorioCompras,
+  repositorioCierres,
+  type CierreDeCompra,
   repositorioHistorial,
   repositorioLibreta,
   repositorioListas,
@@ -65,6 +67,7 @@ import {
   marcarCompra,
   partir,
   quitar,
+  quitarCantidadInicial,
   sacar,
   type Libreta,
   type Linea,
@@ -82,6 +85,7 @@ import { repositorioCasa } from "@/lib/perfil-store";
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
+import Regreso from "@/app/ui/Regreso";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
 import { vistaDe, volver, type Lugar } from "@/lib/navegacion";
@@ -117,6 +121,7 @@ import {
   OtraTienda,
   TottusCard,
   comparable,
+  cuentaConOtra,
   TuTienda,
   type EstadoComparar,
   type EstadoTottus,
@@ -371,11 +376,14 @@ export default function App() {
   const [perfil, setPerfil] = useState<Perfil>(perfilVacio());
   const [compras, setCompras] = useState<CompraCerrada[]>([]);
   const [verCompra, setVerCompra] = useState<CompraCerrada | null>(null);
+  // Lo que la familia dijo de cada compra después del supermercado (W4).
+  const [cierres, setCierres] = useState<Record<string, CierreDeCompra>>({});
+  // Quien vuelve ve su portada; «Empezar una lista nueva» abre el inicio largo (W3).
+  const [verInicio, setVerInicio] = useState(false);
   // Listas con nombre (pedido de la PO, 2026-11-27). El nombre se pregunta
   // DESPUÉS del salto a Wong, sobre la compra que acaba de cruzar.
   const [listas, setListas] = useState<ListaGuardada[]>([]);
   const [verListaId, setVerListaId] = useState<string | null>(null);
-  const [compraRecien, setCompraRecien] = useState<CompraCerrada | null>(null);
   const [nombreLista, setNombreLista] = useState("");
   const [renombrando, setRenombrando] = useState(false);
   const verLista = listas.find((l) => l.id === verListaId) ?? null;
@@ -499,6 +507,7 @@ export default function App() {
       setPerfilListo(true);
     });
     void repositorioCompras.cargar().then(setCompras);
+    void repositorioCierres.cargar().then(setCierres);
     // La Lista de la casa: la copia de este celular se ve al instante; si llegó
     // un enlace de invitación, se lee la lista antes de entrar.
     const miaGuardada = tiendaCasa.listaDeCasaDisponible ? tiendaCasa.cargarMia() : null;
@@ -656,10 +665,14 @@ export default function App() {
     return () => m.removeEventListener("change", f);
   }, []);
   const alLado = esEscritorio && ruta === "lista" && !semanaAbierta && !abriendo;
-  const comparar = ruta === "pedir" || alLado;
-  // Al costado, la lista cambia mientras se escribe: se pregunta a los
+  // En el celular también se compara desde Mi lista, para que la barra del
+  // total diga si en otro supermercado sale menos ANTES de arreglar nada (mapa
+  // del viaje, W1, 2026-12-04). La cuenta completa sigue en «Revisar y pedir».
+  const enListaCelular = !esEscritorio && ruta === "lista" && !semanaAbierta && !abriendo;
+  const comparar = ruta === "pedir" || alLado || enListaCelular;
+  // En Mi lista, la lista cambia mientras se escribe: se pregunta a los
   // supermercados cuando la lista se queda quieta, no con cada tecla.
-  const espera = alLado ? 1500 : 0;
+  const espera = alLado || enListaCelular ? 1500 : 0;
 
   // La misma compra en la otra cadena (bloque B). Solo con tienda elegida, solo
   // en «Revisar y pedir» y solo con lo que tiene cantidad: lo mismo que viajaría.
@@ -1412,20 +1425,6 @@ export default function App() {
     });
   }
 
-  function guardarLista(c: CompraCerrada, nombre: string) {
-    const lista: ListaGuardada = {
-      id: `l${c.ts}`,
-      nombre: nombre.trim(),
-      creada: Date.now(),
-      desdeCompra: c.ts,
-      lineas: c.lineas.map((x) => ({ nombre: x.nombre, cantidad: x.cantidad, unidad: x.unidad, activa: true })),
-    };
-    cambiarListas((ls) => [lista, ...ls.filter((l) => l.id !== lista.id)]);
-    setCompraRecien(null);
-    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras en Mis compras.` });
-    ofrecerCuenta();
-  }
-
   // Guardar lo que está ahora en Mi lista, con nombre (PO, 2026-11-29). Cada
   // línea se guarda con el producto que quedó elegido (su nombre exacto es la
   // búsqueda que mejor acierta) y su cantidad; si aún no hay producto, con lo
@@ -1541,7 +1540,6 @@ export default function App() {
     };
     void repositorioCompras.agregar(compra);
     setCompras((cs) => [compra, ...cs]);
-    setCompraRecien(compra);
     setNombreLista("");
 
     // La lista no se vacía: se resuelve. Se va la línea cuyos productos
@@ -1621,6 +1619,56 @@ export default function App() {
   const agotados = vivos.filter((i) => !i.porElegir && i.elegido?.disponible === false);
   const sinCantidad = vivos.filter((i) => estadoDe(i, subtotalDe(i, perfil)) === "pendiente");
   const sinElegir = sinCantidad.filter((i) => i.porElegir);
+
+  // Lo que no está en tu tienda, ¿está en otra? Se pregunta antes de pedirle a
+  // la familia que lo escriba distinto: quizá no le conviene esta tienda (mapa
+  // del viaje, W1, 2026-12-04). Solo un aviso; la cuenta es de Revisar y pedir.
+  const [enOtras, setEnOtras] = useState<Record<string, { cadena: string; nombre: string; precio?: number } | null>>({});
+  const faltantes = [...sinEncontrar, ...agotados].map((i) => i.ingrediente).slice(0, 6);
+  const firmaFaltantes = `${perfil.tienda?.cadena ?? ""}|${faltantes.join("|")}`;
+  useEffect(() => {
+    if (ruta !== "lista" || !perfil.tienda || faltantes.length === 0) return;
+    const propia = cadenaDe(perfil.tienda.cadena).id;
+    const otras = cadenasDisponibles()
+      .filter((c) => c.id !== propia && ["wong", "metro", "plazavea"].includes(c.id))
+      .map((c) => c.id);
+    const nuevos = faltantes.filter((f) => !(`${propia}|${f}` in enOtras));
+    if (nuevos.length === 0 || otras.length === 0) return;
+    let vivo = true;
+    const reloj = setTimeout(() => {
+      for (const f of nuevos) {
+        void (async () => {
+          let hallado: { cadena: string; nombre: string; precio?: number } | null = null;
+          for (const c of otras) {
+            try {
+              const d = await (
+                await fetch("/api/chat", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ mensaje: f, cadena: c }),
+                })
+              ).json();
+              const it = (d.items ?? []).find((x: ProductoWong) => x.encontrado && x.disponible !== false);
+              if (it) {
+                hallado = { cadena: c, nombre: it.nombre ?? f, precio: it.precio };
+                break;
+              }
+            } catch {
+              // Sin respuesta no se dice nada: ni «sí hay» ni «no hay».
+            }
+          }
+          if (vivo) setEnOtras((m) => ({ ...m, [`${propia}|${f}`]: hallado }));
+        })();
+      }
+    }, 1500);
+    return () => {
+      vivo = false;
+      clearTimeout(reloj);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ruta, firmaFaltantes]);
+  const enOtraDe = (ingrediente: string) =>
+    perfil.tienda ? enOtras[`${cadenaDe(perfil.tienda.cadena).id}|${ingrediente}`] ?? null : null;
   const preciosSuyos = preciosDeTienda === true && !esperandoTienda;
   const pepas: Pepa[] = [
     {
@@ -1655,8 +1703,7 @@ export default function App() {
     if (!cola || hoja) return;
     if (!siguiente) {
       setCola(null);
-      // Solo se festeja lo que es verdad: si algo no está en la tienda, se
-      // dice cuánto suma y cuánto falta (revisión de diseño, 2026-12-03).
+      // Solo se festeja lo que es verdad (revisión de diseño, 2026-12-03).
       const faltan = sinEncontrar.length + agotados.length;
       setAviso({
         texto:
@@ -1988,6 +2035,56 @@ export default function App() {
     void cargarTiendas();
   };
 
+  // La portada de quien vuelve (mapa del viaje, W3, 2026-12-04): con una lista
+  // o una compra, al abrir se ve su semana, no el inicio que explica Listaza.
+  const ultima = compras[0];
+  const preguntarLlego =
+    !!ultima &&
+    !cierres[String(ultima.ts)] &&
+    Date.now() - ultima.ts > 3 * 3_600_000 &&
+    Date.now() - ultima.ts < 21 * 86_400_000;
+  if (enInicio && !verInicio && !recibida && (lineasCompra.length > 0 || compras.length > 0))
+    return (
+      <main className="sc-papel sc-marco" style={marco}>
+        <Regreso
+          botonCuenta={botonCuenta}
+          lista={lineasCompra.map((l) => l.texto)}
+          tienda={perfil.tienda?.nombre}
+          ultima={ultima}
+          cuandoUltima={ultima ? cuando(ultima.ts).toLowerCase() : undefined}
+          preguntar={preguntarLlego}
+          onSeguir={() => {
+            irA("lista");
+            entrar();
+          }}
+          onRepetir={(c) => {
+            entrar();
+            repetir(c);
+          }}
+          onCierre={(c, cierre) => {
+            setCierres((m) => ({ ...m, [String(c.ts)]: cierre }));
+            void repositorioCierres.guardar(c.ts, cierre);
+            if (cierre.llego === "falto" && cierre.faltaron?.length) {
+              entrar();
+              repetir({ lineas: c.lineas.filter((l) => cierre.faltaron!.includes(l.nombre)) });
+            }
+          }}
+          onNueva={() => setVerInicio(true)}
+        />
+        {hojasDeCasa}
+        {!invitacion && !invitacionFallida && (
+        <Navegacion
+          fija
+          cuantos={lineasCompra.length || undefined}
+          onIr={(l) => {
+            irA(l);
+            entrar();
+          }}
+        />
+        )}
+      </main>
+    );
+
   if (enInicio)
     return (
       <main className="sc-papel sc-marco" style={marco}>
@@ -2007,6 +2104,7 @@ export default function App() {
           }}
           onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
           botonCuenta={botonCuenta}
+          enMiLista={lineasCompra.length}
         />
         {hojaCuenta && (
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
@@ -2015,6 +2113,7 @@ export default function App() {
         {!hojaCuenta && !invitacion && !invitacionFallida && (
         <Navegacion
           fija
+          cuantos={(vivos.length || lineasCompra.length) || undefined}
           onIr={(l) => {
             // Desde el inicio, la barra también entra: crea la casa como
             // «Empezar» y va directo al lugar. Solo Mi lista pide tienda.
@@ -2444,6 +2543,25 @@ export default function App() {
                     {[...sinEncontrar, ...agotados].map((i) => i.ingrediente).join(", ")}. No suman al total;
                     las ves más abajo para cambiarlas o quitarlas.
                   </span>
+                  {/* Antes de escribirlo distinto: ¿hay en otro supermercado? */}
+                  {[...sinEncontrar, ...agotados]
+                    .map((i) => ({ i, o: enOtraDe(i.ingrediente) }))
+                    .filter((x) => x.o)
+                    .map(({ i, o }) => (
+                      <span key={i.ingrediente} style={{ fontSize: 13.5, color: color.tinta, marginTop: 4 }}>
+                        <b>{i.ingrediente}</b>: en {cadenaDe(o!.cadena).nombre} sí hay
+                        {o!.precio != null ? ` (${o!.nombre}, ${soles(o!.precio)})` : ` (${o!.nombre})`}
+                      </span>
+                    ))}
+                  {[...sinEncontrar, ...agotados].some((i) => enOtraDe(i.ingrediente)) && (
+                    <button
+                      type="button"
+                      onClick={abrirTienda}
+                      style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 36, justifySelf: "start" }}
+                    >
+                      Cambiar de supermercado ›
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -2589,6 +2707,31 @@ export default function App() {
                     Elegir después
                   </button>
                 )}
+                {/* En el celular, la comparación se asoma en la barra antes de
+                    arreglar nada (mapa del viaje, W1, 2026-12-04): si otro
+                    supermercado sale menos, se dice cuánto y se va a verlo. */}
+                {enListaCelular && porDecidir.length === 0 && (() => {
+                  const conDistrito = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
+                  const mejor = comparaciones
+                    .filter((c) => comparable(c.estado))
+                    .map((c) => {
+                      const e = c.estado as Extract<EstadoComparar, { tipo: "listo" }>;
+                      return { id: c.id, ...cuentaConOtra(e.origen, e.destino, conDistrito, perfil.pago?.tarjetas) };
+                    })
+                    .filter((c) => c.diferencia > 0)
+                    .sort((a, b) => b.diferencia - a.diferencia)[0];
+                  if (!mejor) return null;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => ir("pedir")}
+                      style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 36, marginTop: 6, textAlign: "left" }}
+                    >
+                      En {cadenaDe(mejor.id).nombre} te sale {soles(mejor.diferencia)} menos
+                      {mejor.conEnvio ? ", con envío" : " en productos"} ›
+                    </button>
+                  );
+                })()}
                 {/* En la computadora, «Dónde te conviene» vive aquí al lado: no
                     hay paso aparte. Se compara cuando ya no queda nada por elegir. */}
                 {alLado &&
@@ -2639,7 +2782,11 @@ export default function App() {
           estado="listo"
           // El sello festeja solo una compra que cruzó entera.
           sello={(ultimaCompra?.quedaron ?? 0) === 0}
-          titulo={`Tu compra está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
+          // «Carrito», no «compra»: todavía falta entrar, elegir horario y pagar
+          // allá, y no sabemos si lo hizo (mapa del viaje, 2026-12-04). Tampoco
+          // se pide un nombre: la compra ya quedó en Mis compras para repetirla,
+          // y la PO decidió no darle tareas a la familia (2026-12-03).
+          titulo={`Tu carrito está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
             ultimaCompra?.n === 1 ? "producto" : "productos"
           }.`}
           texto={
@@ -2647,52 +2794,10 @@ export default function App() {
               ? `Allá eliges el horario de entrega y pagas. ${ultimaCompra?.quedaron} ${
                   ultimaCompra?.quedaron === 1 ? "cosa no cruzó: sigue anotada" : "cosas no cruzaron: siguen anotadas"
                 } en tu lista.`
-              : "Allá eliges el horario de entrega y pagas. Tu lista quedó limpia."
+              : "Allá eliges el horario de entrega y pagas. Queda en Mis compras para repetirlo."
           }
           accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
-        >
-          {compraRecien && compraRecien.lineas.length > 0 && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (nombreLista.trim()) guardarLista(compraRecien, nombreLista);
-              }}
-              style={{ width: "100%", maxWidth: 340, display: "grid", gap: 8, marginTop: 6, textAlign: "left" }}
-            >
-              <label htmlFor="nombre-lista" style={{ fontSize: 15, fontWeight: 500, color: color.tinta }}>
-                ¿Le pones nombre para repetirla?
-              </label>
-              <input
-                id="nombre-lista"
-                value={nombreLista}
-                onChange={(e) => setNombreLista(e.target.value)}
-                placeholder="Compra del domingo"
-                maxLength={40}
-                style={{
-                  font: "inherit",
-                  fontSize: 16,
-                  padding: "12px 14px",
-                  borderRadius: 14,
-                  border: `1.5px solid ${color.renglon}`,
-                  background: color.papel,
-                  color: color.tinta,
-                }}
-              />
-              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                <Boton variante="lleno" chico disabled={!nombreLista.trim()}>
-                  Guardar
-                </Boton>
-                <button
-                  type="button"
-                  onClick={() => setCompraRecien(null)}
-                  style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 40 }}
-                >
-                  Ahora no
-                </button>
-              </div>
-            </form>
-          )}
-        </PantallaCalma>
+        />
       )}
 
       {ruta === "casa" && (
@@ -2721,6 +2826,11 @@ export default function App() {
               <Vacio
                 titulo="Todavía no sé nada de tu casa."
                 texto="Aquí irán apareciendo tu tienda, tus marcas y tus compras, solo de verte comprar. No hay nada que llenar."
+                accion={
+                  <Boton variante="lleno" onClick={() => irA("lista")}>
+                    Armar mi primera lista
+                  </Boton>
+                }
               />
             ) : (
               <>
@@ -2807,7 +2917,8 @@ export default function App() {
                 {compras.length > 0 && (
                   <>
                     <Seccion>Mis gastos</Seccion>
-                    <Gastos compras={compras} />
+                    {/* «No la compré» no es un gasto (W4, 2026-12-04). */}
+                    <Gastos compras={compras.filter((c) => cierres[String(c.ts)]?.llego !== "no-compre")} />
                   </>
                 )}
 
@@ -2828,7 +2939,7 @@ export default function App() {
                   <>
                     <Seccion>Lo que ya sé de tu casa</Seccion>
                     {Object.entries(perfil.preferencias).map(([clave, pref]) => (
-                      <Fila key={clave} titulo={fraseDe(clave, pref)} nota={motivoDe(pref)} />
+                      <Fila key={clave} titulo={fraseDe(clave, pref, nombreDelSku(compras, pref.skuElegido))} nota={motivoDe(pref)} />
                     ))}
                   </>
                 )}
@@ -3381,8 +3492,22 @@ export default function App() {
 // El perfil es opinión derivada, y una opinión se escribe en frases de casa.
 // Si esto pareciera una base de datos, la familia dejaría de sentirlo suyo.
 
-function fraseDe(clave: string, pref: Preferencia): string {
-  const cosa = clave.charAt(0).toUpperCase() + clave.slice(1);
+// El nombre del producto que eligió, tal como lo vio en su compra. La clave es
+// el texto guardado por dentro («arroz costeno 5 kg», sin tildes): mostrarla
+// enseñaba cómo guardamos, no lo que la familia sabe (mapa del viaje, 2026-12-04).
+function nombreDelSku(compras: CompraCerrada[], sku?: string): string | undefined {
+  if (!sku) return undefined;
+  for (const c of compras) for (const l of c.lineas) if (l.sku === sku && l.nombre) return l.nombre;
+  return undefined;
+}
+
+function fraseDe(clave: string, pref: Preferencia, producto?: string): string {
+  if (producto) {
+    const conMarca = pref.marca && !producto.toLowerCase().includes(pref.marca.toLowerCase()) ? `${producto} ${pref.marca}` : producto;
+    return pref.formato ? `${conMarca}, ${pref.formato}` : conMarca;
+  }
+  const limpia = quitarCantidadInicial(clave).trim() || clave;
+  const cosa = limpia.charAt(0).toUpperCase() + limpia.slice(1);
   if (pref.marca && pref.formato) return `${cosa} es ${pref.marca}, ${pref.formato}`;
   if (pref.marca) return `${cosa} es ${pref.marca}`;
   if (pref.sensibilidadPrecio === "mas_barato") return `${cosa}, siempre lo más barato`;

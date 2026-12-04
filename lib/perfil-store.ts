@@ -225,6 +225,48 @@ export class ComprasLocalStorage implements RepositorioCompras {
 
 export const repositorioCompras: RepositorioCompras = new ComprasLocalStorage();
 
+// --- ¿Llegó todo? -------------------------------------------------------------
+// Lo que pasó con una compra DESPUÉS del supermercado, según la familia (mapa
+// del viaje, W4, 2026-12-04). Es un hecho aparte de la compra: la compra no se
+// reescribe. Se pregunta una vez; «Ahora no» también cuenta como respuesta.
+
+export type CierreDeCompra = {
+  llego: "todo" | "falto" | "no-compre" | "ahora-no";
+  faltaron?: string[]; // nombres de producto, si dijo «Faltó algo»
+  cuando: number;
+};
+
+export interface RepositorioCierres {
+  cargar(): Promise<Record<string, CierreDeCompra>>;
+  guardar(ts: number, cierre: CierreDeCompra): Promise<void>;
+}
+
+const CLAVE_CIERRES = "supercarrito.cierres.v1";
+
+export class CierresLocalStorage implements RepositorioCierres {
+  async cargar(): Promise<Record<string, CierreDeCompra>> {
+    if (typeof window === "undefined") return {};
+    try {
+      const c = JSON.parse(window.localStorage.getItem(CLAVE_CIERRES) ?? "{}");
+      return c && typeof c === "object" && !Array.isArray(c) ? c : {};
+    } catch {
+      return {};
+    }
+  }
+
+  async guardar(ts: number, cierre: CierreDeCompra): Promise<void> {
+    if (typeof window === "undefined") return;
+    try {
+      const actual = await this.cargar();
+      window.localStorage.setItem(CLAVE_CIERRES, JSON.stringify({ ...actual, [String(ts)]: cierre }));
+    } catch {
+      // Recordar la respuesta nunca puede romper la app.
+    }
+  }
+}
+
+export const repositorioCierres: RepositorioCierres = new CierresLocalStorage();
+
 // --- Las listas con nombre ---------------------------------------------------
 // Pedido de la PO (2026-11-27): «Compra del domingo», «Lonchera de los chicos».
 // Una compra cerrada es un HECHO y no se toca; una lista guardada es una

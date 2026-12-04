@@ -4,6 +4,26 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
+
+Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:
+**«leche gloria 6»** ya son 6 y «huevos 15» busca huevos (el número al final, como en WhatsApp; no
+se toca «talla 4», «etapa 3», «menú 2» ni «5 kg» de presentación; evals C-037…041). El final dice
+**«Tu carrito está en X»** (no «compra») y ya no pide nombre: la compra queda en Mis compras. El
+letrero del inicio cuenta Mi lista (al volver decía «0 en tu carrito»). Lo que no está en la tienda
+se dice una vez (tarjeta + barra), sin aviso flotante. Con solo el distrito: «despacha a Surco», sin
+«tu casa» ni metros. «Lo que ya sé» muestra el producto elegido, no el texto guardado; «Tus marcas»
+desde la 2.ª compra; Compras vacía con «Armar mi primera lista». 
+**W1–W4 (mismo PR 33):** en el celular Mi lista compara sola (tras 1,5 s quieta) y la barra dice
+«En Metro te sale S/ X menos, con envío ›»; lo que no está en tu tienda dice «en Metro sí hay» y
+ofrece cambiar de supermercado. Al bajar por Mi lista queda una franja con título y tienda. Quien
+vuelve con lista o compras ve **«Hola de nuevo»** (su lista, su última compra con Repetir y
+«Empezar una lista nueva» para el inicio largo; cambia la decisión del PR 18 solo para quien ya
+usó la app). Una vez por compra (3 h a 21 días después): **«¿Llegó todo?»** Sí · Faltó algo (lo
+marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se guarda aparte
+(`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
+Queda W5 (una lista, una puerta) para después del PR 25.
+
 ## ▶️ Voz: dictar la lista y buscar recetas hablando (2026-12-03, aprobado por la PO)
 
 Arquitectura elegida por la PO: **micrófono del navegador + reglas propias, S/ 0** (sin servicio

@@ -237,6 +237,25 @@ const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${EN
 // «leche gloria x2», como se escribe en WhatsApp. Solo números chicos: «x24»
 // suele ser el pack, no cuántos.
 const SUFIJO_X = /\s+x\s*([1-9]|1[0-2])\s*$/i;
+// «leche gloria 6», «huevos 15», «pan 10 und»: el número al final, como se
+// escribe en WhatsApp. Antes se perdía: «leche gloria 6» entraba como 1 leche
+// sin avisar y «huevos 15» se buscaba con el 15 pegado y no se encontraba
+// (mapa del viaje, 2026-12-04). Solo enteros de 1 a 60, sueltos o con un envase
+// que se cuenta; «talla 4», «etapa 3» o «n° 2» son parte del producto, y «5 kg»
+// al final suele ser la presentación («arroz costeño 5 kg»): no se tocan.
+const SUFIJO_NUMERO = new RegExp(
+  String.raw`(?<!\b(?:talla|etapa|tipo|modelo|nro|n°|nº|no|numero|número|serie|pack|paquete|x|men[uú]|plato|receta|combo|opci[oó]n|semana|d[ií]a|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\.?)\s+([1-9]\d?)\s*(?:${ENVASE})?\.?\s*$`,
+  "i"
+);
+function sufijoCantidad(texto: string): number | undefined {
+  const t = texto.trim();
+  const x = t.match(SUFIJO_X) ?? t.match(SUFIJO_NUMERO);
+  if (!x) return undefined;
+  const n = Number(x[1]);
+  // Sin nada antes del número no hay producto: «15» solo no es una compra.
+  if (!t.slice(0, x.index).trim() || n < 1 || n > 60) return undefined;
+  return n;
+}
 
 const PREFIJO = new RegExp(
   String.raw`^\s*(?:(${NUMERO})\s*(${UNIDAD})?|(kilo|docena))(\s+y\s+medio)?\.?\s+(?:de\s+)?(?=\S)`,
@@ -246,7 +265,11 @@ const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, u
 
 // Lo que se busca en la tienda, sin la cantidad del principio.
 export function quitarCantidadInicial(texto: string): string {
-  return texto.replace(BOLSA, "").replace(PREFIJO, "").replace(SUFIJO_X, "");
+  const sinPrefijo = texto.replace(BOLSA, "").replace(PREFIJO, "");
+  // El número del final solo se quita si se leyó como cantidad (y si no había
+  // ya una al principio: «2 leche gloria 6» no se adivina).
+  if (sinPrefijo !== texto.replace(BOLSA, "")) return sinPrefijo.replace(SUFIJO_X, "");
+  return sufijoCantidad(sinPrefijo) ? sinPrefijo.replace(SUFIJO_X, "").replace(SUFIJO_NUMERO, "") : sinPrefijo;
 }
 
 // «una bolsa de pan francés»: la familia dijo cuánto, pero en una medida que no
@@ -262,8 +285,8 @@ export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg"
   if (envaseSinCuenta(texto)) return undefined;
   const m = texto.trim().toLowerCase().match(PREFIJO);
   if (!m) {
-    const x = texto.trim().match(SUFIJO_X);
-    return x ? { cantidad: Number(x[1]), unidad: "un" } : undefined;
+    const n = sufijoCantidad(texto);
+    return n ? { cantidad: n, unidad: "un" } : undefined;
   }
   // Litros y mililitros no son ni kilos ni piezas: mejor preguntar que adivinar.
   if (/^\S+\s*(?:l|lt|lts|litros?|ml)\b/i.test(texto.trim())) return undefined;

@@ -694,6 +694,9 @@ nav,
 .sc-receta-icono { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; background: var(--fondo, #F2F2EE); display: grid; place-items: center; }
 @media (min-width: 700px) { .sc-recetario { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* Franja de Mi lista al bajar (mapa del viaje, W2): solo en el celular; en la computadora la barra ya acompaña. */
+@media (min-width: 900px) { .sc-franja { display: none !important; } }
+
 /* --- Tu cuenta: menú que cae del avatar (MenuCuenta.tsx, 2026-12-04) --------
    Escritorio: tarjeta de 320 px colgada del avatar, alineada a su borde derecho.
    Celular: la misma tarjeta a lo ancho, justo bajo el toldo. Sin velo ni blur:
