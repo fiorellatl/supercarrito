@@ -19,6 +19,9 @@
   NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_JYuqWQhZ5PPF1Gce6uscMA_YVZHsyxE"
   # Formas de entrar encendidas (lib/cuenta.ts). El correo espera a tener SMTP propio.
   NEXT_PUBLIC_CUENTA_GOOGLE = "1"
+  # La Lista de la casa (lib/lista-casa-store.ts): compartida entre celulares
+  # por Supabase. Necesita las tablas y funciones de supabase/esquema.sql.
+  NEXT_PUBLIC_LISTA_CASA = "supabase"
 
 # La clave de Anthropic NO se pone aquí: es un secreto y vive solo en las
 # variables de entorno del panel de Netlify. Sin ella, la lectura de capturas

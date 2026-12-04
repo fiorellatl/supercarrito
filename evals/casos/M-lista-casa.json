@@ -1,0 +1,759 @@
+{
+  "categoria": "M",
+  "nombre": "Lista de la casa y cuenta",
+  "casos": [
+    {
+      "id": "M-001",
+      "titulo": "Dos personas anotan a la vez: ninguna pisa a la otra",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "anotar",
+              "linea": {
+                "id": "c",
+                "nombre": "Arroz",
+                "creada": 1,
+                "quien": "f"
+              }
+            },
+            {
+              "tipo": "anotar",
+              "linea": {
+                "id": "d",
+                "nombre": "Huevos",
+                "creada": 1,
+                "quien": "w"
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Leche",
+            "Pan",
+            "Arroz",
+            "Huevos"
+          ],
+          "compradas": [],
+          "personas": [
+            "Fiore",
+            "Wenz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-002",
+      "titulo": "La misma operación dos veces (sin red, reintento) no duplica",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "anotar",
+              "linea": {
+                "id": "c",
+                "nombre": "Arroz",
+                "creada": 1
+              }
+            },
+            {
+              "tipo": "anotar",
+              "linea": {
+                "id": "c",
+                "nombre": "Arroz",
+                "creada": 1
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Leche",
+            "Pan",
+            "Arroz"
+          ],
+          "compradas": [],
+          "personas": [
+            "Fiore",
+            "Wenz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-003",
+      "titulo": "Marcar comprado lo pasa a «Ya comprado» para todos",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "marcar",
+              "id": "a",
+              "comprada": 5,
+              "por": "f"
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Pan"
+          ],
+          "compradas": [
+            "Leche"
+          ],
+          "personas": [
+            "Fiore",
+            "Wenz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-004",
+      "titulo": "Desmarcar lo vuelve a poner por comprar",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "marcar",
+              "id": "a",
+              "comprada": 5
+            },
+            {
+              "tipo": "marcar",
+              "id": "a",
+              "comprada": null
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Leche",
+            "Pan"
+          ],
+          "compradas": [],
+          "personas": [
+            "Fiore",
+            "Wenz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-005",
+      "titulo": "Marcar algo que otro ya quitó no rompe nada",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "quitar",
+              "id": "a"
+            },
+            {
+              "tipo": "marcar",
+              "id": "a",
+              "comprada": 5
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Pan"
+          ],
+          "compradas": [],
+          "personas": [
+            "Fiore",
+            "Wenz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-006",
+      "titulo": "Entrar dos veces con el mismo celular no duplica a la persona; cambiar el nombre sí se ve",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            {
+              "tipo": "persona",
+              "persona": {
+                "id": "w",
+                "nombre": "Wenceslao"
+              }
+            },
+            {
+              "tipo": "persona",
+              "persona": {
+                "id": "m",
+                "nombre": "Mamá"
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [
+            "Leche",
+            "Pan"
+          ],
+          "compradas": [],
+          "personas": [
+            "Fiore",
+            "Wenceslao",
+            "Mamá"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-007",
+      "titulo": "Una línea vacía no se anota",
+      "entrada": {
+        "funcion": "casa",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [],
+            "personas": []
+          },
+          [
+            {
+              "tipo": "anotar",
+              "linea": {
+                "id": "x",
+                "nombre": "   ",
+                "creada": 1
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "faltan": [],
+          "compradas": [],
+          "personas": []
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-008",
+      "titulo": "Anotar «leché» cuando ya está «Leche» por comprar no la repite",
+      "entrada": {
+        "funcion": "casaAnota",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          "  leché "
+        ]
+      },
+      "esperado": {
+        "valor": false
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-009",
+      "titulo": "Anotar algo ya comprado sí se puede: hace falta otra vez",
+      "entrada": {
+        "funcion": "casaAnota",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "comprada": 3
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          "Leche"
+        ]
+      },
+      "esperado": {
+        "valor": true
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-010",
+      "titulo": "Al comprar en el supermercado, lo que cruzó queda comprado en la casa",
+      "entrada": {
+        "funcion": "casaAlComprar",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "quien": "f"
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1,
+                "quien": "w"
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            "leche",
+            "Atún"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "a"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-011",
+      "titulo": "Al comprar, lo ya marcado no se vuelve a marcar",
+      "entrada": {
+        "funcion": "casaAlComprar",
+        "args": [
+          {
+            "nombre": "Lista de la casa",
+            "lineas": [
+              {
+                "id": "a",
+                "nombre": "Leche",
+                "creada": 1,
+                "comprada": 3
+              },
+              {
+                "id": "b",
+                "nombre": "Pan",
+                "creada": 1
+              }
+            ],
+            "personas": [
+              {
+                "id": "f",
+                "nombre": "Fiore"
+              },
+              {
+                "id": "w",
+                "nombre": "Wenz"
+              }
+            ]
+          },
+          [
+            "Leche",
+            "Pan"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "b"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-012",
+      "titulo": "El enlace de invitación trae su clave",
+      "entrada": {
+        "funcion": "claveDeEnlace",
+        "args": [
+          "?casa=Ab3_kP9-xQ2mZ7wR4tY8uVn1"
+        ]
+      },
+      "esperado": {
+        "valor": "Ab3_kP9-xQ2mZ7wR4tY8uVn1"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-013",
+      "titulo": "Un enlace manipulado (clave corta o rara) no abre nada",
+      "entrada": {
+        "funcion": "claveDeEnlace",
+        "args": [
+          "?casa=abc'; drop table"
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-014",
+      "titulo": "Sin clave en el enlace, nada",
+      "entrada": {
+        "funcion": "claveDeEnlace",
+        "args": [
+          "?lista=xyz"
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-015",
+      "titulo": "Recetas al entrar a la cuenta: gana la de la cuenta y se suma la del celular",
+      "entrada": {
+        "funcion": "juntarPorId",
+        "args": [
+          [
+            {
+              "id": "r1",
+              "nombre": "Ají (celular)"
+            },
+            {
+              "id": "r2",
+              "nombre": "Lentejas"
+            }
+          ],
+          [
+            {
+              "id": "r1",
+              "nombre": "Ají (cuenta)"
+            },
+            {
+              "id": "r3",
+              "nombre": "Causa"
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "r1:Ají (cuenta)",
+          "r3:Causa",
+          "r2:Lentejas"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-016",
+      "titulo": "Celular sin recetas: queda lo de la cuenta, sin inventar",
+      "entrada": {
+        "funcion": "juntarPorId",
+        "args": [
+          [],
+          [
+            {
+              "id": "r1",
+              "nombre": "Causa"
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "r1:Causa"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    }
+  ]
+}
