@@ -48,7 +48,7 @@ export default function Chequeo({ pepas, nadaSuma }: { pepas: Pepa[]; nadaSuma?:
       >
         <Marca lleno={todo} />
         <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: "block", fontSize: 16, fontWeight: 800, letterSpacing: "-0.02em", color: color.tinta, lineHeight: 1.15 }}>
+          <span style={{ display: "block", fontSize: 16, fontWeight: 700, letterSpacing: "-0.02em", color: color.tinta, lineHeight: 1.15 }}>
             {titulo}
           </span>
           <span style={{ ...lapiz, display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -78,7 +78,7 @@ export default function Chequeo({ pepas, nadaSuma }: { pepas: Pepa[]; nadaSuma?:
                 )}
               </span>
               <span>
-                <span style={{ fontWeight: 600 }}>{p.texto}</span>
+                <span style={{ fontWeight: 500 }}>{p.texto}</span>
                 {!p.ok && p.falta && <span style={{ ...lapiz, display: "block" }}>{p.falta}</span>}
                 <span className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
                   {p.ok ? "cumplido" : "pendiente"}

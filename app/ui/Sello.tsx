@@ -25,7 +25,7 @@ export default function Sello({ tono, children }: { tono: Tono; children: React.
       style={{
         fontFamily: fuente,
         fontSize: 11,
-        fontWeight: 600,
+        fontWeight: 500,
         letterSpacing: "0.01em",
         padding: "3px 9px",
         borderRadius: 999,

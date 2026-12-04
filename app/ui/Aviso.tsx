@@ -58,7 +58,7 @@ export default function Aviso({
             color: "inherit",
             fontFamily: "inherit",
             fontSize: 12,
-            fontWeight: 600,
+            fontWeight: 500,
             cursor: "pointer",
           }}
         >

@@ -600,6 +600,23 @@ export default function App() {
 
   const idTienda = perfil.tienda?.id;
 
+  // En la computadora, «Dónde te conviene» vive al costado de Mi lista
+  // (revisión de diseño, 2026-12-04): se compara y se pide sin cambiar de
+  // pantalla. En el celular sigue siendo el paso «Revisar y pedir».
+  const [esEscritorio, setEsEscritorio] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 900px)");
+    const f = () => setEsEscritorio(m.matches);
+    f();
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  const alLado = esEscritorio && ruta === "lista" && !semanaAbierta && !abriendo;
+  const comparar = ruta === "pedir" || alLado;
+  // Al costado, la lista cambia mientras se escribe: se pregunta a los
+  // supermercados cuando la lista se queda quieta, no con cada tecla.
+  const espera = alLado ? 1500 : 0;
+
   // La misma compra en la otra cadena (bloque B). Solo con tienda elegida, solo
   // en «Revisar y pedir» y solo con lo que tiene cantidad: lo mismo que viajaría.
   const aComparar = useMemo(() => {
@@ -624,7 +641,7 @@ export default function App() {
   const firmaComparar = aComparar.map((l) => `${l.sku}:${l.unidades}`).join("|");
   const hayOtraCadena = cadenasDisponibles().length > 1;
   useEffect(() => {
-    if (ruta !== "pedir" || !perfil.tienda || !hayOtraCadena || aComparar.length === 0) {
+    if (!comparar || !perfil.tienda || !hayOtraCadena || aComparar.length === 0) {
       setComparaciones([]);
       setTottus({ tipo: "nada" });
       return;
@@ -635,6 +652,8 @@ export default function App() {
     const poner = (id: string, estado: EstadoComparar) =>
       vivo && setComparaciones((xs) => xs.map((x) => (x.id === id ? { id, estado } : x)));
     setTottus({ tipo: "cargando" });
+    const reloj = setTimeout(() => {
+    if (!vivo) return;
     fetch("/api/comparar-tottus", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -653,18 +672,20 @@ export default function App() {
         .then((d) => poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" }))
         .catch(() => poner(c.id, { tipo: "sin-respuesta" }));
     }
+    }, espera);
     return () => {
       vivo = false;
+      clearTimeout(reloj);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, firmaComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
+  }, [comparar, firmaComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
 
   // El envío, preguntado a la tienda solo en «Revisar y pedir» y solo con lo
   // que de verdad va a viajar. Es SU tarifa para el distrito: no se calcula.
   const distritoEnvio = perfil.envio?.distrito;
   const firmaEnvio = aCobrar.map((l) => `${l.sku}:${l.unidades}`).join("|");
   useEffect(() => {
-    if (ruta !== "pedir") return;
+    if (!comparar) return;
     if (!distritoEnvio || distritoEnvio === OTRO_DISTRITO) {
       setEnvio({ tipo: "sin-distrito" });
       return;
@@ -675,6 +696,8 @@ export default function App() {
     }
     let vivo = true;
     setEnvio({ tipo: "cargando" });
+    const reloj = setTimeout(() => {
+    if (!vivo) return;
     fetch("/api/envio", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -695,11 +718,13 @@ export default function App() {
           });
       })
       .catch(() => vivo && setEnvio({ tipo: "sin-respuesta" }));
+    }, espera);
     return () => {
       vivo = false;
+      clearTimeout(reloj);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta, distritoEnvio, firmaEnvio, idTienda, perfil.envio?.punto?.lat]);
+  }, [comparar, distritoEnvio, firmaEnvio, idTienda, perfil.envio?.punto?.lat]);
 
   useEffect(() => {
     if (!perfil.tienda || firmaValorar === "") return;
@@ -1478,12 +1503,16 @@ export default function App() {
     if (!cola || hoja) return;
     if (!siguiente) {
       setCola(null);
-      // Solo se festeja lo que es verdad (revisión de diseño, 2026-12-03). Si
-      // algo no está en la tienda, NO va otro aviso flotante: ya lo dicen la
-      // tarjeta de arriba y la barra del total («Suman 4 de 8»). Antes se decía
-      // tres veces y el aviso tapaba la lista (mapa del viaje, 2026-12-04).
+      // Solo se festeja lo que es verdad (revisión de diseño, 2026-12-03).
       const faltan = sinEncontrar.length + agotados.length;
-      if (faltan === 0) setAviso({ texto: "Listo: todo lo de tu lista ya suma." });
+      setAviso({
+        texto:
+          faltan === 0
+            ? "Listo. Ya tienes el precio de todo."
+            : `Listo. No encontré ${faltan === 1 ? "1 cosa" : `${faltan} cosas`} en ${tuCadena}, así que el total es solo de ${
+                activos.length - faltan === 1 ? "la otra" : `las otras ${activos.length - faltan}`
+              }.`,
+      });
       return;
     }
     setHoja({
@@ -1784,6 +1813,193 @@ export default function App() {
       </main>
     );
 
+  // «Dónde te conviene»: el paso «Revisar y pedir» en el celular y la columna
+  // de al lado de Mi lista en la computadora. Una sola pieza para los dos.
+  const conviene = (
+    <>
+      {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
+          botón dentro; las demás, una fila cada una. Lo que no se pudo
+          comparar se nombra una sola vez. */}
+      <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em", margin: "14px 0 10px", color: color.tinta }}>
+        Dónde te conviene
+      </h2>
+      {(() => {
+        const ordenadas = [...comparaciones].sort((x, y) => ahorroDe(y.estado) - ahorroDe(x.estado));
+        const conCuenta = ordenadas.filter((c) => comparable(c.estado));
+        const mejor = conCuenta.find((c) => ahorroDe(c.estado) > 0);
+        const filas = conCuenta.filter((c) => c !== mejor);
+        const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
+        // Tottus va en la misma línea cuando no hay nada que mostrar de él.
+        const tottusSinCuenta =
+          tottus.tipo === "sin-respuesta" ||
+          (tottus.tipo === "listo" && (tottus.comparados === 0 || tottus.origen.total == null));
+        const sinComparar = [
+          ...comparaciones
+            .filter((c) => c.estado.tipo === "sin-respuesta" || (c.estado.tipo === "listo" && !comparable(c.estado)))
+            .map((c) => cadenaDe(c.id).nombre),
+          ...(tottusSinCuenta ? ["Tottus"] : []),
+        ];
+        // El botón para pedir, con la copia del enlace al lado: en Android la
+        // app se come el enlace y la copia tiene que estar ANTES del salto.
+        const pedir = (variante: "lleno" | "fantasma") =>
+          entrega.url ? (
+            <>
+              <a
+                href={entrega.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  entregar();
+                  const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
+                  if (web !== entrega.url) {
+                    e.preventDefault();
+                    window.location.href = web;
+                  }
+                }}
+                style={{ textDecoration: "none", display: "block" }}
+              >
+                <Boton variante={variante} style={{ width: "100%" }}>
+                  Abrir mi carrito en {tuCadena}
+                </Boton>
+              </a>
+              {/* En Android la app de Wong se come el enlace: la copia es el
+                  único camino, y tiene que estar ANTES del salto. */}
+              <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
+                El horario y el pago los eliges en {tuCadena}.
+                {perfil.tienda ? ` Para que te cobren lo mismo, elige ${perfil.tienda.nombre}.` : ""}{" "}
+                {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
+                <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
+                  {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
+                </button>
+              </p>
+            </>
+          ) : null;
+        const otra = (id: string, estado: EstadoComparar, modo: "destacada" | "fila") => (
+          <OtraTienda
+            key={id}
+            modo={modo}
+            estado={estado}
+              conDistrito={!!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO}
+              nombreCadena={(t) => cadenaDe(t.cadena).nombre}
+              tarjetas={perfil.pago?.tarjetas}
+              onPedirAlla={() => {
+                if (estado.tipo === "listo") pedirAlla(estado.destino.tienda, estado.equivalentes);
+              }}
+          />
+        );
+        const tuya = (
+          <TuTienda
+            tienda={perfil.tienda}
+            cadena={tuCadena}
+            actualizado={horaPrecios ? hora(horaPrecios) : undefined}
+            productos={entrega.viajan.length}
+            monto={montoEntrega}
+            precioDeTienda={!!perfil.tienda && montoDeTienda != null}
+            distrito={perfil.envio?.distrito}
+            onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
+            envio={envio}
+            conTarjeta={conTuTarjeta}
+            prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}
+            onCambiarTienda={abrirTienda}
+          >
+            {pedir(mejor ? "fantasma" : "lleno")}
+          </TuTienda>
+        );
+        return (
+          <div style={{ display: "grid", gap: 10 }}>
+            {mejor ? otra(mejor.id, mejor.estado, "destacada") : tuya}
+            {mejor && (
+              <>
+                <Seccion>Tu tienda</Seccion>
+                {tuya}
+              </>
+            )}
+            {(filas.length > 0 || comparando > 0 || sinComparar.length > 0) && (
+              <div style={{ marginTop: 8 }}>
+                <Seccion>Comparado con</Seccion>
+                <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "0 16px", overflow: "hidden" }}>
+                  <div style={{ marginTop: -1 }}>{filas.map((c) => otra(c.id, c.estado, "fila"))}</div>
+                  {comparando > 0 && (
+                    <p className="sc-pulso" style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length ? `1px solid ${color.renglon}` : 0 }}>
+                      Comparando con {comparando === 1 ? "otro supermercado" : `${comparando} supermercados`}…
+                    </p>
+                  )}
+                  {sinComparar.length > 0 && (
+                    <p style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length || comparando ? `1px solid ${color.renglon}` : 0 }}>
+                      No pude comparar {listaConNi(sinComparar)}. No contestaron o no tienen lo de tu lista.
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+            {!tottusSinCuenta && (
+            <TottusCard
+              estado={tottus}
+              nombreOrigen={tuCadena}
+              conCmr={
+                (perfil.pago?.tarjetas ?? []).some((t) => /cmr/i.test(t)) || /cmr/i.test(perfil.pago?.otra ?? "")
+              }
+              onPasoAPaso={() => {
+                try {
+                  setMarcadosTottus(JSON.parse(localStorage.getItem("sc-tottus-marcados") ?? "[]"));
+                } catch {
+                  setMarcadosTottus([]);
+                }
+                setHojaTottus(true);
+              }}
+            />
+            )}
+          </div>
+        );
+      })()}
+
+      <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
+        <Desplegable
+          titulo="Va a tu carrito"
+          resumen={[
+            `${entrega.viajan.length}`,
+            ajustes.length > 0 && `${ajustes.length} con otra cantidad`,
+            entrega.sequedan.length > 0 && `${entrega.sequedan.length} se ${entrega.sequedan.length === 1 ? "queda" : "quedan"} en tu lista`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        >
+          {entrega.viajan.map((v) => (
+            <div
+              key={v.ingrediente + v.nombre}
+              style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "5px 0", fontSize: 13.5, color: color.tinta, fontVariantNumeric: "tabular-nums" }}
+            >
+              <span style={{ minWidth: 0 }}>
+                {v.nombre}
+                <span style={{ ...lapiz, display: "block" }}>
+                  {formatearCantidad(v.cantidadQueCruza, v.unidad)}
+                  {v.precio != null ? ` × ${soles(v.precio)}` : ""}
+                  {v.cantidadQueCruza !== v.cantidad
+                    ? ` · pediste ${formatearCantidad(v.cantidad, v.unidad)}, ${tuCadena} lo vende así`
+                    : ""}
+                </span>
+              </span>
+              <span style={{ whiteSpace: "nowrap" }}>
+                {v.subtotalQueCruza != null ? soles(v.subtotalQueCruza) : ""}
+              </span>
+            </div>
+          ))}
+          {entrega.sequedan.map((q) => (
+            <p key={q.nombre} style={{ ...lapiz, margin: "6px 0 0" }}>
+              Se queda en tu lista: {q.nombre} · {q.motivo}.
+            </p>
+          ))}
+        </Desplegable>
+        <FilaPago pago={perfil.pago} onAbrir={() => setHojaPago(true)} />
+        {opinaPapaya && (
+          <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "12px 16px 2px" }}>
+            <Chequeo pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />
+          </div>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <main className="sc-papel sc-marco" style={marco}>
       {ruta === "lista" && (
@@ -2082,6 +2298,8 @@ export default function App() {
                     aproximados, no los de tu tienda.
                   </div>
                 )}
+                {/* Al costado, la cuenta ya está dentro de «Dónde te conviene». */}
+                {!(alLado && porDecidir.length === 0) && (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
                   <span>
                     <span style={{ ...rotulo, display: "block" }}>
@@ -2092,13 +2310,13 @@ export default function App() {
                             ? "Falta elegir"
                             : "Aún no suma"
                           : pendientes > 0
-                            ? `Suman ${cuentan} de ${vivos.length}`
+                            ? `${cuentan} de ${vivos.length} con precio`
                             : `${cuentan} ${cuentan === 1 ? "producto" : "productos"}`}
                     </span>
                     <span
                       key={esperandoTienda ? "esperando" : cuentan === 0 ? "vacio" : total}
                       className="sc-monto"
-                      style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em", display: "block" }}
+                      style={{ ...plata, fontSize: 25, letterSpacing: "-0.02em", display: "block" }}
                     >
                       {esperandoTienda || cuentan === 0 ? "S/ —" : soles(total)}
                     </span>
@@ -2117,6 +2335,7 @@ export default function App() {
                     </Boton>
                   )}
                 </div>
+                )}
                 {/* La salida abierta: decidir es una ayuda, no un peaje. */}
                 {porDecidir.length > 0 && (
                   <button
@@ -2126,6 +2345,18 @@ export default function App() {
                     Elegir después
                   </button>
                 )}
+                {/* En la computadora, «Dónde te conviene» vive aquí al lado: no
+                    hay paso aparte. Se compara cuando ya no queda nada por elegir. */}
+                {alLado &&
+                  (porDecidir.length > 0 ? (
+                    <p style={{ ...lapiz, margin: "12px 0 0" }}>
+                      {porDecidir.length === 1
+                        ? "Elige el que falta y aquí te digo dónde te sale más barato."
+                        : `Elige los ${porDecidir.length} que faltan y aquí te digo dónde te sale más barato.`}
+                    </p>
+                  ) : (
+                    <div className="sc-conviene-lado">{conviene}</div>
+                  ))}
               </>
             ) : undefined
           }
@@ -2143,186 +2374,7 @@ export default function App() {
           onVolver={() => volverAtras(() => ir("lista"))}
           cuerpo={
             <>
-              {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
-                  botón dentro; las demás, una fila cada una. Lo que no se pudo
-                  comparar se nombra una sola vez. */}
-              <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: "-0.03em", margin: "14px 0 10px", color: color.tinta }}>
-                Dónde te conviene
-              </h2>
-              {(() => {
-                const ordenadas = [...comparaciones].sort((x, y) => ahorroDe(y.estado) - ahorroDe(x.estado));
-                const conCuenta = ordenadas.filter((c) => comparable(c.estado));
-                const mejor = conCuenta.find((c) => ahorroDe(c.estado) > 0);
-                const filas = conCuenta.filter((c) => c !== mejor);
-                const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
-                // Tottus va en la misma línea cuando no hay nada que mostrar de él.
-                const tottusSinCuenta =
-                  tottus.tipo === "sin-respuesta" ||
-                  (tottus.tipo === "listo" && (tottus.comparados === 0 || tottus.origen.total == null));
-                const sinComparar = [
-                  ...comparaciones
-                    .filter((c) => c.estado.tipo === "sin-respuesta" || (c.estado.tipo === "listo" && !comparable(c.estado)))
-                    .map((c) => cadenaDe(c.id).nombre),
-                  ...(tottusSinCuenta ? ["Tottus"] : []),
-                ];
-                // El botón para pedir, con la copia del enlace al lado: en Android la
-                // app se come el enlace y la copia tiene que estar ANTES del salto.
-                const pedir = (variante: "lleno" | "fantasma") =>
-                  entrega.url ? (
-                    <>
-                      <a
-                        href={entrega.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => {
-                          entregar();
-                          const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
-                          if (web !== entrega.url) {
-                            e.preventDefault();
-                            window.location.href = web;
-                          }
-                        }}
-                        style={{ textDecoration: "none", display: "block" }}
-                      >
-                        <Boton variante={variante} style={{ width: "100%" }}>
-                          Abrir mi carrito en {tuCadena}
-                        </Boton>
-                      </a>
-                      {/* En Android la app de Wong se come el enlace: la copia es el
-                          único camino, y tiene que estar ANTES del salto. */}
-                      <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                        En {tuCadena} eliges el horario de entrega y pagas con tu cuenta
-                        {perfil.tienda ? `; elige ${perfil.tienda.nombre} para el mismo precio` : ""}.{" "}
-                        {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
-                        <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
-                          {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
-                        </button>
-                      </p>
-                    </>
-                  ) : null;
-                const otra = (id: string, estado: EstadoComparar, modo: "destacada" | "fila") => (
-                  <OtraTienda
-                    key={id}
-                    modo={modo}
-                    estado={estado}
-                      conDistrito={!!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO}
-                      nombreCadena={(t) => cadenaDe(t.cadena).nombre}
-                      tarjetas={perfil.pago?.tarjetas}
-                      onPedirAlla={() => {
-                        if (estado.tipo === "listo") pedirAlla(estado.destino.tienda, estado.equivalentes);
-                      }}
-                  />
-                );
-                const tuya = (
-                  <TuTienda
-                    tienda={perfil.tienda}
-                    cadena={tuCadena}
-                    actualizado={horaPrecios ? hora(horaPrecios) : undefined}
-                    productos={entrega.viajan.length}
-                    monto={montoEntrega}
-                    precioDeTienda={!!perfil.tienda && montoDeTienda != null}
-                    distrito={perfil.envio?.distrito}
-                    onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
-                    envio={envio}
-                    conTarjeta={conTuTarjeta}
-                    prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}
-                    onCambiarTienda={abrirTienda}
-                  >
-                    {pedir(mejor ? "fantasma" : "lleno")}
-                  </TuTienda>
-                );
-                return (
-                  <div style={{ display: "grid", gap: 10 }}>
-                    {mejor ? otra(mejor.id, mejor.estado, "destacada") : tuya}
-                    {mejor && (
-                      <>
-                        <Seccion>Tu tienda</Seccion>
-                        {tuya}
-                      </>
-                    )}
-                    {(filas.length > 0 || comparando > 0 || sinComparar.length > 0) && (
-                      <div style={{ marginTop: 8 }}>
-                        <Seccion>Comparado con</Seccion>
-                        <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "0 16px", overflow: "hidden" }}>
-                          <div style={{ marginTop: -1 }}>{filas.map((c) => otra(c.id, c.estado, "fila"))}</div>
-                          {comparando > 0 && (
-                            <p className="sc-pulso" style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length ? `1px solid ${color.renglon}` : 0 }}>
-                              Comparando con {comparando === 1 ? "otro supermercado" : `${comparando} supermercados`}…
-                            </p>
-                          )}
-                          {sinComparar.length > 0 && (
-                            <p style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length || comparando ? `1px solid ${color.renglon}` : 0 }}>
-                              No pude comparar {listaConNi(sinComparar)}: no contestaron o no venden lo de tu lista.
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                    {!tottusSinCuenta && (
-                    <TottusCard
-                      estado={tottus}
-                      nombreOrigen={tuCadena}
-                      conCmr={
-                        (perfil.pago?.tarjetas ?? []).some((t) => /cmr/i.test(t)) || /cmr/i.test(perfil.pago?.otra ?? "")
-                      }
-                      onPasoAPaso={() => {
-                        try {
-                          setMarcadosTottus(JSON.parse(localStorage.getItem("sc-tottus-marcados") ?? "[]"));
-                        } catch {
-                          setMarcadosTottus([]);
-                        }
-                        setHojaTottus(true);
-                      }}
-                    />
-                    )}
-                  </div>
-                );
-              })()}
-
-              <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
-                <Desplegable
-                  titulo="Va a tu carrito"
-                  resumen={[
-                    `${entrega.viajan.length}`,
-                    ajustes.length > 0 && `${ajustes.length} con otra cantidad`,
-                    entrega.sequedan.length > 0 && `${entrega.sequedan.length} se ${entrega.sequedan.length === 1 ? "queda" : "quedan"} en tu lista`,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                >
-                  {entrega.viajan.map((v) => (
-                    <div
-                      key={v.ingrediente + v.nombre}
-                      style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "5px 0", fontSize: 13.5, color: color.tinta, fontVariantNumeric: "tabular-nums" }}
-                    >
-                      <span style={{ minWidth: 0 }}>
-                        {v.nombre}
-                        <span style={{ ...lapiz, display: "block" }}>
-                          {formatearCantidad(v.cantidadQueCruza, v.unidad)}
-                          {v.precio != null ? ` × ${soles(v.precio)}` : ""}
-                          {v.cantidadQueCruza !== v.cantidad
-                            ? ` · pediste ${formatearCantidad(v.cantidad, v.unidad)}, ${tuCadena} lo vende así`
-                            : ""}
-                        </span>
-                      </span>
-                      <span style={{ whiteSpace: "nowrap" }}>
-                        {v.subtotalQueCruza != null ? soles(v.subtotalQueCruza) : ""}
-                      </span>
-                    </div>
-                  ))}
-                  {entrega.sequedan.map((q) => (
-                    <p key={q.nombre} style={{ ...lapiz, margin: "6px 0 0" }}>
-                      Se queda en tu lista: {q.nombre} · {q.motivo}.
-                    </p>
-                  ))}
-                </Desplegable>
-                <FilaPago pago={perfil.pago} onAbrir={() => setHojaPago(true)} />
-                {opinaPapaya && (
-                  <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "12px 16px 2px" }}>
-                    <Chequeo pepas={pepas} nadaSuma={cuentan === 0 && sinCantidad.length === 0} />
-                  </div>
-                )}
-              </div>
+              {conviene}
             </>
           }
           pie={
@@ -2403,7 +2455,7 @@ export default function App() {
                         style={{ all: "unset", display: "block", width: "100%", cursor: "pointer", margin: "4px 0 12px" }}
                       >
                         <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-                          <span style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.025em", color: color.tinta }}>{cuando(c.ts)}</span>
+                          <span style={{ fontSize: 19, fontWeight: 700, letterSpacing: "-0.025em", color: color.tinta }}>{cuando(c.ts)}</span>
                           <span style={{ ...plata, fontSize: 17 }}>{soles(c.total)}</span>
                         </span>
                         <span style={{ ...lapiz, display: "block", marginTop: 2 }}>
@@ -2712,7 +2764,7 @@ export default function App() {
             <>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <span style={rotulo}>Total</span>
-                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.03em" }}>
+                <span style={{ ...plata, fontSize: 25, letterSpacing: "-0.02em" }}>
                   {soles(verCompra.total)}
                 </span>
               </div>
@@ -3073,7 +3125,7 @@ function Atajos({ atajos }: { atajos: { clave: string; texto: string; onClick: (
             color: color.tinta,
             fontFamily: fuente,
             fontSize: 13.5,
-            fontWeight: 600,
+            fontWeight: 500,
             cursor: "pointer",
           }}
         >

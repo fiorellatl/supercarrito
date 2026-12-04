@@ -82,7 +82,7 @@ export default function Cabecera({
                 color: color.rojo,
                 fontFamily: fuente,
                 fontSize: 13,
-                fontWeight: 800,
+                fontWeight: 700,
               }}
             >
               {monograma}
@@ -96,8 +96,8 @@ export default function Cabecera({
             margin: "10px 0 0",
             fontFamily: fuente,
             fontSize: 34,
-            fontWeight: 800,
-            letterSpacing: "-0.04em",
+            fontWeight: 700,
+            letterSpacing: "-0.02em",
             lineHeight: 1.02,
             textWrap: "balance",
           }}
@@ -121,7 +121,7 @@ export default function Cabecera({
             minHeight: 34,
             fontFamily: fuente,
             fontSize: 13,
-            fontWeight: 600,
+            fontWeight: 500,
             cursor: "pointer",
             maxWidth: "100%",
           }}
@@ -147,7 +147,7 @@ export default function Cabecera({
               minHeight: 34,
               fontFamily: fuente,
               fontSize: 13,
-              fontWeight: 800,
+              fontWeight: 700,
               cursor: "pointer",
               maxWidth: "100%",
             }}
@@ -159,7 +159,7 @@ export default function Cabecera({
         )}
         </div>
         {tarjeta && (
-          <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 600, opacity: 0.95 }}>
+          <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 500, opacity: 0.95 }}>
             {tarjeta === "Wong Prime" ? `Wong Prime: envío gratis desde ${soles(PRIME.desde)}` : `${tarjeta}: ${cadena} te lo descuenta al pagar`}
           </div>
         )}

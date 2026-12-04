@@ -146,14 +146,22 @@ async function recorrido(browser, tamano) {
       await op.click();
       await s.page.waitForTimeout(700);
     }
-    await toca(s.page, /Revisar y pedir/);
-    await revisar(t, tamano, "no llegó a Revisar y pedir", ve(s.page, /Revisar y pedir/), () => lista(s.page));
-    await sano(t, tamano, s);
-    await atras(s.page);
-    await revisar(t, tamano, "«atrás» en Revisar y pedir sacó de Listaza", enApp(s.page));
-    await revisar(t, tamano, "«atrás» en Revisar y pedir no volvió a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+    if (tamano === "escritorio") {
+      // En la computadora no hay paso aparte: «Dónde te conviene» está al lado de la lista.
+      await s.page.waitForTimeout(2500);
+      await revisar(t, tamano, "«Dónde te conviene» no está al lado de Mi lista", ve(s.page, /Dónde te conviene/), () => lista(s.page));
+      await revisar(t, tamano, "sigue el botón «Revisar y pedir» en la computadora", s.page.getByRole("button", { name: /Revisar y pedir/ }).count().then((n) => n === 0));
+      await sano(t, tamano, s);
+    } else {
+      await toca(s.page, /Revisar y pedir/);
+      await revisar(t, tamano, "no llegó a Revisar y pedir", ve(s.page, /Revisar y pedir/), () => lista(s.page));
+      await sano(t, tamano, s);
+      await atras(s.page);
+      await revisar(t, tamano, "«atrás» en Revisar y pedir sacó de Listaza", enApp(s.page));
+      await revisar(t, tamano, "«atrás» en Revisar y pedir no volvió a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+      await toca(s.page, /Revisar y pedir/);
+    }
     // Pedir, y ver la compra en Mis compras.
-    await toca(s.page, /Revisar y pedir/);
     await s.page.getByRole("link", { name: /Abrir mi carrito/ }).click({ timeout: 5000 }).catch(() => {});
     await s.page.waitForTimeout(1200);
     for (const p of s.ctx.pages()) if (p !== s.page) await p.close();
