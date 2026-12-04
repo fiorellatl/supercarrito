@@ -46,6 +46,8 @@ import { alCentimo, cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } fr
 import {
   repositorioCarrito,
   repositorioCompras,
+  repositorioCierres,
+  type CierreDeCompra,
   repositorioHistorial,
   repositorioLibreta,
   repositorioListas,
@@ -83,6 +85,7 @@ import { repositorioCasa } from "@/lib/perfil-store";
 import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
+import Regreso from "@/app/ui/Regreso";
 import Cabecera from "@/app/ui/Cabecera";
 import Navegacion from "@/app/ui/Navegacion";
 import { vistaDe, volver, type Lugar } from "@/lib/navegacion";
@@ -365,6 +368,10 @@ export default function App() {
   const [perfil, setPerfil] = useState<Perfil>(perfilVacio());
   const [compras, setCompras] = useState<CompraCerrada[]>([]);
   const [verCompra, setVerCompra] = useState<CompraCerrada | null>(null);
+  // Lo que la familia dijo de cada compra después del supermercado (W4).
+  const [cierres, setCierres] = useState<Record<string, CierreDeCompra>>({});
+  // Quien vuelve ve su portada; «Empezar una lista nueva» abre el inicio largo (W3).
+  const [verInicio, setVerInicio] = useState(false);
   // Listas con nombre (pedido de la PO, 2026-11-27). El nombre se pregunta
   // DESPUÉS del salto a Wong, sobre la compra que acaba de cruzar.
   const [listas, setListas] = useState<ListaGuardada[]>([]);
@@ -477,6 +484,7 @@ export default function App() {
       setPerfilListo(true);
     });
     void repositorioCompras.cargar().then(setCompras);
+    void repositorioCierres.cargar().then(setCierres);
     void repositorioListas.cargar().then((ls) => {
       // ¿Llegó por un enlace con una lista? Se guarda en sus listas y se pone
       // en Mi lista; el enlace se limpia para que recargar no la duplique.
@@ -1801,6 +1809,54 @@ export default function App() {
     void cargarTiendas();
   };
 
+  // La portada de quien vuelve (mapa del viaje, W3, 2026-12-04): con una lista
+  // o una compra, al abrir se ve su semana, no el inicio que explica Listaza.
+  const ultima = compras[0];
+  const preguntarLlego =
+    !!ultima &&
+    !cierres[String(ultima.ts)] &&
+    Date.now() - ultima.ts > 3 * 3_600_000 &&
+    Date.now() - ultima.ts < 21 * 86_400_000;
+  if (enInicio && !verInicio && !recibida && (lineasCompra.length > 0 || compras.length > 0))
+    return (
+      <main className="sc-papel sc-marco" style={marco}>
+        <Regreso
+          botonCuenta={botonCuenta}
+          lista={lineasCompra.map((l) => l.texto)}
+          tienda={perfil.tienda?.nombre}
+          ultima={ultima}
+          cuandoUltima={ultima ? cuando(ultima.ts).toLowerCase() : undefined}
+          preguntar={preguntarLlego}
+          onSeguir={() => {
+            irA("lista");
+            entrar();
+          }}
+          onRepetir={(c) => {
+            entrar();
+            repetir(c);
+          }}
+          onCierre={(c, cierre) => {
+            setCierres((m) => ({ ...m, [String(c.ts)]: cierre }));
+            void repositorioCierres.guardar(c.ts, cierre);
+            if (cierre.llego === "falto" && cierre.faltaron?.length) {
+              entrar();
+              repetir({ lineas: c.lineas.filter((l) => cierre.faltaron!.includes(l.nombre)) });
+            }
+          }}
+          onNueva={() => setVerInicio(true)}
+        />
+        {hojaDeMiCuenta}
+        <Navegacion
+          fija
+          cuantos={lineasCompra.length || undefined}
+          onIr={(l) => {
+            irA(l);
+            entrar();
+          }}
+        />
+      </main>
+    );
+
   if (enInicio)
     return (
       <main className="sc-papel sc-marco" style={marco}>
@@ -2621,7 +2677,8 @@ export default function App() {
                 {compras.length > 0 && (
                   <>
                     <Seccion>Mis gastos</Seccion>
-                    <Gastos compras={compras} />
+                    {/* «No la compré» no es un gasto (W4, 2026-12-04). */}
+                    <Gastos compras={compras.filter((c) => cierres[String(c.ts)]?.llego !== "no-compre")} />
                   </>
                 )}
 

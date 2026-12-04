@@ -212,6 +212,21 @@ async function recorrido(browser, tamano) {
     await sano(t, tamano, s);
     await s.ctx.close();
   }
+
+  // 5. Quien vuelve con su lista ve su portada, no el inicio largo, y el
+  //    inicio sigue a un toque (mapa del viaje, W3, 2026-12-04).
+  {
+    const t = "regreso con lista";
+    const s = await abrir(browser, vp);
+    await hastaMiLista(s.page);
+    await s.page.goto(BASE);
+    await s.page.waitForTimeout(1500);
+    await revisar(t, tamano, "al volver con lista no se ve «Hola de nuevo»", ve(s.page, /Hola de nuevo/), () => lista(s.page));
+    await toca(s.page, /Empezar una lista nueva/);
+    await revisar(t, tamano, "«Empezar una lista nueva» no lleva al inicio", ve(s.page, /Pásame/), () => lista(s.page));
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
 }
 
 const browser = await chromium.launch();

@@ -13,8 +13,16 @@ se toca «talla 4», «etapa 3», «menú 2» ni «5 kg» de presentación; eval
 letrero del inicio cuenta Mi lista (al volver decía «0 en tu carrito»). Lo que no está en la tienda
 se dice una vez (tarjeta + barra), sin aviso flotante. Con solo el distrito: «despacha a Surco», sin
 «tu casa» ni metros. «Lo que ya sé» muestra el producto elegido, no el texto guardado; «Tus marcas»
-desde la 2.ª compra; Compras vacía con «Armar mi primera lista». Sigue: W1 comparar antes de
-arreglar, W2 lista compacta, W3 portada de regreso, W4 «¿Llegó todo?».
+desde la 2.ª compra; Compras vacía con «Armar mi primera lista». 
+**W1–W4 (mismo PR 33):** en el celular Mi lista compara sola (tras 1,5 s quieta) y la barra dice
+«En Metro te sale S/ X menos, con envío ›»; lo que no está en tu tienda dice «en Metro sí hay» y
+ofrece cambiar de supermercado. Al bajar por Mi lista queda una franja con título y tienda. Quien
+vuelve con lista o compras ve **«Hola de nuevo»** (su lista, su última compra con Repetir y
+«Empezar una lista nueva» para el inicio largo; cambia la decisión del PR 18 solo para quien ya
+usó la app). Una vez por compra (3 h a 21 días después): **«¿Llegó todo?»** Sí · Faltó algo (lo
+marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se guarda aparte
+(`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
+Queda W5 (una lista, una puerta) para después del PR 25.
 
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
