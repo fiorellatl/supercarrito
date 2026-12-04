@@ -1,9 +1,9 @@
 {
-  "categoria": "M",
+  "categoria": "N",
   "nombre": "Voz (dictar y buscar)",
   "casos": [
     {
-      "id": "M-001",
+      "id": "N-001",
       "titulo": "Varios productos en una frase, con cantidades y uno sin cantidad",
       "entrada": {
         "funcion": "dictado",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "M-002",
+      "id": "N-002",
       "titulo": "Medio kilo son 500 g, no 1 kilo",
       "entrada": {
         "funcion": "dictado",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "id": "M-003",
+      "id": "N-003",
       "titulo": "«Otra botella de aceite» con aceite ya anotado sin cantidad: no se duplica",
       "entrada": {
         "funcion": "dictado",
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "id": "M-004",
+      "id": "N-004",
       "titulo": "«Otra botella de aceite» con 1 botella anotada: se suma a 2",
       "entrada": {
         "funcion": "dictadoAplicado",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "id": "M-005",
+      "id": "N-005",
       "titulo": "Necesito tres tomates y dos cebollas",
       "entrada": {
         "funcion": "dictado",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "id": "M-006",
+      "id": "N-006",
       "titulo": "Sumar a lo que ya está: 1 kg + 2 kg de papa = 3 kg, sin línea repetida",
       "entrada": {
         "funcion": "dictadoAplicado",
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "id": "M-007",
+      "id": "N-007",
       "titulo": "Dicho dos veces en la misma frase: una sola línea con la suma",
       "entrada": {
         "funcion": "dictado",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "id": "M-008",
+      "id": "N-008",
       "titulo": "Unidad desconocida: va tal cual, con aviso, sin convertir",
       "entrada": {
         "funcion": "dictado",
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "id": "M-009",
+      "id": "N-009",
       "titulo": "Cantidad sin producto: se pregunta «¿de qué?» y no entra sola",
       "entrada": {
         "funcion": "dictado",
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "id": "M-010",
+      "id": "N-010",
       "titulo": "«Medio pollo»: ¿kilos o unidades? Va sin cantidad y se avisa",
       "entrada": {
         "funcion": "dictado",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "id": "M-011",
+      "id": "N-011",
       "titulo": "Lo dictado nunca quita: «saca la cebolla» no toca la lista",
       "entrada": {
         "funcion": "dictadoAplicado",
@@ -307,7 +307,7 @@
       ]
     },
     {
-      "id": "M-012",
+      "id": "N-012",
       "titulo": "Transcripción vacía o solo muletillas: nada que agregar",
       "entrada": {
         "funcion": "dictado",
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "id": "M-013",
+      "id": "N-013",
       "titulo": "Lo que falta para ají de gallina: sin lo que ya está, despensa apagada",
       "entrada": {
         "funcion": "dictado",
@@ -372,7 +372,7 @@
       ]
     },
     {
-      "id": "M-014",
+      "id": "N-014",
       "titulo": "Receta con dos versiones: se pregunta cuál",
       "entrada": {
         "funcion": "dictado",
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "id": "M-015",
+      "id": "N-015",
       "titulo": "Receta que no existe: se dice, no se inventa",
       "entrada": {
         "funcion": "dictado",
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "id": "M-016",
+      "id": "N-016",
       "titulo": "Docena, gramos y latas en la misma frase",
       "entrada": {
         "funcion": "dictado",
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "id": "M-017",
+      "id": "N-017",
       "titulo": "Kilo y medio no se parte en dos productos",
       "entrada": {
         "funcion": "dictado",
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "id": "M-018",
+      "id": "N-018",
       "titulo": "Buscar por un ingrediente",
       "entrada": {
         "funcion": "buscarReceta",
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "id": "M-019",
+      "id": "N-019",
       "titulo": "Varios ingredientes: deben estar todos",
       "entrada": {
         "funcion": "recetasEncontradas",
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "id": "M-020",
+      "id": "N-020",
       "titulo": "Un ingrediente que no tenemos: cero recetas y la salida más cercana",
       "entrada": {
         "funcion": "buscarReceta",
@@ -547,7 +547,7 @@
       ]
     },
     {
-      "id": "M-021",
+      "id": "N-021",
       "titulo": "Tiempo: «en 20 minutos» y «fácil» se dice que aún no se sabe",
       "entrada": {
         "funcion": "buscarReceta",
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "id": "M-022",
+      "id": "N-022",
       "titulo": "Económicas: no hay precio por receta, se dice",
       "entrada": {
         "funcion": "buscarReceta",
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "id": "M-023",
+      "id": "N-023",
       "titulo": "Sin lácteos se deduce de los ingredientes",
       "entrada": {
         "funcion": "buscarReceta",
@@ -623,7 +623,7 @@
       ]
     },
     {
-      "id": "M-024",
+      "id": "N-024",
       "titulo": "Coloquial: «algo rápido para el desayuno» = hasta 30 min y desayuno",
       "entrada": {
         "funcion": "buscarReceta",
@@ -649,7 +649,7 @@
       ]
     },
     {
-      "id": "M-025",
+      "id": "N-025",
       "titulo": "Lo que no es búsqueda no filtra nada",
       "entrada": {
         "funcion": "buscarReceta",
@@ -671,7 +671,7 @@
       ]
     },
     {
-      "id": "M-026",
+      "id": "N-026",
       "titulo": "«Papa» no encuentra la papaya",
       "entrada": {
         "funcion": "recetasEncontradas",
@@ -689,7 +689,7 @@
       ]
     },
     {
-      "id": "M-027",
+      "id": "N-027",
       "titulo": "Lo que falta para una receta propia: entran sus ingredientes, sin lo que ya está",
       "entrada": {
         "funcion": "dictado",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "id": "M-028",
+      "id": "N-028",
       "titulo": "Tu receta con el mismo nombre que una de Listaza: se pregunta cuál",
       "entrada": {
         "funcion": "dictado",
@@ -798,7 +798,7 @@
       ]
     },
     {
-      "id": "M-029",
+      "id": "N-029",
       "titulo": "El buscador encuentra tus recetas propias",
       "entrada": {
         "funcion": "recetasEncontradas",

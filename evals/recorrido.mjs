@@ -212,6 +212,65 @@ async function recorrido(browser, tamano) {
     await sano(t, tamano, s);
     await s.ctx.close();
   }
+
+  // 5. La Lista de la casa (necesita NEXT_PUBLIC_LISTA_CASA=muestra): crearla
+  // sin cuenta ni tienda, anotar, marcar comprado; «atrás» vuelve a Compras; y
+  // quien abre el enlace entra con una pregunta y ve lo anotado.
+  {
+    const t = "Lista de la casa";
+    const s = await abrir(browser, vp);
+    await toca(s.page, /^Compras/);
+    if ((await s.page.getByRole("button", { name: "Crear la de mi casa" }).count()) === 0) {
+      console.log(`[${tamano}] Lista de la casa apagada: falta NEXT_PUBLIC_LISTA_CASA=muestra. Se salta.`);
+      await s.ctx.close();
+      return;
+    }
+    await toca(s.page, "Crear la de mi casa");
+    await s.page.getByPlaceholder("Tu nombre").fill("Fiore");
+    await toca(s.page, "Copiar el enlace");
+    await revisar(t, tamano, "crear no abrió la lista", ve(s.page, /Lista de la casa/), () => lista(s.page));
+    await revisar(t, tamano, "la hoja de invitar quedó abierta sobre la lista", ve(s.page, /Lista de la casa|Invita a tu casa/).then(async () => (await s.page.locator("[role=dialog]").count()) === 0));
+    for (const x of ["Leche", "Pan", "leche"]) {
+      await s.page.getByLabel("Anota algo que falta").fill(x);
+      await s.page.getByLabel("Anota algo que falta").press("Enter");
+      await s.page.waitForTimeout(200);
+    }
+    const filas = await s.page.getByRole("button", { name: /: marcar como comprado$/ }).count();
+    await revisar(t, tamano, `«leche» repetida no debía duplicarse (hay ${filas} por comprar)`, filas === 2);
+    await toca(s.page, /^Pan: marcar como comprado/);
+    await revisar(t, tamano, "marcar no pasó a «Ya comprado»", s.page.getByText("Ya comprado").count().then((n) => n > 0));
+    await sano(t, tamano, s);
+    const muestra = await s.page.evaluate(() => localStorage.getItem("listaza.casa.muestra.v1"));
+    const clave = await s.page.evaluate(() => JSON.parse(localStorage.getItem("listaza.casa.lista.v1") || "{}").clave);
+    await atras(s.page);
+    await revisar(t, tamano, "«atrás» en la lista no volvió a Mis compras", ve(s.page, /Mis compras/), () => lista(s.page));
+    await revisar(t, tamano, "«atrás» sacó de Listaza", enApp(s.page));
+    await s.ctx.close();
+
+    // Otro celular abre el enlace (la muestra vive en el navegador: se copia).
+    const ctx = await browser.newContext({ viewport: vp });
+    await ctx.addInitScript((m) => {
+      try {
+        if (!sessionStorage.getItem("sembrada")) {
+          localStorage.setItem("listaza.casa.muestra.v1", m);
+          sessionStorage.setItem("sembrada", "1");
+        }
+      } catch {}
+    }, muestra);
+    await ctx.route("**/*", (r) => (r.request().url().startsWith(BASE) ? r.continue() : r.abort()));
+    const page = await ctx.newPage();
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await page.goto(`${BASE}/?casa=${clave}`);
+    await page.waitForTimeout(1200);
+    await revisar(t, tamano, "el enlace no invita a la lista", ve(page, /te invitó a la Lista de la casa/), () => lista(page));
+    await page.getByPlaceholder("Tu nombre").fill("Wenz");
+    await toca(page, "Entrar a la lista");
+    await revisar(t, tamano, "entrar pidió la tienda", ve(page, /A dónde te llevan/).then((x) => !x), () => lista(page));
+    await revisar(t, tamano, "quien entra no ve lo anotado", page.getByText("Leche").count().then((n) => n > 0));
+    await sano(t, tamano, { page, errores });
+    await ctx.close();
+  }
 }
 
 const browser = await chromium.launch();

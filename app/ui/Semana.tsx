@@ -67,9 +67,15 @@ export default function Semana({
   lugar,
   onLugar,
   onPasar,
+  conCuenta = false,
+  onEntrar,
 }: {
   lugar: LugarSemana;
   onLugar: (l: LugarSemana) => void;
+  // Con sesión, las recetas propias y la semana también viven en la cuenta.
+  conCuenta?: boolean;
+  // Sin sesión (y con cuenta disponible): una línea para entrar, nunca un muro.
+  onEntrar?: () => void;
   onPasar: (l: LineaDeSemana[]) => void;
 }) {
   const [filtro, setFiltro] = useState<Filtro>("todas");
@@ -292,12 +298,31 @@ export default function Semana({
             {filtro === "mias" && propias.length === 0 && (
               <div style={{ display: "grid", gap: 10, justifyItems: "start", marginTop: 4 }}>
                 <p style={{ ...lapiz, margin: 0 }}>
-                  Anota la receta de la casa con sus cantidades y para cuántos rinde. Se guarda en este celular.
+                  Anota la receta de la casa con sus cantidades y para cuántos rinde.{" "}
+                  {conCuenta ? "Se guarda en tu cuenta." : "Se guarda en este celular."}
                 </p>
                 <Boton variante="lleno" chico onClick={() => setEditor(borradorVacio())}>Crear mi receta</Boton>
               </div>
             )}
             </BuscadorRecetas>
+            {filtro === "mias" && propias.length > 0 && (conCuenta || onEntrar) && (
+              <p style={{ ...lapiz, fontSize: 13, marginTop: 12 }}>
+                {conCuenta ? (
+                  "✓ Guardadas en tu cuenta: las ves en cualquier celular."
+                ) : (
+                  <>
+                    Tus recetas viven en este celular.{" "}
+                    <button
+                      onClick={onEntrar}
+                      style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", textDecoration: "underline", cursor: "pointer", fontWeight: 700 }}
+                    >
+                      Entrar con Google
+                    </button>{" "}
+                    para tenerlas en otro.
+                  </>
+                )}
+              </p>
+            )}
           </>
         )}
       </div>

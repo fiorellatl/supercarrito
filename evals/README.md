@@ -41,7 +41,7 @@ conocidos no bloquean: están para verse.
 
 ```
 evals/
-  casos/*.json          dataset, un archivo por categoría (A..M)
+  casos/*.json          dataset, un archivo por categoría (A..N)
   grabaciones/          respuestas de la tienda, recortadas a lo que usa lib/wongvtex.ts
   linea-base.json       estado PASS/FAIL de cada caso en la última base aceptada
   nucleo/

@@ -14,9 +14,28 @@ que no tiene cantidad va sin cantidad; medidas raras («un atado») van tal cual
 dictado no quita nada. «Lo que falta para ají de gallina» trae la receta entera sin lo que ya está
 y con la despensa apagada. Recetas estrena **buscador** (antes solo chips por momento): ingredientes,
 minutos, momento, «sin lácteos»/vegetariano deducidos de los ingredientes; «fácil» y «económica» se
-dicen como «todavía no sé». Evals M (26 casos) y `npm run recorrido:voz` (micrófono simulado, en CI).
+dicen como «todavía no sé». Evals N (29 casos) y `npm run recorrido:voz` (micrófono simulado, en CI).
 Por aprender: ¿cuántas familias dictan en vez de escribir? ¿Dictan la lista entera de una vez? ¿Qué
 falla más el reconocimiento de Android con palabras peruanas?
+
+## ▶️ Lista de la casa y recetas en la cuenta (2026-12-03, aprobado por la PO)
+
+- **Lista de la casa**: UNA lista viva por casa, la misma en todos los celulares (antes el enlace de
+  WhatsApp mandaba una copia). Vive en Compras, arriba. **Decisión de la PO: cualquiera con el enlace
+  anota, sin cuenta**: la clave larga del enlace es el permiso; «Cambiar el enlace» deja fuera a quien
+  tenía el anterior. Quien la abre pone su nombre (opcional) y entra sin que se le pida dirección.
+  Cada producto dice quién lo anotó; «Armar el carrito con esto» la pasa a Mi lista; al tocar
+  «Comprar en X», lo que cruzó queda **«Ya comprado» para todos**. Los cambios viajan como
+  operaciones (anotar, marcar, quitar), así dos personas que anotan a la vez no se pisan; sin red se
+  anota igual y se sube al volver; abierta, se refresca cada 5 s. `lib/lista-casa.ts` (reglas) ·
+  `lib/lista-casa-store.ts` (Supabase o muestra local, `NEXT_PUBLIC_LISTA_CASA`).
+- **Recetas propias y semana en la cuenta**: suben solas con sesión de Google y se juntan por id la
+  primera vez (gana la cuenta, nada se pierde). En Mis recetas, sin cuenta, una línea para entrar.
+- Supabase: tablas `listas_de_casa` (sin políticas: solo por funciones que piden la clave) y
+  `recetas_de_usuario` (cada quien la suya), en `supabase/esquema.sql`.
+- Evals M (16 casos) + paso 5 del recorrido en navegador. Fuera: correo, recetas públicas, avisos.
+- Por aprender: ¿cuántas casas tienen 2+ personas anotando en la primera semana? ¿«Ya comprado»
+  evita compras dobles? Primera prueba: Fiore y Wenz.
 
 ## ▶️ Navegación revisada con un robot (2026-12-03, aprobado por la PO: «arregla todo»)
 
