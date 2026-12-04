@@ -343,11 +343,13 @@
         "valor": {
           "tipo": "receta",
           "agrega": [
+            "80 g de aceituna de botija",
             "160 g de ají amarillo",
             "200 g de cebolla roja",
             "2 huevos",
             "1 leche evaporada",
             "60 g de pan francés",
+            "50 g de pecanas",
             "600 g de pechuga de pollo",
             "40 g de queso parmesano"
           ],
@@ -359,6 +361,8 @@
           "apagadas": [
             "aceite",
             "ajo",
+            "comino",
+            "pimienta",
             "sal"
           ],
           "avisos": 0
@@ -842,6 +846,8 @@
       },
       "esperado": {
         "valor": [
+          "Seco de res con frejoles",
+          "Sudado de pescado",
           "Arroz con Pollo y Huancaina",
           "Seco de Pollo",
           "Pollo al horno de la abuela"
