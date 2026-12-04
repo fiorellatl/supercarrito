@@ -475,6 +475,8 @@ nav,
 .sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 32px, var(--crema) 32px 64px); height: calc(56px + env(safe-area-inset-top, 0px)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); transition: height .2s ease-out; }
 .sc-k-ondas { height: 16px; background: radial-gradient(circle at 16px 0, var(--rojo) 15.5px, transparent 16px) 0 0 / 64px 16px repeat-x, radial-gradient(circle at 48px 0, var(--crema) 15.5px, transparent 16px) 0 0 / 64px 16px repeat-x; filter: drop-shadow(0 4px 2px rgba(0,0,0,.15)); transition: opacity .15s ease-out; }
 .sc-k-toldo-in { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 56px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; transition: transform .2s ease-out; }
+/* El toldo deja pasar los toques (pointer-events: none); lo que se toca en él los vuelve a recibir. */
+.sc-k-toldo-in button { pointer-events: auto; }
 .sc-k-toldo-chico .sc-k-franjas { height: calc(8px + env(safe-area-inset-top, 0px)); }
 .sc-k-toldo-chico .sc-k-ondas { height: 48px; background: var(--kraft); filter: none; box-shadow: 0 1px 0 var(--linea); }
 .sc-k-toldo-chico .sc-k-toldo-in { transform: translateY(4px); }

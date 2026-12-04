@@ -106,6 +106,26 @@ async function recorrido(browser, tamano) {
     await s.ctx.close();
   }
 
+  // 1b. «Entrar» del toldo del inicio abre la hoja de entrar (estaba tapado por el toldo).
+  {
+    const t = "inicio → Entrar del toldo";
+    const s = await abrir(browser, vp);
+    const boton = s.page.locator("header.sc-k-toldo").getByRole("button", { name: "Entrar" });
+    if (await boton.count()) {
+      const abrio = await boton
+        .first()
+        .click({ timeout: 3000 })
+        .then(async () => {
+          await s.page.waitForTimeout(600);
+          return ve(s.page, /cuenta|aparatos/i);
+        })
+        .catch(() => false);
+      await revisar(t, tamano, "«Entrar» del toldo no abre la hoja de entrar", abrio, () => lista(s.page));
+    }
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
   // 2. Mi lista → hoja de elegir → atrás cierra la hoja; Revisar y pedir → atrás vuelve a Mi lista.
   {
     const t = "Mi lista → elegir → revisar";
