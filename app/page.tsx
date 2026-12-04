@@ -95,7 +95,8 @@ import Fila from "@/app/ui/Fila";
 import Gastos from "@/app/ui/Gastos";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
-import BotonCuenta from "@/app/ui/BotonCuenta";
+import BotonCuenta, { avatarDe } from "@/app/ui/BotonCuenta";
+import MenuCuenta, { Renglon } from "@/app/ui/MenuCuenta";
 import { alCambiarSesion, borrarMiCuenta, cuentaDisponible, salir, type Sesion } from "@/lib/cuenta";
 import { enlaceDeLista, huellaDeLista, listaDeEnlace } from "@/lib/compartir";
 import { claveDeEnlace, claveNueva, listaDeCasaVacia, nuevoId, opsAlComprar, porComprar, type ListaDeCasa, type MiListaDeCasa, type OpDeCasa } from "@/lib/lista-casa";
@@ -1887,77 +1888,89 @@ export default function App() {
   // Antes de saber quién entra no se pinta nada. El papel ya está, así que no
   // hay parpadeo ni spinner: simplemente todavía no hay contenido.
   // Tu cuenta, en la esquina del toldo de toda pantalla (PO, 2026-11-29).
-  const botonCuenta = cuentaDisponible ? (
-    <BotonCuenta sesion={sesion} onTocar={() => (sesion ? setHojaMiCuenta(true) : setHojaCuenta(true))} />
-  ) : undefined;
   const cerrarMiCuenta = () => {
     setHojaMiCuenta(false);
     setBorrandoCuenta("no");
     setErrorBorrar(null);
   };
-  const hojaDeMiCuenta = hojaMiCuenta && sesion && (borrandoCuenta !== "no" ? (
-    <Hoja titulo="¿Borrar tu cuenta?" sub={sesion.correo ?? undefined} onCerrar={cerrarMiCuenta}>
-      <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
-        <p style={{ margin: 0, color: color.tinta }}>
-          Se borran para siempre tu correo y lo guardado en la cuenta: tus listas, tus recetas y tu semana.
+  const avatar = sesion ? avatarDe(sesion.id) : null;
+  const contenidoMiCuenta = sesion && (borrandoCuenta !== "no" ? (
+    <div style={{ display: "grid", gap: 10, padding: 12 }}>
+      <b style={{ fontSize: 16 }}>¿Borrar tu cuenta?</b>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.4 }}>
+        Se borran para siempre tu correo y lo guardado en la cuenta: tus listas, tus recetas y tu semana.
+      </p>
+      <p style={{ margin: 0, color: color.lapiz, fontSize: 13.5, lineHeight: 1.4 }}>
+        En este celular todo sigue igual. La Lista de la casa no se borra: es de toda la casa.
+      </p>
+      {errorBorrar && (
+        <p role="alert" style={{ margin: 0, color: color.ladrillo, fontSize: 14 }}>
+          {errorBorrar}
         </p>
-        <p style={{ margin: 0, color: color.lapiz, fontSize: 14 }}>
-          En este celular todo sigue igual y puedes seguir usando Listaza sin cuenta. La Lista de la casa no se borra: es de toda la casa.
-        </p>
-        {errorBorrar && (
-          <p role="alert" style={{ margin: 0, color: color.ladrillo, fontSize: 14 }}>
-            {errorBorrar}
-          </p>
-        )}
-        <Boton
-          variante="lleno"
-          disabled={borrandoCuenta === "borrando"}
-          style={{ width: "100%" }}
-          onClick={async () => {
-            setBorrandoCuenta("borrando");
-            setErrorBorrar(null);
-            const e = await borrarMiCuenta();
-            if (e) {
-              setErrorBorrar(e);
-              setBorrandoCuenta("confirmar");
-              return;
-            }
-            cerrarMiCuenta();
-            setAviso({ texto: "Borré tu cuenta. Tus listas siguen en este celular." });
-          }}
-        >
-          {borrandoCuenta === "borrando" ? "Borrando…" : "Sí, borrar mi cuenta"}
-        </Boton>
-        <Boton variante="suave" style={{ width: "100%" }} onClick={() => setBorrandoCuenta("no")}>
-          No, volver
-        </Boton>
-      </div>
-    </Hoja>
+      )}
+      <Boton
+        variante="lleno"
+        chico
+        disabled={borrandoCuenta === "borrando"}
+        style={{ width: "100%" }}
+        onClick={async () => {
+          setBorrandoCuenta("borrando");
+          setErrorBorrar(null);
+          const e = await borrarMiCuenta();
+          if (e) {
+            setErrorBorrar(e);
+            setBorrandoCuenta("confirmar");
+            return;
+          }
+          cerrarMiCuenta();
+          setAviso({ texto: "Borré tu cuenta. Tus listas siguen en este celular." });
+        }}
+      >
+        {borrandoCuenta === "borrando" ? "Borrando…" : "Sí, borrar mi cuenta"}
+      </Boton>
+      <Boton variante="suave" chico style={{ width: "100%" }} onClick={() => setBorrandoCuenta("no")}>
+        No, volver
+      </Boton>
+    </div>
   ) : (
-    <Hoja titulo="Tu cuenta" sub={sesion.correo ?? undefined} onCerrar={cerrarMiCuenta}>
-      <div style={{ display: "grid", gap: 12, paddingBottom: 8 }}>
-        <p style={{ margin: 0, color: color.lapiz }}>
-          Tus listas, recetas y semana se guardan aquí y también en tu cuenta. Entra con el mismo Google en otro celular o computadora y las ves ahí.
-        </p>
-        <Boton
-          style={{ width: "100%" }}
-          onClick={() => {
-            setHojaMiCuenta(false);
-            void salir();
-            setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
-          }}
-        >
-          Salir de mi cuenta
-        </Boton>
-        <Boton variante="suave" style={{ width: "100%", color: color.ladrillo }} onClick={() => setBorrandoCuenta("confirmar")}>
-          Borrar mi cuenta
-        </Boton>
-        <a href="/privacidad" target="_blank" rel="noopener" style={{ color: color.lapiz, fontSize: 12.5, textAlign: "center" }}>
-          Cómo cuidamos tus datos
-        </a>
+    <>
+      <div className="sc-cuenta-cab">
+        <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden style={{ flex: "0 0 auto" }}>
+          {avatar?.dibujo}
+        </svg>
+        <span style={{ minWidth: 0 }}>
+          <b>Tu cuenta</b>
+          <small>{sesion.correo ?? "Entraste con Google"}</small>
+        </span>
       </div>
-    </Hoja>
+      <p className="sc-cuenta-nota">Tus listas, recetas y semana también están en otro celular o computadora si entras con este Google.</p>
+      <div className="sc-cuenta-linea" />
+      <Renglon href="/privacidad">Cómo cuidamos tus datos</Renglon>
+      <Renglon
+        onClick={() => {
+          cerrarMiCuenta();
+          void salir();
+          setAviso({ texto: "Saliste de tu cuenta. Tus listas siguen en este celular." });
+        }}
+      >
+        Salir de mi cuenta
+      </Renglon>
+      <div className="sc-cuenta-linea" />
+      <Renglon peligro onClick={() => setBorrandoCuenta("confirmar")}>
+        Borrar mi cuenta
+      </Renglon>
+    </>
   ));
+  const botonCuenta = cuentaDisponible ? (
+    <MenuCuenta
+      abierto={!!sesion && hojaMiCuenta}
+      onCerrar={cerrarMiCuenta}
+      etiqueta="Tu cuenta"
+      boton={<BotonCuenta sesion={sesion} onTocar={() => (sesion ? (hojaMiCuenta ? cerrarMiCuenta() : setHojaMiCuenta(true)) : setHojaCuenta(true))} />}
+    >
+      {contenidoMiCuenta}
+    </MenuCuenta>
+  ) : undefined;
 
   const hojasDeCasa = (
     <>
@@ -2058,7 +2071,6 @@ export default function App() {
           }}
           onNueva={() => setVerInicio(true)}
         />
-        {hojaDeMiCuenta}
         {hojasDeCasa}
         {!invitacion && !invitacionFallida && (
         <Navegacion
@@ -2097,7 +2109,6 @@ export default function App() {
         {hojaCuenta && (
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
         )}
-        {hojaDeMiCuenta}
         {hojasDeCasa}
         {!hojaCuenta && !invitacion && !invitacionFallida && (
         <Navegacion
@@ -3295,7 +3306,6 @@ export default function App() {
         </Hoja>
       )}
 
-      {hojaDeMiCuenta}
       {hojasDeCasa}
       {hojaCuenta && (
         <HojaCuenta
