@@ -270,6 +270,42 @@ async function voz(browser, tamano) {
     await s.ctx.close();
   }
 
+  // 7. Tu propia receta: «lo que falta para…» trae sus ingredientes.
+  {
+    const t = "receta propia";
+    const s = await abrir(browser, vp, { modo: "ok", frases: ["agrega lo que falta para el pollo al horno de la abuela"] });
+    await s.page.evaluate(() =>
+      localStorage.setItem(
+        "listaza.recetas.v1",
+        JSON.stringify([
+          {
+            id: "propia-abuela",
+            nombre: "Pollo al horno de la abuela",
+            momento: "almuerzo",
+            rinde: 4,
+            ingredientes: [
+              { producto: "pollo entero", cantidad: 1, unidad: "un" },
+              { producto: "chicha de jora", cantidad: 500, unidad: "ml" },
+              { producto: "comino", despensa: true },
+            ],
+          },
+        ])
+      )
+    );
+    await hastaMiLista(s.page);
+    await toca(s.page, /Dictar tu lista/);
+    await s.page.waitForTimeout(800);
+    await toca(s.page, /^Listo$/);
+    await revisar(t, tamano, "no encontró tu receta", hay(s.page, "Para Pollo al horno de la abuela"));
+    await revisar(t, tamano, "no trae sus ingredientes", s.page.getByRole("button", { name: /Agregar 2 a mi lista/ }).isVisible());
+    await toca(s.page, /Agregar 2 a mi lista/);
+    const tras = await textosDeLista(s.page);
+    await revisar(t, tamano, "no entraron sus ingredientes", Promise.resolve(tras.includes("1 pollo entero") && tras.includes("500 ml de chicha de jora")), () => JSON.stringify(tras));
+    await foto(s.page, tamano, "9-receta-propia");
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
   // 6. Recetas: buscar hablando, filtros que se quitan, y sin resultados honesto.
   {
     const t = "buscar recetas";

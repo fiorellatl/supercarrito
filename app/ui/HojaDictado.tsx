@@ -67,6 +67,10 @@ export default function HojaDictado({
   const voz = useDictado();
   const [propias, setPropias] = useState<Receta[]>([]);
   const recetas = useMemo(() => [...BASE, ...propias], [propias]);
+  // El micrófono termina después del primer pintado: lo que oye se entiende con
+  // las recetas de AHORA (incluidas las tuyas), no con las del momento de abrir.
+  const recetasVivas = useRef(recetas);
+  recetasVivas.current = recetas;
   const [dicho, setDicho] = useState("");
   const [entendido, setEntendido] = useState<Entendido | null>(null);
   const [leido, setLeido] = useState(""); // el texto que produjo lo que se ve
@@ -79,7 +83,7 @@ export default function HojaDictado({
   }, []);
 
   function entender(t: string, sumarA?: Fila[]) {
-    const e = entenderParaLista(t, libreta, recetas);
+    const e = entenderParaLista(t, libreta, recetasVivas.current);
     setLeido(t);
     setEntendido(e);
     if (e.tipo === "productos" || e.tipo === "receta") setFilas([...(sumarA ?? []), ...e.propuestas.map(aFila)]);
@@ -93,7 +97,7 @@ export default function HojaDictado({
       const total = agregar && dicho ? `${dicho}, ${t}` : t;
       setDicho(total);
       if (agregar && previas) {
-        const e = entenderParaLista(t, libreta, recetas);
+        const e = entenderParaLista(t, libreta, recetasVivas.current);
         setLeido(total);
         if (e.tipo === "productos") {
           setEntendido({ tipo: "productos", propuestas: [] });

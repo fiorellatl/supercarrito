@@ -234,9 +234,9 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         cambiosDePrecio(compras).map((c) => ({ nombre: c.nombre, antes: c.antes, ahora: c.ahora, diferencia: c.diferencia })),
       // Voz (lib/voz.ts): lo dictado a Mi lista, como lo ve la familia en la
       // vista previa, y la lista después de tocar «Agregar» sin cambiar nada.
-      dictado: (texto: string, lista: string[] = []) => {
+      dictado: (texto: string, lista: string[] = [], propias: Receta[] = []) => {
         const libreta = lista.reduce((l, t) => anotarVoz(l, t), libretaVaciaVoz());
-        const e = entenderParaLista(texto, libreta, recetasDelProducto());
+        const e = entenderParaLista(texto, libreta, [...recetasDelProducto(), ...propias.map((r) => ({ ...r, propia: true }))]);
         if (e.tipo !== "productos" && e.tipo !== "receta") {
           return e.tipo === "elegirReceta" ? { tipo: e.tipo, opciones: e.opciones.length } : e.tipo === "quitar" ? { tipo: e.tipo, producto: e.producto } : { tipo: e.tipo };
         }
@@ -253,9 +253,9 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         const final = e.tipo === "productos" || e.tipo === "receta" ? aplicarPropuesta(libreta, e.propuestas) : libreta;
         return final.lineas.map((l) => l.texto);
       },
-      buscarReceta: (texto: string) => {
+      buscarReceta: (texto: string, propias: Receta[] = []) => {
         const b = entenderBusqueda(texto);
-        const r = buscarRecetas(recetasDelProducto(), b);
+        const r = buscarRecetas([...recetasDelProducto(), ...propias], b);
         return {
           filtros: fichas(b).map((f) => f.texto),
           noSe: b.noSe,
@@ -263,7 +263,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
           ...(r.cerca ? { cerca: r.cerca.sinFiltro } : {}),
         };
       },
-      recetasEncontradas: (texto: string) => buscarRecetas(recetasDelProducto(), entenderBusqueda(texto)).recetas.map((r) => r.nombre),
+      recetasEncontradas: (texto: string, propias: Receta[] = []) =>
+        buscarRecetas([...recetasDelProducto(), ...propias], entenderBusqueda(texto)).recetas.map((r) => r.nombre),
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {

@@ -2,31 +2,856 @@
   "categoria": "M",
   "nombre": "Voz (dictar y buscar)",
   "casos": [
-    {"id":"M-001","titulo":"Varios productos en una frase, con cantidades y uno sin cantidad","entrada":{"funcion":"dictado","args":["Agrega dos kilos de papa, un litro de leche, seis huevos y detergente"]},"esperado":{"valor":{"tipo":"productos","agrega":["2 kg de papa","1 l de leche","6 huevos","detergente"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades","lista"]},
-    {"id":"M-002","titulo":"Medio kilo son 500 g, no 1 kilo","entrada":{"funcion":"dictado","args":["Agrega medio kilo de arroz"]},"esperado":{"valor":{"tipo":"productos","agrega":["500 g de arroz"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades"]},
-    {"id":"M-003","titulo":"«Otra botella de aceite» con aceite ya anotado sin cantidad: no se duplica","entrada":{"funcion":"dictado","args":["Pon otra botella de aceite",["aceite"]]},"esperado":{"valor":{"tipo":"productos","agrega":[],"suma":[],"deja":["aceite"],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["lista","alucinacion"]},
-    {"id":"M-004","titulo":"«Otra botella de aceite» con 1 botella anotada: se suma a 2","entrada":{"funcion":"dictadoAplicado","args":["Pon otra botella de aceite",["1 botella de aceite"]]},"esperado":{"valor":["2 botellas de aceite"]},"capa":"funciones","alcance":"hoy","dimensiones":["lista","cantidades"]},
-    {"id":"M-005","titulo":"Necesito tres tomates y dos cebollas","entrada":{"funcion":"dictado","args":["Necesito tres tomates y dos cebollas"]},"esperado":{"valor":{"tipo":"productos","agrega":["3 tomates","2 cebollas"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades","peruanismos"]},
-    {"id":"M-006","titulo":"Sumar a lo que ya está: 1 kg + 2 kg de papa = 3 kg, sin línea repetida","entrada":{"funcion":"dictadoAplicado","args":["agrega dos kilos de papas",["1 kg de papa","pan"]]},"esperado":{"valor":["3 kg de papas","pan"]},"capa":"funciones","alcance":"hoy","dimensiones":["lista","cantidades"]},
-    {"id":"M-007","titulo":"Dicho dos veces en la misma frase: una sola línea con la suma","entrada":{"funcion":"dictado","args":["un kilo de pollo, pan y otro kilo de pollo"]},"esperado":{"valor":{"tipo":"productos","agrega":["2 kg de pollo","pan"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["lista"]},
-    {"id":"M-008","titulo":"Unidad desconocida: va tal cual, con aviso, sin convertir","entrada":{"funcion":"dictado","args":["agrega un atado de culantro"]},"esperado":{"valor":{"tipo":"productos","agrega":["un atado de culantro"],"suma":[],"deja":[],"apagadas":[],"avisos":1}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades","alucinacion"]},
-    {"id":"M-009","titulo":"Cantidad sin producto: se pregunta «¿de qué?» y no entra sola","entrada":{"funcion":"dictado","args":["agrega dos kilos"]},"esperado":{"valor":{"tipo":"productos","agrega":[],"suma":[],"deja":[],"apagadas":["dos kilos"],"avisos":1}},"capa":"funciones","alcance":"hoy","dimensiones":["alucinacion"]},
-    {"id":"M-010","titulo":"«Medio pollo»: ¿kilos o unidades? Va sin cantidad y se avisa","entrada":{"funcion":"dictado","args":["medio pollo"]},"esperado":{"valor":{"tipo":"productos","agrega":["medio pollo"],"suma":[],"deja":[],"apagadas":[],"avisos":1}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades","alucinacion"]},
-    {"id":"M-011","titulo":"Lo dictado nunca quita: «saca la cebolla» no toca la lista","entrada":{"funcion":"dictadoAplicado","args":["saca la cebolla",["cebolla","papa"]]},"esperado":{"valor":["cebolla","papa"]},"capa":"funciones","alcance":"hoy","dimensiones":["robustez"]},
-    {"id":"M-012","titulo":"Transcripción vacía o solo muletillas: nada que agregar","entrada":{"funcion":"dictado","args":["ehh"]},"esperado":{"valor":{"tipo":"vacio"}},"capa":"funciones","alcance":"hoy","dimensiones":["robustez"]},
-    {"id":"M-013","titulo":"Lo que falta para ají de gallina: sin lo que ya está, despensa apagada","entrada":{"funcion":"dictado","args":["Agrega lo que falta para preparar ají de gallina",["arroz","1 kg de papa amarilla"]]},"esperado":{"valor":{"tipo":"receta","agrega":["160 g de ají amarillo","200 g de cebolla roja","2 huevos","1 leche evaporada","60 g de pan francés","600 g de pechuga de pollo","40 g de queso parmesano"],"suma":[],"deja":["arroz","papa amarilla"],"apagadas":["aceite","ajo","sal"],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","lista"]},
-    {"id":"M-014","titulo":"Receta con dos versiones: se pregunta cuál","entrada":{"funcion":"dictado","args":["lo que falta para lomo saltado"]},"esperado":{"valor":{"tipo":"elegirReceta","opciones":2}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas"]},
-    {"id":"M-015","titulo":"Receta que no existe: se dice, no se inventa","entrada":{"funcion":"dictado","args":["lo que falta para preparar pizza hawaiana"]},"esperado":{"valor":{"tipo":"sinReceta"}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","alucinacion"]},
-    {"id":"M-016","titulo":"Docena, gramos y latas en la misma frase","entrada":{"funcion":"dictado","args":["agrega 500 gramos de carne molida y una docena de huevos y 2 latas de atún"]},"esperado":{"valor":{"tipo":"productos","agrega":["500 g de carne molida","12 huevos","2 latas de atún"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades"]},
-    {"id":"M-017","titulo":"Kilo y medio no se parte en dos productos","entrada":{"funcion":"dictado","args":["un kilo y medio de pollo"]},"esperado":{"valor":{"tipo":"productos","agrega":["1,5 kg de pollo"],"suma":[],"deja":[],"apagadas":[],"avisos":0}},"capa":"funciones","alcance":"hoy","dimensiones":["cantidades"]},
-    {"id":"M-018","titulo":"Buscar por un ingrediente","entrada":{"funcion":"buscarReceta","args":["recetas con pollo"]},"esperado":{"valor":{"filtros":["pollo"],"noSe":[],"cuantas":14}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas"]},
-    {"id":"M-019","titulo":"Varios ingredientes: deben estar todos","entrada":{"funcion":"recetasEncontradas","args":["Dame ideas para preparar con papa y huevo"]},"esperado":{"valor":["Ají de gallina","Causa limeña de atún","Milanesa de Pollo","Papa a la Huancaína","Caldo de Gallina","Papa Rellena de Carne","Tortilla de Papas"]},"capa":"funciones","alcance":"hoy","dimensiones":["recetas"]},
-    {"id":"M-020","titulo":"Un ingrediente que no tenemos: cero recetas y la salida más cercana","entrada":{"funcion":"buscarReceta","args":["Busca recetas con pollo y champiñones"]},"esperado":{"valor":{"filtros":["pollo","champiñones"],"noSe":[],"cuantas":0,"cerca":"champiñones"}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","alucinacion"]},
-    {"id":"M-021","titulo":"Tiempo: «en 20 minutos» y «fácil» se dice que aún no se sabe","entrada":{"funcion":"buscarReceta","args":["Quiero algo fácil que pueda preparar en 20 minutos"]},"esperado":{"valor":{"filtros":["hasta 20 min"],"noSe":["fáciles"],"cuantas":6}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","alucinacion"]},
-    {"id":"M-022","titulo":"Económicas: no hay precio por receta, se dice","entrada":{"funcion":"buscarReceta","args":["Busca comidas peruanas económicas"]},"esperado":{"valor":{"filtros":[],"noSe":["económicas"],"cuantas":49}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","alucinacion"]},
-    {"id":"M-023","titulo":"Sin lácteos se deduce de los ingredientes","entrada":{"funcion":"buscarReceta","args":["Quiero recetas sin lácteos"]},"esperado":{"valor":{"filtros":["sin lácteos"],"noSe":[],"cuantas":34}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas"]},
-    {"id":"M-024","titulo":"Coloquial: «algo rápido para el desayuno» = hasta 30 min y desayuno","entrada":{"funcion":"buscarReceta","args":["algo rápido para el desayuno"]},"esperado":{"valor":{"filtros":["hasta 30 min","desayuno"],"noSe":[],"cuantas":4}},"capa":"funciones","alcance":"hoy","dimensiones":["recetas","peruanismos"]},
-    {"id":"M-025","titulo":"Lo que no es búsqueda no filtra nada","entrada":{"funcion":"buscarReceta","args":["hola cómo estás"]},"esperado":{"valor":{"filtros":[],"noSe":[],"cuantas":49}},"capa":"funciones","alcance":"hoy","dimensiones":["robustez"]},
-    {"id":"M-026","titulo":"«Papa» no encuentra la papaya","entrada":{"funcion":"recetasEncontradas","args":["con papa y fresa"]},"esperado":{"valor":[]},"capa":"funciones","alcance":"hoy","dimensiones":["recetas"]}
+    {
+      "id": "M-001",
+      "titulo": "Varios productos en una frase, con cantidades y uno sin cantidad",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Agrega dos kilos de papa, un litro de leche, seis huevos y detergente"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa",
+            "1 l de leche",
+            "6 huevos",
+            "detergente"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "lista"
+      ]
+    },
+    {
+      "id": "M-002",
+      "titulo": "Medio kilo son 500 g, no 1 kilo",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Agrega medio kilo de arroz"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "500 g de arroz"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "M-003",
+      "titulo": "«Otra botella de aceite» con aceite ya anotado sin cantidad: no se duplica",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Pon otra botella de aceite",
+          [
+            "aceite"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [
+            "aceite"
+          ],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-004",
+      "titulo": "«Otra botella de aceite» con 1 botella anotada: se suma a 2",
+      "entrada": {
+        "funcion": "dictadoAplicado",
+        "args": [
+          "Pon otra botella de aceite",
+          [
+            "1 botella de aceite"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2 botellas de aceite"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista",
+        "cantidades"
+      ]
+    },
+    {
+      "id": "M-005",
+      "titulo": "Necesito tres tomates y dos cebollas",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Necesito tres tomates y dos cebollas"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "3 tomates",
+            "2 cebollas"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "peruanismos"
+      ]
+    },
+    {
+      "id": "M-006",
+      "titulo": "Sumar a lo que ya está: 1 kg + 2 kg de papa = 3 kg, sin línea repetida",
+      "entrada": {
+        "funcion": "dictadoAplicado",
+        "args": [
+          "agrega dos kilos de papas",
+          [
+            "1 kg de papa",
+            "pan"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "3 kg de papas",
+          "pan"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista",
+        "cantidades"
+      ]
+    },
+    {
+      "id": "M-007",
+      "titulo": "Dicho dos veces en la misma frase: una sola línea con la suma",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "un kilo de pollo, pan y otro kilo de pollo"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de pollo",
+            "pan"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "M-008",
+      "titulo": "Unidad desconocida: va tal cual, con aviso, sin convertir",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "agrega un atado de culantro"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "un atado de culantro"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 1
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-009",
+      "titulo": "Cantidad sin producto: se pregunta «¿de qué?» y no entra sola",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "agrega dos kilos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [
+            "dos kilos"
+          ],
+          "avisos": 1
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-010",
+      "titulo": "«Medio pollo»: ¿kilos o unidades? Va sin cantidad y se avisa",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "medio pollo"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "medio pollo"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 1
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-011",
+      "titulo": "Lo dictado nunca quita: «saca la cebolla» no toca la lista",
+      "entrada": {
+        "funcion": "dictadoAplicado",
+        "args": [
+          "saca la cebolla",
+          [
+            "cebolla",
+            "papa"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "cebolla",
+          "papa"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-012",
+      "titulo": "Transcripción vacía o solo muletillas: nada que agregar",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "ehh"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "vacio"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-013",
+      "titulo": "Lo que falta para ají de gallina: sin lo que ya está, despensa apagada",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Agrega lo que falta para preparar ají de gallina",
+          [
+            "arroz",
+            "1 kg de papa amarilla"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "receta",
+          "agrega": [
+            "160 g de ají amarillo",
+            "200 g de cebolla roja",
+            "2 huevos",
+            "1 leche evaporada",
+            "60 g de pan francés",
+            "600 g de pechuga de pollo",
+            "40 g de queso parmesano"
+          ],
+          "suma": [],
+          "deja": [
+            "arroz",
+            "papa amarilla"
+          ],
+          "apagadas": [
+            "aceite",
+            "ajo",
+            "sal"
+          ],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "lista"
+      ]
+    },
+    {
+      "id": "M-014",
+      "titulo": "Receta con dos versiones: se pregunta cuál",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "lo que falta para lomo saltado"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "elegirReceta",
+          "opciones": 2
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-015",
+      "titulo": "Receta que no existe: se dice, no se inventa",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "lo que falta para preparar pizza hawaiana"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "sinReceta"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-016",
+      "titulo": "Docena, gramos y latas en la misma frase",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "agrega 500 gramos de carne molida y una docena de huevos y 2 latas de atún"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "500 g de carne molida",
+            "12 huevos",
+            "2 latas de atún"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "M-017",
+      "titulo": "Kilo y medio no se parte en dos productos",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "un kilo y medio de pollo"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "1,5 kg de pollo"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "M-018",
+      "titulo": "Buscar por un ingrediente",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "recetas con pollo"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [
+            "pollo"
+          ],
+          "noSe": [],
+          "cuantas": 14
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-019",
+      "titulo": "Varios ingredientes: deben estar todos",
+      "entrada": {
+        "funcion": "recetasEncontradas",
+        "args": [
+          "Dame ideas para preparar con papa y huevo"
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "Ají de gallina",
+          "Causa limeña de atún",
+          "Milanesa de Pollo",
+          "Papa a la Huancaína",
+          "Caldo de Gallina",
+          "Papa Rellena de Carne",
+          "Tortilla de Papas"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-020",
+      "titulo": "Un ingrediente que no tenemos: cero recetas y la salida más cercana",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "Busca recetas con pollo y champiñones"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [
+            "pollo",
+            "champiñones"
+          ],
+          "noSe": [],
+          "cuantas": 0,
+          "cerca": "champiñones"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-021",
+      "titulo": "Tiempo: «en 20 minutos» y «fácil» se dice que aún no se sabe",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "Quiero algo fácil que pueda preparar en 20 minutos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [
+            "hasta 20 min"
+          ],
+          "noSe": [
+            "fáciles"
+          ],
+          "cuantas": 6
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-022",
+      "titulo": "Económicas: no hay precio por receta, se dice",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "Busca comidas peruanas económicas"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [],
+          "noSe": [
+            "económicas"
+          ],
+          "cuantas": 49
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "M-023",
+      "titulo": "Sin lácteos se deduce de los ingredientes",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "Quiero recetas sin lácteos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [
+            "sin lácteos"
+          ],
+          "noSe": [],
+          "cuantas": 34
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-024",
+      "titulo": "Coloquial: «algo rápido para el desayuno» = hasta 30 min y desayuno",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "algo rápido para el desayuno"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [
+            "hasta 30 min",
+            "desayuno"
+          ],
+          "noSe": [],
+          "cuantas": 4
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "peruanismos"
+      ]
+    },
+    {
+      "id": "M-025",
+      "titulo": "Lo que no es búsqueda no filtra nada",
+      "entrada": {
+        "funcion": "buscarReceta",
+        "args": [
+          "hola cómo estás"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "filtros": [],
+          "noSe": [],
+          "cuantas": 49
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "M-026",
+      "titulo": "«Papa» no encuentra la papaya",
+      "entrada": {
+        "funcion": "recetasEncontradas",
+        "args": [
+          "con papa y fresa"
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-027",
+      "titulo": "Lo que falta para una receta propia: entran sus ingredientes, sin lo que ya está",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "agrega lo que falta para el pollo al horno de la abuela",
+          [
+            "papa blanca"
+          ],
+          [
+            {
+              "id": "propia-pollo-abuela",
+              "nombre": "Pollo al horno de la abuela",
+              "momento": "almuerzo",
+              "minutos": 70,
+              "rinde": 4,
+              "ingredientes": [
+                {
+                  "producto": "pollo entero",
+                  "cantidad": 1,
+                  "unidad": "un"
+                },
+                {
+                  "producto": "papa blanca",
+                  "cantidad": 800,
+                  "unidad": "g"
+                },
+                {
+                  "producto": "chicha de jora",
+                  "cantidad": 500,
+                  "unidad": "ml"
+                },
+                {
+                  "producto": "ajo",
+                  "despensa": true
+                },
+                {
+                  "producto": "comino",
+                  "despensa": true
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "receta",
+          "agrega": [
+            "500 ml de chicha de jora",
+            "1 pollo entero"
+          ],
+          "suma": [],
+          "deja": [
+            "papa blanca"
+          ],
+          "apagadas": [
+            "ajo",
+            "comino"
+          ],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas",
+        "lista"
+      ]
+    },
+    {
+      "id": "M-028",
+      "titulo": "Tu receta con el mismo nombre que una de Listaza: se pregunta cuál",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "lo que falta para ají de gallina",
+          [],
+          [
+            {
+              "id": "propia-aji",
+              "nombre": "Ají de gallina",
+              "momento": "almuerzo",
+              "minutos": 70,
+              "rinde": 4,
+              "ingredientes": [
+                {
+                  "producto": "gallina",
+                  "cantidad": 1,
+                  "unidad": "un"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "elegirReceta",
+          "opciones": 2
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    },
+    {
+      "id": "M-029",
+      "titulo": "El buscador encuentra tus recetas propias",
+      "entrada": {
+        "funcion": "recetasEncontradas",
+        "args": [
+          "con chicha de jora",
+          [
+            {
+              "id": "propia-pollo-abuela",
+              "nombre": "Pollo al horno de la abuela",
+              "momento": "almuerzo",
+              "minutos": 70,
+              "rinde": 4,
+              "ingredientes": [
+                {
+                  "producto": "pollo entero",
+                  "cantidad": 1,
+                  "unidad": "un"
+                },
+                {
+                  "producto": "papa blanca",
+                  "cantidad": 800,
+                  "unidad": "g"
+                },
+                {
+                  "producto": "chicha de jora",
+                  "cantidad": 500,
+                  "unidad": "ml"
+                },
+                {
+                  "producto": "ajo",
+                  "despensa": true
+                },
+                {
+                  "producto": "comino",
+                  "despensa": true
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "Arroz con Pollo y Huancaina",
+          "Seco de Pollo",
+          "Pollo al horno de la abuela"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "recetas"
+      ]
+    }
   ]
 }

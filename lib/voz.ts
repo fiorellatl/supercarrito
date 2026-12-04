@@ -279,13 +279,25 @@ export function entenderParaLista(texto: string, libreta: Libreta, recetas: Rece
 // --- «Lo que falta para preparar ají de gallina» ----------------------------
 
 export function recetasPorNombre(recetas: Receta[], pedido: string): Receta[] {
-  const q = claveDeCompra(pedido).replace(/\b(?:un|una|el|la|los|las|receta|de la|del)\b/g, " ").replace(/\s+/g, " ").trim();
+  // Solo se quita lo de adelante («el», «mi receta de»): «de la» dentro del
+  // nombre («Pollo al horno de la abuela») es parte del nombre.
+  const q = claveDeCompra(pedido)
+    .replace(/^(?:(?:un|una|el|la|los|las|mi|mis|nuestr[oa]s?|tu|tus|receta|recetas|de|del)\s+)+/, "")
+    .trim();
   if (!q) return [];
   const exactas = recetas.filter((r) => claveDeCompra(r.nombre) === q);
   if (exactas.length) return exactas;
-  return recetas.filter((r) => {
+  const contiene = recetas.filter((r) => {
     const nom = claveDeCompra(r.nombre);
     return nom.includes(q) || q.includes(nom);
+  });
+  if (contiene.length) return contiene;
+  // Dicho a medias o en otro orden: todas las palabras con peso están en el nombre.
+  const pesadas = q.split(" ").filter((w) => w.length > 2);
+  if (!pesadas.length) return [];
+  return recetas.filter((r) => {
+    const ws = new Set(claveDeCompra(r.nombre).split(" "));
+    return pesadas.every((w) => ws.has(w));
   });
 }
 
