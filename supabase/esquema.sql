@@ -166,6 +166,26 @@ grant execute on function public.casa_leer(text) to anon, authenticated;
 grant execute on function public.casa_aplicar(text, jsonb) to anon, authenticated;
 grant execute on function public.casa_cambiar_clave(text, text) to anon, authenticated;
 
+-- ---------------------------------------------------------------------------
+-- «Borrar mi cuenta» (2026-12-03, Ley 29733: derecho de supresión). Borra al
+-- usuario que llama y, en cascada, sus listas y recetas guardadas en la cuenta.
+-- La Lista de la casa no se toca: es de toda la casa y no está a su nombre.
+
+create or replace function public.borrar_mi_cuenta()
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  yo uuid := auth.uid();
+begin
+  if yo is null then return false; end if;
+  delete from public.listas_de_usuario where usuario = yo;
+  delete from public.recetas_de_usuario where usuario = yo;
+  delete from auth.users where id = yo;
+  return true;
+end $$;
+
+revoke all on function public.borrar_mi_cuenta() from public, anon;
+grant execute on function public.borrar_mi_cuenta() to authenticated;
+
 -- Además, en el panel de Supabase:
 -- 1. (Cuando haya dominio y Resend) Authentication → SMTP: el de Resend, y
 --    luego NEXT_PUBLIC_CUENTA_CORREO=1 en netlify.toml. Sin SMTP propio Supabase

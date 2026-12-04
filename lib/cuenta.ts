@@ -270,3 +270,15 @@ export async function sincronizarRecetas(
   }
   return final;
 }
+
+// --- Borrar mi cuenta (2026-12-03) --------------------------------------------
+// Borra la cuenta y lo guardado en ella. Lo del celular se queda: es de la
+// familia y sigue funcionando sin cuenta, como siempre.
+export async function borrarMiCuenta(): Promise<string | null> {
+  const sb = supabase();
+  if (!sb) return "La cuenta no está disponible ahora.";
+  const { data, error } = await sb.rpc("borrar_mi_cuenta");
+  if (error || data !== true) return "No pude borrar tu cuenta ahora. Revisa tu conexión e inténtalo otra vez.";
+  await salir();
+  return null;
+}
