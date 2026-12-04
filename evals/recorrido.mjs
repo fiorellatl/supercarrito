@@ -81,8 +81,10 @@ async function hastaMiLista(page) {
   const v = await sel.evaluate((s) => [...s.options].find((o) => /Miraflores/.test(o.text))?.value);
   await sel.selectOption(v);
   await page.waitForTimeout(300);
-  await toca(page, /^Metro/);
-  await toca(page, /Ver mi lista/);
+  // Sin fila de supermercados (2026-12-03): la tienda es la que despacha a la
+  // dirección, y preguntarlo a las cadenas puede tardar unos segundos.
+  await page.getByRole("button", { name: /Ver mi lista/ }).click({ timeout: 25000 });
+  await page.waitForTimeout(700);
   await page.waitForTimeout(2000);
 }
 
@@ -189,7 +191,7 @@ try {
     try {
       await recorrido(browser, tamano);
     } catch (e) {
-      fallos.push(`[${tamano}] el recorrido se cortó: ${String(e.message).split("\n")[0]}`);
+      fallos.push(`[${tamano}] el recorrido se cortó: ${String(e.message).split("\n").slice(0,2).join(" ")}`);
     }
   }
 } finally {

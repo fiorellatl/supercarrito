@@ -245,6 +245,11 @@ export function TuTienda({
       />
       <Fila
         izquierda={
+          // La dirección se pregunta una sola vez, al empezar (PO, 2026-12-03):
+          // aquí solo se dice. El selector queda para quien llegó sin distrito.
+          distrito && distrito !== OTRO_DISTRITO ? (
+            <span style={{ whiteSpace: "nowrap" }}>Envío a {distrito}</span>
+          ) : (
           <label style={{ display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
             Envío a
             <select
@@ -275,6 +280,7 @@ export function TuTienda({
               <option value={OTRO_DISTRITO}>{OTRO_DISTRITO}</option>
             </select>
           </label>
+          )
         }
         derecha={
           conPrime ? (

@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import Logo from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
 import distritos from "@/data/distritos.json";
-import type { Tienda } from "@/lib/tienda";
+import { tiendaDelAlmacen, type Tienda } from "@/lib/tienda";
 
 import { CADENAS, type CadenaId } from "@/lib/cadenas";
 
@@ -316,7 +316,8 @@ export default function EligeTienda({
   onSeguirSin: () => void;
 }) {
   const [distrito, setDistrito] = useState("");
-  const [nombre, setNombre] = useState("Mi casa");
+  // Una sola pregunta (PO, 2026-12-03): el nombre ya no se pide; es «Mi casa».
+  const nombre = "Mi casa";
   const [punto, setPunto] = useState<{ lat: number; lon: number } | null>(null);
   // Cómo se llegó al punto, para decirlo en la confirmación.
   const [origen, setOrigen] = useState<{ etiqueta?: string; precisionM?: number } | null>(null);
@@ -353,36 +354,56 @@ export default function EligeTienda({
     setPunto(null);
     setOrigen(null);
   }
-  const [cadena, setCadena] = useState<string>("wong");
   const [verTodas, setVerTodas] = useState(false);
-  const cadenas = useMemo(() => [...new Set((tiendas ?? []).map((t) => t.cadena ?? "wong"))], [tiendas]);
   const lugar = punto ?? distritos.find((d) => d.nombre === distrito);
+  // Sin fila de supermercados (PO, 2026-12-03): los precios de Mi lista son los
+  // de la tienda más cercana de cualquiera de las cadenas; se cambia con «▾» y
+  // Revisar y pedir compara con las demás.
+  // Qué tienda de cada cadena despacha a esta dirección, según la cadena misma
+  // (PO, 2026-12-03). Mientras contesta, o si no contesta, la más cercana.
+  const [almacenes, setAlmacenes] = useState<Record<string, string | null> | null>(null);
+  const [preguntando, setPreguntando] = useState(false);
+  const clave = lugar ? `${lugar.lat.toFixed(4)},${lugar.lon.toFixed(4)}` : "";
+  useEffect(() => {
+    if (!lugar) return setAlmacenes(null);
+    const ctrl = new AbortController();
+    const cp = distritos.find((d) => d.nombre === distrito)?.codigoPostal;
+    setPreguntando(true);
+    fetch(`/api/despacha?lat=${lugar.lat}&lon=${lugar.lon}${cp ? `&cp=${cp}` : ""}`, { signal: ctrl.signal })
+      .then((r) => r.json())
+      .then((j: { almacenes?: Record<string, string | null> }) => setAlmacenes(j.almacenes ?? {}))
+      .catch(() => !ctrl.signal.aborted && setAlmacenes({}))
+      .finally(() => !ctrl.signal.aborted && setPreguntando(false));
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clave, distrito]);
+  const despachan = useMemo(() => {
+    if (!almacenes || !tiendas) return [];
+    return Object.entries(almacenes)
+      .map(([c, cod]) => (cod ? tiendaDelAlmacen(tiendas, c, cod) : undefined))
+      .filter((t): t is Tienda => !!t);
+  }, [almacenes, tiendas]);
   const cercana = useMemo(() => {
     if (!lugar || !tiendas) return null;
-    const suyas = tiendas.filter((t) => (t.cadena ?? "wong") === cadena);
-    let mejor: { t: Tienda; d: number } | null = null;
+    if (despachan.length > 0) {
+      let mejor: { t: Tienda; d: number; despacha: true } | null = null;
+      for (const t of despachan) {
+        const d = km(lugar, t);
+        if (!mejor || d < mejor.d) mejor = { t, d, despacha: true };
+      }
+      return mejor;
+    }
+    if (preguntando) return null;
+    // Makro (mayorista) y Flora y Fauna (tienda especializada) no se ponen
+    // solas: quedan en «Compro en otra tienda» y en la comparación.
+    const suyas = tiendas.filter((t) => ["wong", "metro", "plazavea"].includes(t.cadena ?? "wong"));
+    let mejor: { t: Tienda; d: number; despacha?: boolean } | null = null;
     for (const t of suyas) {
       const d = km(lugar, t);
       if (!mejor || d < mejor.d) mejor = { t, d };
     }
     return mejor;
-  }, [lugar, tiendas, cadena]);
-
-  const chip = (on: boolean) =>
-    ({
-      flex: "0 0 auto",
-      whiteSpace: "nowrap",
-      minHeight: 38,
-      padding: "0 14px",
-      borderRadius: 999,
-      border: `2px solid ${on ? color.tinta : color.renglon}`,
-      background: on ? color.tinta : color.blanco,
-      color: on ? "#fff" : color.tinta,
-      fontFamily: fuente,
-      fontSize: 14,
-      fontWeight: 700,
-      cursor: "pointer",
-    }) as const;
+  }, [lugar, tiendas, despachan, preguntando]);
 
   return (
     <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
@@ -401,6 +422,9 @@ export default function EligeTienda({
           >
             ¿A dónde te llevan la compra?
           </h1>
+          <p style={{ margin: "10px 0 0", fontFamily: fuente, fontSize: 19, fontWeight: 700, lineHeight: 1.3, maxWidth: "32ch" }}>
+            Para darte precios, envío y stock reales de tu zona. Te lo pregunto una sola vez.
+          </p>
         </div>
         <div className="sc-toldo" aria-hidden />
       </div>
@@ -521,44 +545,17 @@ export default function EligeTienda({
               </>
             )}
 
-            <label style={{ display: "grid", gap: 6 }}>
-              <span style={{ ...lapiz, fontSize: 13 }}>Guárdala como</span>
-              <input
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-                className="sc-campo"
-                placeholder="Mi casa"
-                style={{
-                  fontFamily: fuente,
-                  fontSize: 16,
-                  fontWeight: 600,
-                  color: color.tinta,
-                  border: `2px solid ${color.renglon}`,
-                  borderRadius: 14,
-                  padding: "12px 14px",
-                  background: color.blanco,
-                }}
-              />
-            </label>
-
-            {cadenas.length > 1 && (
-              <div className="sc-scroll" style={{ display: "flex", gap: 7, overflowX: "auto", margin: "0 -22px", padding: "0 22px" }}>
-                {cadenas.map((c) => (
-                  <button key={c} type="button" className="sc-boton" style={chip(c === cadena)} onClick={() => setCadena(c)}>
-                    {NOMBRE_CADENA[c] ?? c}
-                  </button>
-                ))}
-              </div>
+            {lugar && preguntando && !cercana && (
+              <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a tu casa…</p>
             )}
-
             {cercana && (
               <div style={{ display: "flex", alignItems: "center", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
-                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.pino, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800 }}>
+                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800 }}>
                   ✓
                 </span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: "block", fontSize: 16, fontWeight: 800, color: color.tinta }}>{cercana.t.nombre}</span>
-                  <span style={{ ...lapiz, fontSize: 13 }}>la más cerca de {nombre.trim() || "tu casa"}, a {cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`}</span>
+                  <span style={{ ...lapiz, fontSize: 13 }}>{cercana.despacha ? "es la que despacha a tu casa" : "la más cerca de tu casa"}, a {cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`}</span>
                 </span>
               </div>
             )}
@@ -568,7 +565,7 @@ export default function EligeTienda({
               disabled={!cercana}
               onClick={() => {
                 if (!cercana) return;
-                onDistrito?.(distrito, { nombre: nombre.trim() || "Mi casa", ...(punto ? { punto } : {}) });
+                onDistrito?.(distrito, { nombre, ...(punto ? { punto } : {}) });
                 onElegir(cercana.t);
               }}
               className="sc-boton"
