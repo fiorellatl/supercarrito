@@ -6,6 +6,17 @@
 
 export const PRIME = { tarjeta: "Wong Prime", cadena: "wong", desde: 79.9 } as const;
 
+// Lo demás que da Prime en una compra de supermercado (wong.pe/prime, preguntas
+// frecuentes, leído el 2026-12-05). Aprobado por la PO el 2026-12-05 («Tu Wong
+// Prime» en Revisar). Las ofertas Prime NO se pueden leer: Wong las aplica solo
+// a la cuenta Prime con sesión (ni los teasers públicos ni la simulación las
+// traen), así que se nombran y no se suman. Sorteos y aliados (Primax, Uber,
+// teatro) no son de esta compra: no se listan.
+export const PRIME_EN_LA_COMPRA = {
+  bonus: "Doble de puntos Bonus en esta compra",
+  ofertas: "Ofertas Prime: Wong te las descuenta al pagar. Aquí no las vemos, así que no están en el total.",
+} as const;
+
 export type ConPrime = { aplica: boolean; faltan?: number; desde: number };
 
 export function primeEnEnvio(

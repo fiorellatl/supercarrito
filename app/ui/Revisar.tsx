@@ -27,7 +27,7 @@ import type { ProductoWong } from "@/lib/catalog";
 import type { Tienda } from "@/lib/tienda";
 import distritos from "@/data/distritos.json";
 import { CADENA_POR_DEFECTO, cadenasDisponibles } from "@/lib/cadenas";
-import { primeEnEnvio, type ConPrime } from "@/lib/prime";
+import { PRIME_EN_LA_COMPRA, primeEnEnvio, type ConPrime } from "@/lib/prime";
 import { Dice } from "@/app/ui/Elenco";
 
 export const OTRO_DISTRITO = "Otro distrito";
@@ -296,13 +296,6 @@ export function TuTienda({
           )
         }
       />
-      {conEnvio && envio.tipo === "listo" && envio.precio > 0 && prime && (
-        <p style={{ ...lapiz, margin: "0 0 2px" }}>
-          {prime.aplica
-            ? `Gratis con tu Wong Prime (compras desde ${soles(prime.desde)}). Wong lo confirma al pagar.`
-            : `Con tu Wong Prime es gratis desde ${soles(prime.desde)}: te faltan ${soles(prime.faltan ?? 0)}.`}
-        </p>
-      )}
       {conEnvio && envio.tipo === "listo" && franja(envio.desde, envio.hasta) && (
         <p style={{ ...lapiz, margin: "0 0 2px" }}>
           Primer horario: {franja(envio.desde, envio.hasta)}. El horario que prefieras lo eliges en {cadena} al pagar.
@@ -359,8 +352,50 @@ export function TuTienda({
           </p>
         </div>
       )}
+      {prime && <TuPrime prime={prime} conEnvio={conEnvio && envio.tipo === "listo" && envio.precio > 0} />}
       {children && <div style={{ marginTop: 14 }}>{children}</div>}
     </div>
+  );
+}
+
+// «Tu Wong Prime» (PO, 2026-12-05): lo que Prime hace en ESTA compra. Lo que
+// cuenta lleva ✓; las ofertas Prime, que no podemos ver, llevan ○ y se dice que
+// no están en el total. Nunca un precio Prime inventado.
+// El envío solo se nombra si Wong cobra envío a esa dirección: con «no llega» o
+// sin respuesta, decir «envío gratis ✓» sería prometer algo que no hay.
+function TuPrime({ prime, conEnvio }: { prime: ConPrime; conEnvio: boolean }) {
+  const filas: { hecho: boolean; texto: string }[] = [
+    ...(!conEnvio
+      ? []
+      : prime.aplica
+        ? [{ hecho: true, texto: `Envío gratis (compras desde ${soles(prime.desde)}). Wong lo confirma al pagar.` }]
+        : [{ hecho: false, texto: `Envío gratis desde ${soles(prime.desde)}: te faltan ${soles(prime.faltan ?? 0)}.` }]),
+    { hecho: true, texto: PRIME_EN_LA_COMPRA.bonus },
+    { hecho: false, texto: PRIME_EN_LA_COMPRA.ofertas },
+  ];
+  return (
+    <section
+      aria-label="Tu Wong Prime"
+      style={{
+        marginTop: 10,
+        padding: "10px 12px",
+        borderRadius: 12,
+        background: color.papel2,
+        border: `1.5px dashed ${color.renglon}`,
+      }}
+    >
+      <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 14 }}>Tu Wong Prime</p>
+      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 4 }}>
+        {filas.map((f) => (
+          <li key={f.texto} style={{ ...lapiz, display: "flex", gap: 8, margin: 0 }}>
+            <span aria-hidden style={{ width: 14, flex: "none", color: f.hecho ? color.tinta : color.lapiz2, fontWeight: 700 }}>
+              {f.hecho ? "✓" : "○"}
+            </span>
+            <span style={{ color: f.hecho ? color.tinta : color.lapiz }}>{f.texto}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

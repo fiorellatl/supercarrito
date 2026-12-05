@@ -4,6 +4,19 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ «Tu Wong Prime» en Revisar (2026-12-05, aprobado por la PO; en PR)
+
+Pedido: «los beneficios de Prime (en precios y regalos)». **Medido:** el precio Prime no se puede
+leer. Wong lo aplica solo a la cuenta Prime con sesión: los teasers públicos traen solo [TCENCO] y
+«Tag-pNx», las vitrinas «Carrusel Prime» (colecciones 48661/48662/59096) van a precio público y la
+simulación con `priceTables` prime/Prime/wongprime da el mismo precio. Los «regalos» son sorteos y
+descuentos con aliados (Primax, Uber, teatro), fuera de la compra. Metro, Plaza Vea, Makro y Tottus no
+tienen membresía así. **Hecho:** si la familia marcó Wong Prime, la tarjeta de Wong muestra «Tu Wong
+Prime»: ✓ envío gratis (o ○ «te faltan S/ X»; solo si Wong cobra envío ahí), ✓ doble de puntos Bonus,
+○ ofertas Prime que Wong descuenta al pagar y **no están en el total**. Nada se suma ni se inventa.
+Siguiente opción (después de las familias): «¿Te conviene Prime?» con los envíos pagados; necesita
+guardar el envío de cada compra.
+
 ## ▶️ Pruebas con familias y siete conteos anónimos (2026-12-05, aprobado por la PO)
 
 Siguiente paso decidido: dos semanas sin funciones nuevas para ver a 5 casas hacer su compra real con
