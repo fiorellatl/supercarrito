@@ -107,14 +107,21 @@ export default function HojaOpciones({
           <button
             type="button"
             onClick={onCerrar}
-            style={{ ...lapiz, margin: 0, background: "none", border: 0, padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", minHeight: 32 }}
+            style={{ ...lapiz, margin: 0, background: "none", border: 0, padding: 0, textDecoration: "underline", cursor: "pointer", font: "inherit", minHeight: 44 }}
           >
             Elegir después
           </button>
         ) : (
-          <p style={{ ...lapiz, margin: 0 }}>
-            ¿Ninguna es? Ciérrala y escribe la marca en tu lista: la busco así.
-          </p>
+          // Antes era una instrucción en letra chica («Ciérrala y escribe…»):
+          // la salida abierta tiene que poder tocarse (revisión de tendencias,
+          // 2026-12-05). Cierra la hoja y deja la palabra en la caja.
+          <button
+            type="button"
+            onClick={onNinguno ?? onCerrar}
+            style={{ margin: 0, background: "none", border: 0, padding: 0, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", font: "inherit", fontSize: 15, fontWeight: 500, color: color.tinta, minHeight: 44 }}
+          >
+            Ninguna es: la escribo yo
+          </button>
         ))
       }
     >

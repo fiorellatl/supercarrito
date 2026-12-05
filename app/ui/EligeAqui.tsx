@@ -155,6 +155,7 @@ const enlace: React.CSSProperties = {
   background: "none",
   border: 0,
   padding: "6px 0",
+  minHeight: 44,
   font: "inherit",
   color: color.tinta,
   textDecoration: "underline",
@@ -176,20 +177,20 @@ export function Precio({ o }: { o: ProductoWong }) {
         <span style={{ fontSize: 12, fontWeight: 700, color: color.tinta }}>{ref.tamano}</span>
       )}
       {oferta && (
-        <span style={{ fontSize: 10.5, fontWeight: 700, color: color.rojo, letterSpacing: "0.02em" }}>
+        <span style={{ fontSize: 12, fontWeight: 700, color: color.rojo, letterSpacing: "0.02em" }}>
           Oferta
         </span>
       )}
       <span style={{ ...plata, fontSize: 13.5, color: oferta ? color.rojo : color.tinta }}>
         {o.precio != null ? soles(o.precio) : "—"}
-        {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
+        {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 12 }}> /kg</span>}
       </span>
       {oferta && (
-        <span style={{ ...lapiz, fontSize: 10.5 }}>
+        <span style={{ ...lapiz, fontSize: 12 }}>
           antes <s>{soles(o.precioAntes!)}</s>
         </span>
       )}
-      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
+      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 12 }}>{ref.porUnidad}</span>}
     </span>
   );
 }
@@ -198,7 +199,7 @@ export function Precio({ o }: { o: ProductoWong }) {
 export function NotaOpcion({ nota }: { nota?: { texto: string; tono: "bien" | "fuera" } }) {
   if (!nota) return null;
   return (
-    <span style={{ fontSize: 11, fontWeight: 700, lineHeight: 1.2, color: nota.tono === "fuera" ? color.ladrillo : color.tinta }}>
+    <span style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.2, color: nota.tono === "fuera" ? color.ladrillo : color.tinta }}>
       {nota.tono === "bien" && <span aria-hidden style={{ color: color.papaya }}>✓ </span>}
       {nota.texto}
     </span>
