@@ -77,6 +77,7 @@ import type { LineaExtraida } from "@/lib/evidencia";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
 import { enlaceSoloWeb, entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
+import { contar } from "@/lib/conteos";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { LineaAValorar, Tienda } from "@/lib/tienda";
 
@@ -480,6 +481,7 @@ export default function App() {
   const compRef = useRef<HTMLInputElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const cargada = useRef(false);
+  const lineasAntes = useRef<number | null>(null);
   const carritoCargado = useRef(false);
   const rutaPrevia = useRef<Ruta>("lista");
   // Líneas que ya se le preguntaron a Wong y todavía no contestaron. El ref evita
@@ -549,6 +551,7 @@ export default function App() {
 
   // --- Persistencia. El trabajo no se pierde jamás: se guarda en cada cambio.
   useEffect(() => {
+    contar("abrio");
     void repositorioCasa.cargar().then((c) => {
       setCasa(c);
       setListo(true);
@@ -608,6 +611,7 @@ export default function App() {
       ([l, c]) => {
         setLibreta(l);
         cargada.current = true;
+        lineasAntes.current = l.lineas.length;
         // Carritos guardados antes del rediseño no sabían de qué línea salía
         // cada producto. Se les devuelve su línea por el texto; lo que no
         // encaja se vuelve a buscar, nunca se inventa.
@@ -629,6 +633,15 @@ export default function App() {
   useEffect(() => {
     if (cargada.current) void repositorioLibreta.guardar(libreta);
   }, [libreta]);
+
+  // Conteo «anotó»: la lista creció por algo que hizo la familia. La libreta que
+  // vuelve del celular al abrir no cuenta: fija el punto de partida (lineasAntes).
+  useEffect(() => {
+    if (!cargada.current) return;
+    const n = libreta.lineas.length;
+    if (lineasAntes.current !== null && n > lineasAntes.current) contar("anoto");
+    lineasAntes.current = n;
+  }, [libreta.lineas.length]);
 
   useEffect(() => {
     if (carritoCargado.current) void repositorioCarrito.guardar(items);
@@ -824,7 +837,10 @@ export default function App() {
         body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, punto: perfil.envio?.punto, destino: c.id }),
       })
         .then((r) => r.json())
-        .then((d) => poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" }))
+        .then((d) => {
+          if (d.ok && vivo) contar("comparo");
+          poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" });
+        })
         .catch(() => poner(c.id, { tipo: "sin-respuesta" }));
     }
     }, espera);
@@ -906,6 +922,7 @@ export default function App() {
           return;
         }
         setPreciosDeTienda(true);
+        contar("precios");
         // El total sale SOLO de lo que tiene cantidad. El tanteo no suma.
         setTotalTienda(typeof cobro.total === "number" ? cobro.total : null);
         const data = { lineas: [...(cobro.lineas ?? []), ...(tanteo.lineas ?? [])] };
@@ -1217,6 +1234,8 @@ export default function App() {
   }
 
   function tomarTienda(t: Tienda) {
+    // Conteo «dio su dirección»: la primera tienda elegida cierra ese paso.
+    if (!perfilRef.current.tienda) contar("direccion");
     // Cambiar de cadena es cambiar de catálogo: los productos se vuelven a
     // buscar en la nueva (la lista y lo aprendido —marcas, tamaños— se quedan).
     // Cambiar de tienda dentro de la misma cadena solo revalora precios.
@@ -1666,6 +1685,7 @@ export default function App() {
   }
 
   function entregar() {
+    contar("carrito");
     setListaActualId(null); // la próxima lista empieza sin nombre
     // Se compró lo que CRUZÓ, ni uno más. Antes dábamos por comprado todo lo
     // que sumaba al total; ahora la única fuente de verdad es el enlace que la
@@ -2437,7 +2457,10 @@ export default function App() {
           recibida={recibida ?? undefined}
           tiendas={tiendas}
           onElegir={(t) => tomarTienda(t)}
-          onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
+          onDistrito={(d, extra) => {
+            contar("direccion");
+            actualizarPerfil((p) => elegirDistrito(p, d, extra));
+          }}
           onReintentar={() => {
             setTiendas(null);
             void (async () => {
@@ -2541,7 +2564,10 @@ export default function App() {
             monto={montoEntrega}
             precioDeTienda={!!perfil.tienda && montoDeTienda != null}
             distrito={perfil.envio?.distrito}
-            onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
+            onDistrito={(d) => {
+              contar("direccion");
+              actualizarPerfil((p) => elegirDistrito(p, d));
+            }}
             envio={envio}
             conTarjeta={conTuTarjeta}
             prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}

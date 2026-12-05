@@ -44,6 +44,18 @@ export default function Privacidad() {
         contactos. Lo guardamos en Supabase (servidores en Estados Unidos) y solo tú puedes leerlo.
       </p>
 
+      <h2 style={s.h2}>Cuántas personas llegan a cada paso</h2>
+      <p>
+        Para saber dónde se traba la gente, contamos siete pasos: abrir Listaza, anotar algo, decir dónde vives, ver
+        precios, comparar, abrir el carrito en el supermercado y volver otro día. Cada celular manda el nombre del
+        paso y un número al azar que no dice quién eres. No mandamos tu nombre, tu dirección ni lo que compras, y no
+        usamos cookies. Se guarda en Supabase.
+      </p>
+      <p>
+        Si contestas la encuesta de prueba, guardamos tus respuestas tal como las escribes, sin tu nombre ni tu
+        número. No pongas ahí datos personales.
+      </p>
+
       <h2 style={s.h2}>La Lista de la casa</h2>
       <p>
         Lo que se anota en la Lista de la casa y los nombres que cada persona elige lo puede ver y cambiar cualquiera
