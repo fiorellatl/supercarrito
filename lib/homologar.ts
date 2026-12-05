@@ -23,7 +23,7 @@ const VACIAS = new Set(
     "de del la el los las con y en x para al a por " +
     "bolsa botella lata caja frasco sachet doypack paquete paq tetrapack tarro " +
     "sobre unidad unidades un und unid pote envase bandeja vaso tubo bidon galonera " +
-    "pack twopack tripack sixpack"
+    "pack twopack tripack sixpack kg"
   ).split(" ")
 );
 
@@ -72,16 +72,32 @@ export function tamanoTotal(nombre: string): Tamano | null {
     else if (/^l/.test(u)) contenido = { valor: v * 1000, unidad: "ml" };
     else unidades = v;
   }
-  const prefijo = n.match(/\b(two|tri|six)pack\b/);
-  const porPack = n.match(/\b(?:pack|paquete|x)\s*(\d+)\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
-  const multiplicador =
-    prefijo ? { two: 2, tri: 3, six: 6 }[prefijo[1] as "two" | "tri" | "six"] : porPack ? Number(porPack[1]) : 1;
+  const multiplicador = piezasDelEnvase(nombre) ?? 1;
   if (contenido) {
     // «8un» junto a un contenido es el número de piezas del paquete.
     const veces = Math.max(multiplicador, unidades && unidades > 1 && /paquete|pack|x\s*\d/.test(n) ? unidades : 1);
     return { valor: Math.round(contenido.valor * veces), unidad: contenido.unidad };
   }
-  if (unidades) return { valor: unidades * multiplicador, unidad: "un" };
+  // «Paquete 30un»: el 30 es el mismo número dos veces, no 30 × 30.
+  if (unidades) return { valor: unidades === multiplicador ? unidades : unidades * multiplicador, unidad: "un" };
+  return null;
+}
+
+// Cuántas piezas trae un envase que junta varias: «Sixpack», «Paquete 6un»,
+// «Pack x6», «Plancha 24 Latas». Sin eso, la plancha de 24 latas de Makro
+// pasaba por «parecida» a UNA lata y la comparación sumaba 6 planchas
+// (S/ 515 por seis latas de leche; prueba de punta a punta, 2026-12-05).
+// null si el nombre no dice que sean varias.
+export function piezasDelEnvase(nombre: string): number | null {
+  const n = normal(nombre);
+  const prefijo = n.match(/\b(two|tri|six)\s?pack\b/);
+  if (prefijo) return { two: 2, tri: 3, six: 6 }[prefijo[1] as "two" | "tri" | "six"];
+  const contadas = n.match(/\b(\d+)\s*(?:latas|botellas|sobres|bolsitas|cajitas|tarros|frascos|vasos|pouches)\b/);
+  if (contadas && Number(contadas[1]) > 1) return Number(contadas[1]);
+  const nPack = n.match(/\b(\d+)\s*pack\b/);
+  if (nPack && Number(nPack[1]) > 1) return Number(nPack[1]);
+  const porPack = n.match(/\b(?:pack|paquete|plancha|x)\s*(?:x\s*)?(\d+)\s*(?:un|und|unid|unidades)?\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
+  if (porPack && Number(porPack[1]) > 1) return Number(porPack[1]);
   return null;
 }
 
@@ -95,8 +111,28 @@ const cubre = (a: Set<string>, b: Set<string>) => {
 export type Producto = { nombre?: string; marca?: string; unidadVenta?: string };
 export type Parentesco = "mismo" | "parecido" | null;
 
+// Lo fresco al peso (tomate, pechuga, trucha) no tiene marca de verdad: cada
+// cadena le pone la suya o «Genérico». Entre dos así, la marca no cuenta
+// (PO, 2026-12-05: «la trucha mariposa debería compararse con la más parecida»).
+// Solo al peso: los envasados de marca propia («Huevos Pardos Wong») siguen sin
+// coincidir nunca.
+const SIN_MARCA = new Set(["generico", "wong", "metro", "plaza vea", "plazavea", "makro", "flora y fauna", "f f", "tottus", "bells", "bell s"]);
+export const frescoSinMarca = (p: Producto) =>
+  p.unidadVenta === "kg" && (!p.marca || SIN_MARCA.has(normal(p.marca)));
+
 export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
-  if (!nuestro.nombre || !otro.nombre || !nuestro.marca || !otro.marca) return null;
+  if (!nuestro.nombre || !otro.nombre) return null;
+  if (frescoSinMarca(nuestro) && frescoSinMarca(otro)) {
+    const a = palabras(nuestro.nombre, nuestro.marca);
+    const b = palabras(otro.nombre, otro.marca);
+    if (cubre(a, b) >= 0.75 && cubre(b, a) >= 0.75) return "mismo";
+    // Lo más parecido: lo mismo en lo principal («trucha») y la mitad de lo
+    // demás («deshuesada»). «Trucha eviscerada» no lo es de una deshuesada.
+    const [principal] = [...a];
+    if (principal && b.has(principal) && cubre(a, b) >= 0.5 && cubre(b, a) >= 0.5) return "parecido";
+    return null;
+  }
+  if (!nuestro.marca || !otro.marca) return null;
   if (normal(nuestro.marca).replace(/\s/g, "") !== normal(otro.marca).replace(/\s/g, "")) return null;
   const a = palabras(nuestro.nombre, nuestro.marca);
   const b = palabras(otro.nombre, otro.marca);
@@ -120,6 +156,33 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
 
 // La consulta para buscarlo en otra cadena: marca + lo que dice qué es. Sin el
 // tamaño: si allá solo hay otro, que salga como parecido.
+// Otra marca, mismo producto (PO, 2026-12-05: «compraba Cuisine & Co, que
+// solo hay en Wong, y en Plaza Vea está el mismo de Bell's»). Es PARECIDO,
+// nunca mismo: dice lo mismo en las dos direcciones y trae el mismo tamaño
+// (±2%). Devuelve qué tanto se parece (0 = nada), para quedarse con el más
+// cercano. Al peso no aplica: eso lo resuelve `frescoSinMarca`.
+export function semejanzaOtraMarca(nuestro: Producto, otro: Producto): number {
+  if (!nuestro.nombre || !otro.nombre || nuestro.unidadVenta === "kg" || otro.unidadVenta === "kg") return 0;
+  const ta = tamanoTotal(nuestro.nombre);
+  const tb = tamanoTotal(otro.nombre);
+  if (!ta || !tb || ta.unidad !== tb.unidad || Math.abs(ta.valor - tb.valor) > Math.max(2, ta.valor * 0.02)) return 0;
+  const a = palabras(nuestro.nombre, nuestro.marca);
+  const b = palabras(otro.nombre, otro.marca);
+  const ida = cubre(a, b);
+  const vuelta = cubre(b, a);
+  return ida >= 0.75 && vuelta >= 0.75 ? ida + vuelta : 0;
+}
+
+// Lo que dice qué es, sin marca ni tamaño, de más a menos palabras:
+// «trucha deshuesada corte mariposa» → «trucha deshuesada corte» → «trucha
+// deshuesada». Para cuando la otra cadena lo nombra más corto.
+export function consultasMasCortas(p: Producto, minimo = 2): string[] {
+  const ws = [...palabras(p.nombre ?? "", p.marca)];
+  const r: string[] = [];
+  for (let n = ws.length; n >= minimo; n--) r.push(ws.slice(0, n).join(" "));
+  return r;
+}
+
 export function consultaPara(p: Producto): string {
   return [p.marca, ...palabras(p.nombre ?? "", p.marca)].filter(Boolean).join(" ");
 }

@@ -126,6 +126,8 @@ async function hastaMiLista(page, texto = "pollo, arroz, 2 leche") {
   await sel.selectOption(v);
   await page.waitForTimeout(300);
   // La tienda es la que despacha a la dirección (igual que evals/recorrido.mjs).
+  // Primero el supermercado, que lo elige la familia (PO, 2026-12-05).
+  await page.getByRole("radio", { name: "Wong", exact: true }).click({ timeout: 25000 });
   await page.getByRole("button", { name: /Ver mi lista/ }).click({ timeout: 25000 });
   await page.waitForTimeout(2000);
 }

@@ -170,6 +170,17 @@ export function mapear(ingrediente: string, p: VtexProduct, cadena: Cadena): Pro
   const disponible =
     oferta?.IsAvailable ?? ((oferta?.AvailableQuantity ?? 0) > 0);
 
+  // Oferta: la tienda publica su precio regular (`ListPrice`) junto al que
+  // cobra. En Flora y Fauna ambos vienen sin IGV: se escala igual que el precio.
+  // Se muestra solo si baja al menos 3% y como mucho a la mitad: más que eso
+  // suele ser un «precio de lista» que nadie cobra (aceites esenciales a -70%).
+  const regular =
+    typeof oferta?.ListPrice === "number" && oferta.Price
+      ? Math.round(oferta.ListPrice * (1 + Math.round(((oferta.Tax ?? 0) / oferta.Price) * 100) / 100) * 100) / 100
+      : undefined;
+  const precioAntes =
+    regular && regular >= precio * 1.03 && regular <= precio * 2 ? regular : undefined;
+
   const conTarjeta = preciosConTarjeta(teasersDeIS(oferta?.teasers), precio, oferta?.ListPrice);
 
   return {
@@ -181,6 +192,7 @@ export function mapear(ingrediente: string, p: VtexProduct, cadena: Cadena): Pro
     marca: p.brand,
     imagen: item?.images?.[0]?.imageUrl,
     precio,
+    precioAntes,
     unidadVenta,
     cantidadMinima,
     presentacion,

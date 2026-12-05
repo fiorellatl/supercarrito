@@ -5,7 +5,7 @@ import { CADENAS, type CadenaId } from "@/lib/cadenas";
 // Qué tienda de cada cadena despacha a una dirección (PO, 2026-12-03). Va por
 // el servidor como todo lo que habla con la tienda. Una cadena que no contesta
 // no tumba a las otras: su respuesta es null y la pantalla usa la más cercana.
-const GENERALES: CadenaId[] = ["wong", "metro", "plazavea"];
+const GENERALES: CadenaId[] = ["wong", "metro", "plazavea", "makro", "florayfauna"];
 
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;

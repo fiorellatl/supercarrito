@@ -83,6 +83,8 @@ async function hastaMiLista(page) {
   await page.waitForTimeout(300);
   // Sin fila de supermercados (2026-12-03): la tienda es la que despacha a la
   // dirección, y preguntarlo a las cadenas puede tardar unos segundos.
+  // Primero el supermercado, que lo elige la familia (PO, 2026-12-05).
+  await page.getByRole("radio", { name: "Wong", exact: true }).click({ timeout: 25000 });
   await page.getByRole("button", { name: /Ver mi lista/ }).click({ timeout: 25000 });
   await page.waitForTimeout(700);
   await page.waitForTimeout(2000);
@@ -145,6 +147,12 @@ async function recorrido(browser, tamano) {
       if (!(await op.count())) break;
       await op.click();
       await s.page.waitForTimeout(700);
+      // Al peso, la cantidad se pide en la misma hoja (PO, 2026-12-05).
+      const peso = s.page.locator("[role=dialog] button", { hasText: /^\s*[\d,]+\s*(g|kg)?\s*$/ }).first();
+      if (await s.page.locator("[role=dialog]", { hasText: /¿Cuánto/ }).count() && (await peso.count())) {
+        await peso.click();
+        await s.page.waitForTimeout(700);
+      }
     }
     if (tamano === "escritorio") {
       // En la computadora no hay paso aparte: «Dónde te conviene» está al lado de la lista.
@@ -201,8 +209,8 @@ async function recorrido(browser, tamano) {
     const t = "enlace compartido";
     const s = await abrir(browser, vp, `/?lista=${LISTA}`);
     await revisar(t, tamano, "no se ve la lista que te pasaron", s.page.getByText("Te pasaron «Lista de mamá»").count().then((n) => n > 0), () => lista(s.page));
-    // «Compro en otra tienda»: volver se ve sin bajar.
-    await s.page.getByRole("button", { name: "Compro en otra tienda" }).click({ timeout: 5000 });
+    // «Elegir tu tienda de la lista»: volver se ve sin bajar.
+    await s.page.getByRole("button", { name: "Elegir tu tienda de la lista" }).click({ timeout: 5000 });
     await s.page.waitForTimeout(500);
     const volverVisible = await s.page
       .getByRole("button", { name: /Volver a elegir por distrito/ })
