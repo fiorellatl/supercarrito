@@ -794,7 +794,7 @@ export default function Bienvenida({
             <p>Hecho en Lima para las compras de la casa.</p>
             {/* Textos de la PO, tal cual (2026-12-05). */}
             <p className="sc-k-pie-voz">Acepté muchas veces las cookies y mi nutricionista se molestó.</p>
-            <p className="sc-k-pie-voz">Les juro que detrás de esto hay una persona real. Hecho por Fiorella Toranzo Lossio.</p>
+            <p className="sc-k-pie-voz">Detrás de esto hay una persona real que se hace llamar Fiorella Toranzo Lossio</p>
           </div>
           <ul className="sc-k-pie-datos">
             <li>Precios y stock de la web de tu supermercado.</li>
