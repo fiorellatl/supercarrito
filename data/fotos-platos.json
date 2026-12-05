@@ -17,10 +17,11 @@
         "acomer-arroz-con-pollo"
       ],
       "foto": "/platos/arroz-con-pollo.jpg",
-      "autor": "MiguelAlanCS",
-      "licencia": "CC BY-SA 4.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Arroz_con_pollo_peruano.jpg"
+      "propia": true,
+      "autor": null,
+      "licencia": null,
+      "licenciaUrl": null,
+      "pagina": null
     },
     "arroz-tapado": {
       "recetas": [
