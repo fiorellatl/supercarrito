@@ -75,7 +75,7 @@ export default function EligeAqui({
               type="button"
               onClick={() => onElegir(o)}
               className="sc-boton"
-              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${agotado ? ", hoy no hay" : ""}`}
+              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
                 display: "grid",
                 gridTemplateRows: "auto 1fr auto",
@@ -155,17 +155,31 @@ const enlace: React.CSSProperties = {
 
 // Tamaño grande y precio por kilo o litro chico (auditoría, 2026-12-03): dos
 // arroces con el mismo nombre solo se comparan si se ve cuánto trae cada uno.
+//
+// Oferta (PO, 2026-12-05): solo cuando la tienda misma publica que hoy cobra
+// menos que su precio regular. «antes S/ X» deja ver de dónde sale.
 export function Precio({ o }: { o: ProductoWong }) {
   const ref = referenciaDe(o);
+  const oferta = o.precioAntes != null && o.precio != null && o.precioAntes > o.precio;
   return (
     <span style={{ display: "grid", gap: 1, justifyItems: "center" }}>
       {ref.tamano && (
         <span style={{ fontSize: 12, fontWeight: 700, color: color.tinta }}>{ref.tamano}</span>
       )}
-      <span style={{ ...plata, fontSize: 13.5 }}>
+      {oferta && (
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: color.rojo, letterSpacing: "0.02em" }}>
+          Oferta
+        </span>
+      )}
+      <span style={{ ...plata, fontSize: 13.5, color: oferta ? color.rojo : color.tinta }}>
         {o.precio != null ? soles(o.precio) : "—"}
         {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
       </span>
+      {oferta && (
+        <span style={{ ...lapiz, fontSize: 10.5 }}>
+          antes <s>{soles(o.precioAntes!)}</s>
+        </span>
+      )}
       {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
     </span>
   );

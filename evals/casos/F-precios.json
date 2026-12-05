@@ -608,6 +608,110 @@
     ],
     "totalExplicable": true
    }
+  },
+  {
+   "id": "F-024",
+   "titulo": "Oferta de la tienda: Primor 900 ml, antes 11.20 y hoy 9.20",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "ofertaDe",
+    "args": [
+     11.2,
+     9.2,
+     null,
+     "wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "precio": 9.2,
+     "precioAntes": 11.2
+    }
+   },
+   "por_que": "Wong, aceite, medido el 2026-12-05."
+  },
+  {
+   "id": "F-025",
+   "titulo": "Oferta en Flora y Fauna: el precio de antes también lleva IGV",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "ofertaDe",
+    "args": [
+     12.46,
+     11.21,
+     2.02,
+     "florayfauna"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "precio": 13.23,
+     "precioAntes": 14.7
+    }
+   },
+   "por_que": "Aceite de oliva Fundo San Antonio, medido el 2026-12-05: 12.46 y 11.21 sin IGV."
+  },
+  {
+   "id": "F-026",
+   "titulo": "Una «rebaja» de 70% no se cree: no se marca oferta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "ofertaDe",
+    "args": [
+     55.08,
+     16.52,
+     null,
+     "florayfauna"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "precio": 16.52,
+     "precioAntes": null
+    }
+   },
+   "por_que": "Aceites esenciales con precio de lista que nadie cobra, 2026-12-05."
+  },
+  {
+   "id": "F-027",
+   "titulo": "Una diferencia de centavos no es oferta",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "ofertaDe",
+    "args": [
+     9.3,
+     9.2,
+     null,
+     "wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "precio": 9.2,
+     "precioAntes": null
+    }
+   },
+   "por_que": "Bajo 3% no se dice."
   }
  ]
 }

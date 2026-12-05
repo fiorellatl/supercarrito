@@ -846,6 +846,11 @@ export default function App() {
                 // ya sabíamos —un producto nunca "pierde" su precio— y quien
                 // dice lo que pasa es `disponible`.
                 precio: dato.precio != null && dato.precio > 0 ? dato.precio : p.precio,
+                // La oferta vale solo si la tienda sigue cobrando menos que antes.
+                precioAntes:
+                  p.precioAntes && (dato.precio == null || dato.precio <= 0 || dato.precio < p.precioAntes)
+                    ? p.precioAntes
+                    : undefined,
                 disponible: dato.disponible,
                 // Sin dato de tarjeta (el catálogo no contestó) se conserva el
                 // que ya había; una lista vacía es «hoy no hay».
