@@ -243,7 +243,7 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   // «una bolsa de pan»: no sabemos cuántos trae. Se pregunta; ni 1 ni lo de siempre.
   if (it.envasePedido) return undefined;
   if (it.cantidadPedida != null && it.unidadPedida)
-    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida).cantidad;
+    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida, it.ingrediente).cantidad;
 
   const pref = preferenciaDe(perfil, it.ingrediente);
   const habitual = pref?.cantidadHabitual;
@@ -264,7 +264,7 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
 // familia no haya elegido una cantidad.
 function propuestaDe(it: ItemResuelto) {
   if (it.cantidadElegida != null || it.cantidadPedida == null || !it.unidadPedida || !it.elegido) return undefined;
-  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida).propuesta;
+  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida, it.ingrediente).propuesta;
 }
 
 function subtotalDe(it: ItemResuelto, perfil: Perfil): number | undefined {

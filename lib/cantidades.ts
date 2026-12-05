@@ -11,7 +11,7 @@
 // completo de cantidades, y no está abierto.
 
 import type { UnidadVenta } from "@/lib/catalog";
-import { tamanoTotal } from "@/lib/homologar";
+import { piezasDelEnvase, tamanoTotal } from "@/lib/homologar";
 
 // 0.25 -> "250 g" · 1 -> "1 kg" · 1.5 -> "1,5 kg" · 3 (un) -> "3"
 export function formatearCantidad(cantidad: number, unidad: UnidadVenta): string {
@@ -80,15 +80,36 @@ export function alCentimo(cantidad: number, precio: number): number {
 export const TOPE_KG = 50;
 
 export function cantidadSegunVenta(
-  producto: { nombre?: string; presentacion?: string; unidadVenta?: UnidadVenta },
+  producto: { nombre?: string; presentacion?: string; unidadVenta?: UnidadVenta; cantidadMinima?: number },
   pedida: number,
-  unidadPedida: "kg" | "un" | "l"
+  unidadPedida: "kg" | "un" | "l",
+  // Lo que escribió la familia. «2 six pack de cerveza» ya cuenta paquetes.
+  pedido?: string
 ): SegunVenta {
   const venta = producto.unidadVenta ?? "un";
   // «1000 kg de arroz» no es una compra del hogar: se conserva lo escrito y
   // la línea queda pendiente con «¿Cuánto?», sin proponer ni sumar.
   if (unidadPedida === "kg" && pedida > TOPE_KG) return {};
-  if (unidadPedida === venta && venta === "kg") return { cantidad: pedida };
+  if (unidadPedida === venta && venta === "kg") {
+    // Al peso también hay un paso: la carne molida va de 400 en 400 g. «½ kg»
+    // salía en la lista como 500 g y S/ 12,45, y al carrito viajaban 800 g
+    // (el enlace redondea hacia arriba). Ahora se propone lo que de verdad se
+    // puede llevar y se confirma de un toque (prueba de punta a punta, 2026-12-05).
+    const paso = producto.cantidadMinima && producto.cantidadMinima > 0 ? producto.cantidadMinima : undefined;
+    if (!paso) return { cantidad: pedida };
+    const veces = pedida / paso;
+    if (Math.abs(veces - Math.round(veces)) < 0.001 && Math.round(veces) >= 1) return { cantidad: pedida };
+    const c = redondear(Math.max(1, Math.ceil(veces - 0.001)) * paso);
+    const dijo = kilos(pedida * 1000);
+    const lleva = kilos(c * 1000);
+    return {
+      propuesta: {
+        cantidad: c,
+        boton: `Llevar ${lleva}`,
+        explicacion: pedida < paso ? `pediste ${dijo}; lo mínimo es ${kilos(paso * 1000)}` : `pediste ${dijo}; se vende de ${kilos(paso * 1000)} en ${kilos(paso * 1000)}`,
+      },
+    };
+  }
   if (venta === "kg") return {}; // «3 pollos» y se vende al peso: ¿cuántos kilos? se pregunta
 
   const tam = tamanoTotal(producto.presentacion ?? producto.nombre ?? "");
@@ -111,5 +132,10 @@ export function cantidadSegunVenta(
   }
   // Piezas contra un envase de varias piezas: «6 huevos» y la bandeja trae 30.
   if (tam?.unidad === "un" && tam.valor > 1) return proponer(pedida / tam.valor, `${tam.valor}`, `${pedida}`);
+  // «leche gloria 6» y lo que hay es el paquete de 6 latas: 6 latas son UN
+  // paquete, no seis (36 latas y S/ 125 en Plaza Vea, 2026-12-05).
+  const piezas = piezasDelEnvase(producto.nombre ?? producto.presentacion ?? "");
+  const cuentaPaquetes = /\b(?:six\s?pack|two\s?pack|tri\s?pack|pack|paquetes?|planchas?|cajas?|sixpacks?)\b/i.test(pedido ?? "");
+  if (piezas && piezas > 1 && !cuentaPaquetes) return proponer(pedida / piezas, `${piezas}`, `${pedida}`);
   return { cantidad: pedida };
 }
