@@ -551,6 +551,9 @@ nav,
    hacia arriba. El alto descuenta la barra de abajo del celular, si está. */
 .sc-k-fija { position: sticky; top: var(--toldo); height: calc(100svh - var(--toldo) - var(--sc-nav, 0px)); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; padding: 24px 0 16px; box-sizing: border-box; }
 .sc-k-escena h2 { font-size: var(--t-h2); margin-bottom: 24px; }
+/* La última escena mide lo que tiene (con tope de pantalla): al soltarse no deja
+   media pantalla vacía antes de «Hasta la lista, baby.» (2026-12-05). */
+.sc-k-escena-final .sc-k-fija { height: auto; max-height: calc(100svh - var(--toldo) - var(--sc-nav, 0px)); }
 .sc-k-ranura { height: 16px; border-radius: 8px; background: var(--carbon); margin: 0 -8px; position: relative; z-index: 2; }
 .sc-k-rollo { margin: -8px 8px 0; will-change: clip-path; }
 .sc-k-rollo .sc-k-boleta { padding-top: 24px; }
@@ -591,7 +594,7 @@ nav,
    Lo que aún no está no ocupa lugar: un carrito nunca se ve con huecos. */
 @keyframes sc-k-cae { from { opacity: 0; transform: translateY(-8px); } }
 .sc-k-item { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid #EEE; font-size: var(--t-sec); animation: sc-k-cae .2s ease-out both; }
-.sc-k-item svg { width: 32px; height: 32px; flex: 0 0 auto; background: var(--kraft); border-radius: 8px; padding: 2px; box-sizing: border-box; }
+.sc-k-item img { width: 32px; height: 32px; flex: 0 0 auto; object-fit: contain; background: #fff; border: 1px solid #EEE; border-radius: 8px; box-sizing: border-box; }
 .sc-k-item span { flex: 1; min-width: 0; }
 .sc-k-item em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sc-k-subtotal { display: flex; justify-content: space-between; font-weight: 700; font-size: var(--t-cuerpo); padding-top: 8px; font-variant-numeric: tabular-nums; }
@@ -604,7 +607,7 @@ nav,
 /* En el celular la web de Metro va más compacta, para que el cierre quepa sobre la barra. */
 @media (max-width: 899px) {
   .sc-k-item { padding: 2px 0; }
-  .sc-k-item svg { width: 28px; height: 28px; }
+  .sc-k-item img { width: 28px; height: 28px; }
 }
 /* Celulares bajitos (iPhone SE): la escena 3 se aprieta para que el cierre se lea. */
 @media (max-width: 899px) and (max-height: 720px) {
@@ -618,20 +621,33 @@ nav,
 /* «Hasta la lista, baby.»: una sola boleta con cuatro renglones; en el escritorio, dos por dos. */
 .sc-k-ventajas { padding: 64px 0 8px; display: grid; gap: 24px; }
 .sc-k-ventajas h2 { font-size: var(--t-h2); margin: 0 0 8px; }
-.sc-k-rejilla { list-style: none; margin: 0; padding: 8px 24px 32px; display: grid; grid-template-columns: minmax(0, 1fr); }
-.sc-k-ventaja { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1.5px dashed var(--linea); }
-.sc-k-ventaja:first-child { border-top: 0; }
-.sc-k-ventaja svg { width: 44px; height: 44px; overflow: visible; }
-.sc-k-ventaja div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.sc-k-ventaja h3 { margin: 0; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
-.sc-k-ventaja p { margin: 0; font-size: var(--t-cuerpo); line-height: 1.55; color: var(--gris); max-width: 36ch; }
+.sc-k-hace { list-style: none; margin: 0; padding: 8px 24px 32px; display: grid; }
+.sc-k-hace > li { display: grid; gap: 16px; padding: 24px 0; border-top: 1.5px dashed var(--linea); }
+.sc-k-hace > li:first-child { border-top: 0; }
+.sc-k-hace-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-k-hace h3 { margin: 0; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
+.sc-k-hace-txt p { margin: 0; font-size: var(--t-cuerpo); line-height: 1.55; color: var(--gris); max-width: 36ch; }
+/* El pedazo de app: lo mismo que se ve adentro, en chico. */
+.sc-k-hace-ui { display: grid; gap: 8px; align-content: start; min-width: 0; font-size: var(--t-sec); line-height: 1.4; }
+.sc-k-wsp { justify-self: start; margin: 0; background: #D9FDD3; color: var(--carbon); padding: 8px 12px; border-radius: 8px 8px 8px 0; max-width: 32ch; }
+.sc-k-mini { list-style: none; margin: 0; padding: 0; }
+.sc-k-mini li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed var(--linea); }
+.sc-k-mini li::before { content: ""; width: 10px; height: 6px; margin: 6px 0 0 2px; border: solid var(--rojo); border-width: 0 0 2px 2px; transform: rotate(-45deg); flex: 0 0 auto; }
+.sc-k-mini li span { flex: 1; }
+.sc-k-mini em, .sc-k-linea > em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--gris); white-space: nowrap; }
+.sc-k-linea { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.sc-k-linea img { width: 44px; height: 44px; flex: 0 0 auto; object-fit: contain; border-radius: 8px; border: 1px solid #EEE; }
+.sc-k-linea img.sc-k-plato { object-fit: cover; border: 0; }
+.sc-k-linea > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sc-k-linea b { font-weight: 500; color: var(--carbon); }
+.sc-k-linea > div span { color: var(--gris); font-size: var(--t-meta); }
+.sc-k-linea > div .sc-k-con-tarjeta { color: var(--rojo-texto); font-weight: 500; font-size: var(--t-sec); }
+.sc-k-escrito { padding: 0 4px; border-bottom: 1.5px solid var(--linea); color: var(--carbon); }
+.sc-k-flecha { color: var(--gris); }
 @media (min-width: 900px) {
   .sc-kiosko > section.sc-k-ventajas { max-width: 1080px; }
-  .sc-k-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 8px 32px; }
-  .sc-k-ventaja { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 24px 32px; border-top: 0; border-left: 1.5px dashed var(--linea); }
-  .sc-k-ventaja:nth-child(2n+1) { border-left: 0; }
-  .sc-k-ventaja:nth-child(n+3) { border-top: 1.5px dashed var(--linea); }
-  .sc-k-ventaja svg { width: 48px; height: 48px; }
+  .sc-k-hace { padding: 8px 32px 32px; }
+  .sc-k-hace > li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 32px 0; }
 }
 .sc-k-empezar { margin-top: 0; }
 

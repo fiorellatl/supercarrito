@@ -21,7 +21,7 @@
 // carrusel ni tour. Pedir una cuenta antes de demostrar valor es cobrar antes
 // de servir. Lo de abajo es una demostración (PO, 2026-11-29: sin «Es un ejemplo»).
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Listaza } from "@/app/ui/Logo";
 import { useDictarEnCaja } from "@/app/ui/DictarEnCaja";
 import { color, fuente, soles } from "@/app/ui/sistema";
@@ -100,7 +100,7 @@ const RENGLONES: {
   m: number;
   cw: string; // lo mismo en Wong, para la escena de comparar
   w: number;
-  dibujo: keyof typeof DIBUJOS;
+  foto: string; // foto real del catálogo (Wong y Metro comparten fotos), copiada en /kiosko
 }[] = [
   {
     n: "Pan francés",
@@ -108,15 +108,15 @@ const RENGLONES: {
     m: 1.8,
     cw: "6 × 0.35",
     w: 2.1,
-    dibujo: "pan",
+    foto: "/kiosko/pan.jpg",
   },
   {
-    n: "Leche Gloria 400 g",
+    n: "Leche Gloria 390 g",
     c: "2 × S/ 4.20",
     m: 8.4,
     cw: "2 × 4.50",
     w: 9,
-    dibujo: "leche",
+    foto: "/kiosko/leche.jpg",
   },
   {
     n: "Papa amarilla",
@@ -124,7 +124,7 @@ const RENGLONES: {
     m: 9.8,
     cw: "2 kg × 5.20",
     w: 10.4,
-    dibujo: "papa",
+    foto: "/kiosko/papa.jpg",
   },
   {
     n: "Huevos",
@@ -132,7 +132,7 @@ const RENGLONES: {
     m: 8.25,
     cw: "15 × 0.60",
     w: 9,
-    dibujo: "huevo",
+    foto: "/kiosko/huevo.jpg",
   },
   {
     n: "Palta fuerte",
@@ -140,7 +140,7 @@ const RENGLONES: {
     m: 6.3,
     cw: "3 × 2.30",
     w: 6.9,
-    dibujo: "palta",
+    foto: "/kiosko/palta.jpg",
   },
   {
     n: "Tomate italiano",
@@ -148,144 +148,13 @@ const RENGLONES: {
     m: 3.8,
     cw: "1 kg × 4.20",
     w: 4.2,
-    dibujo: "tomate",
+    foto: "/kiosko/tomate.jpg",
   },
 ];
 const PRODUCTOS = 14;
 
-// El paso a paso del final (PO, 2026-11-29: reemplaza «Más papaya»).
-// «Hasta la lista, baby.» (PO, 2026-11-29): lo que Listaza hace por tu compra.
-// Solo funciones que la app cumple hoy; Lady Yapa va marcada «Pronto».
-// Identidad v2 (PO, 2026-12-03): los dibujos son de la casa, no un set de
-// íconos. Objetos de la compra en tinta, trazo grueso y redondo como la letra,
-// y en cada uno el check suelto del logo, en rojo y más grueso: es la firma.
-const K_TINTA = "#141414";
-const K_ROJO = "#E8412C";
-
-// El check del logo (M6 18.5 L15 27.5 L34.5 6, caja 40×34) puesto en (x, y)
-// con escala `e`. Mismo dibujo que la marca, nunca uno parecido.
-// `g` es el grosor ya en la caja del dibujo: siempre más que la tinta (2.8).
-function Check({ x, y, e, g = 4.4 }: { x: number; y: number; e: number; g?: number }) {
-  return (
-    <path
-      d="M6 18.5 L15 27.5 L34.5 6"
-      transform={`translate(${x} ${y}) scale(${e})`}
-      stroke={K_ROJO}
-      strokeWidth={g / e}
-    />
-  );
-}
-
-const VENTAJAS: { t: string; d: string; dibujo: ReactNode }[] = [
-  {
-    t: "Pega, escribe o toma foto",
-    d: "Del WhatsApp, de una foto o de tu boleta: la lista sale sola.",
-    dibujo: (
-      <>
-        {/* El mensaje de WhatsApp que se vuelve lista. */}
-        <path d="M4 9 H31 a3 3 0 0 1 3 3 V26 a3 3 0 0 1 -3 3 H15 L8 35 V29 H7 a3 3 0 0 1 -3 -3 V12 a3 3 0 0 1 3 -3" />
-        <path d="M19 16 H28 M10 23 H28" />
-        <Check x={8.5} y={12.8} e={0.26} g={3.6} />
-      </>
-    ),
-  },
-  {
-    t: "El precio con tu tarjeta",
-    d: "Si tienes Tarjeta Cencosud o Sip, te muestro cuánto te toca pagar con ella.",
-    dibujo: (
-      <>
-        <rect x="3.5" y="14" width="29" height="20" rx="3.5" />
-        <path d="M3.5 20.5 H32.5 M8.5 28 H15" />
-        <Check x={18} y={3} e={0.55} />
-      </>
-    ),
-  },
-  {
-    t: "Se acuerda de tus marcas",
-    d: "Eliges una vez la leche que te gusta y la próxima vez ya está.",
-    dibujo: (
-      <>
-        {/* La lata de leche de siempre. */}
-        <path d="M8 12 V33 a10 3.5 0 0 0 20 0 V12" />
-        <ellipse cx="18" cy="12" rx="10" ry="3.5" />
-        <path d="M8 19 a10 3.5 0 0 0 20 0" />
-        <Check x={20} y={20} e={0.46} />
-      </>
-    ),
-  },
-  {
-    t: "Tu semana de menús",
-    d: "Eliges los platos y cuántos son en casa; yo saco las cantidades.",
-    dibujo: (
-      <>
-        {/* La hoja de la semana, con un día ya resuelto. */}
-        <rect x="4" y="8" width="30" height="27" rx="3.5" />
-        <path d="M4 16 H34 M11.5 4.5 V11 M26.5 4.5 V11" />
-        <Check x={11} y={19.5} e={0.4} />
-      </>
-    ),
-  },
-];
-
 const TOTAL_METRO = 42.1;
 const TOTAL_WONG = 46.3;
-
-const DIBUJOS = {
-  tomate: (
-    <>
-      <circle cx="20" cy="22" r="14" fill="#E23B2A" />
-      <path
-        d="M20 9l3 4 5-1-3 4M20 9l-3 4-5-1 3 4"
-        stroke="#1F8A4C"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </>
-  ),
-  palta: (
-    <>
-      <path
-        d="M20 4c8 0 12 12 12 21a12 12 0 0 1-24 0C8 16 12 4 20 4z"
-        fill="#1F8A4C"
-      />
-      <path
-        d="M20 10c5 0 8 8 8 15a8 8 0 0 1-16 0c0-7 3-15 8-15z"
-        fill="#CFE58A"
-      />
-      <circle cx="20" cy="26" r="5" fill="#8A5A2B" />
-    </>
-  ),
-  leche: (
-    <>
-      <path d="M13 12h14v24H13z" fill="#fff" stroke="#ccc" />
-      <path d="M13 12l4-6h6l4 6z" fill="#ddd" />
-      <rect x="13" y="19" width="14" height="8" fill="#E23B2A" />
-    </>
-  ),
-  pan: (
-    <>
-      <ellipse cx="20" cy="24" rx="15" ry="10" fill="#D48A3A" />
-      <path
-        d="M12 22l4-4M19 22l4-4M26 23l3-3"
-        stroke="#A5611F"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </>
-  ),
-  huevo: <ellipse cx="20" cy="22" rx="10" ry="13" fill="#F1DCBC" />,
-  papa: (
-    <>
-      <path
-        d="M6 24c-2-9 6-15 15-15 8 0 14 5 13 13-1 8-8 11-15 11S8 31 6 24z"
-        fill="#D9A35B"
-      />
-      <circle cx="14" cy="20" r="1.5" fill="#9B6229" />
-      <circle cx="24" cy="26" r="1.5" fill="#9B6229" />
-    </>
-  ),
-};
 
 // Cuánto de una escena ya pasó al bajar: 0 cuando se queda fija, 1 cuando se
 // suelta. Se mide con lo que de verdad está fijo (no con innerHeight), así la
@@ -515,9 +384,8 @@ function Escena3({ p }: { p: number }) {
             {visibles.map((r) => {
               return (
                 <div key={r.n} className="sc-k-item">
-                  <svg viewBox="0 0 40 40" aria-hidden>
-                    {DIBUJOS[r.dibujo]}
-                  </svg>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={r.foto} alt="" width={32} height={32} />
                   <span>
                     {r.n} × {r.c.split(" × ")[0]}
                   </span>
@@ -785,8 +653,8 @@ export default function Bienvenida({
       </section>
       <section
         ref={refs[2]}
-        className="sc-k-escena"
-        style={{ height: "170vh" }}
+        className="sc-k-escena sc-k-escena-final"
+        style={{ height: "150vh" }}
       >
         <div className="sc-k-fija">
           <div className="sc-k-titulo">
@@ -803,27 +671,81 @@ export default function Bienvenida({
           <h2>Hasta la lista, baby.</h2>
           <p className="sc-k-bajada">Todo lo que Listaza hace por tu compra de la semana.</p>
         </div>
-        <ul className="sc-k-boleta sc-k-rejilla">
-          {VENTAJAS.map((v) => (
-            <li key={v.t} className="sc-k-ventaja">
-              <svg
-                viewBox="0 0 40 40"
-                aria-hidden
-                fill="none"
-                stroke={K_TINTA}
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                {v.dibujo}
-              </svg>
-              <div>
-                <h3>{v.t}</h3>
-                <p>{v.d}</p>
+        {/* Sin rejilla de íconos (PO, 2026-12-05, revisión «de plantilla»): cada
+            función se muestra con un pedazo de la app, como se ve de verdad. */}
+        <ol className="sc-k-boleta sc-k-hace">
+          <li>
+            <div className="sc-k-hace-txt">
+              <h3>Pega, escribe o toma foto</h3>
+              <p>Del WhatsApp, de una foto o de tu boleta.</p>
+            </div>
+            <div className="sc-k-hace-ui">
+              <p className="sc-k-wsp">falta pan, leche y 2 kilos de papa</p>
+              <ul className="sc-k-mini">
+                <li><span>Pan francés</span></li>
+                <li><span>Leche Gloria</span></li>
+                <li><span>Papa amarilla</span><em>2 kg</em></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div className="sc-k-hace-txt">
+              <h3>El precio con tu tarjeta</h3>
+              <p>Si tienes Tarjeta Cencosud o Sip, ves cuánto pagas con ella.</p>
+            </div>
+            <div className="sc-k-hace-ui">
+              <div className="sc-k-linea">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/kiosko/leche.jpg" alt="" width={44} height={44} />
+                <div>
+                  <b>Leche Gloria 390 g × 2</b>
+                  <span className="sc-k-con-tarjeta">Con tu Tarjeta Cencosud: {soles(7.8)}</span>
+                </div>
+                <em>{soles(8.4)}</em>
               </div>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </li>
+          <li>
+            <div className="sc-k-hace-txt">
+              <h3>Se acuerda de tus marcas</h3>
+              <p>Eliges una vez la leche que te gusta. La próxima, ya está.</p>
+            </div>
+            <div className="sc-k-hace-ui">
+              <div className="sc-k-linea">
+                <span className="sc-k-escrito">leche</span>
+                <span className="sc-k-flecha" aria-hidden>→</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/kiosko/leche.jpg" alt="" width={44} height={44} />
+                <div>
+                  <b>Leche Gloria 390 g</b>
+                  <span>La que elegiste la vez pasada</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div className="sc-k-hace-txt">
+              <h3>Tu semana de menús</h3>
+              <p>Eliges los platos y cuántos son en casa; yo saco las cantidades.</p>
+            </div>
+            <div className="sc-k-hace-ui">
+              <div className="sc-k-linea">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="sc-k-plato" src="/platos/mini/aji-de-gallina.jpg" alt="" width={44} height={44} />
+                <div>
+                  <b>Ají de gallina</b>
+                  <span>2 adultos + 1 niño</span>
+                </div>
+              </div>
+              {/* data/recetas.json: rinde 4; 2 + ½ = 2,5 porciones. */}
+              <ul className="sc-k-mini">
+                <li><span>Pechuga de pollo</span><em>375 g</em></li>
+                <li><span>Papa amarilla</span><em>375 g</em></li>
+                <li><span>Arroz</span><em>250 g</em></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section className="sc-k-cierre">
@@ -876,6 +798,12 @@ export default function Bienvenida({
             <li>
               <a href="/privacidad" style={{ color: "inherit" }}>
                 Privacidad
+              </a>
+            </li>
+            <li>
+              Foto del ají de gallina: Feralbt,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
+                CC BY-SA 3.0
               </a>
             </li>
             <li>© {new Date().getFullYear()} Listaza</li>
