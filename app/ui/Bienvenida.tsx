@@ -611,6 +611,9 @@ export default function Bienvenida({
       setLista((l) => (l.trim() ? `${l.trimEnd()}\n${texto}` : texto));
       setPista("");
       setPegada(true);
+      // Se nota que funcionó: el texto cae en la libreta y el botón dice
+      // «Pegado ✓» un par de segundos (revisión de animaciones, 2026-12-05).
+      marcar("pegado");
     } else
       setPista(
         "Mantén presionada la caja y elige «Pegar». Yo separo lo que es compra.",
@@ -618,9 +621,27 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  const atajo = (texto: string, onClick: () => void) => (
+  // Un aviso corto en la libreta: «pegado» (cae el texto pegado) o «aqui»
+  // (te traje a escribir). Se apaga solo; nada queda moviéndose.
+  const [aviso, setAviso] = useState<"pegado" | "aqui" | null>(null);
+  const reloj = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function marcar(a: "pegado" | "aqui") {
+    if (reloj.current) clearTimeout(reloj.current);
+    setAviso(a);
+    reloj.current = setTimeout(() => setAviso(null), 2000);
+  }
+  useEffect(() => () => {
+    if (reloj.current) clearTimeout(reloj.current);
+  }, []);
+
+  // El texto que cambia se apila sobre el largo: el botón guarda el ancho de
+  // «Pegar WhatsApp» y los de al lado no se corren.
+  const atajo = (texto: string, onClick: () => void, otro?: string) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
-      {texto}
+      <span className="sc-k-atajo-txt">
+        <span style={{ visibility: otro ? "hidden" : undefined }} aria-hidden={otro ? true : undefined}>{texto}</span>
+        {otro && <span className="sc-aparece">{otro}</span>}
+      </span>
     </button>
   );
 
@@ -670,7 +691,7 @@ export default function Bienvenida({
             <textarea
               ref={campoRef}
               aria-label="Lo que falta en casa"
-              className="sc-campo"
+              className={`sc-campo${aviso === "pegado" ? " sc-k-recien" : aviso === "aqui" ? " sc-k-aqui" : ""}`}
               value={lista}
               onChange={(e) => setLista(e.target.value)}
               onPaste={() => setPegada(true)}
@@ -683,7 +704,7 @@ export default function Bienvenida({
             </div>
             {dictar.aviso}
             <div className="sc-k-atajos">
-              {atajo("Pegar WhatsApp", () => void pegar())}
+              {atajo("Pegar WhatsApp", () => void pegar(), aviso === "pegado" ? "Pegado ✓" : undefined)}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}
               {atajo("Planificar la semana", () => onEntrar({ tipo: "menu" }))}
               <input
@@ -817,8 +838,24 @@ export default function Bienvenida({
                 onEntrar({ tipo: "texto", texto: lista, pegada });
                 return;
               }
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              const quieto =
+                window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+              window.scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
               campoRef.current?.focus({ preventScroll: true });
+              // Al llegar arriba (no antes), la libreta se tiñe un instante: aquí se escribe.
+              const llego = () => {
+                if (window.scrollY > 8) return false;
+                window.removeEventListener("scroll", alSubir);
+                clearTimeout(tope);
+                marcar("aqui");
+                return true;
+              };
+              const alSubir = () => void llego();
+              const tope = setTimeout(() => {
+                window.removeEventListener("scroll", alSubir);
+                marcar("aqui");
+              }, 1500);
+              if (!llego()) window.addEventListener("scroll", alSubir, { passive: true });
             }}
           >
             Empezar mi lista

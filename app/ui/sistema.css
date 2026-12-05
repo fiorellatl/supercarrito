@@ -518,6 +518,14 @@ nav,
 .sc-k-atajos { display: flex; flex-wrap: wrap; gap: 8px; }
 .sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 8px; padding: 8px 12px; font-family: inherit; font-size: var(--t-sec); font-weight: 500; cursor: pointer; min-height: 44px; transition: background-color .15s ease-out; }
 .sc-k-atajo:hover { background: var(--kraft); }
+.sc-k-atajo-txt { display: inline-grid; }
+.sc-k-atajo-txt > span { grid-area: 1 / 1; }
+/* Lo pegado cae en la libreta (3 px, 200 ms), como una línea escrita. */
+.sc-k-libreta textarea.sc-k-recien { animation: sc-linea .2s ease-out both; }
+/* «Empezar mi lista»: cuando terminas de subir, los renglones se tiñen de rojo
+   un instante y se apagan. Dice «aquí» sin flechas ni rebotes. */
+@keyframes sc-k-aqui { from { background-color: rgba(232, 65, 44, .14); } to { background-color: transparent; } }
+.sc-k-libreta textarea.sc-k-aqui { animation: sc-k-aqui 1.2s ease-out both; }
 .sc-k-armar { width: 100%; background: var(--carbon); color: var(--boleta); border: 0; border-radius: 8px; padding: 16px; font-family: inherit; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 4px 0 var(--rojo); transition: transform .15s ease-out, box-shadow .15s ease-out; }
 .sc-k-armar:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--rojo); }
 .sc-k-armar:focus-visible, .sc-k-atajo:focus-visible { outline: 3px solid var(--rojo); outline-offset: 4px; }
