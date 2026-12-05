@@ -507,7 +507,7 @@ export default function EligeTienda({
               onClick={() => setVerTodas(false)}
               style={{ justifySelf: "start", border: 0, background: "none", padding: 0, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, cursor: "pointer", minHeight: 40 }}
             >
-              ‹ Volver
+              ‹ Volver a elegir por distrito
             </button>
             <ListaTiendas tiendas={tiendas} elegidaId={cercana?.t.id} desde={lugar ? { lat: lugar.lat, lon: lugar.lon } : undefined} onElegir={quedarse} />
           </>
