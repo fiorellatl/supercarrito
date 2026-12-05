@@ -1,4 +1,4 @@
-✓ avena: File:Dulces típicos de Gualaceo.jpg · Msgarzonr · CC BY-SA 4.0
+✓ avena: File:Cooked oatmeal in bowl 3.jpg · Bodhi Peace · CC BY-SA 4.0
 ✓ pan-palta-huevo: File:Fresh Avocado Toast with Egg.jpg · Asramsey · CC BY-SA 4.0
 ✓ quinua-manzana: File:Vaso de Jugo de Quinua.jpg · Abelchristian111 · CC BY-SA 4.0
 ✓ pan-con-chicharron: File:Pan con Chicharron.jpg · Arnold Gatilao from Oakland, CA, USA · CC BY 2.0
@@ -9,7 +9,7 @@
 ✓ seco-de-carne: File:Seco de carne peru.jpg · MiguelAlanCS · CC BY-SA 4.0
 ✓ seco-de-pollo: File:Seco de Pollo.jpg · Maryte Peralta · CC BY-SA 4.0
 ✓ estofado-de-pollo: File:Estofado de pollo.jpg · MiguelAlanCS · CC BY-SA 4.0
-✓ estofado-de-carne: File:Carne al toro.jpg · Xemenendura · CC BY-SA 4.0
+✓ estofado-de-carne: File:Plato de estofado de carne y patatas.jpg · Juan Emilio Prades Bel · CC BY-SA 4.0
 ✓ causa: File:Causa Rellena.jpg · spersper · CC BY 2.0
 ✓ sudado: File:Pescado sudado (dorada)2.jpg · MiguelAlanCS · CC BY-SA 4.0
 ✓ lentejas: File:Lentejas con arroz servido en plato hondo, preparado con lentejas cocidas y arroz blanco, combinado con cebolla, ajo y condimentos, típico de la cocina casera argentina y nutritiva.jpg · Horacio Cambeiro · CC BY-SA 4.0
@@ -17,25 +17,23 @@
 ✓ choclo-con-queso: File:Puesto choclo con queso.jpg · rat_racer · CC BY-SA 2.0
 ✓ ensalada-de-frutas: File:Fruktsallad (Fruit salad).jpg · dnm · CC BY-SA 3.0
 ✓ arroz-tapado: File:Arroz tapado.jpg · MiguelAlanCS · CC BY-SA 4.0
-✓ pollo-a-la-olla: File:Mandioca hervida recién cocinada en una olla de gran capacidad en Capioví, Misiones, Argentina.jpg · Horacio Cambeiro · CC BY-SA 3.0
 ✓ tallarin-saltado: File:Ceremonia de certificación Restaurantes Saludables 2018 (66).jpg · Municipalidad de Miraflores · CC BY 2.0
 ✓ higado-encebollado: File:Chicken Livers.jpg · Joe Foodie · CC BY 2.0
-✓ pollo-mostaza: File:Cremas del Pollo a la Brasa (Peru).JPG · Dtarazona · CC BY-SA 3.0
-✓ sopa-garbanzos: File:Laboratorio abierto de producción audiovisual (segunda sesión) 03.jpg · Luisalvaz · CC BY-SA 4.0
+✓ pollo-mostaza: File:MUSTARD CHICKEN - KOLKATA WEST BENGAL- 1.jpg · Hrituparna Saha · CC BY-SA 4.0
+✓ sopa-garbanzos: File:Chickpea Noodle Soup (140491185).jpeg · J Doll · CC BY 3.0
 ✓ chilcano: File:Sopa chilcano 01209.jpg · Waterloo1883 · CC BY-SA 4.0
 ✓ milanesa-pollo: File:Milanesa de pollo, La Hacienda, Leamington, Ontario, 2026-10-24 04.jpg · Chris Woodrich · CC BY-SA 4.0
-✓ ajiaco-papa: File:Ajiaco bogotano.jpg · Armando Ávila Carreto · CC BY-SA 4.0
 ✓ pollo-sillao: File:Soy Sauce Chicken.jpg · Dennis Wong from Hong Kong, Hong Kong · CC BY 2.0
 ✓ papa-a-la-huancaina: File:Papa huancaina.jpg · The original uploader was Letincelle at English Wikipedia . · CC BY-SA 2.0
 ✓ sancochado: File:Sancochado casero.jpg · Miguel Alan Córdova Silva · CC BY-SA 4.0
 ✓ caldo-de-gallina: File:Caldo de gallina criolla.png · JONAVIAG · CC BY-SA 4.0
-✓ menestron: File:Minestrone soup.jpg · Katrin Morenz from Aachen, Deutschland · CC BY-SA 2.0
+✓ menestron: File:Menestrón peruano.jpg · MiguelAlanCS · CC BY-SA 4.0
 ✓ carapulcra: File:Carapulcra y Sopa Seca en Lima Peru.jpg · Ciudades · CC BY-SA 4.0
 ✓ locro-zapallo: File:Locro de Zapallo (Bolivia).jpg · Sheyla Cordova Nuñez · CC BY 4.0
 ✓ papa-rellena: File:Peru PapasRellenas2.jpg · Håkan Svensson (Xauxa). · CC BY-SA 3.0
 ✓ tortilla-papas: File:Tortilla de Patatas (Corte transversal).jpg · Tamorlan · CC BY-SA 3.0
-✓ chaufa: File:Ceremonia de certificación Restaurantes Saludables 2018 (67).jpg · Municipalidad de Miraflores · CC BY 2.0
+✓ chaufa: File:Arroz chaufa simple.JPG · Dtarazona · Public domain
 ✓ quinua-carretillera: File:Quinoa dinner plate.jpg · F Delventhal · CC BY 2.0
-✓ panqueques: File:Pancake BlueFirTree.jpg · Kykk wiki · CC0
+✓ panqueques: File:Pancake stack with honey.jpg · Shisma · CC BY 4.0
 ✓ tamales: File:Tamal peruano envuelto.jpg · Miguel Alan Córdova Silva · CC BY-SA 4.0
 ✓ club-sandwich: File:Club sandwich at Café Picnic.jpg · JIP · CC BY-SA 4.0
