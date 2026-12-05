@@ -5,8 +5,8 @@ import Formulario from "./Formulario";
 // encuesta pregunta si lo recuerdan (lib/encuesta.ts).
 export const metadata: Metadata = {
   title: { absolute: "Prueba una web para hacer tu compra" },
-  description: "Arma tu compra de esta semana y cuéntame cómo te fue: 5 preguntas, 2 minutos.",
-  openGraph: { title: "Prueba una web para hacer tu compra", description: "Arma tu compra de esta semana y cuéntame cómo te fue: 5 preguntas, 2 minutos." },
+  description: "Arma tu compra de esta semana y cuéntame cómo te fue: 6 preguntas, 2 minutos.",
+  openGraph: { title: "Prueba una web para hacer tu compra", description: "Arma tu compra de esta semana y cuéntame cómo te fue: 6 preguntas, 2 minutos." },
 };
 
 export default function Encuesta() {
