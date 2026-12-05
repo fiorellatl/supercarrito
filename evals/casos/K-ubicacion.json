@@ -447,6 +447,174 @@
    "esperado": {
     "valor": []
    }
+  },
+  {
+   "id": "K-018",
+   "titulo": "Ubicación precisa y Wong confirma: «Según Wong, es la que despacha a tu casa», con ✓",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     true,
+     {
+      "punto": true,
+      "precisionM": 40,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": true,
+     "texto": "Según Wong, es la que despacha a tu casa"
+    }
+   },
+   "por_que": "Queja de la PO (2026-12-05): se afirmaba la tienda sin decir que es la respuesta de Wong, y con distancia."
+  },
+  {
+   "id": "K-019",
+   "titulo": "Dirección escrita y Wong confirma: también «tu casa»",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     true,
+     {
+      "punto": true,
+      "escrita": true,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": true,
+     "texto": "Según Wong, es la que despacha a tu casa"
+    }
+   }
+  },
+  {
+   "id": "K-020",
+   "titulo": "Ubicación aproximada (±800 m): no se dice «tu casa» ni se pone ✓",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     true,
+     {
+      "punto": true,
+      "precisionM": 800,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": false,
+     "texto": "Según Wong, una de las que despacha a tu zona"
+    }
+   },
+   "por_que": "Medido 2026-12-05: en Surco moverse 300–500 m cambia la tienda que despacha."
+  },
+  {
+   "id": "K-021",
+   "titulo": "Solo el distrito: «una de las que despacha a Santiago de Surco» (Surco lo atienden seis tiendas)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     true,
+     {
+      "punto": false,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": false,
+     "texto": "Según Wong, una de las que despacha a Santiago de Surco"
+    }
+   }
+  },
+  {
+   "id": "K-022",
+   "titulo": "Wong no contestó: «la más cerca», sin ✓ y sin afirmar que despacha",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     false,
+     {
+      "punto": true,
+      "precisionM": 30,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": false,
+     "texto": "La más cerca de tu casa"
+    }
+   }
+  },
+  {
+   "id": "K-023",
+   "titulo": "Wong no contestó y solo hay distrito: «la más cerca de Santiago de Surco»",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "ubicacion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "quienDespacha",
+    "args": [
+     false,
+     {
+      "punto": false,
+      "distrito": "Santiago de Surco"
+     },
+     "Wong"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "segura": false,
+     "texto": "La más cerca de Santiago de Surco"
+    }
+   }
   }
  ]
 }

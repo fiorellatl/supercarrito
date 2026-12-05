@@ -56,6 +56,8 @@ export function MarcaCheck({
 
 // «listaza» con la ı sin punto de la propia letra y el check encima: el vértice
 // cae sobre el eje de la i. `px` es el tamaño de la letra.
+// Camino 1 (PO, 2026-12-04): más cuerpo, letras más juntas y el check un poco
+// más grande; el vértice sigue a la misma altura sobre la i.
 export function Listaza({
   px = 36,
   claro = false,
@@ -74,19 +76,19 @@ export function Listaza({
         fontSize: px,
         fontWeight: 800,
         fontVariationSettings: "'opsz' 96",
-        letterSpacing: "-0.045em",
+        letterSpacing: "-0.06em",
         lineHeight: 1,
         color: claro ? "#fff" : color.tinta,
         display: "inline-flex",
         alignItems: "baseline",
-        paddingTop: "0.3em",
+        paddingTop: "0.34em",
         whiteSpace: "nowrap",
       }}
     >
       <span aria-hidden>l</span>
       <span aria-hidden style={{ position: "relative", display: "inline-block" }}>
         ı
-        <span style={{ position: "absolute", width: "0.5em", left: "50%", marginLeft: "-0.1875em", top: "-0.27em" }}>
+        <span style={{ position: "absolute", width: "0.56em", left: "50%", marginLeft: "-0.21em", top: "-0.31em" }}>
           <MarcaCheck claro={claro} momento={momento} />
         </span>
       </span>

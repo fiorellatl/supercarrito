@@ -10,8 +10,8 @@
 //
 // 2026-11-29 — «Kiosko y boleta» (PO, tras probarlo con una familia: «no es
 // memorable» y no se entendía qué hacía). El mostrador es papel kraft; arriba,
-// fijo, el toldo del kiosko con un letrero colgado que cuenta lo que va a tu
-// carrito. Lo que Listaza imprime es una boleta. Al bajar, la historia se
+// fijo, el toldo del kiosko con el nombre pintado en la cenefa (PO, 2026-12-05:
+// sin letreros colgados ni contador). Lo que Listaza imprime es una boleta. Al bajar, la historia se
 // cuenta sola: la ticketera imprime tu lista, dos boletas se comparan y la que
 // gana se lleva el sello, y al final ves la web del supermercado con tu carrito
 // llenándose. Ese último paso es la propuesta de valor y la PO pidió que se vea
@@ -356,28 +356,6 @@ function useEscenas() {
 const tramo = (x: number, desde: number, ancho: number) =>
   Math.min(1, Math.max(0, (x - desde) / ancho));
 
-// El letrero colgado del toldo: se mece cada vez que cambia el número.
-function LetreroCarrito({ n }: { n: number }) {
-  const [vez, setVez] = useState(0);
-  const antes = useRef(n);
-  useEffect(() => {
-    if (antes.current !== n) {
-      antes.current = n;
-      setVez((v) => v + 1);
-    }
-  }, [n]);
-  return (
-    <div
-      key={vez}
-      className={`sc-k-letrero${vez ? " sc-k-mece" : ""}`}
-      aria-live="polite"
-    >
-      <b>{n}</b>
-      <small>en tu carrito</small>
-    </div>
-  );
-}
-
 function Escena1({ p }: { p: number }) {
   // Arranca con dos renglones impresos: la escena nunca se ve vacía (2026-12-04).
   const hasta = 0.32 + 0.68 * Math.min(1, p / 0.7);
@@ -523,7 +501,7 @@ function Escena3({ p }: { p: number }) {
           <div
             className="sc-k-carga"
             style={{
-              width: `${Math.min(100, (p / 0.15) * 100)}%`,
+              transform: `scaleX(${Math.min(1, p / 0.15).toFixed(3)})`,
               opacity: p > 0.17 ? 0 : 1,
             }}
           />
@@ -534,10 +512,9 @@ function Escena3({ p }: { p: number }) {
           </div>
           <div className="sc-k-web-cuerpo">
             <h4>Mi carrito</h4>
-            {RENGLONES.map((r) => {
-              const ve = visibles.includes(r);
+            {visibles.map((r) => {
               return (
-                <div key={r.n} className={`sc-k-item${ve ? " sc-k-ve" : ""}`}>
+                <div key={r.n} className="sc-k-item">
                   <svg viewBox="0 0 40 40" aria-hidden>
                     {DIBUJOS[r.dibujo]}
                   </svg>
@@ -548,12 +525,11 @@ function Escena3({ p }: { p: number }) {
                 </div>
               );
             })}
-            <div
-              className={`sc-k-item${completo ? " sc-k-ve" : ""}`}
-              style={{ border: 0, color: "#666" }}
-            >
-              <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
-            </div>
+            {completo && (
+              <div className="sc-k-item" style={{ border: 0, color: "#666" }}>
+                <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
+              </div>
+            )}
             <div className="sc-k-subtotal">
               <span>Subtotal</span>
               <span>{soles(subtotal)}</span>
@@ -573,7 +549,7 @@ function Escena3({ p }: { p: number }) {
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
         Revisas, pagas en Metro y listo.
       </p>
-      <p className="sc-k-nota">
+      <p className="sc-k-nota sc-k-nota-web">
         Así se ve tu carrito en la web del supermercado.
       </p>
     </>
@@ -591,16 +567,12 @@ export default function Bienvenida({
   onEntrar,
   onCuenta,
   botonCuenta,
-  enMiLista = 0,
 }: {
   onEntrar: (entrada: Entrada) => void;
-  // Lo que ya está en Mi lista: quien vuelve no tiene que ver «0 en tu carrito»
-  // con su lista llena (mapa del viaje, 2026-12-04).
-  enMiLista?: number;
   // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
   // celular entra y recupera sus listas.
   onCuenta?: () => void;
-  botonCuenta?: React.ReactNode; // en el toldo, junto al letrero del carrito
+  botonCuenta?: React.ReactNode; // en la cenefa del toldo, a la derecha
 }) {
   const [lista, setLista] = useState("");
   const [pista, setPista] = useState("");
@@ -613,11 +585,14 @@ export default function Bienvenida({
     (t) => setLista((l) => (l.trim() ? `${l.trimEnd()}, ${t}` : t)),
     () => campoRef.current?.focus(),
   );
-  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
-  // letrero, para que no se coma la pantalla del celular (2026-12-04).
+  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y la
+  // cuenta, para que no se coma la pantalla del celular (2026-12-04).
   const [chico, setChico] = useState(false);
   useEffect(() => {
-    const mira = () => setChico(window.scrollY > 40);
+    // Con dos umbrales: se encoge pasados los 56 px y vuelve a abrirse recién
+    // cerca de arriba, así nunca duda en el borde (revisión, 2026-12-05).
+    const mira = () =>
+      setChico((c) => (c ? window.scrollY > 16 : window.scrollY > 56));
     mira();
     window.addEventListener("scroll", mira, { passive: true });
     return () => window.removeEventListener("scroll", mira);
@@ -636,6 +611,9 @@ export default function Bienvenida({
       setLista((l) => (l.trim() ? `${l.trimEnd()}\n${texto}` : texto));
       setPista("");
       setPegada(true);
+      // Se nota que funcionó: el texto cae en la libreta y el botón dice
+      // «Pegado ✓» un par de segundos (revisión de animaciones, 2026-12-05).
+      marcar("pegado");
     } else
       setPista(
         "Mantén presionada la caja y elige «Pegar». Yo separo lo que es compra.",
@@ -643,14 +621,27 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta solo lo tuyo: lo que ya está en Mi lista más lo que
-  // escribes aquí (cada renglón o coma es una cosa); el ejemplo de abajo no
-  // suma (PO, 2026-12-04).
-  const enCarrito = enMiLista + lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
+  // Un aviso corto en la libreta: «pegado» (cae el texto pegado) o «aqui»
+  // (te traje a escribir). Se apaga solo; nada queda moviéndose.
+  const [aviso, setAviso] = useState<"pegado" | "aqui" | null>(null);
+  const reloj = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function marcar(a: "pegado" | "aqui") {
+    if (reloj.current) clearTimeout(reloj.current);
+    setAviso(a);
+    reloj.current = setTimeout(() => setAviso(null), 2000);
+  }
+  useEffect(() => () => {
+    if (reloj.current) clearTimeout(reloj.current);
+  }, []);
 
-  const atajo = (texto: string, onClick: () => void) => (
+  // El texto que cambia se apila sobre el largo: el botón guarda el ancho de
+  // «Pegar WhatsApp» y los de al lado no se corren.
+  const atajo = (texto: string, onClick: () => void, otro?: string) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
-      {texto}
+      <span className="sc-k-atajo-txt">
+        <span style={{ visibility: otro ? "hidden" : undefined }} aria-hidden={otro ? true : undefined}>{texto}</span>
+        {otro && <span className="sc-aparece">{otro}</span>}
+      </span>
     </button>
   );
 
@@ -662,12 +653,9 @@ export default function Bienvenida({
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
             {/* Al abrir, el check cae sobre la i: el único momento de marca del inicio. */}
-            <Listaza px={20} momento="entra" />
+            <Listaza px={20} claro momento="entra" />
           </span>
-          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {botonCuenta}
-            <LetreroCarrito n={enCarrito} />
-          </span>
+          {botonCuenta}
         </div>
       </header>
 
@@ -703,7 +691,7 @@ export default function Bienvenida({
             <textarea
               ref={campoRef}
               aria-label="Lo que falta en casa"
-              className="sc-campo"
+              className={`sc-campo${aviso === "pegado" ? " sc-k-recien" : aviso === "aqui" ? " sc-k-aqui" : ""}`}
               value={lista}
               onChange={(e) => setLista(e.target.value)}
               onPaste={() => setPegada(true)}
@@ -716,7 +704,7 @@ export default function Bienvenida({
             </div>
             {dictar.aviso}
             <div className="sc-k-atajos">
-              {atajo("Pegar WhatsApp", () => void pegar())}
+              {atajo("Pegar WhatsApp", () => void pegar(), aviso === "pegado" ? "Pegado ✓" : undefined)}
               {atajo("Foto o boleta", () => archivoRef.current?.click())}
               {atajo("Planificar la semana", () => onEntrar({ tipo: "menu" }))}
               <input
@@ -850,8 +838,24 @@ export default function Bienvenida({
                 onEntrar({ tipo: "texto", texto: lista, pegada });
                 return;
               }
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              const quieto =
+                window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+              window.scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
               campoRef.current?.focus({ preventScroll: true });
+              // Al llegar arriba (no antes), la libreta se tiñe un instante: aquí se escribe.
+              const llego = () => {
+                if (window.scrollY > 8) return false;
+                window.removeEventListener("scroll", alSubir);
+                clearTimeout(tope);
+                marcar("aqui");
+                return true;
+              };
+              const alSubir = () => void llego();
+              const tope = setTimeout(() => {
+                window.removeEventListener("scroll", alSubir);
+                marcar("aqui");
+              }, 1500);
+              if (!llego()) window.addEventListener("scroll", alSubir, { passive: true });
             }}
           >
             Empezar mi lista
@@ -868,7 +872,6 @@ export default function Bienvenida({
             <p>Hecho en Lima para las compras de la casa.</p>
           </div>
           <ul className="sc-k-pie-datos">
-            <li>Sin cuenta obligatoria: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
             <li>
               <a href="/privacidad" style={{ color: "inherit" }}>

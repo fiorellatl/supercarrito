@@ -27,7 +27,7 @@
 // correcta de escribir.
 
 import { primeEnEnvio } from "@/lib/prime";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   aprenderCantidad,
   aprenderDeCorreccion,
@@ -129,6 +129,7 @@ import {
 } from "@/app/ui/Revisar";
 import type { LineaAComparar } from "@/lib/comparar";
 import PantallaCalma from "@/app/ui/PantallaCalma";
+import CarritoListo, { type CarritoEntregado } from "@/app/ui/CarritoListo";
 import Chequeo, { type Pepa } from "@/app/ui/Chequeo";
 
 // Rediseño del flujo (2026-11-26, PO): dos pasos y no cinco. La lista ES el
@@ -417,6 +418,9 @@ export default function App() {
   const [pestanaSemana, setPestanaSemana] = useState<LugarSemana>("semana");
   const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
+  // Lo que se enseña después del salto: una foto del momento, porque en cuanto
+  // se entrega la lista se resuelve y Revisar ya no tiene qué comparar.
+  const [entregado, setEntregado] = useState<CarritoEntregado | null>(null);
 
   // La tienda de la familia. `preciosDeTienda` es lo que decide si el carrito
   // enseña precios reales o referenciales, y hay que poder distinguir "todavía
@@ -1534,6 +1538,50 @@ export default function App() {
   // El salto ocurrió: la compra pasa a ser un hecho del historial y la libreta
   // se resuelve. Lo registramos al ABRIR el enlace, que es lo último que
   // podemos observar: si paga o no, ya no es asunto nuestro y no lo fingimos.
+  // La foto de lo que acaba de cruzar, con las mismas cuentas que se vieron en
+  // Revisar: el envío (con Prime), el «más barato que» (cuentaConOtra) y la
+  // tarjeta. Si algo no se sabía en Revisar, aquí tampoco aparece.
+  function fotoDeLaEntrega(compra: CompraCerrada, nueva: Libreta): CarritoEntregado {
+    const cad = cadenaDe(perfil.tienda?.cadena);
+    const distrito = perfil.envio?.distrito;
+    const conDistrito = !!distrito && distrito !== OTRO_DISTRITO;
+    const prime = primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega);
+    const envioFoto =
+      conDistrito && envio.tipo === "listo"
+        ? { precio: envio.precio, distrito: distrito!, gratis: envio.precio === 0 || !!prime?.aplica }
+        : undefined;
+    // Solo si TU tienda fue la más barata de las comparadas: contra la que le sigue.
+    const cuentas = comparaciones
+      .filter((c) => comparable(c.estado))
+      .map((c) => {
+        const e = c.estado as Extract<EstadoComparar, { tipo: "listo" }>;
+        return { id: c.id, comparados: e.comparados, ...cuentaConOtra(e.origen, e.destino, conDistrito, perfil.pago?.tarjetas) };
+      });
+    const mas = cuentas.length > 0 && cuentas.every((c) => c.diferencia < 0)
+      ? cuentas.sort((a, b) => b.diferencia - a.diferencia)[0]
+      : undefined;
+    const hoy = new Date(compra.ts);
+    const delMes = [compra, ...compras].filter((c) => {
+      const d = new Date(c.ts);
+      return d.getMonth() === hoy.getMonth() && d.getFullYear() === hoy.getFullYear() && cierres[String(c.ts)]?.llego !== "no-compre";
+    });
+    const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+    return {
+      compra,
+      cadena: cad.nombre,
+      tienda: perfil.tienda?.nombre,
+      url: entrega.url ?? cad.base,
+      carrito: `${cad.base}/checkout/#/cart`,
+      quedaron: nueva.lineas.filter((l) => lecturaDe(l).naturaleza === "compra").map((l) => l.texto),
+      envio: envioFoto,
+      ahorro: mas && -mas.diferencia >= 0.5
+        ? { frente: cadenaDe(mas.id).nombre, monto: -mas.diferencia, comparados: mas.comparados }
+        : undefined,
+      tarjeta: conTuTarjeta ? { tarjeta: conTuTarjeta.tarjeta, ahorro: conTuTarjeta.ahorro } : undefined,
+      mes: { nombre: MESES[hoy.getMonth()], total: Math.round(delMes.reduce((s, c) => s + c.total, 0) * 100) / 100, compras: delMes.length },
+    };
+  }
+
   function entregar() {
     setListaActualId(null); // la próxima lista empieza sin nombre
     // Se compró lo que CRUZÓ, ni uno más. Antes dábamos por comprado todo lo
@@ -1588,6 +1636,7 @@ export default function App() {
     };
     setLibreta(nueva);
     setUltimaCompra({ n: comprados.length, quedaron: nueva.lineas.length });
+    setEntregado(fotoDeLaEntrega(compra, nueva));
 
     // Lo que se compró queda «Ya comprado» en la Lista de la casa, para todos:
     // así nadie lo compra dos veces.
@@ -1825,8 +1874,10 @@ export default function App() {
   };
 
   async function copiarEnlace() {
-    const url = entrega.url;
-    if (!url) return;
+    if (entrega.url) await copiarTexto(entrega.url);
+  }
+
+  async function copiarTexto(url: string) {
     try {
       await navigator.clipboard.writeText(url);
     } catch {
@@ -2035,7 +2086,6 @@ export default function App() {
           <small>{sesion.correo ?? "Entraste con Google"}</small>
         </span>
       </div>
-      <p className="sc-cuenta-nota">Tus listas, recetas y semana también están en otro celular o computadora si entras con este Google.</p>
       <div className="sc-cuenta-linea" />
       <Renglon href="/privacidad">Cómo cuidamos tus datos</Renglon>
       <Renglon
@@ -2196,7 +2246,6 @@ export default function App() {
           }}
           onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
           botonCuenta={botonCuenta}
-          enMiLista={lineasCompra.length}
         />
         {hojaCuenta && (
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
@@ -2706,13 +2755,16 @@ export default function App() {
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
               <div style={{ marginTop: vacia ? 0 : 14 }}>
-                {lineasCompra.map((l) => {
+                {lineasCompra.map((l, n) => {
                   const suyos = (items ?? []).filter((i) => i.lineaId === l.id);
+                  // Las líneas recién llegadas entran una detrás de otra (orden), y
+                  // al llegar su producto NO vuelven a entrar: buscando y resuelta
+                  // son la misma tarjeta (misma clave), solo cambia lo de adentro.
                   if (buscandoIds.has(l.id) || suyos.length === 0)
                     return (
-                      <LineaCarrito key={l.id} ingrediente={l.texto} estado="buscando" cadena={tuCadena} />
+                      <LineaCarrito key={l.id} ingrediente={l.texto} estado="buscando" cadena={tuCadena} orden={n} />
                     );
-                  if (suyos.length === 1) return renderItem(suyos[0], l, 1, 0);
+                  if (suyos.length === 1) return cloneElement(renderItem(suyos[0], l, 1, n), { key: l.id });
                   // Un menú o una receta: una línea que se abrió en varios
                   // productos. Se ve de dónde salieron y se quita de una vez.
                   return (
@@ -2915,26 +2967,21 @@ export default function App() {
       {/* Ya no decimos "compraste": no compró nada aquí. Decimos dónde está su
           compra ahora y qué le falta hacer. El final del recorrido está en Wong,
           no en esta pantalla. */}
-      {ruta === "entregado" && (
-        <PantallaCalma
-          estado="listo"
-          // El sello festeja solo una compra que cruzó entera.
-          sello={(ultimaCompra?.quedaron ?? 0) === 0}
-          // «Carrito», no «compra»: todavía falta entrar, elegir horario y pagar
-          // allá, y no sabemos si lo hizo (mapa del viaje, 2026-12-04). Tampoco
-          // se pide un nombre: la compra ya quedó en Mis compras para repetirla,
-          // y la PO decidió no darle tareas a la familia (2026-12-03).
-          titulo={`Tu carrito está en ${tuCadena}: ${ultimaCompra?.n ?? 0} ${
-            ultimaCompra?.n === 1 ? "producto" : "productos"
-          }.`}
-          texto={
-            (ultimaCompra?.quedaron ?? 0) > 0
-              ? `Allá eliges el horario de entrega y pagas. ${ultimaCompra?.quedaron} ${
-                  ultimaCompra?.quedaron === 1 ? "cosa no cruzó: sigue anotada" : "cosas no cruzaron: siguen anotadas"
-                } en tu lista.`
-              : "Allá eliges el horario de entrega y pagas. Queda en Mis compras para repetirlo."
+      {ruta === "entregado" && entregado && (
+        <Pantalla
+          sentido={sentido}
+          accion={botonCuenta}
+          titulo="Tu carrito"
+          onVolver={() => volverAtras(() => ir("lista"))}
+          cuerpo={
+            <CarritoListo
+              e={entregado}
+              copiado={copiado}
+              onCopiar={() => copiarTexto(entregado.url)}
+              onLista={() => ir("lista")}
+              onGastos={() => ir("casa")}
+            />
           }
-          accion={{ texto: "Volver a mi lista", onClick: () => ir("lista") }}
         />
       )}
 
@@ -3106,7 +3153,6 @@ export default function App() {
                     ) : (
                       <Fila
                         titulo="Tus listas y recetas en cualquier celular"
-                        nota="Opcional. Sin cuenta, tus listas igual se guardan aquí"
                         derecha={
                           <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
                             Entrar

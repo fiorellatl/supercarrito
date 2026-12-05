@@ -33,6 +33,7 @@ export type Tienda = {
   cadena?: CadenaId;
   distrito?: string;
   codigoPostal?: string; // lo necesitan las cadenas que ubican por código postal
+  direccion?: string; // «Avenida Santiago de Surco 15039», tal cual la publica la cadena
   lon: number;
   lat: number;
 };
@@ -107,7 +108,7 @@ type PuntoVtex = {
   pickupPoint?: {
     id?: string;
     friendlyName?: string;
-    address?: { neighborhood?: string; city?: string; postalCode?: string; geoCoordinates?: number[] };
+    address?: { street?: string; number?: string; neighborhood?: string; city?: string; postalCode?: string; geoCoordinates?: number[] };
   };
 };
 
@@ -207,6 +208,7 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         cadena: cadena.id,
         distrito: p?.address?.neighborhood ?? undefined,
         codigoPostal: p?.address?.postalCode ?? undefined,
+        direccion: [p?.address?.street?.trim(), p?.address?.number?.trim()].filter(Boolean).join(" ") || undefined,
         lon: coords[0],
         lat: coords[1],
       });

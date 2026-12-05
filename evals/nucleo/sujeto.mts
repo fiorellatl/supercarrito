@@ -30,7 +30,7 @@ import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
 import { parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
-import { distritoDe } from "../../lib/ubicacion.ts";
+import { distritoDe, quienDespacha } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
 import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/libreta.ts";
 import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
@@ -220,6 +220,9 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       // Dónde vive la familia: el distrito que decide su envío.
       distritoDe: (lat: number, lon: number) => distritoDe({ lat, lon }),
       leerPhoton,
+      // Qué se dice de la tienda que te toca (2026-12-05): «te despacha» solo
+      // con la dirección exacta; nunca distancia.
+      quienDespacha: (despacha: boolean, como: Parameters<typeof quienDespacha>[1], cadena: string) => quienDespacha(despacha, como, cadena),
       // Cada punto de referencia (el del envío por distrito) cae en su distrito,
       // y cada distrito con límite se puede elegir a mano.
       coherenciaDistritos: () => ({

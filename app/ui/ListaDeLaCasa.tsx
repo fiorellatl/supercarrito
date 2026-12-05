@@ -85,7 +85,7 @@ export function HojaInvitar({
   return (
     <Hoja
       titulo={mia ? "Invita a tu casa" : "Lista de la casa"}
-      sub="Quien abra el enlace puede ver y anotar en esta lista, desde su celular. No necesita cuenta."
+      sub="Quien abra el enlace puede ver y anotar en esta lista."
       onCerrar={onCerrar}
       pie={
         <div style={{ display: "grid", gap: 8 }}>

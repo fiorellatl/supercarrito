@@ -984,7 +984,7 @@ export function HojaTottus({
   return (
     <Hoja
       titulo="Agregar en Tottus, paso a paso"
-      sub="Abre cada producto, agrégalo allá y márcalo aquí. Lo que marques se recuerda en este celular."
+      sub="Abre cada producto, agrégalo allá y márcalo aquí."
       onCerrar={onCerrar}
       pie={
         <Boton variante="lleno" style={{ width: "100%" }} onClick={onCerrar}>
