@@ -10,8 +10,8 @@
 //
 // 2026-11-29 — «Kiosko y boleta» (PO, tras probarlo con una familia: «no es
 // memorable» y no se entendía qué hacía). El mostrador es papel kraft; arriba,
-// fijo, el toldo del kiosko con un letrero colgado que cuenta lo que va a tu
-// carrito. Lo que Listaza imprime es una boleta. Al bajar, la historia se
+// fijo, el toldo del kiosko con el nombre pintado en la cenefa (PO, 2026-12-05:
+// sin letreros colgados ni contador). Lo que Listaza imprime es una boleta. Al bajar, la historia se
 // cuenta sola: la ticketera imprime tu lista, dos boletas se comparan y la que
 // gana se lleva el sello, y al final ves la web del supermercado con tu carrito
 // llenándose. Ese último paso es la propuesta de valor y la PO pidió que se vea
@@ -356,28 +356,6 @@ function useEscenas() {
 const tramo = (x: number, desde: number, ancho: number) =>
   Math.min(1, Math.max(0, (x - desde) / ancho));
 
-// El letrero colgado del toldo: se mece cada vez que cambia el número.
-function LetreroCarrito({ n }: { n: number }) {
-  const [vez, setVez] = useState(0);
-  const antes = useRef(n);
-  useEffect(() => {
-    if (antes.current !== n) {
-      antes.current = n;
-      setVez((v) => v + 1);
-    }
-  }, [n]);
-  return (
-    <div
-      key={vez}
-      className={`sc-k-letrero${vez ? " sc-k-mece" : ""}`}
-      aria-live="polite"
-    >
-      <b>{n}</b>
-      <small>en tu carrito</small>
-    </div>
-  );
-}
-
 function Escena1({ p }: { p: number }) {
   // Arranca con dos renglones impresos: la escena nunca se ve vacía (2026-12-04).
   const hasta = 0.32 + 0.68 * Math.min(1, p / 0.7);
@@ -591,16 +569,12 @@ export default function Bienvenida({
   onEntrar,
   onCuenta,
   botonCuenta,
-  enMiLista = 0,
 }: {
   onEntrar: (entrada: Entrada) => void;
-  // Lo que ya está en Mi lista: quien vuelve no tiene que ver «0 en tu carrito»
-  // con su lista llena (mapa del viaje, 2026-12-04).
-  enMiLista?: number;
   // Solo si la cuenta está encendida: quien ya tiene cuenta y llega desde otro
   // celular entra y recupera sus listas.
   onCuenta?: () => void;
-  botonCuenta?: React.ReactNode; // en el toldo, junto al letrero del carrito
+  botonCuenta?: React.ReactNode; // en la cenefa del toldo, a la derecha
 }) {
   const [lista, setLista] = useState("");
   const [pista, setPista] = useState("");
@@ -613,8 +587,8 @@ export default function Bienvenida({
     (t) => setLista((l) => (l.trim() ? `${l.trimEnd()}, ${t}` : t)),
     () => campoRef.current?.focus(),
   );
-  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y el
-  // letrero, para que no se coma la pantalla del celular (2026-12-04).
+  // Arriba, el toldo entero; al bajar se encoge a una franja con el logo y la
+  // cuenta, para que no se coma la pantalla del celular (2026-12-04).
   const [chico, setChico] = useState(false);
   useEffect(() => {
     const mira = () => setChico(window.scrollY > 40);
@@ -643,11 +617,6 @@ export default function Bienvenida({
     campoRef.current?.focus();
   }
 
-  // El letrero cuenta solo lo tuyo: lo que ya está en Mi lista más lo que
-  // escribes aquí (cada renglón o coma es una cosa); el ejemplo de abajo no
-  // suma (PO, 2026-12-04).
-  const enCarrito = enMiLista + lista.split(/[\n,;]+/).filter((x) => x.trim()).length;
-
   const atajo = (texto: string, onClick: () => void) => (
     <button type="button" onClick={onClick} className="sc-boton sc-k-atajo">
       {texto}
@@ -662,12 +631,9 @@ export default function Bienvenida({
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
             {/* Al abrir, el check cae sobre la i: el único momento de marca del inicio. */}
-            <Listaza px={20} momento="entra" />
+            <Listaza px={20} claro momento="entra" />
           </span>
-          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {botonCuenta}
-            <LetreroCarrito n={enCarrito} />
-          </span>
+          {botonCuenta}
         </div>
       </header>
 

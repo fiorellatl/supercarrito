@@ -478,26 +478,19 @@ nav,
 .sc-kiosko h1, .sc-kiosko h2 { font-weight: 800; letter-spacing: -0.045em; line-height: .95; font-variation-settings: 'opsz' 96; }
 .sc-kiosko > section { max-width: 520px; margin-left: auto; margin-right: auto; }
 
-/* El toldo: entero arriba; al bajar, una franja fina con logo y letrero. */
+/* El toldo: franjas cortas y una cenefa roja con el nombre pintado en blanco, como el
+   letrero de una tienda (PO, 2026-12-05: sin letreros colgados ni contador).
+   Al bajar se encoge: quedan unas franjas finas y la cenefa con logo y cuenta. */
 .sc-k-toldo { position: sticky; top: 0; z-index: 30; margin: 0 calc(50% - 50vw); pointer-events: none; }
-.sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 32px, var(--crema) 32px 64px); height: calc(56px + env(safe-area-inset-top, 0px)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); transition: height .2s ease-out; }
-.sc-k-ondas { height: 16px; background: radial-gradient(circle at 16px 0, var(--rojo) 15.5px, transparent 16px) 0 0 / 64px 16px repeat-x, radial-gradient(circle at 48px 0, var(--crema) 15.5px, transparent 16px) 0 0 / 64px 16px repeat-x; filter: drop-shadow(0 4px 2px rgba(0,0,0,.15)); transition: opacity .15s ease-out; }
-.sc-k-toldo-in { position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 56px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; transition: transform .2s ease-out; }
+.sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 32px, var(--crema) 32px 64px); height: calc(20px + env(safe-area-inset-top, 0px)); transition: height .2s ease-out; }
+.sc-k-ondas { height: 72px; background: linear-gradient(var(--rojo), var(--rojo)) 0 0 / 100% 56px no-repeat, radial-gradient(circle at 16px 56px, var(--rojo) 15.5px, transparent 16px) 0 0 / 32px 72px repeat-x; filter: drop-shadow(0 3px 2px rgba(0,0,0,.12)); }
+.sc-k-toldo-in { position: absolute; left: 0; right: 0; top: calc(20px + env(safe-area-inset-top, 0px)); height: 56px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; transition: top .2s ease-out; }
 /* El toldo deja pasar los toques (pointer-events: none); lo que se toca en él los vuelve a recibir. */
 .sc-k-toldo-in button { pointer-events: auto; }
 .sc-k-toldo-chico .sc-k-franjas { height: calc(8px + env(safe-area-inset-top, 0px)); }
-.sc-k-toldo-chico .sc-k-ondas { height: 48px; background: var(--kraft); filter: none; box-shadow: 0 1px 0 var(--linea); }
-.sc-k-toldo-chico .sc-k-toldo-in { transform: translateY(4px); }
-.sc-k-toldo-chico .sc-k-letrero { margin-top: 0; }
-.sc-k-toldo-chico .sc-k-letrero::before, .sc-k-toldo-chico .sc-k-letrero::after { display: none; }
-.sc-k-logo { pointer-events: auto; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--t-sub); letter-spacing: -0.02em; background: var(--boleta); padding: 4px 12px 4px 8px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
-.sc-k-letrero { pointer-events: auto; position: relative; background: var(--carbon); color: var(--boleta); border-radius: 8px; padding: 4px 12px; display: flex; align-items: baseline; gap: 8px; transform-origin: 50% -16px; margin-top: 24px; transition: margin-top .2s ease-out; }
-.sc-k-letrero b { font: 700 var(--t-cuerpo) 'Space Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
-.sc-k-letrero::before, .sc-k-letrero::after { content: ""; position: absolute; top: -16px; width: 2px; height: 16px; background: var(--carbon); }
-.sc-k-letrero::before { left: 12px; } .sc-k-letrero::after { right: 12px; }
-.sc-k-letrero small { font-size: var(--t-meta); font-weight: 500; opacity: .85; }
-.sc-k-mece { animation: sc-k-mece .7s ease-out; }
-@keyframes sc-k-mece { 20% { transform: rotate(-7deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } 100% { transform: none; } }
+.sc-k-toldo-chico .sc-k-ondas { height: 56px; background: var(--rojo); filter: none; box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+.sc-k-toldo-chico .sc-k-toldo-in { top: calc(8px + env(safe-area-inset-top, 0px)); }
+.sc-k-logo { pointer-events: auto; display: flex; align-items: center; }
 
 .sc-k-hero { padding: 24px 0 48px; display: grid; gap: 16px; }
 .sc-k-hero-texto { display: grid; gap: 16px; }
@@ -632,8 +625,7 @@ nav,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-k-mece { animation: none; }
-  .sc-k-franjas, .sc-k-ondas, .sc-k-toldo-in, .sc-k-letrero { transition: none; }
+  .sc-k-franjas, .sc-k-ondas, .sc-k-toldo-in { transition: none; }
 }
 
 /* --- La navegación de Listaza (Navegacion.tsx, 2026-11-30) -----------------
@@ -674,6 +666,9 @@ nav,
   .sc-nav-on { background: #FFFDF6; color: #141414; }
   .sc-nav-check { display: none; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
+  /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */
+  :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); transition: top .2s ease-out; }
+  :root:has(.sc-k-toldo-chico) .sc-nav { top: calc(15px + env(safe-area-inset-top, 0px)); }
 }
 
 /* El micrófono escuchando (voz, 2026-12-03): un anillo rojo que se abre y se

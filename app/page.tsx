@@ -2103,7 +2103,6 @@ export default function App() {
           }}
           onCuenta={cuentaDisponible && !sesion ? () => setHojaCuenta(true) : undefined}
           botonCuenta={botonCuenta}
-          enMiLista={lineasCompra.length}
         />
         {hojaCuenta && (
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
