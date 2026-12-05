@@ -21,6 +21,15 @@ const NOMBRE_CADENA: Record<string, string> = Object.fromEntries(
   Object.values(CADENAS).map((c) => [c.id, c.nombre] as [CadenaId, string])
 );
 
+// Los cinco con carrito por enlace, con su logo oficial (public/supers/).
+const SUPERMERCADOS: { id: CadenaId; nombre: string; logo: string; fondo?: string; escala?: number }[] = [
+  { id: "wong", nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
+  { id: "metro", nombre: "Metro", logo: "/supers/metro.svg", escala: 1.4 },
+  { id: "plazavea", nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
+  { id: "makro", nombre: "Makro", logo: "/supers/makro.svg" },
+  { id: "florayfauna", nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
+].filter((sp) => CADENAS[sp.id as CadenaId]?.verificada) as { id: CadenaId; nombre: string; logo: string; fondo?: string; escala?: number }[];
+
 export function ListaTiendas({
   tiendas,
   elegidaId,
@@ -405,30 +414,24 @@ export default function EligeTienda({
       .map(([c, cod]) => (cod ? tiendaDelAlmacen(tiendas, c, cod) : undefined))
       .filter((t): t is Tienda => !!t);
   }, [almacenes, tiendas]);
-  // Una opción por supermercado (PO, 2026-12-05: «me recomienda un Wong a 2 km
-  // pero tengo un Plaza Vea a 2 cuadras»). De cada cadena general, la tienda que
-  // ella dice que despacha o, si no lo dice, la más cerca; de la más cercana a
-  // la más lejana, y la primera ya marcada. La familia elige de un toque.
-  const opciones = useMemo(() => {
-    if (!lugar || !tiendas || preguntando) return [];
-    const r: { t: Tienda; d: number; despacha: boolean }[] = [];
-    for (const c of ["wong", "metro", "plazavea"]) {
-      const suya = despachan.find((t) => (t.cadena ?? "wong") === c);
-      if (suya) {
-        r.push({ t: suya, d: km(lugar, suya), despacha: true });
-        continue;
-      }
-      let mejor: { t: Tienda; d: number; despacha: boolean } | null = null;
-      for (const t of tiendas.filter((t) => (t.cadena ?? "wong") === c)) {
-        const d = km(lugar, t);
-        if (!mejor || d < mejor.d) mejor = { t, d, despacha: false };
-      }
-      if (mejor) r.push(mejor);
+  // Primero el supermercado, que lo elige la familia (PO, 2026-12-05: «le
+  // tenemos que dejar decidir dónde quiere comprar»; antes la app proponía un
+  // Wong a 2 km a quien tiene un Plaza Vea a dos cuadras). Nada viene marcado.
+  // Después, de ese supermercado, la tienda que él dice que despacha o, si no
+  // lo dice, la más cerca; se cambia con un toque.
+  const [cadenaElegida, setCadenaElegida] = useState<string | null>(null);
+  const marcada = useMemo(() => {
+    if (!cadenaElegida || !lugar || !tiendas) return null;
+    const suya = despachan.find((t) => (t.cadena ?? "wong") === cadenaElegida);
+    if (suya) return { t: suya, despacha: true };
+    if (preguntando) return null;
+    let mejor: { t: Tienda; d: number } | null = null;
+    for (const t of tiendas.filter((t) => (t.cadena ?? "wong") === cadenaElegida)) {
+      const d = km(lugar, t);
+      if (!mejor || d < mejor.d) mejor = { t, d };
     }
-    return r.sort((a, b) => a.d - b.d);
-  }, [lugar, tiendas, despachan, preguntando]);
-  const [marcadaId, setMarcadaId] = useState<string | null>(null);
-  const marcada = opciones.find((o) => o.t.id === marcadaId) ?? opciones[0];
+    return mejor ? { t: mejor.t, despacha: false } : null;
+  }, [cadenaElegida, lugar, tiendas, despachan, preguntando]);
   const como = { punto: !!punto, escrita: !!origen?.etiqueta, precisionM: origen?.precisionM, distrito };
 
 
@@ -573,64 +576,77 @@ export default function EligeTienda({
               </>
             )}
 
-            {lugar && preguntando && opciones.length === 0 && (
-              <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a {punto ? "tu casa" : distrito}…</p>
-            )}
-            {opciones.length > 0 && (
-              <div role="radiogroup" aria-label="Tu supermercado" style={{ display: "grid", gap: 8 }}>
-                {opciones.map((o) => {
-                  const on = o.t.id === marcada?.t.id;
-                  const d = quienDespacha(o.despacha, como, NOMBRE_CADENA[o.t.cadena ?? "wong"] ?? "la cadena");
-                  return (
-                    <button
-                      key={o.t.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => setMarcadaId(o.t.id)}
-                      className="sc-boton"
-                      style={{
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: 12,
-                        textAlign: "left",
-                        borderRadius: 16,
-                        background: on ? color.papel : color.papel2,
-                        border: `${on ? 2 : 1}px solid ${on ? color.tinta : color.renglon}`,
-                        padding: on ? "13px 15px" : "14px 16px",
-                        cursor: "pointer",
-                        font: "inherit",
-                        width: "100%",
-                      }}
-                    >
-                      <span
-                        aria-hidden
+            {lugar && (
+              <div style={{ display: "grid", gap: 10 }}>
+                <p style={{ margin: 0, fontFamily: fuente, fontSize: 17, fontWeight: 700, color: color.tinta }}>¿En qué supermercado compras?</p>
+                <div role="radiogroup" aria-label="Tu supermercado" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                  {SUPERMERCADOS.map((sp, i) => {
+                    const on = sp.id === cadenaElegida;
+                    return (
+                      <button
+                        key={sp.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        aria-label={sp.nombre}
+                        onClick={() => setCadenaElegida(sp.id)}
+                        className="sc-boton"
                         style={{
-                          flex: "none",
-                          width: 26,
-                          height: 26,
-                          borderRadius: 999,
-                          border: on ? 0 : `2px solid ${color.renglon}`,
-                          background: on ? color.tinta : "transparent",
-                          color: "#fff",
+                          gridColumn: i === SUPERMERCADOS.length - 1 && SUPERMERCADOS.length % 2 === 1 ? "1 / -1" : undefined,
+                          position: "relative",
+                          height: 64,
                           display: "grid",
                           placeItems: "center",
-                          fontWeight: 700,
-                          fontSize: 14,
+                          borderRadius: 14,
+                          background: sp.fondo ?? color.blanco,
+                          border: `2px solid ${on ? color.tinta : sp.fondo ?? color.renglon}`,
+                          boxShadow: on ? `0 0 0 2px ${color.tinta}` : "none",
+                          cursor: "pointer",
+                          padding: 8,
                         }}
                       >
-                        {on ? "✓" : ""}
-                      </span>
-                      <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
-                        <span style={{ fontSize: 16, fontWeight: 700, color: color.tinta }}>{o.t.nombre}</span>
-                        {o.t.direccion && <span style={{ ...lapiz, fontSize: 13 }}>{o.t.direccion}</span>}
-                        <span style={{ fontSize: 13.5, fontWeight: 500, color: color.tinta }}>{d.texto}</span>
-                      </span>
-                    </button>
-                  );
-                })}
+                        <img src={sp.logo} alt="" style={{ maxHeight: 34 * (sp.escala ?? 1), maxWidth: "80%" }} />
+                        {on && (
+                          <span
+                            aria-hidden
+                            style={{ position: "absolute", top: -8, right: -8, width: 24, height: 24, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700 }}
+                          >
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
+            {cadenaElegida && !marcada && preguntando && (
+              <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué tienda de {NOMBRE_CADENA[cadenaElegida]} te despacha…</p>
+            )}
+            {marcada && (() => {
+              const d = quienDespacha(marcada.despacha, como, NOMBRE_CADENA[marcada.t.cadena ?? "wong"] ?? "la cadena");
+              return (
+                <div style={{ display: "flex", alignItems: "flex-start", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
+                  {d.segura && (
+                    <span aria-hidden style={{ flex: "none", width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>
+                      ✓
+                    </span>
+                  )}
+                  <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
+                    <span style={{ fontSize: 16, fontWeight: 700, color: color.tinta }}>{marcada.t.nombre}</span>
+                    {marcada.t.direccion && <span style={{ ...lapiz, fontSize: 13 }}>{marcada.t.direccion}</span>}
+                    <span style={{ fontSize: 13.5, fontWeight: 500, color: color.tinta }}>{d.texto}</span>
+                    <button
+                      type="button"
+                      onClick={() => setVerTodas(true)}
+                      style={{ justifySelf: "start", border: 0, background: "none", padding: 0, marginTop: 2, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, textDecoration: "underline", cursor: "pointer", minHeight: 36 }}
+                    >
+                      ¿Te llega de otra tienda? Cámbiala
+                    </button>
+                  </span>
+                </div>
+              );
+            })()}
 
             <button
               type="button"
@@ -655,13 +671,15 @@ export default function EligeTienda({
             >
               Ver mi lista
             </button>
-            <button
-              type="button"
-              onClick={() => setVerTodas(true)}
-              style={{ border: 0, background: "none", color: color.tinta, fontFamily: fuente, fontSize: 14, textDecoration: "underline", cursor: "pointer", minHeight: 40 }}
-            >
-              Compro en otra tienda
-            </button>
+            {!lugar && (
+              <button
+                type="button"
+                onClick={() => setVerTodas(true)}
+                style={{ border: 0, background: "none", color: color.tinta, fontFamily: fuente, fontSize: 14, textDecoration: "underline", cursor: "pointer", minHeight: 40 }}
+              >
+                Elegir tu tienda de la lista
+              </button>
+            )}
           </>
         )}
       </div>
