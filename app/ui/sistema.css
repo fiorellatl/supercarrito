@@ -835,3 +835,14 @@ nav,
   .sc-listo h1 { font-size: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-listo-check path { animation: none; stroke-dashoffset: 0; } }
+
+/* Mi lista como boleta (revisión «de plantilla», 2026-12-05). Una hoja blanca,
+   renglones con línea punteada y el borde dentado abajo, como el inicio. */
+.sc-boleta-lista {
+  background: #fff; padding: 4px 14px 22px; border-radius: 4px 4px 0 0;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+.sc-boleta-lista .sc-fila { background: transparent !important; border-radius: 0 !important; margin: 0 !important; padding: 12px 0 !important; border-bottom: 1.5px dashed var(--renglon); }
+.sc-boleta-lista > .sc-fila:last-child, .sc-boleta-lista > div:last-child > .sc-fila:last-child { border-bottom: 0; }
+.sc-cartelito:hover { text-decoration: underline; text-underline-offset: 3px; }

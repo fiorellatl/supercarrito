@@ -2662,7 +2662,10 @@ export default function App() {
 
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
-              <div style={{ marginTop: vacia ? 0 : 14 }}>
+              {/* Mi lista es una boleta (revisión «de plantilla», 2026-12-05): una
+                  hoja blanca con renglones punteados y borde dentado, como lo que
+                  imprime Listaza en el inicio; no tarjetas sueltas. */}
+              <div className={lineasCompra.length > 0 ? "sc-boleta-lista" : undefined} style={{ marginTop: vacia ? 0 : 14 }}>
                 {lineasCompra.map((l, n) => {
                   const suyos = (items ?? []).filter((i) => i.lineaId === l.id);
                   // Las líneas recién llegadas entran una detrás de otra (orden), y
