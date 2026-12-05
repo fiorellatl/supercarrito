@@ -1,0 +1,32 @@
+# Temporal (2026-12-05): baja las fotos de los platos desde Wikimedia Commons,
+# que no se alcanza desde el entorno de desarrollo en la nube, y las deja en la
+# rama. Se borra antes de mergear.
+name: Fotos de los platos
+on:
+  push:
+    branches: [claude/project-thread-0qkiat]
+    paths: [scripts/fotos-platos.mjs, fotos-informe/pedido.txt]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bajar fotos
+        run: node scripts/fotos-platos.mjs $(cat fotos-informe/pedido.txt) | tee fotos-informe/salida.txt
+      - name: Hoja de contacto
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null || true
+          cd public/platos && montage *.jpg -auto-orient -thumbnail 300x220 -set label '%t' -pointsize 16 -geometry +6+6 -tile 6x ../../fotos-informe/hoja.jpg
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/platos data/fotos-platos.json fotos-informe
+          git commit -m "Fotos de los platos desde Wikimedia Commons (automático)" || exit 0
+          git push
