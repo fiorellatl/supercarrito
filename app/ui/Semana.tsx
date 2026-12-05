@@ -194,15 +194,25 @@ export default function Semana({
       aria-label={lugar === "recetas" ? "Recetas" : "Planificar la semana"}
       style={{ position: "fixed", inset: 0, zIndex: 30, background: color.fondo, overflowY: "auto", fontFamily: fuente }}
     >
-      <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 16px 120px" }}>
-        {vista === "necesito" ? (
-          <header style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-            <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
-            <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.02em", color: color.tinta }}>Para tu semana</h1>
-          </header>
-        ) : (
-          <Pestanas lugar={lugar} onLugar={onLugar} />
-        )}
+      {/* El toldo también aquí (revisión «de plantilla», 2026-12-05): Mi lista y
+          Compras lo tenían y Semana/Recetas no; al cambiar de pestaña parecía otra
+          app. En el escritorio baja el contenido para que el menú no lo tape. */}
+      <header className="sc-semana-cabeza" style={{ position: "sticky", top: 0, zIndex: 2 }}>
+        <div style={{ background: color.papaya, padding: "calc(10px + env(safe-area-inset-top, 0px)) 0 4px" }}>
+          <div style={{ maxWidth: 760, margin: "0 auto", padding: "0 16px" }}>
+            {vista === "necesito" ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 0 8px" }}>
+                <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
+                <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.02em", color: "#fff" }}>Para tu semana</h1>
+              </div>
+            ) : (
+              <Pestanas lugar={lugar} onLugar={onLugar} />
+            )}
+          </div>
+        </div>
+        <div className="sc-toldo" aria-hidden />
+      </header>
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "8px 16px 120px" }}>
 
         {vista === "necesito" ? (
           <Necesito
@@ -392,7 +402,7 @@ export default function Semana({
 
 function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSemana) => void }) {
   return (
-    <div role="tablist" aria-label="Semana o recetas" style={{ display: "flex", gap: 22, margin: "2px 0 10px" }}>
+    <div role="tablist" aria-label="Semana o recetas" style={{ display: "flex", gap: 22, margin: 0 }}>
       {(["semana", "recetas"] as const).map((l) => {
         const activa = lugar === l;
         return (
@@ -410,8 +420,9 @@ function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSe
               fontSize: 26,
               fontWeight: 700,
               letterSpacing: "-0.02em",
-              color: activa ? color.tinta : color.lapiz2,
-              borderBottom: `3px solid ${activa ? color.rojo : "transparent"}`,
+              // Sobre el rojo del toldo: la activa en blanco con su raya, la otra apagada.
+              color: activa ? "#fff" : "rgba(255,255,255,.62)",
+              borderBottom: `3px solid ${activa ? "#fff" : "transparent"}`,
               cursor: "pointer",
             }}
           >

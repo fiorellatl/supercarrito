@@ -182,14 +182,14 @@ async function recorrido(browser, tamano) {
   }
 
   // 3. Sin tienda: Compras y Semana no piden tienda, y volver lleva al inicio (no a la pregunta).
-  for (const [lugar, salir] of [["Compras", "flecha"], ["Semana", "atras"]]) {
+  // Compras también es pestaña sin flecha (2026-12-05): las dos se dejan con «atrás».
+  for (const lugar of ["Compras", "Semana"]) {
     const t = `sin tienda: inicio → ${lugar} → volver`;
     const s = await abrir(browser, vp);
     await toca(s.page, new RegExp(`^${lugar}`));
     await revisar(t, tamano, `${lugar} pidió la tienda`, ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
-    if (salir === "flecha") await toca(s.page, /^Volver$/);
-    // Semana y Recetas son pestañas, sin X (PO, 2026-12-04): se sale con «atrás».
-    else await atras(s.page);
+    // Semana, Recetas y Compras son pestañas, sin X ni flecha: se sale con «atrás».
+    await atras(s.page);
     await revisar(t, tamano, "volver dejó en la pregunta de la tienda", ve(s.page, /A dónde te llevan/).then((x) => !x), () => lista(s.page));
     await revisar(t, tamano, "volver no llevó al inicio", ve(s.page, /Pásame/), () => lista(s.page));
     await sano(t, tamano, s);

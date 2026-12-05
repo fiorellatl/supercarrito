@@ -722,6 +722,8 @@ nav,
   .sc-nav-lugar svg { display: none; }
   .sc-nav-on { background: #FFFDF6; color: #141414; }
   .sc-nav-check { display: none; }
+  /* Semana y Recetas: el menú fijo va arriba, sobre el toldo; el título baja (2026-12-05). */
+  .sc-semana-cabeza > div:first-child { padding-top: 64px !important; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
   /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */
   :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); transition: transform .15s ease-in; }
