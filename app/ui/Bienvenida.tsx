@@ -501,7 +501,7 @@ function Escena3({ p }: { p: number }) {
           <div
             className="sc-k-carga"
             style={{
-              width: `${Math.min(100, (p / 0.15) * 100)}%`,
+              transform: `scaleX(${Math.min(1, p / 0.15).toFixed(3)})`,
               opacity: p > 0.17 ? 0 : 1,
             }}
           />
@@ -512,10 +512,9 @@ function Escena3({ p }: { p: number }) {
           </div>
           <div className="sc-k-web-cuerpo">
             <h4>Mi carrito</h4>
-            {RENGLONES.map((r) => {
-              const ve = visibles.includes(r);
+            {visibles.map((r) => {
               return (
-                <div key={r.n} className={`sc-k-item${ve ? " sc-k-ve" : ""}`}>
+                <div key={r.n} className="sc-k-item">
                   <svg viewBox="0 0 40 40" aria-hidden>
                     {DIBUJOS[r.dibujo]}
                   </svg>
@@ -526,12 +525,11 @@ function Escena3({ p }: { p: number }) {
                 </div>
               );
             })}
-            <div
-              className={`sc-k-item${completo ? " sc-k-ve" : ""}`}
-              style={{ border: 0, color: "#666" }}
-            >
-              <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
-            </div>
+            {completo && (
+              <div className="sc-k-item" style={{ border: 0, color: "#666" }}>
+                <span>+ {PRODUCTOS - RENGLONES.length} productos más</span>
+              </div>
+            )}
             <div className="sc-k-subtotal">
               <span>Subtotal</span>
               <span>{soles(subtotal)}</span>
@@ -551,7 +549,7 @@ function Escena3({ p }: { p: number }) {
       <p className={`sc-k-pagas${p > 0.82 ? " sc-k-ve" : ""}`}>
         Revisas, pagas en Metro y listo.
       </p>
-      <p className="sc-k-nota">
+      <p className="sc-k-nota sc-k-nota-web">
         Así se ve tu carrito en la web del supermercado.
       </p>
     </>
@@ -591,7 +589,10 @@ export default function Bienvenida({
   // cuenta, para que no se coma la pantalla del celular (2026-12-04).
   const [chico, setChico] = useState(false);
   useEffect(() => {
-    const mira = () => setChico(window.scrollY > 40);
+    // Con dos umbrales: se encoge pasados los 56 px y vuelve a abrirse recién
+    // cerca de arriba, así nunca duda en el borde (revisión, 2026-12-05).
+    const mira = () =>
+      setChico((c) => (c ? window.scrollY > 16 : window.scrollY > 56));
     mira();
     window.addEventListener("scroll", mira, { passive: true });
     return () => window.removeEventListener("scroll", mira);

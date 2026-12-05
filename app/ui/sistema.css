@@ -481,15 +481,21 @@ nav,
 /* El toldo: franjas cortas y una cenefa roja con el nombre pintado en blanco, como el
    letrero de una tienda (PO, 2026-12-05: sin letreros colgados ni contador).
    Al bajar se encoge: quedan unas franjas finas y la cenefa con logo y cuenta. */
-.sc-k-toldo { position: sticky; top: 0; z-index: 30; margin: 0 calc(50% - 50vw); pointer-events: none; }
-.sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 32px, var(--crema) 32px 64px); height: calc(20px + env(safe-area-inset-top, 0px)); transition: height .2s ease-out; }
-.sc-k-ondas { height: 72px; background: linear-gradient(var(--rojo), var(--rojo)) 0 0 / 100% 56px no-repeat, radial-gradient(circle at 16px 56px, var(--rojo) 15.5px, transparent 16px) 0 0 / 32px 72px repeat-x; filter: drop-shadow(0 3px 2px rgba(0,0,0,.12)); }
-.sc-k-toldo-in { position: absolute; left: 0; right: 0; top: calc(20px + env(safe-area-inset-top, 0px)); height: 56px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; transition: top .2s ease-out; }
+.sc-k-toldo { position: sticky; top: 0; z-index: 30; margin: 0 calc(50% - 50vw); pointer-events: none; transition: transform .15s ease-in; }
+/* Encogerse NO le cambia el alto a la página (revisión de animaciones, 2026-12-05):
+   antes perdía 28 px, el navegador corregía el scroll y el toldo temblaba entre
+   las dos formas. Ahora siempre mide lo mismo y se encoge subiendo 12 px
+   (transform); las ondas se apagan y queda la cenefa lisa con su sombra. */
+.sc-k-franjas { background: repeating-linear-gradient(90deg, var(--rojo) 0 32px, var(--crema) 32px 64px); height: calc(20px + env(safe-area-inset-top, 0px)); }
+.sc-k-ondas { height: 72px; position: relative; }
+.sc-k-ondas::before { content: ""; position: absolute; inset: 0 0 16px; background: var(--rojo); box-shadow: 0 1px 0 rgba(0,0,0,0); transition: box-shadow .15s ease-in; }
+.sc-k-ondas::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 16px 56px, var(--rojo) 15.5px, transparent 16px) 0 0 / 32px 72px repeat-x; filter: drop-shadow(0 3px 2px rgba(0,0,0,.12)); transition: opacity .15s ease-in; }
+.sc-k-toldo-in { position: absolute; left: 0; right: 0; top: calc(20px + env(safe-area-inset-top, 0px)); height: 56px; max-width: 520px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
 /* El toldo deja pasar los toques (pointer-events: none); lo que se toca en él los vuelve a recibir. */
 .sc-k-toldo-in button { pointer-events: auto; }
-.sc-k-toldo-chico .sc-k-franjas { height: calc(8px + env(safe-area-inset-top, 0px)); }
-.sc-k-toldo-chico .sc-k-ondas { height: 56px; background: var(--rojo); filter: none; box-shadow: 0 1px 0 rgba(0,0,0,.12); }
-.sc-k-toldo-chico .sc-k-toldo-in { top: calc(8px + env(safe-area-inset-top, 0px)); }
+.sc-k-toldo-chico { transform: translateY(-12px); transition: transform .2s ease-out; }
+.sc-k-toldo-chico .sc-k-ondas::before { box-shadow: 0 1px 0 rgba(0,0,0,.12); transition: box-shadow .2s ease-out; }
+.sc-k-toldo-chico .sc-k-ondas::after { opacity: 0; transition: opacity .2s ease-out; }
 .sc-k-logo { pointer-events: auto; display: flex; align-items: center; }
 
 .sc-k-hero { padding: 24px 0 48px; display: grid; gap: 16px; }
@@ -526,7 +532,10 @@ nav,
 .sc-k-solo { --logo: 20px; }
 
 /* Las escenas: fijas mientras bajas, con el contenido visible desde el primer cuadro. */
-.sc-k-fija { position: sticky; top: var(--toldo); height: calc(100svh - var(--toldo)); overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding: 16px 0; box-sizing: border-box; }
+/* Ancladas arriba (2026-12-05): el título no se mueve y lo de abajo se imprime
+   hacia abajo, como la ticketera. Centradas, cada fila nueva empujaba el título
+   hacia arriba. El alto descuenta la barra de abajo del celular, si está. */
+.sc-k-fija { position: sticky; top: var(--toldo); height: calc(100svh - var(--toldo) - var(--sc-nav, 0px)); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; padding: 24px 0 16px; box-sizing: border-box; }
 .sc-k-escena h2 { font-size: var(--t-h2); margin-bottom: 24px; }
 .sc-k-ranura { height: 16px; border-radius: 8px; background: var(--carbon); margin: 0 -8px; position: relative; z-index: 2; }
 .sc-k-rollo { margin: -8px 8px 0; will-change: clip-path; }
@@ -543,35 +552,53 @@ nav,
 .sc-k-cmp b.sc-k-barato { color: var(--rojo-texto); font-weight: 700; }
 .sc-k-cmp-cab { font-size: var(--t-meta); color: var(--gris); font-weight: 500; }
 .sc-k-cmp-cab span:nth-child(n+2) { text-align: right; }
-.sc-k-cmp-total { border-bottom: 0; padding-top: 8px; font-weight: 700; opacity: 0; transition: opacity .2s ease-out; }
+.sc-k-cmp-total { border-bottom: 0; padding-top: 8px; font-weight: 700; }
 .sc-k-cmp-total:not(.sc-k-ve), .sc-k-ahorro:not(.sc-k-ve) { display: none; }
 .sc-k-cmp-total b { font-weight: 700; }
-.sc-k-ahorro { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--carbon); color: var(--boleta); font-weight: 700; font-size: var(--t-cuerpo); opacity: 0; transform: translateY(4px); transition: opacity .2s ease-out, transform .2s ease-out; }
+.sc-k-ahorro { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--carbon); color: var(--boleta); font-weight: 700; font-size: var(--t-cuerpo); }
 .sc-k-ahorro b { color: #FF8A73; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sc-k-cmp-total.sc-k-ve, .sc-k-ahorro.sc-k-ve { opacity: 1; transform: none; }
+/* El total y el ahorro aparecen cuando ya está todo sumado: asoman 4 px. */
+@keyframes sc-k-asoma { from { opacity: 0; transform: translateY(4px); } }
+.sc-k-cmp-total.sc-k-ve { animation: sc-k-asoma .2s ease-out both; }
+.sc-k-ahorro.sc-k-ve { animation: sc-k-asoma .3s ease-out both; }
 
 /* La web del supermercado: es de Metro, así que usa su letra y su rojo. */
 .sc-k-web { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 32px -12px rgba(20,20,20,.4); border: 1px solid rgba(0,0,0,.08); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #222; }
 .sc-k-barra { background: var(--kraft); padding: 8px 12px; }
 .sc-k-url { background: #fff; border-radius: 999px; padding: 4px 12px; font-size: var(--t-sec); display: flex; gap: 8px; align-items: center; color: var(--gris); overflow: hidden; white-space: nowrap; }
 .sc-k-url b { font-weight: 500; color: var(--carbon); }
-.sc-k-carga { height: 4px; background: #FFD100; }
+.sc-k-carga { height: 4px; background: #FFD100; transform-origin: left; }
 .sc-k-metro { background: #FFD100; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; }
 .sc-k-metro img { height: 32px; display: block; }
 .sc-k-metro span { font-size: var(--t-sec); font-weight: 700; background: #fff; border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums; }
 .sc-k-web-cuerpo { padding: 8px 12px 12px; }
 .sc-k-web-cuerpo h4 { margin: 0 0 4px; font-size: var(--t-cuerpo); }
-.sc-k-item { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid #EEE; font-size: var(--t-sec); opacity: 0; transform: translateX(24px); transition: opacity .2s ease-out, transform .2s ease-out; }
-.sc-k-item.sc-k-ve { opacity: 1; transform: none; }
+/* Cada producto cae dentro del carrito al agregarse; el subtotal baja con él.
+   Lo que aún no está no ocupa lugar: un carrito nunca se ve con huecos. */
+@keyframes sc-k-cae { from { opacity: 0; transform: translateY(-8px); } }
+.sc-k-item { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid #EEE; font-size: var(--t-sec); animation: sc-k-cae .2s ease-out both; }
 .sc-k-item svg { width: 32px; height: 32px; flex: 0 0 auto; background: var(--kraft); border-radius: 8px; padding: 2px; box-sizing: border-box; }
 .sc-k-item span { flex: 1; min-width: 0; }
 .sc-k-item em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sc-k-subtotal { display: flex; justify-content: space-between; font-weight: 700; font-size: var(--t-cuerpo); padding-top: 8px; font-variant-numeric: tabular-nums; }
 .sc-k-pagar { margin-top: 8px; background: #E30613; color: #fff; text-align: center; border-radius: 8px; padding: 12px; font-weight: 700; font-size: var(--t-sec); opacity: .7; pointer-events: none; user-select: none; }
-.sc-k-pegatina { position: absolute; right: -8px; top: -16px; background: var(--carbon); color: var(--boleta); font-size: var(--t-meta); font-weight: 700; line-height: 1.2; padding: 8px 12px; border-radius: 8px; transform: rotate(6deg) scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-.sc-k-pegatina.sc-k-ve { transform: rotate(6deg) scale(1); }
-.sc-k-pagas { margin: 16px 0 8px; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; opacity: 0; transition: opacity .3s ease-out; }
-.sc-k-pagas.sc-k-ve { opacity: 1; }
+.sc-k-pegatina { position: absolute; right: 4px; top: -16px; background: var(--carbon); color: var(--boleta); font-size: var(--t-meta); font-weight: 700; line-height: 1.2; padding: 8px 12px; border-radius: 8px; transform: rotate(6deg) scale(0); transition: transform .15s ease-in; }
+/* Se pega con un golpecito: el único rebote del inicio, junto al check del logo. */
+.sc-k-pegatina.sc-k-ve { transform: rotate(6deg) scale(1); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.sc-k-pagas { margin: 16px 0 8px; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; opacity: 0; transition: opacity .15s ease-in; }
+.sc-k-pagas.sc-k-ve { opacity: 1; transition: opacity .2s ease-out; }
+/* En el celular la web de Metro va más compacta, para que el cierre quepa sobre la barra. */
+@media (max-width: 899px) {
+  .sc-k-item { padding: 2px 0; }
+  .sc-k-item svg { width: 28px; height: 28px; }
+}
+/* Celulares bajitos (iPhone SE): la escena 3 se aprieta para que el cierre se lea. */
+@media (max-width: 899px) and (max-height: 720px) {
+  .sc-k-fija { padding-top: 16px; }
+  .sc-k-escena h2 { margin-bottom: 12px; }
+  .sc-k-item { padding: 1px 0; }
+  .sc-k-pagar, .sc-k-nota-web { display: none; }
+}
 
 .sc-k-cierre { padding: 48px 0 8px; display: grid; gap: 16px; }
 /* «Hasta la lista, baby.»: una sola boleta con cuatro renglones; en el escritorio, dos por dos. */
@@ -614,7 +641,7 @@ nav,
   .sc-k-supers ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .sc-k-tienda { height: 96px; }
   .sc-k-solo { --logo: 24px; }
-  .sc-k-fija { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-content: safe center; align-items: center; }
+  .sc-k-fija { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-content: start; align-items: start; padding-top: max(48px, 10vh); }
   .sc-k-visual { max-width: 600px; width: 100%; justify-self: end; }
   .sc-k-renglon, .sc-k-cmp { font-size: var(--t-cuerpo); }
   .sc-k-cmp { grid-template-columns: minmax(0, 1fr) 72px 72px; }
@@ -625,7 +652,7 @@ nav,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-k-franjas, .sc-k-ondas, .sc-k-toldo-in { transition: none; }
+  .sc-k-toldo, .sc-k-ondas::before, .sc-k-ondas::after, .sc-k-fija > *, .sc-k-item, .sc-k-cmp-total, .sc-k-ahorro, .sc-k-pagas, .sc-k-pegatina { transition: none !important; animation: none !important; }
 }
 
 /* --- La navegación de Listaza (Navegacion.tsx, 2026-11-30) -----------------
@@ -667,8 +694,8 @@ nav,
   .sc-nav-check { display: none; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
   /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */
-  :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); transition: top .2s ease-out; }
-  :root:has(.sc-k-toldo-chico) .sc-nav { top: calc(15px + env(safe-area-inset-top, 0px)); }
+  :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); transition: transform .15s ease-in; }
+  :root:has(.sc-k-toldo-chico) .sc-nav { transform: translate(-50%, -12px); transition: transform .2s ease-out; }
 }
 
 /* El micrófono escuchando (voz, 2026-12-03): un anillo rojo que se abre y se
