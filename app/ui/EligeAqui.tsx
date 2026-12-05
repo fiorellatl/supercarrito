@@ -18,7 +18,7 @@ import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
 import Boton from "@/app/ui/Boton";
 import Sello from "@/app/ui/Sello";
-import { referenciaDe } from "@/lib/presentacion";
+import { masBarataPorMedida, precioComparable, referenciaDe } from "@/lib/presentacion";
 
 export default function EligeAqui({
   ingrediente,
@@ -45,12 +45,14 @@ export default function EligeAqui({
   notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
-  // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
-  // foto y precio; las primeras doce, y el resto con un botón que se ve
+  // Muchas opciones a la vista (PO, 2026-11-29): con foto y precio (en
+  // renglones desde 2026-12-05); las primeras doce, y el resto con un botón que se ve
   // (PO, 2026-12-05: «Ver más» era un enlace chico y no se notaba).
   const PRIMERAS = 12;
   const [todas, setTodas] = useState(false);
   const visibles = todas ? opciones : opciones.slice(0, PRIMERAS);
+  // Entre todas las opciones, no solo las visibles: la etiqueta no cambia al tocar «Ver más».
+  const masBarata = masBarataPorMedida(opciones);
   return (
     <div
       className="sc-entra"
@@ -71,59 +73,69 @@ export default function EligeAqui({
         </div>
       </div>}
 
-      <div role="list" className="sc-elige-rejilla" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 7, padding: enHoja ? "0 0 2px" : "10px 12px 2px" }}>
+      {/* En renglones, no en rejilla (revisión «de plantilla», 2026-12-05): la
+          rejilla de tres cortaba los nombres en tres líneas, como una tienda
+          online cualquiera. En renglón se lee el nombre entero y, a la derecha,
+          el precio y cuánto sale el kilo, el litro o la unidad. */}
+      <div role="list" style={{ display: "grid", gap: 6, padding: enHoja ? "0 0 2px" : "10px 12px 2px" }}>
         {visibles.map((o) => {
           const agotado = o.disponible === false;
+          const marcada = !!marcadaSku && o.sku === marcadaSku;
+          const barata = !agotado && !!o.sku && o.sku === masBarata;
+          const comparable = barata ? precioComparable(o) : undefined;
           return (
             <button
               key={o.sku ?? o.nombre}
               role="listitem"
               type="button"
               onClick={() => onElegir(o)}
-              aria-pressed={marcadaSku ? o.sku === marcadaSku : undefined}
+              aria-pressed={marcadaSku ? marcada : undefined}
               className="sc-boton"
-              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${agotado ? ", hoy no hay" : ""}`}
+              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
-                display: "grid",
-                gridTemplateRows: "auto 1fr auto",
-                gap: 4,
-                justifyItems: "center",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
                 width: "100%",
-                padding: "8px 6px 8px",
-                borderRadius: 14,
+                padding: "8px 12px 8px 8px",
+                borderRadius: 12,
                 background: color.blanco,
-                border: `1px solid ${marcadaSku && o.sku === marcadaSku ? color.tinta : color.renglon}`,
-                boxShadow: marcadaSku && o.sku === marcadaSku ? `0 0 0 1.5px ${color.tinta}` : "none",
+                border: `1px solid ${marcada ? color.tinta : color.renglon}`,
+                boxShadow: marcada ? `0 0 0 1.5px ${color.tinta}` : "none",
                 cursor: "pointer",
                 font: "inherit",
-                textAlign: "center",
+                textAlign: "left",
                 minWidth: 0,
+                minHeight: 64,
                 opacity: agotado ? 0.55 : 1,
               }}
             >
               <Foto src={o.imagen} alt={o.nombre ?? ingrediente} apagada={agotado} />
-              <span
-                style={{
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: color.tinta,
-                  lineHeight: 1.25,
-                  display: "-webkit-box",
-                  WebkitLineClamp: 3,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
-                  wordBreak: "break-word",
-                }}
-              >
-                {o.nombre ?? o.marca}
-              </span>
-              <NotaOpcion nota={notaDe?.(o)} />
-              <span>
-                {agotado ? (
-                  <Sello tono="problema">hoy no hay</Sello>
-                ) : (
-                  <Precio o={o} />
+              <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
+                {barata && comparable && (
+                  <span style={{ fontSize: 12, fontWeight: 700, color: color.ladrillo }}>
+                    ★ Más barato {comparable.u === "unidad" ? "por unidad" : `por ${comparable.u === "kg" ? "kilo" : "litro"}`}
+                  </span>
                 )}
+                <span
+                  style={{
+                    fontSize: 14,
+                    fontWeight: 500,
+                    color: color.tinta,
+                    lineHeight: 1.3,
+                    display: "-webkit-box",
+                    WebkitLineClamp: 2,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
+                    wordBreak: "break-word",
+                  }}
+                >
+                  {o.nombre ?? o.marca}
+                </span>
+                <NotaOpcion nota={notaDe?.(o)} />
+              </span>
+              <span style={{ flex: "0 0 auto" }}>
+                {agotado ? <Sello tono="problema">hoy no hay</Sello> : <Precio o={o} alDerecho />}
               </span>
             </button>
           );
@@ -168,11 +180,11 @@ const enlace: React.CSSProperties = {
 //
 // Oferta (PO, 2026-12-05): solo cuando la tienda misma publica que hoy cobra
 // menos que su precio regular. «antes S/ X» deja ver de dónde sale.
-export function Precio({ o }: { o: ProductoWong }) {
+export function Precio({ o, alDerecho = false }: { o: ProductoWong; alDerecho?: boolean }) {
   const ref = referenciaDe(o);
   const oferta = o.precioAntes != null && o.precio != null && o.precioAntes > o.precio;
   return (
-    <span style={{ display: "grid", gap: 1, justifyItems: "center" }}>
+    <span style={{ display: "grid", gap: 1, justifyItems: alDerecho ? "end" : "center", textAlign: alDerecho ? "right" : "center" }}>
       {ref.tamano && (
         <span style={{ fontSize: 12, fontWeight: 700, color: color.tinta }}>{ref.tamano}</span>
       )}

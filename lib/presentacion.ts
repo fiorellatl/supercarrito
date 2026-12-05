@@ -12,6 +12,8 @@ export type Tamano = { cantidad: number; unidad: "g" | "kg" | "ml" | "l" | "un";
 const PATRON =
   /(\d+(?:[.,]\d+)?)\s*(kg|kilos?|g|gr|grs|gramos|ml|l|lt|lts|litros?)\b(?:\s*(?:x|×)\s*(\d+))?/i;
 const PACK = /(?:pack|paquete|bolsa|caja)?\s*(?:x|×)\s*(\d+)\s*(?:un|unid|unidades)?\b/i;
+// «Huevos Pardos 30un», «Bandeja 15 Unid» (2026-12-05): unidades sin la x.
+const UNIDADES = /\b(\d+)\s*(?:un|und|unid|unidades)\b/i;
 
 /** Lee «500 g», «1 kg», «400 ml», «1.5 L», «Pack x6» de un texto. */
 export function leerTamano(texto?: string): Tamano | undefined {
@@ -28,6 +30,11 @@ export function leerTamano(texto?: string): Tamano | undefined {
   const p = texto.match(PACK);
   if (p) {
     const n = parseInt(p[1], 10);
+    if (n > 1) return { cantidad: n, unidad: "un" };
+  }
+  const u = texto.match(UNIDADES);
+  if (u) {
+    const n = parseInt(u[1], 10);
     if (n > 1) return { cantidad: n, unidad: "un" };
   }
   return undefined;
@@ -61,4 +68,38 @@ export function referenciaDe(p: ProductoWong): { tamano?: string; porUnidad?: st
   if (!(base.div > 0) || (base.u !== "unidad" && Math.abs(base.div - 1) < 1e-9)) return { tamano };
   const por = Math.round((p.precio / base.div) * 100) / 100;
   return { tamano, porUnidad: base.u === "unidad" ? `S/ ${por.toFixed(2)} c/u` : `S/ ${por.toFixed(2)} el ${base.u}` };
+}
+
+// El precio por kilo, litro o unidad como número, para comparar opciones entre
+// sí (2026-12-05). Al peso, el precio ya es el del kilo.
+export function precioComparable(p: ProductoWong): { valor: number; u: "kg" | "L" | "unidad" } | undefined {
+  if (p.precio == null || p.disponible === false) return undefined;
+  if (p.unidadVenta === "kg") return { valor: p.precio, u: "kg" };
+  const t = leerTamano(p.presentacion) ?? leerTamano(p.nombre);
+  if (!t || !(t.cantidad > 0)) return undefined;
+  // `cantidad` ya trae multiplicado el pack (2 × 400 g = 800 g).
+  if (t.unidad === "g") return { valor: p.precio / (t.cantidad / 1000), u: "kg" };
+  if (t.unidad === "kg") return { valor: p.precio / t.cantidad, u: "kg" };
+  if (t.unidad === "ml") return { valor: p.precio / (t.cantidad / 1000), u: "L" };
+  if (t.unidad === "l") return { valor: p.precio / t.cantidad, u: "L" };
+  return { valor: p.precio / t.cantidad, u: "unidad" };
+}
+
+// «★ Más barato»: la opción que sale más barata por kilo, litro o unidad entre
+// las que se pueden comparar (la misma medida, al menos tres). Es una etiqueta,
+// no un orden: el orden sigue siendo el del catálogo.
+export function masBarataPorMedida(opciones: ProductoWong[]): string | undefined {
+  const con = opciones
+    .map((o) => ({ o, c: precioComparable(o) }))
+    .filter((x): x is { o: ProductoWong; c: NonNullable<ReturnType<typeof precioComparable>> } => !!x.c && !!x.o.sku);
+  if (con.length < 3) return undefined;
+  const cuenta = new Map<string, number>();
+  for (const x of con) cuenta.set(x.c.u, (cuenta.get(x.c.u) ?? 0) + 1);
+  const u = [...cuenta.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const mismas = con.filter((x) => x.c.u === u);
+  if (mismas.length < 3) return undefined;
+  mismas.sort((a, b) => a.c.valor - b.c.valor);
+  // Empate: no hay una más barata que decir.
+  if (Math.abs(mismas[0].c.valor - mismas[1].c.valor) < 0.005) return undefined;
+  return mismas[0].o.sku;
 }
