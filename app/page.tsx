@@ -1261,7 +1261,7 @@ export default function App() {
   // cantidad, como líneas nuevas. Se busca por el nombre exacto del producto,
   // que es la búsqueda que mejor acierta en Wong.
   function repetir(c: { lineas: { nombre: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] }) {
-    const ya = new Set(libreta.lineas.map((l) => clave(l.texto)));
+    const ya = new Set(libreta.lineas.map((l) => clave(quitarCantidadInicial(l.texto))));
     const nuevas = c.lineas.filter((x) => !ya.has(clave(x.nombre)));
     if (nuevas.length === 0) {
       setAviso({ texto: "Todo eso ya está en tu lista." });
@@ -2460,6 +2460,9 @@ export default function App() {
                   },
                   { clave: "captura", texto: "Foto o captura", onClick: () => archivoRef.current?.click() },
                   { clave: "menu", texto: "Planificar la semana", onClick: () => irA("semana") },
+                  // Todas las formas de agregar detrás del mismo «+» (W5, 2026-12-04).
+                  { clave: "receta", texto: "De una receta", onClick: () => irA("recetas") },
+                  ...(casaMia ? [{ clave: "casa", texto: "Lista de la casa", onClick: () => ir("listacasa") }] : []),
                   ...listas.slice(0, 4).map((x) => ({
                     clave: `lista-${x.id}`,
                     texto: x.nombre,
@@ -2517,6 +2520,49 @@ export default function App() {
                   </div>
                 );
               })}
+
+              {/* Una sola lista (mapa del viaje, W5, 2026-12-04): lo que la casa
+                  anotó en la Lista de la casa se ve aquí y se trae con un toque,
+                  sin ir a buscarlo a Compras. Solo lo que aún no está en Mi lista. */}
+              {casaMia && (() => {
+                const ya = new Set(libreta.lineas.map((l) => clave(quitarCantidadInicial(l.texto))));
+                const nuevas = porComprar(casaMia.copia).filter((x) => !ya.has(clave(x.nombre)));
+                if (nuevas.length === 0) return null;
+                return (
+                  <div
+                    style={{
+                      marginTop: 14,
+                      padding: "10px 12px 10px 14px",
+                      borderRadius: 14,
+                      background: color.papel,
+                      border: `1.5px solid ${color.renglon}`,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => ir("listacasa")}
+                      style={{ flex: 1, minWidth: 0, textAlign: "left", border: 0, background: "none", padding: 0, font: "inherit", cursor: "pointer", minHeight: 44 }}
+                    >
+                      <b style={{ display: "block", fontSize: 15, color: color.tinta }}>
+                        La casa anotó {nuevas.length === 1 ? "1 cosa" : `${nuevas.length} cosas`}
+                      </b>
+                      <span style={{ ...lapiz, fontSize: 13, display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {nuevas.map((x) => x.nombre).join(", ")}
+                      </span>
+                    </button>
+                    <Boton
+                      variante="fantasma"
+                      chico
+                      onClick={() => repetir({ lineas: nuevas.map((x) => ({ nombre: x.nombre, cantidad: x.cantidad, unidad: x.unidad })) })}
+                    >
+                      Traer
+                    </Boton>
+                  </div>
+                );
+              })()}
 
               {/* Lo que no está en la tienda se dice arriba: la lista sigue en el
                   orden en que se escribió, pero lo que falta no queda escondido
@@ -2892,7 +2938,8 @@ export default function App() {
 
                 {listas.length > 0 && (
                   <>
-                    <Seccion>Tus listas</Seccion>
+                    {/* Una lista guardada es una compra para repetir, no otra lista (W5). */}
+                    <Seccion>Listas para repetir</Seccion>
                     {listas.map((l) => {
                       const activas = l.lineas.filter((x) => x.activa).length;
                       return (
