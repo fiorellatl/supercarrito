@@ -1,5 +1,5 @@
 {
-  "_nota": "Fotos de Wikimedia Commons con licencia libre (scripts/fotos-platos.mjs). Autor y licencia se muestran bajo cada foto.",
+  "_nota": "Fotos de Wikimedia Commons con licencia libre (scripts/fotos-platos.mjs), con autor y licencia bajo cada foto. Las marcadas «propia» son de Listaza: el script no las toca y no llevan crédito.",
   "platos": {
     "aji-de-gallina": {
       "recetas": [
@@ -180,10 +180,11 @@
         "acomer-lomo-saltado"
       ],
       "foto": "/platos/lomo-saltado.jpg",
-      "autor": "WikiHes",
-      "licencia": "CC BY-SA 4.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Lomo-saltado-perudelights.jpg"
+      "propia": true,
+      "autor": null,
+      "licencia": null,
+      "licenciaUrl": null,
+      "pagina": null
     },
     "menestron": {
       "recetas": [

@@ -7,10 +7,11 @@ import datos from "@/data/fotos-platos.json";
 
 export type FotoPlato = {
   foto: string;
-  autor: string;
-  licencia: string;
+  propia?: boolean; // de Listaza: sin crédito que dar
+  autor: string | null;
+  licencia: string | null;
   licenciaUrl: string | null;
-  pagina: string;
+  pagina: string | null;
 };
 
 const porReceta = new Map<string, FotoPlato>();

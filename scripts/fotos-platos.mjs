@@ -152,6 +152,7 @@ await mkdir("public/platos", { recursive: true });
 
 for (const [clave, plato] of Object.entries(PLATOS)) {
   if (soloEstos.length && !soloEstos.includes(clave)) continue;
+  if (previas[clave]?.propia) { console.log(`· ${clave}: foto propia, no se toca`); continue; }
   const vistos = [];
   let elegida = null;
   for (const fuente of plato.fuentes) {

@@ -21,6 +21,7 @@ export default function FotoPlato({ foto, nombre }: { foto: Foto; nombre: string
         decoding="async"
         style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 16, display: "block", background: color.fondo }}
       />
+      {foto.autor && foto.licencia && (
       <figcaption style={{ marginTop: 6, fontSize: 11.5, lineHeight: 1.35, color: color.lapiz }}>
         Foto: {foto.autor} ·{" "}
         {foto.licenciaUrl ? (
@@ -29,8 +30,9 @@ export default function FotoPlato({ foto, nombre }: { foto: Foto; nombre: string
           foto.licencia
         )}{" "}
         ·{" "}
-        <a href={foto.pagina} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Wikimedia Commons</a>
+        {foto.pagina ? <a href={foto.pagina} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Wikimedia Commons</a> : "Wikimedia Commons"}
       </figcaption>
+      )}
     </figure>
   );
 }
