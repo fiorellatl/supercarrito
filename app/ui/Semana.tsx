@@ -20,6 +20,8 @@ import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
 import BuscadorRecetas from "@/app/ui/BuscadorRecetas";
 import IconoPlato from "@/app/ui/IconoPlato";
+import FotoPlato, { Miniatura } from "@/app/ui/FotoPlato";
+import { fotoDe } from "@/lib/fotos-platos";
 import { MarcaCheck } from "@/app/ui/Logo";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
 import { repositorioRecetas, repositorioSemana } from "@/lib/recetas-store";
@@ -495,6 +497,7 @@ function Dias({
 
 function FilaReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; onClick: () => void }) {
   const puesto = dias.length > 0;
+  const foto = receta.propia ? null : fotoDe(receta.id);
   const datos = [
     `${numero(receta.rinde)} ${receta.rinde === 1 ? "porción" : "porciones"}`,
     receta.minutos ? `${receta.minutos} min` : null,
@@ -504,7 +507,7 @@ function FilaReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; on
     <li>
       <button className="sc-boton sc-receta" onClick={onClick}>
         <span className="sc-receta-icono">
-          <IconoPlato emoji={receta.emoji} propia={receta.propia} px={30} />
+          {foto ? <Miniatura foto={foto} px={48} /> : <IconoPlato emoji={receta.emoji} propia={receta.propia} px={30} />}
         </span>
         <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
           <span style={{ fontWeight: 500, color: color.tinta, fontSize: 16, lineHeight: 1.2 }}>{receta.nombre}</span>
@@ -554,6 +557,7 @@ function HojaPlato({
   const porciones = porcionesDe(p);
   const personas = p.adultos + p.ninos;
   const nombreMomento = MOMENTOS.find((m) => m.clave === receta.momento)?.nombre ?? "";
+  const foto = receta.propia ? null : fotoDe(receta.id);
 
   const alternarDia = (d: Dia) =>
     setP((x) => ({ ...x, dias: x.dias.includes(d) ? x.dias.filter((y) => y !== d) : [...x.dias, d].sort() as Dia[] }));
@@ -594,6 +598,7 @@ function HojaPlato({
         </div>
       }
     >
+      {foto && <FotoPlato foto={foto} nombre={receta.nombre} />}
       <Contador etiqueta="Adultos" valor={p.adultos} onCambio={(v) => setP((x) => ({ ...x, adultos: v }))} />
       <Contador etiqueta="Niños" valor={p.ninos} onCambio={(v) => setP((x) => ({ ...x, ninos: v }))} />
       {p.ninos > 0 && (

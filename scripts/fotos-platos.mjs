@@ -8,7 +8,14 @@
 //   "archivo:Nombre.jpg"  un archivo de Commons elegido a mano
 //   "es:Título"           la foto principal del artículo de Wikipedia
 //   "buscar:palabras"     la primera foto libre que da el buscador de Commons
-// Escribe public/platos/<plato>.jpg y data/fotos-platos.json.
+// Escribe public/platos/<plato>.jpg y data/fotos-platos.json. Después se
+// achican (720 px y miniaturas cuadradas de 120 px en public/platos/mini/):
+//   for f in public/platos/*.jpg; do
+//     convert "$f" -auto-orient -strip -resize '720x720>' -quality 78 -interlace JPEG "$f"
+//     convert "$f" -thumbnail 120x120^ -gravity center -extent 120x120 -strip -quality 75 "public/platos/mini/${f##*/}"
+//   done
+// Ojo: Commons no se alcanza desde el entorno de la nube; el 5 dic se corrió en
+// GitHub Actions.
 //   node scripts/fotos-platos.mjs            todos los platos
 //   node scripts/fotos-platos.mjs lomo-saltado aji-de-gallina
 
