@@ -22,7 +22,7 @@ vuelve con lista o compras ve **«Hola de nuevo»** (su lista, su última compra
 usó la app). Una vez por compra (3 h a 21 días después): **«¿Llegó todo?»** Sí · Faltó algo (lo
 marcado vuelve a la lista) · No la compré (sale de Mis gastos) · Ahora no; se guarda aparte
 (`repositorioCierres`), la compra no se reescribe. Por aprender: ¿cuántas familias contestan?
-Queda W5 (una lista, una puerta) para después del PR 25.
+**W5 (PR aparte):** una lista, una puerta. Lo que la casa anotó en la Lista de la casa y no está en Mi lista se ve arriba de Mi lista («La casa anotó 2 cosas: pan, leche» · Traer); el «+» junta todas las formas de agregar (foto, semana, receta, Lista de la casa, listas guardadas); en Compras las listas guardadas se llaman «Listas para repetir».
 
 ## ▶️ Voz: dictar la lista y buscar recetas hablando (2026-12-03, aprobado por la PO)
 
