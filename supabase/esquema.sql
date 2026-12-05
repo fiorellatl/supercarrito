@@ -179,6 +179,7 @@ begin
   if yo is null then return false; end if;
   delete from public.listas_de_usuario where usuario = yo;
   delete from public.recetas_de_usuario where usuario = yo;
+  delete from public.preferencias_de_usuario where usuario = yo; -- 2026-12-05
   delete from auth.users where id = yo;
   return true;
 end $$;
@@ -200,3 +201,98 @@ grant execute on function public.borrar_mi_cuenta() to authenticated;
 --    en Redirect URLs, https://listaza.netlify.app y https://deploy-preview-*--listaza.netlify.app
 -- 4. NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_KEY (la «publishable key»)
 --    van en netlify.toml. Sin ellas, Listaza funciona igual y no ofrece cuenta.
+
+-- ---------------------------------------------------------------------------
+-- Conteos anónimos (2026-12-05, aprobado por la PO). Siete pasos del viaje, a
+-- lo más uno por día y por celular (lib/conteos.ts). Lo único que llega es el
+-- paso y un número al azar del celular: sin nombre, correo, dirección ni
+-- productos. El día lo pone la base, en hora de Lima.
+-- La tabla NO tiene políticas: desde el navegador nadie la lee. Solo se
+-- escribe por la función, que acepta los siete pasos y nada más.
+
+create table if not exists public.conteos (
+  paso text not null check (paso in ('abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio')),
+  visitante uuid not null,
+  dia date not null default (now() at time zone 'America/Lima')::date,
+  primary key (paso, visitante, dia)
+);
+
+alter table public.conteos enable row level security;
+revoke all on public.conteos from anon, authenticated;
+
+create or replace function public.contar_paso(p_paso text, p_visitante uuid)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.conteos (paso, visitante)
+  values (p_paso, p_visitante)
+  on conflict do nothing;
+$$;
+
+revoke all on function public.contar_paso(text, uuid) from public;
+grant execute on function public.contar_paso(text, uuid) to anon, authenticated;
+
+-- Para mirar (SQL Editor). Personas distintas por paso en los últimos 14 días:
+--   select paso, count(distinct visitante) as personas
+--   from public.conteos
+--   where dia >= (now() at time zone 'America/Lima')::date - 14
+--   group by paso
+--   order by array_position(array['abrio','anoto','direccion','precios','comparo','carrito','volvio'], paso);
+-- Mis preferencias (2026-12-05): marcas, cómo come la casa, qué valora, el
+-- hogar y dónde le gusta comprar. Una fila por persona; cada quien lee,
+-- cambia y BORRA solo la suya (borrar todo desde la pantalla borra la fila).
+
+create table if not exists public.preferencias_de_usuario (
+  usuario uuid primary key default auth.uid() references auth.users on delete cascade,
+  preferencias jsonb not null default '{}'::jsonb,
+  actualizada timestamptz not null default now()
+);
+
+alter table public.preferencias_de_usuario enable row level security;
+
+drop policy if exists "cada quien ve sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien ve sus preferencias" on public.preferencias_de_usuario
+  for select using (auth.uid() = usuario);
+
+drop policy if exists "cada quien crea sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien crea sus preferencias" on public.preferencias_de_usuario
+  for insert with check (auth.uid() = usuario);
+
+drop policy if exists "cada quien cambia sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien cambia sus preferencias" on public.preferencias_de_usuario
+  for update using (auth.uid() = usuario) with check (auth.uid() = usuario);
+
+drop policy if exists "cada quien borra sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien borra sus preferencias" on public.preferencias_de_usuario
+  for delete using (auth.uid() = usuario);
+
+-- ---------------------------------------------------------------------------
+-- Encuesta para quienes prueban solas (2026-12-05, pedido de la PO): la página
+-- /encuesta (lib/encuesta.ts). Sin datos personales: cinco respuestas cortas.
+-- Igual que los conteos: la tabla NO tiene políticas (nadie la lee desde el
+-- navegador) y solo se escribe por la función, que acepta un objeto chico.
+-- Las respuestas se leen aquí, en el SQL Editor:
+--   select creada, respuestas from public.encuestas order by creada desc;
+
+create table if not exists public.encuestas (
+  id bigint generated always as identity primary key,
+  creada timestamptz not null default now(),
+  respuestas jsonb not null check (jsonb_typeof(respuestas) = 'object' and pg_column_size(respuestas) < 8000)
+);
+
+alter table public.encuestas enable row level security;
+revoke all on public.encuestas from anon, authenticated;
+
+create or replace function public.guardar_encuesta(p_respuestas jsonb)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.encuestas (respuestas) values (p_respuestas);
+$$;
+
+revoke all on function public.guardar_encuesta(jsonb) from public;
+grant execute on function public.guardar_encuesta(jsonb) to anon, authenticated;

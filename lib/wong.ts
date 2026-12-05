@@ -37,8 +37,14 @@ export async function buscarEnWong(
   }
 
   // Proveedor real. Ante cualquier fallo, se dice; no se inventa.
+  // Un reintento: Wong a veces contesta 500 una vez y a la siguiente no
+  // (prueba de punta a punta, 2026-12-05). Sin él, la línea caía en la
+  // búsqueda genérica y «pan de molde» mostraba todos los panes.
   try {
-    return await buscarEnWongVtex(ingrediente, cadena);
+    return await buscarEnWongVtex(ingrediente, cadena).catch(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+      return buscarEnWongVtex(ingrediente, cadena);
+    });
   } catch (e) {
     console.warn(
       `[${cadena.nombre}] "${ingrediente}" falló (${e instanceof Error ? e.message : "error"}).`

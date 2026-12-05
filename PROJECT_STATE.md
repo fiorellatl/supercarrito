@@ -4,6 +4,59 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Pruebas con familias y siete conteos anónimos (2026-12-05, aprobado por la PO)
+
+Siguiente paso decidido: dos semanas sin funciones nuevas para ver a 5 casas hacer su compra real con
+Listaza (piloto con Wenz, sesiones del 9 al 13 de diciembre, decisión el 21). Plan, guion y reglas de
+decisión en el doc «Listaza: semana de pruebas con familias» (claude.ai/artifact/MtLmDzT1WNbhWdLYG4rZNN).
+Lo observado va a `design/bitacora-de-uso.md`.
+**Conteos** (`lib/conteos.ts`): abrió · anotó · dio su dirección · vio precios · comparó · abrió el carrito ·
+volvió (abrió otra vez entre 1 y 14 días después). Cada paso, a lo más una vez por día y por celular; viaja
+solo el paso y un número al azar del celular, por la función `contar_paso` de Supabase (tabla `conteos` sin
+políticas: nadie la lee desde el navegador). Apagado sin `NEXT_PUBLIC_CONTEOS=1`. Evals Q (9 casos).
+/privacidad lo dice. Por aprender: en qué paso se va la gente cuando nadie la mira.
+
+## ▶️ Mis preferencias (2026-12-05, pedido de la PO; en PR, esperando su ok)
+
+Nueva pantalla desde el menú de cuenta (también **sin cuenta**: el menú ahora se abre para todos,
+con «Entrar a tu cuenta» arriba) y desde Compras. Cinco preguntas que se abren una a una, se
+guardan al tocar y se pueden dejar «para después»: marcas (me gustan / prefiero evitarlas, por
+góndola o buscando, las de tus compras primero), cómo comes (8 opciones con **Me gusta** u **Lo
+necesito**), qué valoras (+ «¿te aviso si hay uno parecido más barato?»), tu hogar (adultos,
+niños, mascotas) y dónde compras (tu supermercado de siempre, uno o comparar, delivery o recojo).
+Lo que **sí cambia hoy** (`lib/mis-preferencias.ts`, evals P): «Lo necesito» **saca** de las
+opciones lo que el nombre o la góndola dicen que lo lleva (y lo dice: «Saqué 5 que llevan lactosa ·
+Verlas igual»; si ninguna sirve, nada se pone solo); «Me gusta» y tus marcas **solo ordenan** (lo
+escrito manda: «arroz faraón» pone Faraón primero); «Ahorrar» ordena por precio del kilo; «parecido
+y más barato» aparece en la línea solo si dijo que sí; el hogar es lo primero que propone Semana;
+«siempre en el mismo» apaga la barra «En Metro te sale…» de Mi lista y «recojo» compara sin envío.
+Calidad, ofertas, comer sano y equilibrio **se guardan pero aún no cambian nada** (la pantalla lo
+dice). **Aprender sin preguntar:** si eliges la misma marca 3 veces entre varias (del historial),
+Mi lista pregunta una vez «¿Es tu marca?»; «No, gracias» no vuelve a preguntar.
+Guardado: celular (`listaza.preferencias.v1`) y, con sesión, tabla `preferencias_de_usuario` (RLS:
+cada quien lee, cambia y borra la suya). «Borrar lo que me contaste» borra las dos.
+Por aprender: ¿cuántos abren la pantalla? ¿qué sección contestan primero? ¿aceptan la marca notada?
+
+## ▶️ Prueba de punta a punta al agregar productos (2026-12-05, antes de mostrarla)
+
+Lista real de WhatsApp contra Wong, Metro, Plaza Vea y Makro de verdad. Arreglado: la **plancha de
+24 latas** de Makro pasaba por «parecida» a una lata y Makro salía S/ 494 más caro (`piezasDelEnvase`,
+lib/homologar.ts); **«leche gloria 6»** en Plaza Vea ponía 6 paquetes de 6 (36 latas, S/ 125): ahora
+6 latas = 1 paquete; **al peso también hay paso**: «½ kg de carne molida» (de 400 en 400 g) decía
+500 g y al carrito viajaban 800 g → ahora propone «Llevar 800 g» (y «2 kg de pollo» propone 2,1 kg;
+eval F-010 cambiada). El orden de opciones: «limones» ya no trae marshmallows, «six pack de cerveza»
+ya no pone un combo de pollo ni la Cero, lo que calza va primero (bandeja de 15, bolsa de 1 kg, jamón
+al peso). Lo escrito a mano sin marca («agua») abre sus opciones solo, sin tocar «Elegir» (pedido de
+la PO, prototipo esperando su ok). Evals B-040, C-042…045. **Marca sin tipo** («leche gloria», «detergente bolívar»): se pregunta
+solo con los de esa marca (decisión de la PO); si lo escrito nombra uno solo, ese va. La hoja de
+elegir muestra 12 y un botón «Ver N opciones más» (hasta 24). Si la tienda no contesta, un
+reintento y nunca la búsqueda genérica («¿Cuál pan?» por «pan de molde» venía de un 500 de Wong).
+**Buscador, barrido de ~130 términos** (Wong, Metro, Plaza Vea): plurales, tildes y tipeos («arros»,
+«aseite», «papel igienico», «quedo edam», «inka kola») ya los resuelve el buscador de la tienda. Se
+arregló: sin resultado se afloja quitando palabras del final (no salta a la primera palabra) y se
+ordena contra lo escrito («mayonesa alacena» → primero Alacena); si una búsqueda larga trae otra cosa,
+se prueba aflojando y gana la más parecida. Evals B-041…050 (grabadas) y H-022.
+
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 
 Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:

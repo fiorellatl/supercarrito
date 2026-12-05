@@ -656,8 +656,10 @@ nav,
 .sc-k-pie::before { content: ""; display: block; height: 12px; margin: 0 -16px; background: radial-gradient(circle at 10px 0, var(--kraft) 9.5px, transparent 10px) 0 0 / 20px 12px repeat-x; }
 .sc-k-pie-in { max-width: 520px; margin: 0 auto; padding-top: 32px; display: grid; gap: 24px; }
 .sc-k-pie-marca { display: grid; gap: 12px; justify-items: start; }
-.sc-k-pie-marca .sc-k-logo { color: var(--carbon); }
+/* Sobre el pie oscuro: la palabra en blanco y el check sigue rojo (2026-12-05: salía negro sobre negro). */
+.sc-k-pie-marca .sc-k-logo > span[role=img] { color: var(--boleta) !important; }
 .sc-k-pie p { margin: 0; font-size: var(--t-cuerpo); color: var(--boleta); font-weight: 500; }
+.sc-k-pie p.sc-k-pie-voz { font-size: var(--t-sec); font-weight: 400; color: var(--linea); line-height: 1.5; max-width: 44ch; }
 .sc-k-pie-datos { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1.5px dashed var(--gris); display: grid; gap: 4px; font-size: var(--t-sec); line-height: 1.5; }
 
 /* Escritorio: el kiosko ocupa todo el ancho; cada bloque en dos columnas. */
@@ -772,6 +774,61 @@ nav,
   .sc-cuenta-menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; width: auto; }
 }
 
+/* --- Mis preferencias (2026-12-05) -------------------------------------------
+   Cinco preguntas en la libreta: renglones, no tarjetas. Lo único que grita es
+   el check rojo de la marca cuando una pregunta ya tiene respuesta. */
+.sc-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sc-pref { max-width: 640px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px calc(120px + var(--abajo)); }
+.sc-pref-volver { width: 44px; height: 44px; margin-left: -4px; border-radius: 999px; border: 1px solid var(--renglon); background: #fff; color: var(--tinta); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.sc-pref-titulo { font-size: clamp(34px, 9vw, 50px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 26px 0 12px; color: var(--tinta); text-wrap: balance; }
+.sc-pref-intro { font-size: 16.5px; line-height: 1.5; color: var(--lapiz); margin: 0; max-width: 52ch; }
+.sc-pref-avance { display: flex; align-items: flex-end; gap: 8px 14px; margin: 18px 0 24px; flex-wrap: wrap; }
+.sc-pref-checks { display: inline-flex; gap: 6px; }
+/* Un renglón corto por pregunta: el check cae encima cuando se contesta. */
+.sc-pref-hueco { width: 26px; height: 24px; border-bottom: 2px solid var(--renglon); display: grid; place-items: end center; padding-bottom: 3px; }
+.sc-pref-preguntas { border-top: 1px solid var(--renglon); }
+.sc-pref-pregunta { border-bottom: 1px solid var(--renglon); }
+.sc-pref-cabeza { width: 100%; display: grid; grid-template-columns: 26px 1fr 22px; gap: 12px; align-items: start; padding: 20px 2px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sc-pref-marca { padding-top: 3px; display: grid; justify-items: center; }
+.sc-pref-punto { width: 20px; height: 0; margin-top: 17px; border-bottom: 2px solid var(--lapiz-2); }
+.sc-pref-h { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--tinta); }
+.sc-pref-flecha { color: var(--lapiz); padding-top: 3px; transition: transform 220ms var(--curva); }
+.sc-pref-pregunta[data-abierta] .sc-pref-flecha { transform: rotate(180deg); }
+.sc-pref-cuerpo { background: #fff; border: 1px solid var(--renglon); border-radius: 20px; padding: 18px 16px 16px; margin: -4px 0 20px; }
+.sc-pref-pie { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--papel-2); }
+.sc-pref-gracias { font-size: 14px; font-weight: 600; color: var(--tinta); min-height: 20px; }
+.sc-pref-fichas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sc-pref-ficha { min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--renglon); background: #fff; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.sc-pref-ficha[data-tono="tinta"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.sc-pref-ficha[data-tono="evitar"] { border-color: var(--ladrillo); color: var(--ladrillo); text-decoration: line-through; }
+.sc-pref-modo { display: flex; max-width: 440px; gap: 4px; padding: 4px; border-radius: 999px; background: var(--papel); }
+.sc-pref-modo button { flex: 1; min-height: 38px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--lapiz); cursor: pointer; padding: 0 10px; }
+.sc-pref-modo button[data-activo] { background: var(--tinta); color: #fff; }
+.sc-pref-buscar { display: flex; align-items: center; gap: 8px; min-height: 46px; margin: 14px 0 10px; padding: 0 12px; border: 1.5px solid var(--renglon); border-radius: 14px; color: var(--lapiz); }
+.sc-pref-buscar:focus-within { border-color: var(--tinta); }
+.sc-pref-buscar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: var(--tinta); }
+.sc-pref-gondolas { display: flex; gap: 16px; overflow-x: auto; margin: 0 -16px 12px; padding: 0 16px; border-bottom: 1px solid var(--papel-2); }
+.sc-pref-gondolas button { flex: 0 0 auto; min-height: 40px; border: 0; border-bottom: 2.5px solid transparent; background: none; padding: 0 1px; font: inherit; font-size: 14px; font-weight: 600; color: var(--lapiz); white-space: nowrap; cursor: pointer; }
+.sc-pref-gondolas button[data-activo] { color: var(--tinta); border-bottom-color: var(--papaya); }
+.sc-pref-quitar { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; border: 0; border-radius: 999px; background: var(--papel); padding: 0 12px; font: inherit; font-size: 14px; color: var(--tinta); cursor: pointer; }
+.sc-pref-dietas { list-style: none; margin: 0; padding: 0; }
+.sc-pref-dietas li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--papel-2); }
+.sc-pref-dietas li:last-child { border-bottom: 0; }
+.sc-pref-segmento { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--papel); }
+.sc-pref-segmento button { min-height: 34px; border: 0; border-radius: 999px; background: none; padding: 0 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--lapiz); cursor: pointer; }
+.sc-pref-segmento button[data-activo] { background: var(--tinta); color: #fff; }
+.sc-pref-segmento button[data-activo][data-necesito] { background: #c8321f; }
+.sc-pref-contador { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--papel-2); }
+.sc-pref-mas-menos { display: inline-flex; align-items: center; border: 1.5px solid var(--renglon); border-radius: 999px; }
+.sc-pref-mas-menos button { width: 42px; height: 42px; border: 0; background: none; font-size: 21px; color: var(--tinta); cursor: pointer; }
+.sc-pref-mas-menos button:disabled { color: var(--renglon); }
+.sc-pref-borrar { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ladrillo); cursor: pointer; }
+.sc-pref-confirmar { display: grid; gap: 12px; padding: 16px; background: #fff; border: 1px solid var(--renglon); border-radius: 16px; }
+.sc-pref-nota { padding: 16px; background: #fff; border: 1.5px solid var(--tinta); border-radius: 18px; margin: 0 0 22px; }
+.sc-pref-nota-lista { margin: 14px 0 0; padding: 12px 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-pref-flecha { transition: none; }
+}
 /* ── Tu carrito ya está en el supermercado (propuesta 2026-12-05) ───────────
    Lo que imprime Listaza es una boleta (como en el inicio): aquí se imprime la
    tuya. Una sola cosa memorable —la boleta dentada— y todo lo demás callado. */
@@ -835,6 +892,11 @@ nav,
   .sc-listo h1 { font-size: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-listo-check path { animation: none; stroke-dashoffset: 0; } }
+.sc-pref-leyenda { display: grid; gap: 10px; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1.5px solid var(--tinta); }
+.sc-pref-leyenda > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.sc-pref-leyenda dt { font-size: 14px; font-weight: 700; color: var(--tinta); }
+.sc-pref-leyenda dt[data-necesito] { color: #c8321f; }
+.sc-pref-leyenda dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--lapiz); }
 
 /* Mi lista como boleta (revisión «de plantilla», 2026-12-05). Una hoja blanca,
    renglones con línea punteada y el borde dentado abajo, como el inicio. */

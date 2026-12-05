@@ -52,6 +52,7 @@ import {
   repositorioLibreta,
   repositorioListas,
   repositorioPerfil,
+  repositorioMisPreferencias,
   type CompraCerrada,
   type ListaGuardada,
 } from "@/lib/perfil-store";
@@ -76,6 +77,7 @@ import type { LineaExtraida } from "@/lib/evidencia";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
 import { enlaceSoloWeb, entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
+import { contar } from "@/lib/conteos";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { LineaAValorar, Tienda } from "@/lib/tienda";
 
@@ -129,6 +131,19 @@ import {
 } from "@/app/ui/Revisar";
 import type { LineaAComparar } from "@/lib/comparar";
 import PantallaCalma from "@/app/ui/PantallaCalma";
+import MisPreferenciasPantalla, { SugerenciaMarca } from "@/app/ui/MisPreferencias";
+import {
+  descartarSugerencia,
+  estadoDe as estadoPrefs,
+  motivoFuera,
+  marcaParaSugerir,
+  marcarMarca,
+  opcionesCon,
+  notaDe as notaDeOpcion,
+  parecidoMasBarato,
+  preferenciasVacias,
+  type MisPreferencias,
+} from "@/lib/mis-preferencias";
 import CarritoListo, { type CarritoEntregado } from "@/app/ui/CarritoListo";
 import Chequeo, { type Pepa } from "@/app/ui/Chequeo";
 
@@ -178,19 +193,43 @@ type MenuResumen = { numero: string; nombre: string; platos: string[] };
 // El servidor propone candidatos; quien elige es la memoria de la familia. Cada
 // ambigüedad que el perfil resuelve es una pregunta que no hicimos.
 
-function resolver(data: CarritoApi, perfil: Perfil) {
+function resolver(data: CarritoApi, perfil: Perfil, prefs: MisPreferencias = preferenciasVacias()) {
   let evitadas = 0;
 
   const items: ItemResuelto[] = data.items.map((it) => {
     const { alternativas, ...defecto } = it;
-    const candidatos = [defecto as ProductoWong, ...(alternativas ?? [])];
+    // Mis preferencias (2026-12-05): lo que la familia necesita evitar sale de
+    // las opciones; lo que le gusta va primero. Sin preferencias, el orden del
+    // catálogo queda intacto (lib/mis-preferencias.ts).
+    const opciones = opcionesCon([defecto as ProductoWong, ...(alternativas ?? [])], prefs, it.ingrediente);
+    // Se elige solo entre las que sirven; las que se sacaron se guardan al
+    // final para que la hoja diga cuántas fueron y deje verlas igual.
+    const candidatos = opciones.candidatos;
+    const guardados = opciones.ningunaSirve ? candidatos : [...candidatos, ...opciones.fuera.map((f) => f.producto)];
     const pref = preferenciaDe(perfil, it.ingrediente);
-    const { elegido, porPerfil } = elegir(candidatos, pref);
+    const eleccion = elegir(candidatos, pref);
+    let elegido = eleccion.elegido;
+    const { porPerfil } = eleccion;
     // «pan» no dice cuál; «pan bimbo integral» sí. Si la marca del propuesto ya
     // está en lo que escribió, no hay nada que preguntar.
     const encontrados = candidatos.filter((c) => c.encontrado);
     const dijoLaMarca = !!elegido?.marca && clave(it.ingrediente).includes(clave(elegido.marca));
-    const porElegir = !porPerfil && encontrados.length > 1 && !dijoLaMarca;
+    // Pero la marca sola no dice cuál: «leche gloria» es lata, caja o six
+    // pack; «detergente bolívar», polvo o líquido. Si la marca tiene varios,
+    // se pregunta SOLO con los de esa marca (decisión de la PO, 2026-12-05).
+    // Si lo escrito nombra uno solo de ellos (lo que viene de una boleta o de
+    // «Repetir» trae el nombre entero), ese es y no se pregunta.
+    const deLaMarca = dijoLaMarca ? encontrados.filter((c) => !!c.marca && clave(c.marca) === clave(elegido!.marca!)) : [];
+    const palabras = clave(it.ingrediente).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    const nombrados = deLaMarca.filter((c) => palabras.every((w) => clave(c.nombre ?? "").includes(w)));
+    const unoNombrado = nombrados.length === 1 && deLaMarca.length > 1 ? nombrados[0] : undefined;
+    if (unoNombrado && !porPerfil) elegido = unoNombrado;
+    const preguntarMarca = dijoLaMarca && deLaMarca.length > 1 && !unoNombrado;
+    // Si ninguna sirve para lo que necesita evitar, nada se pone solo.
+    // Y si se sacó alguna, la familia elige igual: ve por qué y decide ella.
+    const porElegir =
+      opciones.ningunaSirve ||
+      (!porPerfil && (((encontrados.length > 1 || opciones.fuera.length > 0) && !dijoLaMarca) || preguntarMarca));
 
     if (porPerfil && candidatos.length > 1) evitadas++;
 
@@ -200,9 +239,9 @@ function resolver(data: CarritoApi, perfil: Perfil) {
 
     return {
       ingrediente: it.ingrediente,
-      candidatos,
+      candidatos: preguntarMarca ? deLaMarca : guardados,
       elegido,
-      porPerfil,
+      porPerfil: opciones.ningunaSirve ? false : porPerfil,
       porElegir,
       cantidadPedida: it.cantidadPedida,
       unidadPedida: it.unidadPedida,
@@ -244,7 +283,7 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
   // «una bolsa de pan»: no sabemos cuántos trae. Se pregunta; ni 1 ni lo de siempre.
   if (it.envasePedido) return undefined;
   if (it.cantidadPedida != null && it.unidadPedida)
-    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida).cantidad;
+    return cantidadSegunVenta(it.elegido ?? {}, it.cantidadPedida, it.unidadPedida, it.ingrediente).cantidad;
 
   const pref = preferenciaDe(perfil, it.ingrediente);
   const habitual = pref?.cantidadHabitual;
@@ -265,7 +304,7 @@ function cantidadDe(it: ItemResuelto, perfil: Perfil): number | undefined {
 // familia no haya elegido una cantidad.
 function propuestaDe(it: ItemResuelto) {
   if (it.cantidadElegida != null || it.cantidadPedida == null || !it.unidadPedida || !it.elegido) return undefined;
-  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida).propuesta;
+  return cantidadSegunVenta(it.elegido, it.cantidadPedida, it.unidadPedida, it.ingrediente).propuesta;
 }
 
 function subtotalDe(it: ItemResuelto, perfil: Perfil): number | undefined {
@@ -375,6 +414,15 @@ export default function App() {
   const [listo, setListo] = useState(false);
 
   const [perfil, setPerfil] = useState<Perfil>(perfilVacio());
+  // Mis preferencias (2026-12-05): lo que la familia nos contó. Sin cuenta, en
+  // el celular; con sesión, también en la cuenta.
+  const [misPrefs, setMisPrefs] = useState<MisPreferencias>(preferenciasVacias());
+  const misPrefsRef = useRef(misPrefs);
+  misPrefsRef.current = misPrefs;
+  const [prefsAbiertas, setPrefsAbiertas] = useState(false);
+  // La marca que elegiste 3 veces y aún no nos dijiste si es tuya.
+  const [sugerencia, setSugerencia] = useState<{ marca: string; veces: number } | undefined>();
+  const [verExcluidas, setVerExcluidas] = useState(false);
   const [compras, setCompras] = useState<CompraCerrada[]>([]);
   const [verCompra, setVerCompra] = useState<CompraCerrada | null>(null);
   // Lo que la familia dijo de cada compra después del supermercado (W4).
@@ -433,6 +481,7 @@ export default function App() {
   const compRef = useRef<HTMLInputElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const cargada = useRef(false);
+  const lineasAntes = useRef<number | null>(null);
   const carritoCargado = useRef(false);
   const rutaPrevia = useRef<Ruta>("lista");
   // Líneas que ya se le preguntaron a Wong y todavía no contestaron. El ref evita
@@ -502,6 +551,7 @@ export default function App() {
 
   // --- Persistencia. El trabajo no se pierde jamás: se guarda en cada cambio.
   useEffect(() => {
+    contar("abrio");
     void repositorioCasa.cargar().then((c) => {
       setCasa(c);
       setListo(true);
@@ -512,6 +562,7 @@ export default function App() {
     });
     void repositorioCompras.cargar().then(setCompras);
     void repositorioCierres.cargar().then(setCierres);
+    void repositorioMisPreferencias.cargar().then(setMisPrefs);
     // La Lista de la casa: la copia de este celular se ve al instante; si llegó
     // un enlace de invitación, se lee la lista antes de entrar.
     const miaGuardada = tiendaCasa.listaDeCasaDisponible ? tiendaCasa.cargarMia() : null;
@@ -560,6 +611,7 @@ export default function App() {
       ([l, c]) => {
         setLibreta(l);
         cargada.current = true;
+        lineasAntes.current = l.lineas.length;
         // Carritos guardados antes del rediseño no sabían de qué línea salía
         // cada producto. Se les devuelve su línea por el texto; lo que no
         // encaja se vuelve a buscar, nunca se inventa.
@@ -582,6 +634,15 @@ export default function App() {
     if (cargada.current) void repositorioLibreta.guardar(libreta);
   }, [libreta]);
 
+  // Conteo «anotó»: la lista creció por algo que hizo la familia. La libreta que
+  // vuelve del celular al abrir no cuenta: fija el punto de partida (lineasAntes).
+  useEffect(() => {
+    if (!cargada.current) return;
+    const n = libreta.lineas.length;
+    if (lineasAntes.current !== null && n > lineasAntes.current) contar("anoto");
+    lineasAntes.current = n;
+  }, [libreta.lineas.length]);
+
   useEffect(() => {
     if (carritoCargado.current) void repositorioCarrito.guardar(items);
   }, [items]);
@@ -603,6 +664,52 @@ export default function App() {
     const t = setTimeout(() => setAviso(null), 5200);
     return () => clearTimeout(t);
   }, [aviso]);
+
+  const actualizarMisPrefs = useCallback((fn: (p: MisPreferencias) => MisPreferencias) => {
+    setMisPrefs((actual) => {
+      const nuevo = fn(actual);
+      misPrefsRef.current = nuevo;
+      void repositorioMisPreferencias.guardar(nuevo);
+      return nuevo;
+    });
+  }, []);
+  // Volver a mirar si hay una marca que notar (tras elegir, o al cambiar las
+  // preferencias: si ya la marcaste, deja de sugerirse).
+  const mirarSugerencia = useCallback(() => {
+    void repositorioHistorial.cargar().then((h) => setSugerencia(marcaParaSugerir(h, misPrefsRef.current)));
+  }, []);
+  useEffect(() => {
+    mirarSugerencia();
+  }, [misPrefs, mirarSugerencia]);
+  useCapa(prefsAbiertas, () => setPrefsAbiertas(false));
+  function responderSugerencia(si: boolean) {
+    if (!sugerencia) return;
+    const { marca } = sugerencia;
+    actualizarMisPrefs((p) => (si ? marcarMarca(p, marca, "favorita") : descartarSugerencia(p, marca)));
+    setSugerencia(undefined);
+    if (si && !prefsAbiertas) setAviso({ texto: `¡Perfecto! ${marca} va primero en tus próximas compras.` });
+  }
+  // Las marcas que la familia ya compró o eligió: salen primero en «Tus marcas».
+  const marcasTuyas = useMemo(() => {
+    const veces = new Map<string, { marca: string; n: number }>();
+    const sumar = (m?: string) => {
+      if (!m?.trim()) return;
+      const k = m.trim().toLowerCase();
+      veces.set(k, { marca: veces.get(k)?.marca ?? m.trim(), n: (veces.get(k)?.n ?? 0) + 1 });
+    };
+    for (const c of compras) for (const l of c.lineas) sumar(l.marca);
+    for (const p of Object.values(perfil.preferencias)) sumar(p.marca);
+    return [...veces.values()].sort((a, b) => b.n - a.n).map((x) => x.marca);
+  }, [compras, perfil.preferencias]);
+  const estadoResumenPrefs = (["marcas", "comer", "valoras", "hogar", "donde"] as const).filter(
+    (x) => estadoPrefs(misPrefs, x) === "contestada"
+  ).length;
+  function abrirPreferencias() {
+    setHojaMiCuenta(false);
+    setPrefsAbiertas(true);
+  }
+  // Cada hoja de opciones empieza escondiendo lo que no sirve.
+  useEffect(() => setVerExcluidas(false), [hoja]);
 
   const actualizarPerfil = useCallback((fn: (p: Perfil) => Perfil) => {
     setPerfil((actual) => {
@@ -730,7 +837,10 @@ export default function App() {
         body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, punto: perfil.envio?.punto, destino: c.id }),
       })
         .then((r) => r.json())
-        .then((d) => poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" }))
+        .then((d) => {
+          if (d.ok && vivo) contar("comparo");
+          poner(c.id, d.ok ? { tipo: "listo", ...d } : { tipo: "sin-respuesta" });
+        })
         .catch(() => poner(c.id, { tipo: "sin-respuesta" }));
     }
     }, espera);
@@ -812,6 +922,7 @@ export default function App() {
           return;
         }
         setPreciosDeTienda(true);
+        contar("precios");
         // El total sale SOLO de lo que tiene cantidad. El tanteo no suma.
         setTotalTienda(typeof cobro.total === "number" ? cobro.total : null);
         const data = { lineas: [...(cobro.lineas ?? []), ...(tanteo.lineas ?? [])] };
@@ -820,7 +931,7 @@ export default function App() {
         // catálogo sobre el mismo producto. Se aplican aquí, una sola vez, para
         // que el resto de la pantalla —subtotales, estados, entrega— siga
         // funcionando igual sin saber que existe una tienda.
-        type Dato = { sku: string; precio?: number; disponible: boolean; conTarjeta?: ConTarjeta[] };
+        type Dato = { sku: string; precio?: number; precioAntes?: number; disponible: boolean; conTarjeta?: ConTarjeta[] };
         const porSku = new Map<string, Dato>((data.lineas ?? []).map((l: Dato) => [l.sku, l]));
         setItems((xs) =>
           (xs ?? []).map((it) => {
@@ -836,6 +947,12 @@ export default function App() {
                 // ya sabíamos —un producto nunca "pierde" su precio— y quien
                 // dice lo que pasa es `disponible`.
                 precio: dato.precio != null && dato.precio > 0 ? dato.precio : p.precio,
+                // La oferta vale solo si la tienda sigue cobrando menos que antes.
+                precioAntes:
+                  dato.precioAntes ??
+                  (p.precioAntes && (dato.precio == null || dato.precio <= 0 || dato.precio < p.precioAntes)
+                    ? p.precioAntes
+                    : undefined),
                 disponible: dato.disponible,
                 // Sin dato de tarjeta (el catálogo no contestó) se conserva el
                 // que ya había; una lista vacía es «hoy no hay».
@@ -1021,6 +1138,13 @@ export default function App() {
 
   // --- Las cuatro puertas ----------------------------------------------------
 
+  // Cuándo se escribió algo a mano en Mi lista (ver «se abren solas»).
+  const recienEscrito = useRef<number | null>(null);
+  function anotarEscrito(texto: string) {
+    recienEscrito.current = Date.now();
+    return anotarTexto(texto);
+  }
+
   function anotarTexto(texto: string, origen: Parameters<typeof anotar>[2] = "escrita") {
     const cuantas = partir(texto).length;
     if (!cuantas) return 0;
@@ -1110,6 +1234,8 @@ export default function App() {
   }
 
   function tomarTienda(t: Tienda) {
+    // Conteo «dio su dirección»: la primera tienda elegida cierra ese paso.
+    if (!perfilRef.current.tienda) contar("direccion");
     // Cambiar de cadena es cambiar de catálogo: los productos se vuelven a
     // buscar en la nueva (la lista y lo aprendido —marcas, tamaños— se quedan).
     // Cambiar de tienda dentro de la misma cadena solo revalora precios.
@@ -1178,7 +1304,7 @@ export default function App() {
           },
         ];
       } else {
-        const r = resolver(data as CarritoApi, perfilRef.current);
+        const r = resolver(data as CarritoApi, perfilRef.current, misPrefsRef.current);
         nuevos = r.items.map((it) => ({ ...it, lineaId: l.id }));
         // Sin aviso «¡N productos agregados!» (revisión de tendencias, 2026-12-05):
         // tapaba la lista y el total justo cuando el renglón ya lo mostraba.
@@ -1302,6 +1428,7 @@ export default function App() {
         if (sesionSincronizada.current === s.id) return;
         sesionSincronizada.current = s.id;
         void sincronizarRecetasConCuenta();
+        void repositorioMisPreferencias.sincronizar().then((p) => p && setMisPrefs(p));
         void repositorioListas.sincronizar().then((ls) => {
           if (!ls) return;
           setListas(ls);
@@ -1492,7 +1619,7 @@ export default function App() {
     );
     setHoja(null);
 
-    void repositorioHistorial.agregar({
+    const anotado = repositorioHistorial.agregar({
       tipo: "eligio",
       ts: ahora(),
       ingrediente,
@@ -1504,6 +1631,8 @@ export default function App() {
       candidatos: candidatos.map((c) => ({ nombre: c.nombre, marca: c.marca, precio: c.precio })),
     });
     actualizarPerfil((p) => aprenderDeCorreccion(p, ingrediente, nuevo, candidatos));
+    // Aprender sin preguntar: tras guardar el hecho, ¿ya hay una marca que notar?
+    void anotado.then(mirarSugerencia);
   }
 
   // El salto ocurrió: la compra pasa a ser un hecho del historial y la libreta
@@ -1554,6 +1683,7 @@ export default function App() {
   }
 
   function entregar() {
+    contar("carrito");
     setListaActualId(null); // la próxima lista empieza sin nombre
     // Se compró lo que CRUZÓ, ni uno más. Antes dábamos por comprado todo lo
     // que sumaba al total; ahora la única fuente de verdad es el enlace que la
@@ -1637,6 +1767,76 @@ export default function App() {
     .map((l) => ({ linea: l, lectura: lecturaDe(l) }))
     .filter(({ lectura }) => lectura.naturaleza !== "compra");
   const itemHoja = hoja ? items?.find((it) => it.ingrediente === hoja.ingrediente) : undefined;
+  // Las opciones de la hoja, con lo que la familia nos contó: lo que necesita
+  // evitar sale (y se dice cuántas), lo que le gusta va primero.
+  const prefsHoja = itemHoja ? opcionesCon(itemHoja.candidatos.filter((c) => c.encontrado), misPrefs, itemHoja.ingrediente) : undefined;
+  const opcionesHoja = !prefsHoja
+    ? []
+    : verExcluidas && !prefsHoja.ningunaSirve
+      ? [...prefsHoja.candidatos, ...prefsHoja.fuera.map((f) => f.producto)]
+      : prefsHoja.candidatos;
+  // «lleva gluten» de una; «llevan gluten» de varias.
+  const enPlural = (m: string) => m.replace(/^lleva /, "llevan ").replace(/^es /, "son ");
+  const motivosFuera = [...new Set(prefsHoja?.fuera.map((f) => (prefsHoja.fuera.length > 1 ? enPlural(f.motivo) : f.motivo)) ?? [])];
+  const avisoHoja = !prefsHoja?.fuera.length ? undefined : prefsHoja.ningunaSirve ? (
+    <>Todas {motivosFuera.join(" o ")}, según su nombre. Elige una solo si lo tienes claro, o escribe otra cosa en tu lista.</>
+  ) : (
+    <>
+      Saqué {prefsHoja.fuera.length === 1 ? "1 que" : `${prefsHoja.fuera.length} que`} {motivosFuera.join(" o ")}.{" "}
+      <button type="button" onClick={() => setVerExcluidas((v) => !v)} style={{ ...enlaceTexto, fontSize: 14, display: "inline", minHeight: 0 }}>
+        {verExcluidas ? "Esconderlas" : "Verlas igual"}
+      </button>
+    </>
+  );
+
+  // Las opciones con el precio de TU tienda, no el general del supermercado
+  // (2026-12-05: la hoja decía tomate a S/ 7.19 y la lista, S/ 6.19). Se
+  // pregunta al abrir la hoja; mientras no contesta, se ve el general.
+  const [enTuTienda, setEnTuTienda] = useState<Map<string, { precio?: number; precioAntes?: number; disponible: boolean }>>(new Map());
+  const skusHoja =
+    hoja?.tipo === "opciones" && itemHoja
+      ? itemHoja.candidatos.filter((c) => c.encontrado && c.sku).map((c) => c.sku!).join(",")
+      : "";
+  useEffect(() => {
+    if (!skusHoja || !perfil.tienda) return;
+    const faltan = skusHoja.split(",").filter((s) => !enTuTienda.has(s));
+    if (faltan.length === 0) return;
+    let vivo = true;
+    fetch("/api/precios", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })) }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!vivo || !d.ok || !Array.isArray(d.lineas)) return;
+        setEnTuTienda((m) => {
+          const n = new Map(m);
+          for (const l of d.lineas as { sku: string; precio?: number; precioAntes?: number; disponible: boolean }[]) n.set(l.sku, l);
+          return n;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skusHoja, perfil.tienda?.id]);
+  // La tienda cambió: lo sabido de la otra ya no vale.
+  useEffect(() => setEnTuTienda(new Map()), [perfil.tienda?.id]);
+  const conPrecioDeTienda = (p: ProductoWong): ProductoWong => {
+    const d = p.sku ? enTuTienda.get(p.sku) : undefined;
+    // Sin precio la tienda no dijo nada de ese producto: queda el general.
+    if (!d || d.precio == null || d.precio <= 0) return p;
+    const precio = d.precio != null && d.precio > 0 ? d.precio : p.precio;
+    return {
+      ...p,
+      precio,
+      disponible: d.disponible,
+      precioAntes:
+        d.precioAntes ?? (p.precioAntes && precio != null && precio < p.precioAntes ? p.precioAntes : undefined),
+    };
+  };
 
   // «saca la cebolla» con cebolla en la lista: se pregunta, nunca se quita sola.
   // «No, que siga» marca la orden como «no era una compra» y la tarjeta se va.
@@ -1714,8 +1914,12 @@ export default function App() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ruta, firmaFaltantes]);
-  const enOtraDe = (ingrediente: string) =>
-    perfil.tienda ? enOtras[`${cadenaDe(perfil.tienda.cadena).id}|${ingrediente}`] ?? null : null;
+  // Lo que hay en otro supermercado también respeta lo que la familia necesita
+  // evitar: no se ofrece una leche con lactosa a quien no puede tomarla.
+  const enOtraDe = (ingrediente: string) => {
+    const o = perfil.tienda ? enOtras[`${cadenaDe(perfil.tienda.cadena).id}|${ingrediente}`] ?? null : null;
+    return o && !motivoFuera(o, misPrefs) ? o : null;
+  };
   const preciosSuyos = preciosDeTienda === true && !esperandoTienda;
   const pepas: Pepa[] = [
     {
@@ -1770,6 +1974,22 @@ export default function App() {
       ingrediente: siguiente.ingrediente,
     });
   }, [cola, hoja, siguiente, perfil]);
+
+  // Lo que se acaba de escribir en Mi lista y no dice cuál («agua»): sus
+  // opciones se abren solas apenas llegan, sin tocar «Elegir» (pedido de la
+  // PO, 2026-12-05: «ya me deberían salir las opciones»). Solo para lo
+  // escrito o dictado a mano; una lista pegada sigue con «Elegir los N».
+  useEffect(() => {
+    const desde = recienEscrito.current;
+    if (desde == null || buscandoIds.size > 0 || hoja || cola) return;
+    const nuevas = libreta.lineas.filter((l) => l.ts >= desde).map((l) => l.id);
+    if (nuevas.length === 0) return;
+    if (!nuevas.every((id) => (items ?? []).some((it) => it.lineaId === id))) return;
+    recienEscrito.current = null;
+    const nuevo = vivos.find((it) => it.lineaId && nuevas.includes(it.lineaId) && it.porElegir);
+    if (nuevo) setHoja({ tipo: "opciones", ingrediente: nuevo.ingrediente });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, buscandoIds, libreta, hoja, cola]);
 
   const pasoCola = cola
     ? `${Math.min(cola.total, Math.max(1, cola.total - porDecidir.length + 1))} de ${cola.total}`
@@ -1859,7 +2079,7 @@ export default function App() {
     // Escrito sin marca y sin memoria: la línea queda compacta con su botón
     // «Elegir», y las opciones se ven de a una en la hoja (auditoría, 2026-12-03:
     // con todas las rejillas abiertas en la lista, la lista desaparecía).
-    const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado);
+    const otras = it.candidatos.filter((c) => c.sku !== it.elegido?.sku && c.encontrado && !motivoFuera(c, misPrefs));
     const acciones: { texto: string; onClick: () => void }[] = [];
     const propuesta = estado === "pendiente" && !it.fuera ? propuestaDe(it) : undefined;
     // Toda pregunta cerrada tiene salida abierta: la propuesta no obliga.
@@ -1878,6 +2098,19 @@ export default function App() {
           : estado === "agotado"
             ? { texto: "Elige otro", onClick: () => setHoja({ tipo: "opciones" as const, ingrediente: it.ingrediente }) }
             : undefined;
+    // «Si hay uno parecido y más barato, ¿te lo digo?» (Mis preferencias). Solo
+    // si dijo que sí, con lo puesto ya confirmado, y diciendo cuánto menos sale
+    // el kilo o el litro: el monto se explica solo.
+    const parecido = estado === "confirmado" && !it.fuera ? parecidoMasBarato(it.elegido, it.candidatos, misPrefs) : undefined;
+    if (parecido)
+      acciones.unshift({
+        texto: `Parecido y más barato: ${parecido.producto.marca ?? parecido.producto.nombre}, ${
+          parecido.porEnvase
+            ? `${soles(parecido.porEnvase)} menos`
+            : `${soles(parecido.ahorro)} menos ${parecido.medida === "kg" ? "el kilo" : parecido.medida === "L" ? "el litro" : "la unidad"}`
+        }`,
+        onClick: () => corregir(it.ingrediente, parecido.producto),
+      });
     if (estado !== "agotado" && otras.length > 0)
       acciones.push({
         texto: `Ver otras (${otras.length})`,
@@ -1993,6 +2226,7 @@ export default function App() {
         </span>
       </div>
       <div className="sc-cuenta-linea" />
+      <Renglon onClick={abrirPreferencias}>Mis preferencias</Renglon>
       <Renglon href="/privacidad">Cómo cuidamos tus datos</Renglon>
       <Renglon
         onClick={() => {
@@ -2011,14 +2245,55 @@ export default function App() {
   ));
   const botonCuenta = cuentaDisponible ? (
     <MenuCuenta
-      abierto={!!sesion && hojaMiCuenta}
+      abierto={hojaMiCuenta}
       onCerrar={cerrarMiCuenta}
       etiqueta="Tu cuenta"
-      boton={<BotonCuenta sesion={sesion} onTocar={() => (sesion ? (hojaMiCuenta ? cerrarMiCuenta() : setHojaMiCuenta(true)) : setHojaCuenta(true))} />}
+      boton={<BotonCuenta sesion={sesion} onTocar={() => (hojaMiCuenta ? cerrarMiCuenta() : setHojaMiCuenta(true))} />}
     >
-      {contenidoMiCuenta}
+      {sesion ? (
+        contenidoMiCuenta
+      ) : (
+        // Sin cuenta también se llega a Mis preferencias: no hace falta
+        // cuenta para nada (regla de la PO); entrar solo sirve para verlo
+        // en otro celular.
+        <>
+          <Renglon
+            onClick={() => {
+              cerrarMiCuenta();
+              setHojaCuenta(true);
+            }}
+          >
+            Entrar a tu cuenta
+          </Renglon>
+          <div className="sc-cuenta-linea" />
+          <Renglon onClick={abrirPreferencias}>Mis preferencias</Renglon>
+          <Renglon href="/privacidad">Cómo cuidamos tus datos</Renglon>
+        </>
+      )}
     </MenuCuenta>
   ) : undefined;
+
+  // Mis preferencias se abre encima de cualquier pantalla, también del inicio.
+  const pantallaPrefs = prefsAbiertas && (
+        <MisPreferenciasPantalla
+          prefs={misPrefs}
+          onCambiar={actualizarMisPrefs}
+          onCerrar={() => setPrefsAbiertas(false)}
+          marcasTuyas={marcasTuyas}
+          tienda={perfil.tienda?.nombre}
+          onCambiarTienda={() => {
+            setPrefsAbiertas(false);
+            abrirTienda();
+          }}
+          sugerencia={sugerencia}
+          onSugerencia={responderSugerencia}
+          onBorrar={async () => {
+            const ok = await repositorioMisPreferencias.borrar();
+            setMisPrefs(preferenciasVacias());
+            return ok;
+          }}
+        />
+  );
 
   const hojasDeCasa = (
     <>
@@ -2157,7 +2432,8 @@ export default function App() {
           <HojaCuenta onCerrar={() => setHojaCuenta(false)} onEntrar={() => setHojaCuenta(false)} />
         )}
         {hojasDeCasa}
-        {!hojaCuenta && !invitacion && !invitacionFallida && (
+        {pantallaPrefs}
+        {!hojaCuenta && !invitacion && !invitacionFallida && !prefsAbiertas && (
         <Navegacion
           fija
           cuantos={(vivos.length || lineasCompra.length) || undefined}
@@ -2179,7 +2455,10 @@ export default function App() {
           recibida={recibida ?? undefined}
           tiendas={tiendas}
           onElegir={(t) => tomarTienda(t)}
-          onDistrito={(d, extra) => actualizarPerfil((p) => elegirDistrito(p, d, extra))}
+          onDistrito={(d, extra) => {
+            contar("direccion");
+            actualizarPerfil((p) => elegirDistrito(p, d, extra));
+          }}
           onReintentar={() => {
             setTiendas(null);
             void (async () => {
@@ -2283,7 +2562,10 @@ export default function App() {
             monto={montoEntrega}
             precioDeTienda={!!perfil.tienda && montoDeTienda != null}
             distrito={perfil.envio?.distrito}
-            onDistrito={(d) => actualizarPerfil((p) => elegirDistrito(p, d))}
+            onDistrito={(d) => {
+              contar("direccion");
+              actualizarPerfil((p) => elegirDistrito(p, d));
+            }}
             envio={envio}
             conTarjeta={conTuTarjeta}
             prime={primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega)}
@@ -2451,7 +2733,7 @@ export default function App() {
                   marcador={vacia ? "leche, pan, 2 kg de papa…" : "agrega algo más…"}
                   onEscribir={setBorrador}
                   onEnter={() => {
-                    if (anotarTexto(borrador)) setBorrador("");
+                    if (anotarEscrito(borrador)) setBorrador("");
                   }}
                   onPegar={alPegar}
                 />
@@ -2460,7 +2742,7 @@ export default function App() {
                     variante="lleno"
                     chico
                     onClick={() => {
-                      if (anotarTexto(borrador)) setBorrador("");
+                      if (anotarEscrito(borrador)) setBorrador("");
                       compRef.current?.focus();
                     }}
                   >
@@ -2655,6 +2937,12 @@ export default function App() {
                 );
               })()}
 
+              {/* Aprender sin preguntar (Mis preferencias): eligió la misma
+                  marca 3 veces. Se pregunta una vez, con salida. */}
+              {!vacia && sugerencia && !hoja && !cola && (
+                <SugerenciaMarca enLista marca={sugerencia.marca} veces={sugerencia.veces} onResponder={responderSugerencia} />
+              )}
+
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
               {/* Mi lista es una boleta (revisión «de plantilla», 2026-12-05): una
@@ -2807,8 +3095,12 @@ export default function App() {
                 {/* En el celular, la comparación se asoma en la barra antes de
                     arreglar nada (mapa del viaje, W1, 2026-12-04): si otro
                     supermercado sale menos, se dice cuánto y se va a verlo. */}
-                {enListaCelular && porDecidir.length === 0 && (() => {
-                  const conDistrito = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
+                {/* «Siempre en el mismo» (Mis preferencias): aquí no se ofrece
+                    otro supermercado; «Revisar y pedir» sigue comparando. */}
+                {enListaCelular && porDecidir.length === 0 && misPrefs.donde?.modo !== "uno" && (() => {
+                  // Quien recoge en tienda no paga envío: se compara en productos.
+                  const conDistrito =
+                    !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO && misPrefs.donde?.entrega !== "recojo";
                   const mejor = comparaciones
                     .filter((c) => comparable(c.estado))
                     .map((c) => {
@@ -3029,9 +3321,19 @@ export default function App() {
                   </>
                 )}
 
+                <Seccion>Lo que ya sé de tu casa</Seccion>
+                <Fila
+                  titulo="Mis preferencias"
+                  nota={
+                    estadoResumenPrefs === 0
+                      ? "Cuéntame tus marcas, cómo comen en casa y qué te importa"
+                      : `Me contaste ${estadoResumenPrefs} de 5`
+                  }
+                  derecha={<span style={{ ...lapiz, fontSize: 18 }}>›</span>}
+                  onTocar={abrirPreferencias}
+                />
                 {nPrefs > 0 && (
                   <>
-                    <Seccion>Lo que ya sé de tu casa</Seccion>
                     {Object.entries(perfil.preferencias).map(([clave, pref]) => (
                       <Fila key={clave} titulo={fraseDe(clave, pref, nombreDelSku(compras, pref.skuElegido))} nota={motivoDe(pref)} />
                     ))}
@@ -3467,6 +3769,7 @@ export default function App() {
           lugar={pestanaSemana}
           onLugar={setPestanaSemana}
           conCuenta={!!sesion}
+          hogar={misPrefs.hogar}
           onEntrar={cuentaDisponible ? () => setHojaCuenta(true) : undefined}
           onPasar={(lineas) => {
             // Cada producto entra como su propia línea, con la cantidad de la
@@ -3483,6 +3786,8 @@ export default function App() {
         />
       )}
       {semanaAbierta && <Navegacion fija activo={lugarSemana} cuantos={vivos.length || undefined} onIr={irA} />}
+
+      {pantallaPrefs}
 
       {hojaMenus && (
         <Hoja
@@ -3538,7 +3843,9 @@ export default function App() {
       {hoja?.tipo === "opciones" && itemHoja && (
         <HojaOpciones
           ingrediente={itemHoja.ingrediente}
-          opciones={itemHoja.candidatos.filter((c) => c.encontrado)}
+          opciones={opcionesHoja.map(conPrecioDeTienda)}
+          notaDe={(o) => notaDeOpcion(o, misPrefs)}
+          aviso={avisoHoja}
           elegidaSku={itemHoja.porElegir ? undefined : itemHoja.elegido?.sku}
           primeraVez={!!itemHoja.porElegir}
           agotado={
@@ -3547,6 +3854,20 @@ export default function App() {
               : undefined
           }
           onElegir={(p) => corregir(itemHoja.ingrediente, p)}
+          // Cantidad en el mismo paso (PO, 2026-12-05): si con ese producto no
+          // sabríamos cuánto —al peso, sin costumbre, sin cantidad escrita—, el
+          // peso se pide en esta misma hoja. Lo pedido que no calza sigue con
+          // su propuesta en la lista («Llevar 800 g»), que explica el porqué.
+          pideCantidad={(p) =>
+            itemHoja.cantidadPedida == null &&
+            cantidadDe({ ...itemHoja, elegido: p, porElegir: false, cantidadElegida: undefined }, perfil) == null
+          }
+          onElegirConCantidad={(p, c) => {
+            const ing = itemHoja.ingrediente;
+            corregir(ing, p);
+            setItems((xs) => (xs ?? []).map((it) => (it.ingrediente === ing ? { ...it, cantidadElegida: c } : it)));
+            actualizarPerfil((pf) => aprenderCantidad(pf, ing, c, p.unidadVenta));
+          }}
           onCerrar={cerrarHoja}
           onNinguno={() => {
             const ing = itemHoja.ingrediente;

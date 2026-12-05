@@ -28,7 +28,7 @@ import { leerIngrediente } from "../../lib/receta-importada.ts";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
-import { parentesco } from "../../lib/homologar.ts";
+import { parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
 import { distritoDe, quienDespacha } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
@@ -36,6 +36,9 @@ import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/
 import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId } from "../../lib/compartir.ts";
+import { queContar, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
+import { faltan as faltanEncuesta, limpiar as limpiarEncuesta } from "../../lib/encuesta.ts";
+import { juntarPreferencias, marcaParaSugerir, opcionesCon, parecidoMasBarato, sanearPreferencias, veredicto, type MisPreferencias } from "../../lib/mis-preferencias.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
 import limites from "../../data/distritos-limites.json" with { type: "json" };
 
@@ -205,7 +208,13 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         const p = mapear(ing, producto, cadenaDe(cadena)) as Record<string, unknown>;
         return { encontrado: p.encontrado, precio: p.precio ?? null, unidadVenta: p.unidadVenta ?? null, cantidadMinima: p.cantidadMinima ?? null, conTarjeta: p.conTarjeta ?? null };
       },
+      // «Oferta · antes S/ X»: solo con el precio regular que publica la tienda.
+      ofertaDe: (ListPrice, Price, Tax, cadena) => {
+        const p = mapear("x", { productName: "X", items: [{ itemId: "1", sellers: [{ commertialOffer: { ListPrice, Price, Tax, IsAvailable: true } }] }] }, cadenaDe(cadena));
+        return { precio: p.precio ?? null, precioAntes: p.precioAntes ?? null };
+      },
       parentesco: (a, b) => parentesco(a, b),
+      otraMarca: (a, b) => semejanzaOtraMarca(a, b) > 0,
       cantidadSegunVenta,
       porcionesDe,
       // La barra: lo que la familia ve después de cada toque.
@@ -283,7 +292,58 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       casaAnota: (lista, nombre) => opAnotar(lista, nombre, "yo", 1) != null,
       casaAlComprar: (lista, textos) => opsAlComprar(lista, textos, "yo", 9).map((o) => (o as { id: string }).id),
       claveDeEnlace: (busqueda) => claveDeEnlace(busqueda),
+      // Conteos anónimos (lib/conteos.ts): qué pasos se mandan tras una serie
+      // de eventos [paso, día], partiendo de un celular nuevo. Devuelve lo
+      // mandado, en orden, como «día paso».
+      conteos: (eventos: [Paso, string][]) => {
+        let m: MemoriaConteos | null = null;
+        const mandados: string[] = [];
+        for (const [paso, dia] of eventos) {
+          const r = queContar(m, paso, dia, () => "id-al-azar");
+          m = r.memoria;
+          mandados.push(...r.contar.map((p) => `${dia} ${p}`));
+        }
+        return mandados;
+      },
+      // La encuesta (/encuesta): qué falta para mandar y qué viaja.
+      encuestaFalta: (r: Record<string, string>) => faltanEncuesta(r),
+      encuestaViaja: (r: Record<string, string>) => limpiarEncuesta(r),
       juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
+      // Mis preferencias (lib/mis-preferencias.ts): lo que se excluye, lo que
+      // va primero, el parecido más barato y la marca que se nota sola.
+      dieta: (d, producto) => veredicto(d, producto),
+      opcionesConPrefs: (candidatos, prefs, escrito?: string) => {
+        const o = opcionesCon(candidatos.map((c: object) => ({ encontrado: true, ...c })), sanearPreferencias({ version: 1, ...prefs }), escrito);
+        return { orden: o.candidatos.map((c) => c.nombre), fuera: o.fuera.map((f) => `${f.producto.nombre}: ${f.motivo}`), ningunaSirve: o.ningunaSirve };
+      },
+      parecidoMasBarato: (elegido, candidatos, prefs) => {
+        const conE = (c: object) => ({ encontrado: true, ...c });
+        const r = parecidoMasBarato(conE(elegido), candidatos.map(conE), sanearPreferencias({ version: 1, ...prefs }));
+        return r ? { nombre: r.producto.nombre, ahorro: r.ahorro, medida: r.medida, ...(r.porEnvase ? { porEnvase: r.porEnvase } : {}) } : null;
+      },
+      marcaParaSugerir: (elecciones: { marca: string; otras?: string[] }[], prefs) =>
+        marcaParaSugerir(
+          {
+            version: 1,
+            hechos: elecciones.map((e, i) => ({
+              tipo: "eligio",
+              ts: `2026-12-0${(i % 9) + 1}T10:00:00Z`,
+              ingrediente: "x",
+              marca: e.marca,
+              origen: {},
+              candidatos: [{ marca: e.marca }, ...(e.otras ?? ["Otra"]).map((m) => ({ marca: m }))],
+            })),
+          } as any,
+          sanearPreferencias({ version: 1, ...prefs })
+        ) ?? null,
+      juntarPreferencias: (celular, cuenta) => {
+        const j: MisPreferencias = juntarPreferencias(sanearPreferencias({ version: 1, ...celular }), sanearPreferencias({ version: 1, ...cuenta }));
+        return { favoritas: j.marcas.favoritas, evitar: j.marcas.evitar, comer: j.comer, hogar: j.hogar ?? null };
+      },
+      sanearPreferencias: (crudo) => {
+        const p = sanearPreferencias(crudo);
+        return { favoritas: p.marcas.favoritas, evitar: p.marcas.evitar, comer: p.comer, valoras: p.valoras };
+      },
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {

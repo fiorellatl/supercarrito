@@ -1,12 +1,15 @@
 "use client";
 
-import { color, lapiz } from "@/app/ui/sistema";
+import { useState } from "react";
+import { color, lapiz, soles } from "@/app/ui/sistema";
+import { etiquetaUnitaria } from "@/lib/cantidades";
+import { ElegirCantidad } from "@/app/ui/HojaCantidad";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
 import Hoja from "@/app/ui/Hoja";
 import Sello from "@/app/ui/Sello";
 import { Dice } from "@/app/ui/Elenco";
-import EligeAqui, { Precio } from "@/app/ui/EligeAqui";
+import EligeAqui, { NotaOpcion, Precio } from "@/app/ui/EligeAqui";
 
 // "Prefiero otra". Es la única puerta al aprendizaje del producto: si nadie
 // entra aquí, el perfil nunca aprende nada.
@@ -29,6 +32,10 @@ export default function HojaOpciones({
   onCerrar,
   onNinguno,
   paso,
+  pideCantidad,
+  onElegirConCantidad,
+  notaDe,
+  aviso,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -44,7 +51,44 @@ export default function HojaOpciones({
   // «Ninguno de estos»: cierra y devuelve la palabra a la caja para la marca.
   onNinguno?: () => void;
   paso?: string;
+  // Cantidad en el mismo paso (PO, 2026-12-05): si el elegido no sabe cuánto
+  // (al peso, sin costumbre guardada), el peso se pide aquí abajo, sin otra hoja.
+  pideCantidad?: (p: ProductoWong) => boolean;
+  onElegirConCantidad?: (p: ProductoWong, cantidad: number) => void;
+  // Mis preferencias: qué decir de cada opción y, si ninguna sirve para lo que
+  // la familia necesita evitar, decirlo arriba una vez.
+  notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
+  aviso?: React.ReactNode;
 }) {
+  const [pesando, setPesando] = useState<ProductoWong | null>(null);
+  const tocar = (p: ProductoWong) => {
+    if (pideCantidad?.(p) && onElegirConCantidad) setPesando(p);
+    else onElegir(p);
+  };
+  const piePeso = pesando && (
+    <div className="sc-entra" style={{ display: "grid", gap: 2 }}>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10 }}>
+        <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta, minWidth: 0 }}>
+          ¿Cuánto {pesando.nombre ?? ingrediente}?
+        </span>
+        <button
+          type="button"
+          onClick={() => setPesando(null)}
+          style={{ ...lapiz, background: "none", border: 0, padding: "6px 0", font: "inherit", textDecoration: "underline", cursor: "pointer", flex: "0 0 auto" }}
+        >
+          Cambiar
+        </button>
+      </div>
+      <span style={{ ...lapiz, fontSize: 12.5 }}>
+        {pesando.precio != null ? soles(pesando.precio) : "—"}
+        {etiquetaUnitaria(pesando.unidadVenta ?? "un")}
+        {pesando.cantidadMinima && pesando.unidadVenta === "kg"
+          ? ` · de ${Math.round(pesando.cantidadMinima * 1000)} en ${Math.round(pesando.cantidadMinima * 1000)} g`
+          : ""}
+      </span>
+      <ElegirCantidad key={pesando.sku} producto={pesando} onResponder={(c) => onElegirConCantidad!(pesando, c)} />
+    </div>
+  );
   return (
     <Hoja
       titulo={primeraVez ? `¿Cuál “${ingrediente}”?` : `Para “${ingrediente}”`}
@@ -56,6 +100,7 @@ export default function HojaOpciones({
       onCerrar={onCerrar}
       paso={paso}
       pie={
+        piePeso || (
         // 🚪 La salida abierta de esta pregunta: si ninguna es, la familia no
         // tiene que elegir una mentira. Se queda como está y se va.
         primeraVez ? (
@@ -77,9 +122,14 @@ export default function HojaOpciones({
           >
             Ninguna es: la escribo yo
           </button>
-        )
+        ))
       }
     >
+      {aviso && (
+        <p role="note" style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.4, color: color.tinta }}>
+          {aviso}
+        </p>
+      )}
       {agotado && (
         <Dice quien="pina">
           Qué piña: {agotado.nombre} se acabó en {agotado.tienda ?? "tu tienda"}. Mira estas otras.
@@ -92,17 +142,19 @@ export default function HojaOpciones({
           enHoja
           ingrediente={ingrediente}
           opciones={opciones}
-          onElegir={onElegir}
+          onElegir={tocar}
+          marcadaSku={pesando?.sku}
           onNinguno={onNinguno ?? onCerrar}
+          notaDe={notaDe}
         />
       )}
       {!primeraVez && opciones.map((o) => {
-        const esta = o.sku === elegidaSku;
+        const esta = pesando ? o.sku === pesando.sku : o.sku === elegidaSku;
         const agotado = o.disponible === false;
         return (
           <button
             key={o.sku ?? o.nombre}
-            onClick={() => onElegir(o)}
+            onClick={() => tocar(o)}
             className="sc-boton"
             style={{
               display: "flex",

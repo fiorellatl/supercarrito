@@ -1,0 +1,401 @@
+{
+  "categoria": "Q",
+  "nombre": "Conteos anónimos y encuesta",
+  "nota": "Siete pasos, a lo más uno por día y por celular; «volvió» = abrió otra vez entre 1 y 14 días después de la primera vez (lib/conteos.ts).",
+  "casos": [
+    {
+      "id": "Q-001",
+      "titulo": "Primera vez: se cuenta «abrió» y nada más",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-09"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-09 abrio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-002",
+      "titulo": "Abrir dos veces el mismo día cuenta una",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-09"
+            ],
+            [
+              "abrio",
+              "2026-12-09"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-09 abrio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Recargar la página no es otra visita."
+    },
+    {
+      "id": "Q-003",
+      "titulo": "El viaje entero en un día: cada paso una vez",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-09"
+            ],
+            [
+              "anoto",
+              "2026-12-09"
+            ],
+            [
+              "anoto",
+              "2026-12-09"
+            ],
+            [
+              "direccion",
+              "2026-12-09"
+            ],
+            [
+              "precios",
+              "2026-12-09"
+            ],
+            [
+              "precios",
+              "2026-12-09"
+            ],
+            [
+              "comparo",
+              "2026-12-09"
+            ],
+            [
+              "carrito",
+              "2026-12-09"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-09 abrio",
+          "2026-12-09 anoto",
+          "2026-12-09 direccion",
+          "2026-12-09 precios",
+          "2026-12-09 comparo",
+          "2026-12-09 carrito"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-004",
+      "titulo": "Abre al día siguiente: volvió",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-09"
+            ],
+            [
+              "abrio",
+              "2026-12-10"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-09 abrio",
+          "2026-12-10 abrio",
+          "2026-12-10 volvio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-005",
+      "titulo": "A los 14 días todavía cuenta como volvió",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-01"
+            ],
+            [
+              "abrio",
+              "2026-12-15"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-01 abrio",
+          "2026-12-15 abrio",
+          "2026-12-15 volvio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-006",
+      "titulo": "A los 15 días ya no cuenta como volvió",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-01"
+            ],
+            [
+              "abrio",
+              "2026-12-16"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-01 abrio",
+          "2026-12-16 abrio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "La pregunta es si vuelve dentro de dos semanas; después es otra cosa."
+    },
+    {
+      "id": "Q-007",
+      "titulo": "«Volvió» se cuenta una sola vez",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-01"
+            ],
+            [
+              "abrio",
+              "2026-12-02"
+            ],
+            [
+              "abrio",
+              "2026-12-03"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-01 abrio",
+          "2026-12-02 abrio",
+          "2026-12-02 volvio",
+          "2026-12-03 abrio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-008",
+      "titulo": "Fin de año: del 31 al 2 son 2 días",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-31"
+            ],
+            [
+              "abrio",
+              "2027-01-02"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-31 abrio",
+          "2027-01-02 abrio",
+          "2027-01-02 volvio"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-009",
+      "titulo": "Solo abrir otra vez cuenta como volver",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-09"
+            ],
+            [
+              "anoto",
+              "2026-12-10"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-09 abrio",
+          "2026-12-10 anoto"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-010",
+      "titulo": "Encuesta vacía: faltan las dos obligatorias",
+      "entrada": {
+        "funcion": "encuestaFalta",
+        "args": [
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "carrito",
+          "facil"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "Q-011",
+      "titulo": "Con las dos obligatorias ya se puede mandar",
+      "entrada": {
+        "funcion": "encuestaFalta",
+        "args": [
+          {
+            "carrito": "Sí, y lo pagué",
+            "facil": "6"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "Q-012",
+      "titulo": "Solo viajan las preguntas de la encuesta, sin espacios ni vacíos",
+      "entrada": {
+        "funcion": "encuestaViaja",
+        "args": [
+          {
+            "carrito": " No, me quedé antes ",
+            "facil": "3",
+            "confuso": "  ",
+            "correo": "x@y.com"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "carrito": "No, me quedé antes",
+          "facil": "3"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ],
+      "por_que": "Nada que la pantalla no haya preguntado sale del celular."
+    },
+    {
+      "id": "Q-013",
+      "titulo": "Un texto muy largo se corta en 1000 letras",
+      "entrada": {
+        "funcion": "encuestaViaja",
+        "args": [
+          {
+            "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    }
+  ]
+}
