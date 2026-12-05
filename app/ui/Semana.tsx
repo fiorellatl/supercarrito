@@ -298,27 +298,23 @@ export default function Semana({
             {filtro === "mias" && propias.length === 0 && (
               <div style={{ display: "grid", gap: 10, justifyItems: "start", marginTop: 4 }}>
                 <p style={{ ...lapiz, margin: 0 }}>
-                  Anota la receta de la casa con sus cantidades y para cuántos rinde.{" "}
-                  {conCuenta ? "Se guarda en tu cuenta." : "Se guarda en este celular."}
+                  Anota la receta de la casa con sus cantidades y para cuántos rinde.
                 </p>
                 <Boton variante="lleno" chico onClick={() => setEditor(borradorVacio())}>Crear mi receta</Boton>
               </div>
             )}
             </BuscadorRecetas>
-            {filtro === "mias" && propias.length > 0 && (conCuenta || onEntrar) && (
+            {filtro === "mias" && propias.length > 0 && !conCuenta && onEntrar && (
               <p style={{ ...lapiz, fontSize: 13, marginTop: 12 }}>
-                {conCuenta ? (
-                  "✓ Guardadas en tu cuenta: las ves en cualquier celular."
-                ) : (
+                {(
                   <>
-                    Tus recetas viven en este celular.{" "}
+                    ¿Las quieres en otro celular?{" "}
                     <button
                       onClick={onEntrar}
                       style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "inherit", textDecoration: "underline", cursor: "pointer", fontWeight: 700 }}
                     >
                       Entrar con Google
-                    </button>{" "}
-                    para tenerlas en otro.
+                    </button>
                   </>
                 )}
               </p>
@@ -938,7 +934,7 @@ function EditorReceta({
         ＋ Otro ingrediente
       </Boton>
       <p style={{ ...lapiz, fontSize: 11.5, marginTop: 10 }}>
-        Sin cantidad va a la despensa (sal, aceite, especias) y no se compra sola. Se guarda en este celular.
+        Sin cantidad va a la despensa (sal, aceite, especias) y no se compra sola.
       </p>
     </Hoja>
   );

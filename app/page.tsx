@@ -1943,7 +1943,6 @@ export default function App() {
           <small>{sesion.correo ?? "Entraste con Google"}</small>
         </span>
       </div>
-      <p className="sc-cuenta-nota">Tus listas, recetas y semana también están en otro celular o computadora si entras con este Google.</p>
       <div className="sc-cuenta-linea" />
       <Renglon href="/privacidad">Cómo cuidamos tus datos</Renglon>
       <Renglon
@@ -3014,7 +3013,6 @@ export default function App() {
                     ) : (
                       <Fila
                         titulo="Tus listas y recetas en cualquier celular"
-                        nota="Opcional. Sin cuenta, tus listas igual se guardan aquí"
                         derecha={
                           <Boton variante="fantasma" chico onClick={() => setHojaCuenta(true)}>
                             Entrar

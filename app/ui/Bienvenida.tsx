@@ -868,7 +868,6 @@ export default function Bienvenida({
             <p>Hecho en Lima para las compras de la casa.</p>
           </div>
           <ul className="sc-k-pie-datos">
-            <li>Sin cuenta obligatoria: tu lista se queda en tu celular.</li>
             <li>Precios y stock de la web de tu supermercado.</li>
             <li>
               <a href="/privacidad" style={{ color: "inherit" }}>
