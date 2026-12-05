@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacidad" };
 
-const ACTUALIZADA = "3 de diciembre de 2026";
+const ACTUALIZADA = "5 de diciembre de 2026";
 
 const s = {
   main: { maxWidth: 680, margin: "0 auto", padding: "32px 22px 64px", color: "#141414", lineHeight: 1.6, fontSize: 16 },
@@ -33,14 +33,14 @@ export default function Privacidad() {
 
       <h2 style={s.h2}>Sin cuenta</h2>
       <p>
-        No necesitas cuenta. Tus listas, compras, recetas, tu distrito y tu supermercado se guardan solo en tu
+        No necesitas cuenta. Tus listas, compras, recetas, preferencias, tu distrito y tu supermercado se guardan solo en tu
         celular (en el navegador). No los vemos. Si borras los datos del navegador, se borran.
       </p>
 
       <h2 style={s.h2}>Si entras con Google</h2>
       <p>
         Entrar es opcional y sirve para ver tus listas y recetas en otro celular o computadora. Guardamos tu correo,
-        tus listas guardadas, tus recetas propias y tu semana planificada. No guardamos tu contraseña ni tus
+        tus listas guardadas, tus recetas propias, tu semana planificada y lo que nos cuentas en «Mis preferencias». No guardamos tu contraseña ni tus
         contactos. Lo guardamos en Supabase (servidores en Estados Unidos) y solo tú puedes leerlo.
       </p>
 
