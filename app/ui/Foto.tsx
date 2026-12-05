@@ -37,8 +37,10 @@ export default function Foto({
         height: lado,
         flex: "0 0 auto",
         borderRadius: grande ? radio.fotoGrande : radio.foto,
-        background: color.blanco,
-        border: porElegir ? `1.5px dashed ${color.tinta}` : `1px solid ${color.renglon}`,
+        // Lo que falta elegir va en lápiz, sin caja punteada que parezca foto rota
+        // (revisión «de plantilla», 2026-12-05; antes: contorno de tinta, 2026-12-03).
+        background: porElegir ? color.fondo : color.blanco,
+        border: porElegir ? 0 : `1px solid ${color.renglon}`,
         display: "grid",
         placeItems: "center",
         overflow: "hidden",
@@ -59,7 +61,7 @@ export default function Foto({
           }}
         />
       ) : porElegir ? (
-        <span aria-hidden style={{ fontSize: lado * 0.38, fontWeight: 700, color: color.tinta, lineHeight: 1 }}>?</span>
+        <span aria-hidden style={{ fontSize: lado * 0.38, fontWeight: 500, color: color.lapiz2, lineHeight: 1 }}>?</span>
       ) : (
         // Sin imagen no dibujamos un icono de "roto": dejamos el hueco con la
         // forma final, igual que el esqueleto. Nada salta cuando llega.

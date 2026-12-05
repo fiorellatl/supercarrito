@@ -373,28 +373,29 @@ function Paso({
 // El cartelito del puesto: lo que falta decidir, en amarillo ají sobre verde
 // noche. Es lo único que grita en la lista, y grita poco.
 function Cartelito({ texto, onClick }: { texto: string; onClick: () => void }) {
+  // Un solo botón fuerte por pantalla (revisión, 2026-12-05): el negro es el de
+  // abajo, «Elegir los N que faltan». En cada renglón, «Elegir ›» en texto.
   return (
     <button
       type="button"
       onClick={onClick}
-      className="sc-boton"
+      className="sc-boton sc-cartelito"
       style={{
         flex: "0 0 auto",
         alignSelf: "center",
         border: 0,
-        borderRadius: 999,
-        background: color.noche,
-        color: "#fff",
-        padding: "8px 12px",
-        minHeight: 34,
+        background: "none",
+        color: color.tinta,
+        padding: "8px 0 8px 8px",
+        minHeight: 44,
         font: "inherit",
-        fontSize: 12.5,
+        fontSize: 14,
         fontWeight: 700,
         cursor: "pointer",
         whiteSpace: "nowrap",
       }}
     >
-      {texto}
+      {texto} <span aria-hidden style={{ color: color.papaya }}>›</span>
     </button>
   );
 }
@@ -412,7 +413,7 @@ function Fila({
 }) {
   return (
     <div
-      className="sc-entra"
+      className="sc-entra sc-fila"
       style={{
         display: "flex",
         alignItems: "flex-start",

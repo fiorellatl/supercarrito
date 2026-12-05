@@ -2950,7 +2950,10 @@ export default function App() {
 
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
-              <div style={{ marginTop: vacia ? 0 : 14 }}>
+              {/* Mi lista es una boleta (revisión «de plantilla», 2026-12-05): una
+                  hoja blanca con renglones punteados y borde dentado, como lo que
+                  imprime Listaza en el inicio; no tarjetas sueltas. */}
+              <div className={lineasCompra.length > 0 ? "sc-boleta-lista" : undefined} style={{ marginTop: vacia ? 0 : 14 }}>
                 {lineasCompra.map((l, n) => {
                   const suyos = (items ?? []).filter((i) => i.lineaId === l.id);
                   // Las líneas recién llegadas entran una detrás de otra (orden), y
@@ -3048,8 +3051,9 @@ export default function App() {
                 )}
                 {/* Al costado, la cuenta ya está dentro de «Dónde te conviene». */}
                 {!(alLado && porDecidir.length === 0) && (
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
-                  <span>
+                // Con flexWrap el botón baja si no hay sitio: nunca parte el monto en dos (2026-12-05).
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
+                  <span style={{ whiteSpace: "nowrap" }}>
                     <span style={{ ...rotulo, display: "block" }}>
                       {esperandoTienda
                         ? `Preguntando a ${perfil.tienda?.nombre ?? `tu ${tuCadena}`}…`
@@ -3190,7 +3194,8 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
-          onVolver={() => volverAtras(() => ir("lista"))}
+          // Sin flecha: Compras es una pestaña de la barra, no un paso (2026-12-05).
+          // «Atrás» del navegador sigue volviendo como antes.
           navegacion={
             <Navegacion
               activo="casa"
