@@ -515,6 +515,12 @@ nav,
 .sc-k-cab { border-bottom: 1.5px dashed var(--linea); padding-bottom: 8px; font-size: var(--t-sec); font-weight: 500; color: var(--gris); }
 .sc-k-libreta textarea { width: 100%; box-sizing: border-box; border: 0; outline: none; resize: none; padding: 0; background: repeating-linear-gradient(transparent 0 27px, var(--linea) 27px 28px); font-family: inherit; font-size: var(--t-cuerpo); font-weight: 400; line-height: 28px; color: var(--carbon); min-height: 112px; }
 .sc-k-libreta textarea::placeholder { color: var(--gris); opacity: .75; }
+/* Foco de la libreta (PO, 2026-12-05: el cuadrado rojo no convencía). La caja
+   ya es la boleta: en vez de un borde alrededor, la línea punteada de arriba se
+   vuelve roja y entera mientras escribes. Se sigue viendo con teclado. */
+.sc-k-libreta textarea.sc-campo:focus-visible { outline: none; }
+.sc-k-cab { transition: border-color .15s ease-in, color .15s ease-in; }
+.sc-k-libreta:focus-within .sc-k-cab { border-bottom: 2px solid var(--rojo); padding-bottom: 7.5px; color: var(--carbon); transition: border-color .2s ease-out, color .2s ease-out; }
 .sc-k-atajos { display: flex; flex-wrap: wrap; gap: 8px; }
 .sc-k-atajo { border: 1.5px solid var(--carbon); background: transparent; color: var(--carbon); border-radius: 8px; padding: 8px 12px; font-family: inherit; font-size: var(--t-sec); font-weight: 500; cursor: pointer; min-height: 44px; transition: background-color .15s ease-out; }
 .sc-k-atajo:hover { background: var(--kraft); }
