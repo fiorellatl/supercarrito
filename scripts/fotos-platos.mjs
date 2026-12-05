@@ -17,7 +17,8 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 const UA = "Listaza/1.0 (https://listaza.netlify.app; fotos de recetas)";
 const ANCHO = 640;
 
-// plato → recetas que lo usan y dónde buscar su foto
+// plato → recetas que lo usan y dónde buscar su foto. Sin foto libre que sea
+// de verdad el plato (pollo a la olla, ajiaco de papa), queda el dibujo.
 const PLATOS = {
   "avena": { recetas: ["avena-con-leche"], fuentes: ["buscar:bowl of oatmeal", "buscar:oatmeal porridge bowl"] },
   "pan-palta-huevo": { recetas: ["pan-con-palta-y-huevo"], fuentes: ["buscar:avocado toast egg"] },
@@ -38,14 +39,12 @@ const PLATOS = {
   "choclo-con-queso": { recetas: ["choclo-con-queso"], fuentes: ["buscar:choclo con queso fresco", "buscar:choclo queso Perú", "archivo:Puesto choclo con queso.jpg"] },
   "ensalada-de-frutas": { recetas: ["ensalada-de-frutas"], fuentes: ["es:Ensalada de frutas", "buscar:fruit salad bowl"] },
   "arroz-tapado": { recetas: ["acomer-arroz-tapado"], fuentes: ["es:Arroz tapado", "buscar:arroz tapado"] },
-  "pollo-a-la-olla": { recetas: ["acomer-pollo-a-la-olla"], fuentes: ["buscar:pollo guisado con papas", "buscar:chicken stew potatoes"] },
   "tallarin-saltado": { recetas: ["acomer-tallarin-saltado-con-carne"], fuentes: ["es:Tallarín saltado", "buscar:tallarín saltado"] },
   "higado-encebollado": { recetas: ["acomer-higado-encebollado"], fuentes: ["buscar:hígado encebollado", "buscar:liver and onions"] },
   "pollo-mostaza": { recetas: ["acomer-pollo-a-la-mostaza"], fuentes: ["buscar:mustard chicken", "buscar:chicken mustard sauce"] },
   "sopa-garbanzos": { recetas: ["acomer-sopa-de-garbanzos-con-carne"], fuentes: ["buscar:chickpea soup", "buscar:sopa de garbanzos con carne"] },
   "chilcano": { recetas: ["acomer-chilcano-de-pescado"], fuentes: ["buscar:chilcano de pescado", "buscar:sopa de pescado Perú"] },
   "milanesa-pollo": { recetas: ["acomer-milanesa-de-pollo"], fuentes: ["buscar:milanesa de pollo", "es:Milanesa"] },
-  "ajiaco-papa": { recetas: ["acomer-ajiaco-de-papa"], fuentes: ["buscar:ajiaco peruano", "buscar:ajiaco papa Perú"] },
   "pollo-sillao": { recetas: ["acomer-pollo-al-sillao"], fuentes: ["buscar:pollo al sillao", "buscar:soy sauce chicken"] },
   "papa-a-la-huancaina": { recetas: ["acomer-papa-a-la-huancaina"], fuentes: ["es:Papa a la huancaína", "en:Papa a la Huancaína"] },
   "sancochado": { recetas: ["acomer-sancochado-limeno"], fuentes: ["es:Sancochado", "buscar:sancochado"] },
