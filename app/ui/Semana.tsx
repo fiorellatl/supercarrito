@@ -51,6 +51,18 @@ import {
 // Las nuestras primero; las de acomer.pe (con crédito, PO 2026-11-29) después.
 const BASE = [...(datos as { recetas: Receta[] }).recetas, ...(deAcomer as { recetas: Receta[] }).recetas];
 
+// El mismo plato dos veces en el recetario («Lomo saltado» y «Lomo Saltado»;
+// revisión «Listaza por dentro», 2026-12-05): se muestra solo el nuestro. La de
+// acomer.pe sigue existiendo para la semana de quien ya la eligió.
+const REPETIDAS = new Set([
+  "acomer-lomo-saltado",
+  "acomer-pan-con-chicharron",
+  "acomer-sudado-de-pescado",
+  "acomer-tallarines-rojos",
+  "acomer-seco-de-carne-con-frejoles",
+  "acomer-arroz-con-pollo",
+]);
+
 export type LineaDeSemana = { texto: string; cantidad?: number; unidad?: UnidadPedida };
 
 
@@ -120,9 +132,10 @@ export default function Semana({
   const recetas = useMemo(() => [...BASE, ...propias], [propias]);
   const semana = useMemo(() => planificar(platos, recetas), [platos, recetas]);
   const porReceta = useMemo(() => new Map(recetas.map((r) => [r.id, r])), [recetas]);
+  const recetario = useMemo(() => recetas.filter((r) => !REPETIDAS.has(r.id)), [recetas]);
 
   const visibles =
-    filtro === "mias" ? propias : filtro === "todas" ? recetas : recetas.filter((r) => r.momento === filtro);
+    filtro === "mias" ? propias : filtro === "todas" ? recetario : recetario.filter((r) => r.momento === filtro);
 
   function abrir(receta: Receta, dia: Dia | null = null) {
     const ya = platos.find((p) => p.recetaId === receta.id);
@@ -277,7 +290,7 @@ export default function Semana({
               </div>
             )}
             <BuscadorRecetas
-              recetas={recetas}
+              recetas={recetario}
               pintar={(rs) => (
                 <ul className="sc-recetario">
                   {rs.map((r) => (
@@ -292,13 +305,17 @@ export default function Semana({
               )}
             >
               <div style={{ height: 12 }} />
-            <div ref={fila} role="tablist" aria-label="Qué recetas ver" style={{ display: "flex", gap: 6, overflowX: "auto", margin: "0 0 12px", paddingBottom: 2 }}>
-              {[{ clave: "todas" as const, nombre: "Todas" }, ...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
-                <Chip key={m.clave} activo={filtro === m.clave} onClick={() => setFiltro(m.clave)}>
-                  {m.nombre}
-                </Chip>
-              ))}
-              <Chip onClick={() => setEditor(borradorVacio())}>+ Nueva</Chip>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 14px" }}>
+              <div ref={fila} role="tablist" aria-label="Qué recetas ver" style={{ display: "flex", gap: 6, overflowX: "auto", flex: 1, minWidth: 0, paddingBottom: 2 }}>
+                {[{ clave: "todas" as const, nombre: "Todas" }, ...MOMENTOS, { clave: "mias" as const, nombre: "Mis recetas" }].map((m) => (
+                  <Chip key={m.clave} activo={filtro === m.clave} onClick={() => setFiltro(m.clave)}>
+                    {m.nombre}
+                  </Chip>
+                ))}
+              </div>
+              <button className="sc-boton sc-nueva-receta" onClick={() => setEditor(borradorVacio())}>
+                + Nueva receta
+              </button>
             </div>
 
             <ul className="sc-recetario">
@@ -507,28 +524,34 @@ function Dias({
 // --- El recetario -----------------------------------------------------------------
 
 function FilaReceta({ receta, dias, onClick }: { receta: Receta; dias: Dia[]; onClick: () => void }) {
+  // Tarjeta con la foto grande (revisión «Listaza por dentro», 2026-12-05): las
+  // fotos de los platos son lo más nuestro que tiene el recetario.
   const puesto = dias.length > 0;
   const foto = receta.propia ? null : fotoDe(receta.id);
-  const datos = [
-    `${numero(receta.rinde)} ${receta.rinde === 1 ? "porción" : "porciones"}`,
-    receta.minutos ? `${receta.minutos} min` : null,
-    receta.propia ? "tuya" : (receta.fuente?.nombre ?? null),
-  ].filter(Boolean).join(" · ");
+  const datos = puesto
+    ? `En tu semana: ${dias.length === 1 ? DIAS_LARGOS[dias[0]] : diasLegibles(dias)}`
+    : [receta.minutos ? `${receta.minutos} min` : null, receta.propia ? "tuya" : null].filter(Boolean).join(" · ") ||
+      `${numero(receta.rinde)} ${receta.rinde === 1 ? "porción" : "porciones"}`;
   return (
     <li>
       <button className="sc-boton sc-receta" onClick={onClick}>
-        <span className="sc-receta-icono">
-          {foto ? <Miniatura foto={foto} px={48} /> : <IconoPlato emoji={receta.emoji} propia={receta.propia} px={30} />}
+        <span className="sc-receta-foto">
+          {foto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={foto.foto} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <IconoPlato emoji={receta.emoji} propia={receta.propia} px={44} />
+          )}
+          {puesto && (
+            <span role="img" aria-label="En tu semana" className="sc-receta-puesto">
+              <MarcaCheck px={16} />
+            </span>
+          )}
         </span>
-        <span style={{ minWidth: 0, display: "grid", gap: 2 }}>
-          <span style={{ fontWeight: 500, color: color.tinta, fontSize: 16, lineHeight: 1.2 }}>{receta.nombre}</span>
-          <span style={{ ...lapiz, fontSize: 13 }}>{puesto ? `En tu semana: ${dias.length === 1 ? DIAS_LARGOS[dias[0]] : diasLegibles(dias)}` : datos}</span>
+        <span className="sc-receta-texto">
+          <span className="sc-receta-nombre">{receta.nombre}</span>
+          <span style={{ ...lapiz, fontSize: 13 }}>{datos}</span>
         </span>
-        {puesto && (
-          <span role="img" aria-label="En tu semana" style={{ marginLeft: "auto", flex: "0 0 auto" }}>
-            <MarcaCheck px={18} />
-          </span>
-        )}
       </button>
     </li>
   );
