@@ -753,3 +753,67 @@ nav,
   .sc-cuenta { position: static; }
   .sc-cuenta-menu { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; width: auto; }
 }
+
+/* ── Tu carrito ya está en el supermercado (propuesta 2026-12-05) ───────────
+   Lo que imprime Listaza es una boleta (como en el inicio): aquí se imprime la
+   tuya. Una sola cosa memorable —la boleta dentada— y todo lo demás callado. */
+.sc-listo { display: grid; gap: 16px; padding: 24px 0 48px; color: #141414; }
+.sc-listo-cabeza { display: grid; gap: 8px; justify-items: start; }
+.sc-listo-check path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sc-trazo 520ms cubic-bezier(.22,.61,.36,1) 120ms forwards; }
+.sc-listo h1 { margin: 4px 0 0; font-size: clamp(34px, 9.5vw, 48px); font-weight: 800; letter-spacing: -0.045em; line-height: .95; text-wrap: balance; font-variation-settings: 'opsz' 96; }
+.sc-listo-bajada { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500; color: #3D3A36; max-width: 30ch; }
+.sc-listo-ir { width: 100%; display: grid; gap: 8px; margin-top: 8px; }
+.sc-listo-ir p { margin: 0; font-size: 14px; line-height: 1.5; color: #5F5B55; text-align: center; }
+.sc-listo-ir p a, .sc-listo-ir p button { color: #141414; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.sc-listo-boleta {
+  background: #fff; padding: 16px 16px 28px; box-shadow: 0 8px 16px -8px rgba(20,20,20,.3);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  font-size: 14px; line-height: 1.4;
+}
+.sc-listo-bcab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1.5px dashed #D6D3CB; }
+.sc-listo-bcab b { font-size: 16px; font-weight: 700; }
+.sc-listo-bcab span { font-size: 12px; color: #5F5B55; white-space: nowrap; }
+.sc-listo-boleta ul { list-style: none; margin: 0; padding: 0; }
+.sc-listo-boleta li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #E2E1DB; }
+.sc-listo-boleta li small { display: block; font-size: 12px; color: #5F5B55; font-variant-numeric: tabular-nums; }
+.sc-listo-boleta li b, .sc-listo-suma b { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.sc-listo-mas { margin-top: 4px; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 500; color: #141414; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+.sc-listo-suma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-top: 8px; color: #3D3A36; }
+.sc-listo-suma .sc-listo-total { font-size: 18px; font-weight: 700; color: #141414; padding-top: 4px; }
+.sc-listo-ahorro { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #141414; color: #fff; font-weight: 700; }
+.sc-listo-ahorro small { display: block; font-weight: 400; font-size: 12px; color: #D6D3CB; }
+.sc-listo-ahorro b { color: #FF8A73; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 17px; }
+.sc-listo-pie { margin: 12px 0 0; font-size: 12px; color: #5F5B55; text-align: center; }
+
+.sc-listo-lado { display: grid; gap: 12px; }
+.sc-listo-tarjeta { background: #fff; border: 1px solid #E2E1DB; border-radius: 16px; padding: 16px; display: grid; gap: 8px; }
+.sc-listo-tarjeta h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.sc-listo-chico { margin: 0; font-size: 14px; line-height: 1.45; color: #5F5B55; }
+.sc-listo-pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 10px; }
+.sc-listo-pasos li { counter-increment: paso; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; font-size: 15px; line-height: 1.4; }
+.sc-listo-pasos li::before { content: counter(paso); grid-row: 1 / span 2; align-self: start; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #141414; display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; }
+.sc-listo-pasos li > span { grid-column: 2; padding-top: 3px; }
+.sc-listo-pasos li small { grid-column: 2; font-size: 13px; text-wrap: pretty; color: #C8321F; font-weight: 500; }
+.sc-listo-yapa { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
+.sc-listo-yapa p { margin: 0; flex: 1; background: #FFD23F; color: #141414; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.sc-listo-gastos { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid #E2E1DB; border-radius: 16px; padding: 14px 16px; font: inherit; color: #141414; cursor: pointer; min-height: 44px; }
+.sc-listo-gastos > span:first-child { display: grid; gap: 2px; }
+.sc-listo-gastos small { font-size: 13px; color: #5F5B55; }
+.sc-listo-gastos b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sc-listo-ver { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.sc-listo a:focus-visible, .sc-listo button:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  /* Sin pie ni navegación: la pantalla usa todo el ancho para la boleta al lado. */
+  .sc-pantalla:has(.sc-listo) { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "cabeza" "cuerpo" !important; grid-template-rows: auto 1fr !important; }
+  .sc-listo { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 48px; align-items: start; padding-top: 40px; }
+  .sc-listo-cabeza { grid-column: 1; }
+  .sc-listo-lado { grid-column: 1; }
+  .sc-listo-boleta { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; }
+  .sc-listo-ir { max-width: 380px; }
+  .sc-listo-ir p { text-align: left; }
+  .sc-listo h1 { font-size: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-listo-check path { animation: none; stroke-dashoffset: 0; } }
