@@ -830,7 +830,7 @@ export default function App() {
         // catálogo sobre el mismo producto. Se aplican aquí, una sola vez, para
         // que el resto de la pantalla —subtotales, estados, entrega— siga
         // funcionando igual sin saber que existe una tienda.
-        type Dato = { sku: string; precio?: number; disponible: boolean; conTarjeta?: ConTarjeta[] };
+        type Dato = { sku: string; precio?: number; precioAntes?: number; disponible: boolean; conTarjeta?: ConTarjeta[] };
         const porSku = new Map<string, Dato>((data.lineas ?? []).map((l: Dato) => [l.sku, l]));
         setItems((xs) =>
           (xs ?? []).map((it) => {
@@ -848,9 +848,10 @@ export default function App() {
                 precio: dato.precio != null && dato.precio > 0 ? dato.precio : p.precio,
                 // La oferta vale solo si la tienda sigue cobrando menos que antes.
                 precioAntes:
-                  p.precioAntes && (dato.precio == null || dato.precio <= 0 || dato.precio < p.precioAntes)
+                  dato.precioAntes ??
+                  (p.precioAntes && (dato.precio == null || dato.precio <= 0 || dato.precio < p.precioAntes)
                     ? p.precioAntes
-                    : undefined,
+                    : undefined),
                 disponible: dato.disponible,
                 // Sin dato de tarjeta (el catálogo no contestó) se conserva el
                 // que ya había; una lista vacía es «hoy no hay».
@@ -1616,6 +1617,55 @@ export default function App() {
     .map((l) => ({ linea: l, lectura: lecturaDe(l) }))
     .filter(({ lectura }) => lectura.naturaleza !== "compra");
   const itemHoja = hoja ? items?.find((it) => it.ingrediente === hoja.ingrediente) : undefined;
+
+  // Las opciones con el precio de TU tienda, no el general del supermercado
+  // (2026-12-05: la hoja decía tomate a S/ 7.19 y la lista, S/ 6.19). Se
+  // pregunta al abrir la hoja; mientras no contesta, se ve el general.
+  const [enTuTienda, setEnTuTienda] = useState<Map<string, { precio?: number; precioAntes?: number; disponible: boolean }>>(new Map());
+  const skusHoja =
+    hoja?.tipo === "opciones" && itemHoja
+      ? itemHoja.candidatos.filter((c) => c.encontrado && c.sku).map((c) => c.sku!).join(",")
+      : "";
+  useEffect(() => {
+    if (!skusHoja || !perfil.tienda) return;
+    const faltan = skusHoja.split(",").filter((s) => !enTuTienda.has(s));
+    if (faltan.length === 0) return;
+    let vivo = true;
+    fetch("/api/precios", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })) }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!vivo || !d.ok || !Array.isArray(d.lineas)) return;
+        setEnTuTienda((m) => {
+          const n = new Map(m);
+          for (const l of d.lineas as { sku: string; precio?: number; precioAntes?: number; disponible: boolean }[]) n.set(l.sku, l);
+          return n;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skusHoja, perfil.tienda?.id]);
+  // La tienda cambió: lo sabido de la otra ya no vale.
+  useEffect(() => setEnTuTienda(new Map()), [perfil.tienda?.id]);
+  const conPrecioDeTienda = (p: ProductoWong): ProductoWong => {
+    const d = p.sku ? enTuTienda.get(p.sku) : undefined;
+    // Sin precio la tienda no dijo nada de ese producto: queda el general.
+    if (!d || d.precio == null || d.precio <= 0) return p;
+    const precio = d.precio != null && d.precio > 0 ? d.precio : p.precio;
+    return {
+      ...p,
+      precio,
+      disponible: d.disponible,
+      precioAntes:
+        d.precioAntes ?? (p.precioAntes && precio != null && precio < p.precioAntes ? p.precioAntes : undefined),
+    };
+  };
 
   // «saca la cebolla» con cebolla en la lista: se pregunta, nunca se quita sola.
   // «No, que siga» marca la orden como «no era una compra» y la tarjeta se va.
@@ -3534,7 +3584,7 @@ export default function App() {
       {hoja?.tipo === "opciones" && itemHoja && (
         <HojaOpciones
           ingrediente={itemHoja.ingrediente}
-          opciones={itemHoja.candidatos.filter((c) => c.encontrado)}
+          opciones={itemHoja.candidatos.filter((c) => c.encontrado).map(conPrecioDeTienda)}
           elegidaSku={itemHoja.porElegir ? undefined : itemHoja.elegido?.sku}
           primeraVez={!!itemHoja.porElegir}
           agotado={

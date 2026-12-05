@@ -145,6 +145,12 @@ async function recorrido(browser, tamano) {
       if (!(await op.count())) break;
       await op.click();
       await s.page.waitForTimeout(700);
+      // Al peso, la cantidad se pide en la misma hoja (PO, 2026-12-05).
+      const peso = s.page.locator("[role=dialog] button", { hasText: /^\s*[\d,]+\s*(g|kg)?\s*$/ }).first();
+      if (await s.page.locator("[role=dialog]", { hasText: /¿Cuánto/ }).count() && (await peso.count())) {
+        await peso.click();
+        await s.page.waitForTimeout(700);
+      }
     }
     if (tamano === "escritorio") {
       // En la computadora no hay paso aparte: «Dónde te conviene» está al lado de la lista.

@@ -194,19 +194,28 @@ export async function comparar(
   if (tiendasDestino.length === 0) throw new Error("sin tiendas en la otra cadena");
   // Con «Mi casa» (2026-11-29), la más cercana a la casa, no a la otra tienda.
   const ref = lugarEnvio ?? origen.tienda;
-  const tiendaDestino = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref))[0];
+  const cercanas = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref)).slice(0, 3);
+  let tiendaDestino = cercanas[0];
 
   const { porSku: equivalentes, parecidos } = await equivalentesEn(destino, lineas);
 
   // Primera pasada: qué hay hoy en cada tienda.
   const mapeadas = lineas.filter((l) => equivalentes.has(l.sku));
-  const [hoyOrigen, hoyDestino] = await Promise.all([
-    catOrigen.precios(lineas.map((l) => ({ sku: l.sku, unidades: l.unidades })), origen.tienda),
-    catDestino.precios(
-      mapeadas.map((l) => ({ sku: equivalentes.get(l.sku)!.sku!, unidades: l.unidades })),
-      tiendaDestino
-    ),
-  ]);
+  // La más cercana puede no repartir ahí: Metro Atocongo contesta
+  // «cannotBeDelivered» a sus propias coordenadas (2026-12-05) y todo salía «hoy
+  // no hay». Si no tiene nada, se prueba la siguiente (hasta tres) y se dice cuál.
+  const deMapeadas = mapeadas.map((l) => ({ sku: equivalentes.get(l.sku)!.sku!, unidades: l.unidades }));
+  const hoyOrigenP = catOrigen.precios(lineas.map((l) => ({ sku: l.sku, unidades: l.unidades })), origen.tienda);
+  let hoyDestino = await catDestino.precios(deMapeadas, tiendaDestino);
+  for (const otra of cercanas.slice(1)) {
+    if (deMapeadas.length === 0 || hoyDestino.lineas.some((l) => l.disponible)) break;
+    const r = await catDestino.precios(deMapeadas, otra).catch(() => undefined);
+    if (r?.lineas.some((l) => l.disponible)) {
+      hoyDestino = r;
+      tiendaDestino = otra;
+    }
+  }
+  const hoyOrigen = await hoyOrigenP;
   const hayOrigen = new Set(hoyOrigen.lineas.filter((l) => l.disponible).map((l) => l.sku));
   const hayDestino = new Set(hoyDestino.lineas.filter((l) => l.disponible).map((l) => l.sku));
 

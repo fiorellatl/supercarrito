@@ -43,6 +43,8 @@ export type PrecioEnTienda = {
   sku: string;
   precio?: number; // soles por unidad de venta (kg o pieza)
   disponible: boolean;
+  // Si esta tienda rebaja hoy: su precio regular (se tacha como «antes»).
+  precioAntes?: number;
   // Precio con tarjeta sobre el precio de ESTA tienda. Ausente = no se pudo
   // preguntar (se conserva lo que ya sabíamos); [] = hoy no hay.
   conTarjeta?: ConTarjeta[];
@@ -265,9 +267,14 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         // Flora y Fauna publica sin IGV y lo suma en `tax` (por unidad): se
         // enseña lo que se paga. En Wong/Metro/Plaza Vea `tax` es 0.
         const precio = cobra != null ? (cobra + (it?.tax ?? 0)) / 100 : undefined;
+        // El regular es `listPrice` (o `price`, si la tienda no lo da).
+        const lista = Math.max(it?.listPrice ?? 0, it?.price ?? 0);
+        const regular = cobra != null && lista > cobra ? Math.round(lista * (1 + (it?.tax ?? 0) / cobra)) / 100 : undefined;
+        const precioAntes = regular && precio && regular >= precio * 1.03 && regular <= precio * 2 ? regular : undefined;
         return {
           sku: l.sku,
           precio,
+          precioAntes,
           disponible: it?.availability === "available",
           conTarjeta:
             teasers && precio
