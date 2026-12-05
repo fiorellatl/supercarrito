@@ -436,8 +436,12 @@ function Fila({
 }
 
 function Monto({ children, apagado }: { children: React.ReactNode; apagado?: boolean }) {
+  // Cuando llega el precio, el «—» no se cambia de golpe: la cifra asoma en su
+  // sitio (sc-monto). La clave cambia con el texto y repite la entrada.
   return (
     <div
+      key={typeof children === "string" ? children : undefined}
+      className={typeof children === "string" && children !== "—" ? "sc-monto" : undefined}
       style={{
         ...plata,
         fontSize: 15,

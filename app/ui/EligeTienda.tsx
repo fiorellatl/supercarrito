@@ -458,7 +458,8 @@ export default function EligeTienda({
         <div className="sc-toldo" aria-hidden />
       </div>
 
-      <div style={{ padding: "20px 0 calc(28px + var(--abajo))", maxWidth: 520, width: "100%", margin: "0 auto", display: "grid", gap: 18 }}>
+      {/* Llega pasando de hoja, como el resto de la app; el letrero rojo se queda. */}
+      <div className="sc-adelante" style={{ padding: "20px 0 calc(28px + var(--abajo))", maxWidth: 520, width: "100%", margin: "0 auto", display: "grid", gap: 18 }}>
         {/* Lo que motivó abrir el enlace va primero; la dirección, después. */}
         {recibida && (
           <section

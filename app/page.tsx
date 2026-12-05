@@ -27,7 +27,7 @@
 // correcta de escribir.
 
 import { primeEnEnvio } from "@/lib/prime";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   aprenderCantidad,
   aprenderDeCorreccion,
@@ -2612,13 +2612,16 @@ export default function App() {
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
               <div style={{ marginTop: vacia ? 0 : 14 }}>
-                {lineasCompra.map((l) => {
+                {lineasCompra.map((l, n) => {
                   const suyos = (items ?? []).filter((i) => i.lineaId === l.id);
+                  // Las líneas recién llegadas entran una detrás de otra (orden), y
+                  // al llegar su producto NO vuelven a entrar: buscando y resuelta
+                  // son la misma tarjeta (misma clave), solo cambia lo de adentro.
                   if (buscandoIds.has(l.id) || suyos.length === 0)
                     return (
-                      <LineaCarrito key={l.id} ingrediente={l.texto} estado="buscando" cadena={tuCadena} />
+                      <LineaCarrito key={l.id} ingrediente={l.texto} estado="buscando" cadena={tuCadena} orden={n} />
                     );
-                  if (suyos.length === 1) return renderItem(suyos[0], l, 1, 0);
+                  if (suyos.length === 1) return cloneElement(renderItem(suyos[0], l, 1, n), { key: l.id });
                   // Un menú o una receta: una línea que se abrió en varios
                   // productos. Se ve de dónde salieron y se quita de una vez.
                   return (
