@@ -366,10 +366,10 @@ function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): 
     .sort((a, b) => b.punto - a.punto || a.i - b.i)
     .map((x) => x.c);
 
-  // Hasta 16 (pedido de la PO, 2026-11-29: ante «pan de molde» la familia
-  // quiere ver la mayor cantidad de opciones). Antes era el Top-6.
+  // Hasta 24 (pedido de la PO, 2026-11-29 y 2026-12-05: ante «pan de molde»
+  // la familia quiere ver todos los panes de molde). Antes era el Top-6, luego 16.
   const [mejor, ...resto] = ordenados;
-  return { ...mejor, alternativas: resto.slice(0, 15) };
+  return { ...mejor, alternativas: resto.slice(0, 23) };
 }
 
 // --- Instrumentación de matching (solo investigación) ------------------------
@@ -485,6 +485,13 @@ async function buscarConAlternativa(
       unidadPedida: pedido.unidad,
       envasePedido: pedido.envase,
     };
+  }
+
+  // La tienda no contestó: no es que no lo tenga. Buscar «pan» a secas por
+  // «pan de molde» sería contestar otra pregunta; la línea dice «no contestó».
+  if (exacto.degradado) {
+    if (traza) traza.motivo += " · la tienda no contestó: sin alternativa genérica";
+    return { ...exacto, terminoUsado: ingrediente, alternativa: false, cantidadPedida: pedido.cantidad, unidadPedida: pedido.unidad, envasePedido: pedido.envase };
   }
 
   const limpio = terminoDeBusqueda(ingrediente);

@@ -184,12 +184,26 @@ function resolver(data: CarritoApi, perfil: Perfil) {
     const { alternativas, ...defecto } = it;
     const candidatos = [defecto as ProductoWong, ...(alternativas ?? [])];
     const pref = preferenciaDe(perfil, it.ingrediente);
-    const { elegido, porPerfil } = elegir(candidatos, pref);
+    const eleccion = elegir(candidatos, pref);
+    let elegido = eleccion.elegido;
+    const { porPerfil } = eleccion;
     // «pan» no dice cuál; «pan bimbo integral» sí. Si la marca del propuesto ya
     // está en lo que escribió, no hay nada que preguntar.
     const encontrados = candidatos.filter((c) => c.encontrado);
     const dijoLaMarca = !!elegido?.marca && clave(it.ingrediente).includes(clave(elegido.marca));
-    const porElegir = !porPerfil && encontrados.length > 1 && !dijoLaMarca;
+    // Pero la marca sola no dice cuál: «leche gloria» es lata, caja o six
+    // pack; «detergente bolívar», polvo o líquido. Si la marca tiene varios,
+    // se pregunta SOLO con los de esa marca (decisión de la PO, 2026-12-05).
+    // Si lo escrito nombra uno solo de ellos (lo que viene de una boleta o de
+    // «Repetir» trae el nombre entero), ese es y no se pregunta.
+    const deLaMarca = dijoLaMarca ? encontrados.filter((c) => !!c.marca && clave(c.marca) === clave(elegido!.marca!)) : [];
+    const palabras = clave(it.ingrediente).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    const nombrados = deLaMarca.filter((c) => palabras.every((w) => clave(c.nombre ?? "").includes(w)));
+    const unoNombrado = nombrados.length === 1 && deLaMarca.length > 1 ? nombrados[0] : undefined;
+    if (unoNombrado && !porPerfil) elegido = unoNombrado;
+    const preguntarMarca = dijoLaMarca && deLaMarca.length > 1 && !unoNombrado;
+    const porElegir = !porPerfil && ((encontrados.length > 1 && !dijoLaMarca) || preguntarMarca);
+    const opciones = preguntarMarca ? deLaMarca : candidatos;
 
     if (porPerfil && candidatos.length > 1) evitadas++;
 
@@ -199,7 +213,7 @@ function resolver(data: CarritoApi, perfil: Perfil) {
 
     return {
       ingrediente: it.ingrediente,
-      candidatos,
+      candidatos: opciones,
       elegido,
       porPerfil,
       porElegir,

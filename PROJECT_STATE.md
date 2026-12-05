@@ -14,8 +14,10 @@ lib/homologar.ts); **«leche gloria 6»** en Plaza Vea ponía 6 paquetes de 6 (3
 eval F-010 cambiada). El orden de opciones: «limones» ya no trae marshmallows, «six pack de cerveza»
 ya no pone un combo de pollo ni la Cero, lo que calza va primero (bandeja de 15, bolsa de 1 kg, jamón
 al peso). Lo escrito a mano sin marca («agua») abre sus opciones solo, sin tocar «Elegir» (pedido de
-la PO, prototipo esperando su ok). Evals B-040, C-042…045. Por decidir: marca sin tipo («leche
-gloria», «yogurt gloria», «detergente bolívar») se pone sola la primera opción.
+la PO, prototipo esperando su ok). Evals B-040, C-042…045. **Marca sin tipo** («leche gloria», «detergente bolívar»): se pregunta
+solo con los de esa marca (decisión de la PO); si lo escrito nombra uno solo, ese va. La hoja de
+elegir muestra 12 y un botón «Ver N opciones más» (hasta 24). Si la tienda no contesta, un
+reintento y nunca la búsqueda genérica («¿Cuál pan?» por «pan de molde» venía de un 500 de Wong).
 
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 

@@ -16,6 +16,7 @@ import { useState } from "react";
 import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
+import Boton from "@/app/ui/Boton";
 import Sello from "@/app/ui/Sello";
 import { referenciaDe } from "@/lib/presentacion";
 
@@ -39,9 +40,11 @@ export default function EligeAqui({
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
   // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
-  // foto y precio; las primeras nueve, y el resto a un toque.
+  // foto y precio; las primeras doce, y el resto con un botón que se ve
+  // (PO, 2026-12-05: «Ver más» era un enlace chico y no se notaba).
+  const PRIMERAS = 12;
   const [todas, setTodas] = useState(false);
-  const visibles = todas ? opciones : opciones.slice(0, 9);
+  const visibles = todas ? opciones : opciones.slice(0, PRIMERAS);
   return (
     <div
       className="sc-entra"
@@ -117,11 +120,11 @@ export default function EligeAqui({
           );
         })}
       </div>
-      {!todas && opciones.length > 9 && (
-        <div style={{ padding: enHoja ? "8px 0 0" : "8px 12px 0" }}>
-          <button type="button" onClick={() => setTodas(true)} style={{ ...enlace, fontWeight: 700 }}>
-            Ver {opciones.length - 9} más
-          </button>
+      {!todas && opciones.length > PRIMERAS && (
+        <div style={{ padding: enHoja ? "10px 0 0" : "10px 12px 0" }}>
+          <Boton type="button" onClick={() => setTodas(true)} style={{ width: "100%", fontWeight: 700 }}>
+            Ver {opciones.length - PRIMERAS} opciones más
+          </Boton>
         </div>
       )}
 
