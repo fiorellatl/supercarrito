@@ -13,7 +13,8 @@
         { "producto": "leche fresca", "cantidad": 1000, "unidad": "ml" },
         { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
         { "producto": "azúcar", "despensa": true },
-        { "producto": "canela", "despensa": true }
+        { "producto": "canela", "despensa": true },
+        { "producto": "clavo de olor", "despensa": true }
       ]
     },
     {
@@ -27,7 +28,9 @@
         { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
         { "producto": "palta", "cantidad": 2, "unidad": "un", "pesoUnidad": 250 },
         { "producto": "huevos", "cantidad": 4, "unidad": "un" },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "aceite", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -58,8 +61,12 @@
         { "producto": "cebolla roja", "cantidad": 200, "unidad": "g" },
         { "producto": "limón", "cantidad": 4, "unidad": "un", "pesoUnidad": 30 },
         { "producto": "pan francés", "cantidad": 8, "unidad": "un", "pesoUnidad": 30 },
+        { "producto": "ají limo", "cantidad": 2, "unidad": "un", "pesoUnidad": 10 },
+        { "producto": "culantro", "cantidad": 1, "unidad": "un" },
         { "producto": "sal", "despensa": true },
-        { "producto": "aceite", "despensa": true }
+        { "producto": "aceite", "despensa": true },
+        { "producto": "ajo", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -78,10 +85,13 @@
         { "producto": "arroz", "cantidad": 400, "unidad": "g" },
         { "producto": "culantro", "cantidad": 1, "unidad": "un" },
         { "producto": "sillao", "despensa": true },
-        { "producto": "vinagre", "despensa": true },
+        { "producto": "vinagre blanco", "despensa": true },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "salsa de ostión", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -101,9 +111,13 @@
         { "producto": "papa amarilla", "cantidad": 600, "unidad": "g" },
         { "producto": "huevos", "cantidad": 2, "unidad": "un" },
         { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "pecanas", "cantidad": 50, "unidad": "g" },
+        { "producto": "aceituna de botija", "cantidad": 80, "unidad": "g" },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -122,10 +136,13 @@
         { "producto": "pimiento", "cantidad": 1, "unidad": "un", "pesoUnidad": 150 },
         { "producto": "cebolla roja", "cantidad": 150, "unidad": "g" },
         { "producto": "ají amarillo", "cantidad": 1, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "choclo", "cantidad": 1, "unidad": "un" },
+        { "producto": "cerveza negra", "cantidad": 1, "unidad": "un" },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
         { "producto": "comino", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -142,11 +159,14 @@
         { "producto": "cebolla roja", "cantidad": 150, "unidad": "g" },
         { "producto": "zanahoria", "cantidad": 100, "unidad": "g" },
         { "producto": "queso parmesano", "cantidad": 40, "unidad": "g" },
+        { "producto": "hongos secos", "cantidad": 15, "unidad": "g" },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
         { "producto": "orégano", "despensa": true },
         { "producto": "laurel", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pimienta", "despensa": true },
+        { "producto": "azúcar", "despensa": true }
       ]
     },
     {
@@ -165,10 +185,12 @@
         { "producto": "frejol canario", "cantidad": 250, "unidad": "g" },
         { "producto": "arroz", "cantidad": 400, "unidad": "g" },
         { "producto": "ají amarillo", "cantidad": 1, "unidad": "un", "pesoUnidad": 40 },
+        { "producto": "chicha de jora", "cantidad": 250, "unidad": "ml" },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
         { "producto": "comino", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -189,7 +211,11 @@
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
         { "producto": "laurel", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pasta de tomate", "despensa": true },
+        { "producto": "pasta de ají panca", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -206,9 +232,12 @@
         { "producto": "atún en conserva", "cantidad": 2, "unidad": "un" },
         { "producto": "palta", "cantidad": 1, "unidad": "un", "pesoUnidad": 250 },
         { "producto": "huevos", "cantidad": 2, "unidad": "un" },
+        { "producto": "cebolla roja", "cantidad": 100, "unidad": "g" },
+        { "producto": "aceituna de botija", "cantidad": 50, "unidad": "g" },
         { "producto": "mayonesa", "despensa": true },
         { "producto": "aceite", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -226,9 +255,13 @@
         { "producto": "culantro", "cantidad": 1, "unidad": "un" },
         { "producto": "yuca", "cantidad": 600, "unidad": "g" },
         { "producto": "arroz", "cantidad": 400, "unidad": "g" },
+        { "producto": "ají limo", "cantidad": 1, "unidad": "un", "pesoUnidad": 10 },
+        { "producto": "chicha de jora", "cantidad": 120, "unidad": "ml" },
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "comino", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -248,7 +281,9 @@
         { "producto": "aceite", "despensa": true },
         { "producto": "ajo", "despensa": true },
         { "producto": "comino", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pasta de ají panca", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -263,7 +298,8 @@
         { "producto": "pechuga de pollo", "cantidad": 250, "unidad": "g" },
         { "producto": "lechuga", "cantidad": 1, "unidad": "un" },
         { "producto": "mayonesa", "despensa": true },
-        { "producto": "sal", "despensa": true }
+        { "producto": "sal", "despensa": true },
+        { "producto": "pimienta", "despensa": true }
       ]
     },
     {
@@ -276,7 +312,8 @@
       "ingredientes": [
         { "producto": "choclo", "cantidad": 4, "unidad": "un" },
         { "producto": "queso fresco", "cantidad": 200, "unidad": "g" },
-        { "producto": "sal", "despensa": true }
+        { "producto": "anís", "despensa": true },
+        { "producto": "azúcar", "despensa": true }
       ]
     },
     {
@@ -290,7 +327,8 @@
         { "producto": "plátano de seda", "cantidad": 2, "unidad": "un", "pesoUnidad": 150 },
         { "producto": "manzana", "cantidad": 2, "unidad": "un", "pesoUnidad": 150 },
         { "producto": "papaya", "cantidad": 600, "unidad": "g" },
-        { "producto": "fresa", "cantidad": 200, "unidad": "g" }
+        { "producto": "fresa", "cantidad": 200, "unidad": "g" },
+        { "producto": "naranja", "cantidad": 2, "unidad": "un" }
       ]
     }
   ]
