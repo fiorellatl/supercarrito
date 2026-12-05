@@ -143,6 +143,7 @@ const enlace: React.CSSProperties = {
   background: "none",
   border: 0,
   padding: "6px 0",
+  minHeight: 44,
   font: "inherit",
   color: color.tinta,
   textDecoration: "underline",
@@ -161,9 +162,9 @@ export function Precio({ o }: { o: ProductoWong }) {
       )}
       <span style={{ ...plata, fontSize: 13.5 }}>
         {o.precio != null ? soles(o.precio) : "—"}
-        {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
+        {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 12 }}> /kg</span>}
       </span>
-      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
+      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 12 }}>{ref.porUnidad}</span>}
     </span>
   );
 }

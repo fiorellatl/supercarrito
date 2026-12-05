@@ -1180,11 +1180,9 @@ export default function App() {
       } else {
         const r = resolver(data as CarritoApi, perfilRef.current);
         nuevos = r.items.map((it) => ({ ...it, lineaId: l.id }));
-        // Lo que se acaba de escribir y ya quedó puesto se celebra una vez
-        // (PO, 2026-11-28). Lo que espera una elección no: ahí aún falta algo.
-        const puestos = nuevos.filter((n) => n.elegido?.encontrado && !n.porElegir).length;
-        if (l.origen === "escrita" && Date.now() - l.ts < 20000 && puestos > 0)
-          setAviso({ texto: `¡${puestos} ${puestos === 1 ? "producto agregado" : "productos agregados"}! Vamos bien.` });
+        // Sin aviso «¡N productos agregados!» (revisión de tendencias, 2026-12-05):
+        // tapaba la lista y el total justo cuando el renglón ya lo mostraba.
+        // Lo confirma el renglón mismo, que entra en su lugar.
         if (r.evitadas > 0) actualizarPerfil((p) => contarPreguntasEvitadas(p, r.evitadas));
         void repositorioHistorial.agregar({
           tipo: "escribio",
@@ -1486,7 +1484,7 @@ export default function App() {
   function corregir(ingrediente: string, nuevo: ProductoWong) {
     const antes = items?.find((it) => it.ingrediente === ingrediente);
     const candidatos = antes?.candidatos ?? [];
-    if (antes?.porElegir && !cola) setAviso({ texto: "¡1 producto agregado! Vamos bien." });
+    // El renglón dice «lo acabas de elegir»: no hace falta un aviso encima.
     setItems((xs) =>
       (xs ?? []).map((it) =>
         it.ingrediente === ingrediente ? { ...it, elegido: nuevo, porPerfil: true, porElegir: false, recienElegido: true } : it
@@ -2613,52 +2611,49 @@ export default function App() {
                 );
               })()}
 
-              {/* Lo que no está en la tienda se dice arriba: la lista sigue en el
-                  orden en que se escribió, pero lo que falta no queda escondido
-                  al fondo, debajo de la barra del total. */}
-              {!vacia && buscandoIds.size === 0 && sinEncontrar.length + agotados.length > 0 && (
-                <div
-                  role="note"
-                  style={{
-                    marginTop: 14,
-                    padding: "12px 14px",
-                    borderRadius: 14,
-                    border: `1.5px solid ${color.ladrillo}`,
-                    background: color.papel,
-                    display: "grid",
-                    gap: 2,
-                  }}
-                >
-                  <b style={{ fontSize: 15, color: color.tinta }}>
-                    {sinEncontrar.length + agotados.length === 1
-                      ? `1 cosa no está en ${tuCadena}`
-                      : `${sinEncontrar.length + agotados.length} cosas no están en ${tuCadena}`}
-                  </b>
-                  <span style={{ ...lapiz, fontSize: 13.5 }}>
-                    {[...sinEncontrar, ...agotados].map((i) => i.ingrediente).join(", ")}. No suman al total;
-                    las ves más abajo para cambiarlas o quitarlas.
-                  </span>
-                  {/* Antes de escribirlo distinto: ¿hay en otro supermercado? */}
-                  {[...sinEncontrar, ...agotados]
-                    .map((i) => ({ i, o: enOtraDe(i.ingrediente) }))
-                    .filter((x) => x.o)
-                    .map(({ i, o }) => (
-                      <span key={i.ingrediente} style={{ fontSize: 13.5, color: color.tinta, marginTop: 4 }}>
-                        <b>{i.ingrediente}</b>: en {cadenaDe(o!.cadena).nombre} sí hay
-                        {o!.precio != null ? ` (${o!.nombre}, ${soles(o!.precio)})` : ` (${o!.nombre})`}
-                      </span>
-                    ))}
-                  {[...sinEncontrar, ...agotados].some((i) => enOtraDe(i.ingrediente)) && (
-                    <button
-                      type="button"
-                      onClick={abrirTienda}
-                      style={{ ...enlaceTexto, fontSize: 13.5, minHeight: 36, justifySelf: "start" }}
-                    >
-                      Cambiar de supermercado ›
-                    </button>
-                  )}
-                </div>
-              )}
+              {/* Lo que no está en la tienda se dice arriba, en UNA línea
+                  (revisión de tendencias, 2026-12-05): antes era un párrafo con
+                  borde rojo que empujaba la lista bajo el pliegue y repetía lo que
+                  cada renglón ya dice. Si otro supermercado sí lo tiene, la línea
+                  entera lleva a cambiar de supermercado. */}
+              {!vacia && buscandoIds.size === 0 && sinEncontrar.length + agotados.length > 0 && (() => {
+                const faltan = [...sinEncontrar, ...agotados];
+                const otras = faltan.map((i) => enOtraDe(i.ingrediente)).filter(Boolean);
+                const porCadena = new Map<string, number>();
+                for (const o of otras) porCadena.set(o!.cadena, (porCadena.get(o!.cadena) ?? 0) + 1);
+                const mejor = [...porCadena.entries()].sort((x, y) => y[1] - x[1])[0];
+                const texto =
+                  faltan.length === 1 ? `1 no está en ${tuCadena}` : `${faltan.length} no están en ${tuCadena}`;
+                const estilo = {
+                  marginTop: 14,
+                  minHeight: 44,
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "0 2px",
+                  border: 0,
+                  background: "none",
+                  font: "inherit",
+                  fontSize: 15,
+                  textAlign: "left" as const,
+                  color: color.tinta,
+                };
+                return mejor ? (
+                  <button type="button" onClick={abrirTienda} style={{ ...estilo, cursor: "pointer" }}>
+                    <b>{texto}</b>
+                    <span style={{ ...lapiz, fontSize: 15 }}>·</span>
+                    <span style={{ color: color.rojo, fontWeight: 700 }}>
+                      En {cadenaDe(mejor[0]).nombre} {mejor[1] === 1 ? "hay 1" : `hay ${mejor[1]}`} ›
+                    </span>
+                  </button>
+                ) : (
+                  <p role="note" style={{ ...estilo, margin: "14px 0 0" }}>
+                    <b>{texto}</b>
+                    <span style={{ ...lapiz, fontSize: 15 }}>· no suman al total</span>
+                  </p>
+                );
+              })()}
 
               {/* La lista ES el carrito. Cada línea, en el orden en que la
                   familia la escribió, con sus productos debajo. */}
@@ -2691,7 +2686,7 @@ export default function App() {
                         <span style={{ ...rotulo }}>{l.texto}</span>
                         <button
                           onClick={() => setLibreta((lb) => quitar(lb, l.id))}
-                          style={{ ...enlaceTexto, fontSize: 12.5, minHeight: 32 }}
+                          style={{ ...enlaceTexto, fontSize: 13, minHeight: 44 }}
                         >
                           Quitar todo
                         </button>
@@ -2804,7 +2799,7 @@ export default function App() {
                 {porDecidir.length > 0 && (
                   <button
                     onClick={() => ir("pedir")}
-                    style={{ ...enlaceTexto, fontSize: 12.5, minHeight: 32, marginTop: 4 }}
+                    style={{ ...enlaceTexto, fontSize: 13, minHeight: 44, marginTop: 0 }}
                   >
                     Elegir después
                   </button>
