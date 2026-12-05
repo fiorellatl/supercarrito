@@ -658,6 +658,7 @@ nav,
 .sc-k-pie-marca { display: grid; gap: 12px; justify-items: start; }
 .sc-k-pie-marca .sc-k-logo { color: var(--carbon); }
 .sc-k-pie p { margin: 0; font-size: var(--t-cuerpo); color: var(--boleta); font-weight: 500; }
+.sc-k-pie p.sc-k-pie-voz { font-size: var(--t-sec); font-weight: 400; color: var(--linea); line-height: 1.5; max-width: 44ch; }
 .sc-k-pie-datos { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1.5px dashed var(--gris); display: grid; gap: 4px; font-size: var(--t-sec); line-height: 1.5; }
 
 /* Escritorio: el kiosko ocupa todo el ancho; cada bloque en dos columnas. */
