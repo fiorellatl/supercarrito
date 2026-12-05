@@ -22,7 +22,7 @@ jobs:
       - name: Hoja de contacto
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null || true
-          cd public/platos && montage *.jpg -auto-orient -thumbnail 300x220 -set label '%t' -pointsize 16 -geometry +6+6 -tile 6x ../../fotos-informe/hoja.jpg
+          cd public/platos && montage $(for k in $(cat ../../fotos-informe/pedido.txt); do ls $k.jpg 2>/dev/null; done; [ -s ../../fotos-informe/pedido.txt ] || ls *.jpg) -auto-orient -thumbnail 300x220 -set label '%t' -pointsize 16 -geometry +6+6 -tile 6x ../../fotos-informe/hoja.jpg
       - name: Guardar en la rama
         run: |
           git config user.name "github-actions[bot]"
