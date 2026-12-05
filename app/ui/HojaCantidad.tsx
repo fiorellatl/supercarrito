@@ -38,17 +38,8 @@ export default function HojaCantidad({
   // («pediste 3 kg; viene de 5 kg»).
   nota?: string;
 }) {
-  const [abierta, setAbierta] = useState(false);
-  const [texto, setTexto] = useState("");
-
   const unidad = producto.unidadVenta ?? "un";
-  const opciones = opcionesDeCantidad(producto.cantidadMinima, unidad);
-
-  // En kg se escribe en gramos, que es como habla la gente en el supermercado.
   const enGramos = unidad === "kg";
-  const valor = Number(texto.replace(",", "."));
-  const valido = Number.isFinite(valor) && valor > 0;
-  const cantidadFinal = enGramos ? valor / 1000 : valor;
 
   const paso =
     producto.cantidadMinima && producto.cantidadMinima > 0 && enGramos
@@ -102,63 +93,92 @@ export default function HojaCantidad({
         </div>
       </div>
 
-      {abierta ? (
-        <div style={{ paddingTop: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <input
-            autoFocus
-            inputMode="decimal"
-            className="sc-campo"
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && valido && onResponder(cantidadFinal)}
-            placeholder={enGramos ? "por ejemplo 1200" : "por ejemplo 3"}
-            aria-label={enGramos ? "Cantidad en gramos" : "Cantidad de unidades"}
-            style={{
-              width: 130,
-              minHeight: 44,
-              padding: "10px 14px",
-              borderRadius: 13,
-              border: `1px solid ${color.papaya}`,
-              background: color.blanco,
-              fontFamily: fuente,
-              fontSize: 15,
-              fontWeight: 500,
-              color: color.tinta,
-              outline: "none",
-            }}
-          />
-          <span style={{ ...lapiz, fontSize: 13 }}>{enGramos ? "gramos" : "unidades"}</span>
-          <Boton variante="lleno" chico disabled={!valido} onClick={() => valido && onResponder(cantidadFinal)}>
-            Listo
-          </Boton>
-          <Boton variante="suave" chico onClick={() => setAbierta(false)}>
-            Volver
-          </Boton>
-        </div>
-      ) : (
-        <div
-          style={{
-            paddingTop: 14,
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 9,
-          }}
-        >
-          {opciones.map((c) => (
-            <Boton key={c} variante="fantasma" onClick={() => onResponder(c)}>
-              {formatearCantidad(c, unidad)}
-            </Boton>
-          ))}
-          <Boton
-            variante="fantasma"
-            onClick={() => setAbierta(true)}
-            style={{ gridColumn: "1 / -1", borderColor: color.papaya, justifyContent: "space-between" }}
-          >
-            <span>Otra cantidad</span>
-            <span style={{ ...lapiz, fontSize: 13 }}>{enGramos ? "en gramos" : "en unidades"}</span>
-          </Boton>
-        </div>
-      )}
+      <ElegirCantidad producto={producto} onResponder={onResponder} />
     </Hoja>
+  );
+}
+
+// Los pesos que se pueden pedir y «Otra cantidad». Vive solo para que la hoja de
+// elegir pregunte el peso en el mismo paso (PO, 2026-12-05: «la cantidad la
+// deberíamos pedir en un solo paso, cuando escogen el producto»).
+export function ElegirCantidad({
+  producto,
+  onResponder,
+}: {
+  producto: ProductoWong;
+  onResponder: (cantidad: number) => void;
+}) {
+  const [abierta, setAbierta] = useState(false);
+  const [texto, setTexto] = useState("");
+
+  const unidad = producto.unidadVenta ?? "un";
+  const opciones = opcionesDeCantidad(producto.cantidadMinima, unidad);
+
+  // En kg se escribe en gramos, que es como habla la gente en el supermercado.
+  const enGramos = unidad === "kg";
+  const valor = Number(texto.replace(",", "."));
+  const valido = Number.isFinite(valor) && valor > 0;
+  const cantidadFinal = enGramos ? valor / 1000 : valor;
+
+  return (
+    <>
+    {abierta ? (
+      <div style={{ paddingTop: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <input
+          autoFocus
+          inputMode="decimal"
+          className="sc-campo"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && valido && onResponder(cantidadFinal)}
+          placeholder={enGramos ? "por ejemplo 1200" : "por ejemplo 3"}
+          aria-label={enGramos ? "Cantidad en gramos" : "Cantidad de unidades"}
+          style={{
+            width: 130,
+            minHeight: 44,
+            padding: "10px 14px",
+            borderRadius: 13,
+            border: `1px solid ${color.papaya}`,
+            background: color.blanco,
+            fontFamily: fuente,
+            fontSize: 15,
+            fontWeight: 500,
+            color: color.tinta,
+            outline: "none",
+          }}
+        />
+        <span style={{ ...lapiz, fontSize: 13 }}>{enGramos ? "gramos" : "unidades"}</span>
+        <Boton variante="lleno" chico disabled={!valido} onClick={() => valido && onResponder(cantidadFinal)}>
+          Listo
+        </Boton>
+        <Boton variante="suave" chico onClick={() => setAbierta(false)}>
+          Volver
+        </Boton>
+      </div>
+    ) : (
+      <div
+        style={{
+          paddingTop: 14,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 9,
+        }}
+      >
+        {opciones.map((c) => (
+          <Boton key={c} variante="fantasma" onClick={() => onResponder(c)}>
+            {formatearCantidad(c, unidad)}
+          </Boton>
+        ))}
+        <Boton
+          variante="fantasma"
+          onClick={() => setAbierta(true)}
+          style={{ gridColumn: "1 / -1", borderColor: color.papaya, justifyContent: "space-between" }}
+        >
+          <span>Otra cantidad</span>
+          <span style={{ ...lapiz, fontSize: 13 }}>{enGramos ? "en gramos" : "en unidades"}</span>
+        </Boton>
+      </div>
+    )}
+    </>
   );
 }

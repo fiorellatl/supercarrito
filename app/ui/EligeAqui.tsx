@@ -28,6 +28,7 @@ export default function EligeAqui({
   onNinguno,
   onQuitar,
   enHoja,
+  marcadaSku,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -37,6 +38,8 @@ export default function EligeAqui({
   onQuitar?: () => void;
   // Dentro de la hoja de elegir (de a una): la hoja ya pone el título y el fondo.
   enHoja?: boolean;
+  // La que se tocó y espera el peso abajo: se ve marcada.
+  marcadaSku?: string;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
   // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
@@ -74,6 +77,7 @@ export default function EligeAqui({
               role="listitem"
               type="button"
               onClick={() => onElegir(o)}
+              aria-pressed={marcadaSku ? o.sku === marcadaSku : undefined}
               className="sc-boton"
               aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
@@ -85,7 +89,8 @@ export default function EligeAqui({
                 padding: "8px 6px 8px",
                 borderRadius: 14,
                 background: color.blanco,
-                border: `1px solid ${color.renglon}`,
+                border: `1px solid ${marcadaSku && o.sku === marcadaSku ? color.tinta : color.renglon}`,
+                boxShadow: marcadaSku && o.sku === marcadaSku ? `0 0 0 1.5px ${color.tinta}` : "none",
                 cursor: "pointer",
                 font: "inherit",
                 textAlign: "center",

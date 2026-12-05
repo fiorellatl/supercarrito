@@ -3543,6 +3543,20 @@ export default function App() {
               : undefined
           }
           onElegir={(p) => corregir(itemHoja.ingrediente, p)}
+          // Cantidad en el mismo paso (PO, 2026-12-05): si con ese producto no
+          // sabríamos cuánto —al peso, sin costumbre, sin cantidad escrita—, el
+          // peso se pide en esta misma hoja. Lo pedido que no calza sigue con
+          // su propuesta en la lista («Llevar 800 g»), que explica el porqué.
+          pideCantidad={(p) =>
+            itemHoja.cantidadPedida == null &&
+            cantidadDe({ ...itemHoja, elegido: p, porElegir: false, cantidadElegida: undefined }, perfil) == null
+          }
+          onElegirConCantidad={(p, c) => {
+            const ing = itemHoja.ingrediente;
+            corregir(ing, p);
+            setItems((xs) => (xs ?? []).map((it) => (it.ingrediente === ing ? { ...it, cantidadElegida: c } : it)));
+            actualizarPerfil((pf) => aprenderCantidad(pf, ing, c, p.unidadVenta));
+          }}
           onCerrar={cerrarHoja}
           onNinguno={() => {
             const ing = itemHoja.ingrediente;
