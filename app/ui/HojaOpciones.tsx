@@ -6,7 +6,7 @@ import Foto from "@/app/ui/Foto";
 import Hoja from "@/app/ui/Hoja";
 import Sello from "@/app/ui/Sello";
 import { Dice } from "@/app/ui/Elenco";
-import EligeAqui, { Precio } from "@/app/ui/EligeAqui";
+import EligeAqui, { NotaOpcion, Precio } from "@/app/ui/EligeAqui";
 
 // "Prefiero otra". Es la única puerta al aprendizaje del producto: si nadie
 // entra aquí, el perfil nunca aprende nada.
@@ -29,6 +29,8 @@ export default function HojaOpciones({
   onCerrar,
   onNinguno,
   paso,
+  notaDe,
+  aviso,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -44,6 +46,10 @@ export default function HojaOpciones({
   // «Ninguno de estos»: cierra y devuelve la palabra a la caja para la marca.
   onNinguno?: () => void;
   paso?: string;
+  // Mis preferencias: qué decir de cada opción y, si ninguna sirve para lo que
+  // la familia necesita evitar, decirlo arriba una vez.
+  notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
+  aviso?: React.ReactNode;
 }) {
   return (
     <Hoja
@@ -73,6 +79,11 @@ export default function HojaOpciones({
         )
       }
     >
+      {aviso && (
+        <p role="note" style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.4, color: color.tinta }}>
+          {aviso}
+        </p>
+      )}
       {agotado && (
         <Dice quien="pina">
           Qué piña: {agotado.nombre} se acabó en {agotado.tienda ?? "tu tienda"}. Mira estas otras.
@@ -87,6 +98,7 @@ export default function HojaOpciones({
           opciones={opciones}
           onElegir={onElegir}
           onNinguno={onNinguno ?? onCerrar}
+          notaDe={notaDe}
         />
       )}
       {!primeraVez && opciones.map((o) => {

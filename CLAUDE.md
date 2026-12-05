@@ -94,6 +94,7 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
    ├─ /api/ubicacion → lib/ubicacion.ts (punto → distrito, límites IGN) · lib/direcciones.ts (Photon | muestra)
    └─ (cliente) lib/entrega.ts  deep link /checkout/cart/add?…&sc=70&qcart=1
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)
+lib/mis-preferencias.ts (lo que la familia cuenta: excluye lo que necesita evitar, ordena lo que prefiere)
 lib/cuenta.ts (Supabase: login opcional, listas/recetas en la cuenta, Lista de la casa por clave)
 ```
 
@@ -184,7 +185,7 @@ sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra),
 `NEXT_PUBLIC_LISTA_CASA` (`supabase`|`muestra`; sin ella no se ofrece la Lista de la casa).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 344 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 371 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz; P = Mis preferencias) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones
 frente a `evals/linea-base.json`, y `npm run recorrido` (`evals/recorrido.mjs`). Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
