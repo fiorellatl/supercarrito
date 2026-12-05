@@ -1,0 +1,1258 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=cerveza%20pilsen&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-05T12:06:43.993Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1094362",
+    "productName": "Cerveza Pilsen Callao Fresh Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "cerveza-pilsen-callao-fresh-lata-355ml-1052573",
+    "link": "/cerveza-pilsen-callao-fresh-lata-355ml-1052573/p",
+    "productReference": "1052573",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39329915",
+      "name": "Cerveza Pilsen Callao Fresh Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "7753749009010",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800357/Cerveza-Pilsen-Callao-Fresh-Lata-355ml-1-351708879.jpg?v=638986846315200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.65,
+         "ListPrice": 4.65,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974749",
+    "productName": "Cerveza Pilsen Callao Lata 269ml",
+    "brand": "Pilsen",
+    "linkText": "cerveza-pilsen-callao-lata-269ml-2",
+    "link": "/cerveza-pilsen-callao-lata-269ml-2/p",
+    "productReference": "968976",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39211644",
+      "name": "Cerveza Pilsen Callao Lata 269ml",
+      "measurementUnit": "un",
+      "ean": "7753749004725",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/768985/Cerveza-Pilsen-Callao-Lata-269ml-1-323309065.jpg?v=638826682218800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094360",
+    "productName": "Cerveza Pilsen Callao Fresh Lata 473ml",
+    "brand": "Pilsen",
+    "linkText": "cerveza-pilsen-callao-fresh-lata-473ml-1052569",
+    "link": "/cerveza-pilsen-callao-fresh-lata-473ml-1052569/p",
+    "productReference": "1052569",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39329913",
+      "name": "Cerveza Pilsen Callao Fresh Lata 473ml",
+      "measurementUnit": "un",
+      "ean": "7753749009058",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800353/Cerveza-Pilsen-Callao-Fresh-Lata-473ml-1-351708877.jpg?v=638986846296430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108542",
+    "productName": "Cerveza Pilsen Callao Fresh Botella 305ml",
+    "brand": "Pilsen",
+    "linkText": "cerveza-pilsen-callao-fresh-botella-305ml-1066892",
+    "link": "/cerveza-pilsen-callao-fresh-botella-305ml-1066892/p",
+    "productReference": "1066892",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39344097",
+      "name": "Cerveza Pilsen Callao Fresh Botella 305ml",
+      "measurementUnit": "un",
+      "ean": "7753749009072",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/858545/1066892-1.jpg?v=639288227559600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4,
+         "ListPrice": 4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1033054",
+    "productName": "Twelvepack x3 Cerveza Pilsen Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "pack-x3-twelvepack-cerveza-pilsen-callao-lata-355ml",
+    "link": "/pack-x3-twelvepack-cerveza-pilsen-callao-lata-355ml/p",
+    "productReference": "998138",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39268823",
+      "name": "Twelvepack x3 Cerveza Pilsen Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044258057",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/850514/Twelvepack-x3-Cerveza-Pilsen-Callao-Lata-355ml-1-351655012.jpg?v=639268066500630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 139.9,
+         "ListPrice": 168,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "31463",
+    "productName": "Twelvepack Cerveza Pilsen Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "twelvepack-cerveza-pilsen-callao-lata-355ml-712752",
+    "link": "/twelvepack-cerveza-pilsen-callao-lata-355ml-712752/p",
+    "productReference": "712752",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "31070",
+      "name": "Twelvepack Cerveza Pilsen Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050043136714",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/850511/Twelvepack-Cerveza-Pilsen-Callao-Lata-355ml-1-162563.jpg?v=639296660794000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 48.5,
+         "ListPrice": 56,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575890",
+    "productName": "Sixpack Cerveza Pilsen Callao Lata 473ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-lata-473ml-905628",
+    "link": "/sixpack-cerveza-pilsen-callao-lata-473ml-905628/p",
+    "productReference": "905628",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39174163",
+      "name": "Sixpack Cerveza Pilsen Callao Lata 473ml",
+      "measurementUnit": "un",
+      "ean": "7753749004961",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/768974/Sixpack-Cerveza-Pilsen-Callao-Lata-473ml-1-187293595.jpg?v=638826682171400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.7,
+         "ListPrice": 34.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "942357",
+    "productName": "Sixpack Cerveza Pilsen Callao Botella 305ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-botella-305ml",
+    "link": "/sixpack-cerveza-pilsen-callao-botella-305ml/p",
+    "productReference": "942480",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39182739",
+      "name": "Sixpack Cerveza Pilsen Callao Botella 305ml",
+      "measurementUnit": "un",
+      "ean": "7753749005968",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/747141/Sixpack-Cerveza-Pilsen-Callao-Botella-305ml-1-226744219.jpg?v=638721273675670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "973355",
+    "productName": "Sixpack Cerveza Pilsen Callao Lata 269ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-lata-269ml-968977",
+    "link": "/sixpack-cerveza-pilsen-callao-lata-269ml-968977/p",
+    "productReference": "968977",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39210288",
+      "name": "Sixpack Cerveza Pilsen Callao Lata 269ml",
+      "measurementUnit": "un",
+      "ean": "2050044152782",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/753550/Sixpack-Cerveza-Pilsen-Callao-Lata-269ml-1-323309066.jpg?v=638745147746930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x37.80|Tag - Wong Cervezas Pilsen del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "39210288"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "1890"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4395",
+    "productName": "Sixpack Cerveza Pilsen Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-lata-355ml-441981",
+    "link": "/sixpack-cerveza-pilsen-callao-lata-355ml-441981/p",
+    "productReference": "441981",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "4397",
+      "name": "Sixpack Cerveza Pilsen Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "7753749002028",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778708/441981-1.jpg?v=638880730490230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060028",
+    "productName": "Pack x8 Cerveza Pilsen Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "pack-x8-cerveza-pilsen-callao-lata-355ml-1024197",
+    "link": "/pack-x8-cerveza-pilsen-callao-lata-355ml-1024197/p",
+    "productReference": "1024197",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39296555",
+      "name": "Pack x8 Cerveza Pilsen Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "7753749007498",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/819397/Pack-x8-Cerveza-Pilsen-Callao-Lata-355ml-1-351678879.jpg?v=639072166542600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 36,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1100398",
+    "productName": "Sixpack x2 Cerveza Pilsen Fresh Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-x2-cerveza-pilsen-fresh-callao-lata-355ml-1058727",
+    "link": "/sixpack-x2-cerveza-pilsen-fresh-callao-lata-355ml-1058727/p",
+    "productReference": "1058727",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39335957",
+      "name": "Sixpack x2 Cerveza Pilsen Fresh Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044458747",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843774/Sixpack-x2-Cerveza-Pilsen-Callao-Lata-355ml-1-351714633.jpg?v=639299177829170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 58.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094363",
+    "productName": "Sixpack Cerveza Pilsen Fresh Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-fresh-callao-lata-355ml-1052574",
+    "link": "/sixpack-cerveza-pilsen-fresh-callao-lata-355ml-1052574/p",
+    "productReference": "1052574",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39329916",
+      "name": "Sixpack Cerveza Pilsen Fresh Callao Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "7753749009027",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800358/Sixpack-Cerveza-Pilsen-Callao-Lata-355ml-1-351708880.jpg?v=638986846320830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094361",
+    "productName": "Sixpack Cerveza Pilsen Fresh Callao Lata 473ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-fresh-callao-lata-473ml-1052570",
+    "link": "/sixpack-cerveza-pilsen-fresh-callao-lata-473ml-1052570/p",
+    "productReference": "1052570",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39329914",
+      "name": "Sixpack Cerveza Pilsen Fresh Callao Lata 473ml",
+      "measurementUnit": "un",
+      "ean": "7753749009065",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800354/Sixpack-Cerveza-Pilsen-Callao-Lata-473ml-1-351708878.jpg?v=638986846301430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.7,
+         "ListPrice": 34.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1100391",
+    "productName": "Sixpack x2 Cerveza Pilsen Fresh Callao Lata 473ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-x2-cerveza-pilsen-fresh-callao-lata-473ml-1058728",
+    "link": "/sixpack-x2-cerveza-pilsen-fresh-callao-lata-473ml-1058728/p",
+    "productReference": "1058728",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39335950",
+      "name": "Sixpack x2 Cerveza Pilsen Fresh Callao Lata 473ml",
+      "measurementUnit": "un",
+      "ean": "2050044458754",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843775/Sixpack-x2-Cerveza-Pilsen-Callao-Lata-473ml-1-351714624.jpg?v=639299177946570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 64.8,
+         "ListPrice": 76,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109221",
+    "productName": "Pack Cerveza Pilsen Callao Lata 355ml: Sixpack + Pack x8",
+    "brand": "Pilsen",
+    "linkText": "pack-cerveza-pilsen-callao-lata-355ml-sixpack-pack-x8-1067731",
+    "link": "/pack-cerveza-pilsen-callao-lata-355ml-sixpack-pack-x8-1067731/p",
+    "productReference": "1067731",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39344776",
+      "name": "Pack Cerveza Pilsen Callao Lata 355ml: Sixpack + Pack x8",
+      "measurementUnit": "un",
+      "ean": "2050044485521",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831221/Pack-Cerveza-Pilsen-Callao-Lata-355ml-Sixpack-Pack-x8-1-351723253.jpg?v=639142151068170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 66.1,
+         "ListPrice": 66.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109519",
+    "productName": "Sixpack Cerveza Pilsen Callao Fresh Botella 305ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-fresh-botella-305ml-1066893",
+    "link": "/sixpack-cerveza-pilsen-callao-fresh-botella-305ml-1066893/p",
+    "productReference": "1066893",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39345073",
+      "name": "Sixpack Cerveza Pilsen Callao Fresh Botella 305ml",
+      "measurementUnit": "un",
+      "ean": "7753749009089",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/853268/Sixpack-Cerveza-Pilsen-Callao-Fresh-Botella-305ml-1-351723515.jpg?v=639270021912370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24,
+         "ListPrice": 24,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1120005",
+    "productName": "Sixpack Cerveza Pilsen Callao Cero Botella 305ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-cero-botella-305ml-1078935",
+    "link": "/sixpack-cerveza-pilsen-callao-cero-botella-305ml-1078935/p",
+    "productReference": "1078935",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39355556",
+      "name": "Sixpack Cerveza Pilsen Callao Cero Botella 305ml",
+      "measurementUnit": "un",
+      "ean": "7753749009751",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859760/Sixpack-Cerveza-Pilsen-Callao-Cero-Botella-305ml-1-351733439.jpg?v=639292594330330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 26.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110926",
+    "productName": "Papas Lay's Onda Pollo Brasa 130g + Sixpack Cerveza Pilsen Lata 355ml",
+    "brand": "Frito Lay",
+    "linkText": "lays-pollo-brasa-130g-pilsen-sixpack",
+    "link": "/lays-pollo-brasa-130g-pilsen-sixpack/p",
+    "productReference": "1069551",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39346476",
+      "name": "Papas Lay's Onda Pollo Brasa 130g + Sixpack Cerveza Pilsen Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044495407",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839659/Papas-Lay-s-Onda-Pollo-Brasa-130g-Sixpack-Cerveza-Pilsen-Lata-355ml-1-351724874.jpg?v=639225736250770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.8,
+         "ListPrice": 32.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110935",
+    "productName": "Papas Lay's Ondas Clásicas 130g + Sixpack Cerveza Pilsen Lata 355ml",
+    "brand": "Frito Lay",
+    "linkText": "lays-ondas-clas-130g-pilsen-sixpack",
+    "link": "/lays-ondas-clas-130g-pilsen-sixpack/p",
+    "productReference": "1069550",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39346485",
+      "name": "Papas Lay's Ondas Clásicas 130g + Sixpack Cerveza Pilsen Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044495391",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839658/Papas-Lay-s-Ondas-Cl-sicas-130g-Sixpack-Cerveza-Pilsen-Lata-355ml-1-351724883.jpg?v=639225735751670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.8,
+         "ListPrice": 32.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110934",
+    "productName": "Papas Lay's Ondas Picante 130g + Sixpack Cerveza Pilsen Lata 355ml",
+    "brand": "Frito Lay",
+    "linkText": "lays-ondas-picante-130g-pilsen-sixpack",
+    "link": "/lays-ondas-picante-130g-pilsen-sixpack/p",
+    "productReference": "1069553",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39346484",
+      "name": "Papas Lay's Ondas Picante 130g + Sixpack Cerveza Pilsen Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044495421",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839661/Papas-Lay-s-Ondas-Picante-130g-Sixpack-Cerveza-Pilsen-Lata-355ml-1-351724882.jpg?v=639225736458870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.8,
+         "ListPrice": 32.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110927",
+    "productName": "Papas Lay's Onda Picaña 130g + Sixpack Cerveza Pilsen Lata 355ml",
+    "brand": "Frito Lay",
+    "linkText": "lays-onda-picana-130g-pilsen-sixpack",
+    "link": "/lays-onda-picana-130g-pilsen-sixpack/p",
+    "productReference": "1069554",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39346477",
+      "name": "Papas Lay's Onda Picaña 130g + Sixpack Cerveza Pilsen Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044495438",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839662/Papas-Lay-s-Onda-Pica-a-130g-Sixpack-Cerveza-Pilsen-Lata-355ml-1-351724875.jpg?v=639225735431570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.8,
+         "ListPrice": 32.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110924",
+    "productName": "Papas Lay's Clásicas 140g + Sixpack Cerveza Pilsen Lata 355ml",
+    "brand": "Frito Lay",
+    "linkText": "lays-clasicas-140g-pilsen-sixpack",
+    "link": "/lays-clasicas-140g-pilsen-sixpack/p",
+    "productReference": "1069549",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39346474",
+      "name": "Papas Lay's Clásicas 140g + Sixpack Cerveza Pilsen Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "2050044495384",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839657/Papas-Lay-s-Cl-sicas-140g-Sixpack-Cerveza-Pilsen-Lata-355ml-1-351724872.jpg?v=639225736919030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.8,
+         "ListPrice": 32.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109413",
+    "productName": "Gin Beefeater London Dry 700ml + Sixpack Pilsen Callao 305ml",
+    "brand": "Beefeater",
+    "linkText": "gin-beefeater-london-dry-700ml-sixpack-pilsen-callao-305ml-1067756",
+    "link": "/gin-beefeater-london-dry-700ml-sixpack-pilsen-callao-305ml-1067756/p",
+    "productReference": "1067756",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Licores/Gin/"
+    ],
+    "items": [
+     {
+      "itemId": "39344964",
+      "name": "Gin Beefeater London Dry 700ml + Sixpack Pilsen Callao 305ml",
+      "measurementUnit": "un",
+      "ean": "2050044485552",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831241/Gin-Beefeater-London-Dry-700ml-Sixpack-Pilsen-Callao-305ml-1-351723414.jpg?v=639212852161600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 106.5,
+         "ListPrice": 106.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -704,6 +704,198 @@
     "valor": null
    },
    "por_que": "Prueba de punta a punta (2026-12-05): Makro salía S/ 494 más caro porque se sumaban 6 planchas de 24 latas por 6 latas."
+  },
+  {
+   "id": "B-041",
+   "titulo": "Con tipeo: «arros» es arroz",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "arros"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "arroz"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-042",
+   "titulo": "Con tipeo: «aseite» es aceite",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "aseite"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "aceite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-043",
+   "titulo": "Sin h: «papel igienico» es papel higiénico",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papel igienico"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papel higi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-044",
+   "titulo": "Con tipeo: «quedo edam» es queso edam",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "quedo edam"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "queso edam"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-045",
+   "titulo": "«inka kola» con k es Inca Kola",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "inka kola"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "inca kola"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-046",
+   "titulo": "«2 limones» es limón, no unos marshmallows «Limones»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "2 limones"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "lim[oó]n",
+      "noNombre": "marshmell"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-047",
+   "titulo": "Plural: «tomates» es tomate",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "tomates"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "tomate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-048",
+   "titulo": "«six pack de cerveza pilsen» es un six pack, ni la Cero ni un combo",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "six pack de cerveza pilsen"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pilsen",
+      "noNombre": "cero|\\+"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-049",
+   "titulo": "Dos palabras: «aceite de oliva» es aceite de oliva",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "aceite de oliva"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "oliva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-050",
+   "titulo": "«pan de molde» es pan de molde",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan de molde"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "molde"
+     }
+    ]
+   }
   }
  ]
 }

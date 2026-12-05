@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=quedo%20edam&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-05T12:06:41.573Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "3482",
+    "productName": "Queso Edam Laive x kg",
+    "brand": "Laive",
+    "linkText": "queso-edam-laive-x-kg-3506",
+    "link": "/queso-edam-laive-x-kg-3506/p",
+    "productReference": "3506",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "3484",
+      "name": "Queso Edam Laive x kg",
+      "measurementUnit": "kg",
+      "ean": "2563200000006",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/693114/Frontal-5607.jpg?v=638449439574000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "51512",
+    "productName": "Queso Edam en Tajadas Braedt 180g",
+    "brand": "Braedt",
+    "linkText": "queso-edam-en-tajadas-braedt-180g-2-2",
+    "link": "/queso-edam-en-tajadas-braedt-180g-2-2/p",
+    "productReference": "752207",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "50854",
+      "name": "Queso Edam en Tajadas Braedt 180g",
+      "measurementUnit": "un",
+      "ean": "7752346005609",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/515074/Queso-Edam-Braedt-en-Tajadas-Paquete-180-g-1-34322518.jpg?v=637788378246000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562507",
+    "productName": "Queso Edam Laive en Tajadas 440g",
+    "brand": "Laive",
+    "linkText": "queso-edam-laive-en-tajadas-440g-878610",
+    "link": "/queso-edam-laive-en-tajadas-440g-878610/p",
+    "productReference": "878610",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39160320",
+      "name": "Queso Edam Laive en Tajadas 440g",
+      "measurementUnit": "un",
+      "ean": "7750151007184",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739935/Queso-Edam-Laive-en-Tajadas-440g-1-158204061.jpg?v=638690386139230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 25.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "966776",
+    "productName": "Queso Edam Braedt 440g",
+    "brand": "Braedt",
+    "linkText": "queso-edam-braedt-440g",
+    "link": "/queso-edam-braedt-440g/p",
+    "productReference": "960970",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39204751",
+      "name": "Queso Edam Braedt 440g",
+      "measurementUnit": "un",
+      "ean": "7752346006613",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/572174/Queso-Edam-Braedt-Paquete-440-g-1-294362442.jpg?v=637957504490570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.37,
+         "ListPrice": 28.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080928",
+    "productName": "Queso Edam Sin Lactosa Laive 440g",
+    "brand": "Laive",
+    "linkText": "queso-edam-sin-lactosa-laive-440g-1040523",
+    "link": "/queso-edam-sin-lactosa-laive-440g-1040523/p",
+    "productReference": "1040523",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39316470",
+      "name": "Queso Edam Sin Lactosa Laive 440g",
+      "measurementUnit": "un",
+      "ean": "7750151009560",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/767221/QUESO-EDAM-SIN-LACTOSA-440G-1-351696790.jpg?v=638810386636870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031215",
+    "productName": "Queso Edam Laive Sin Lactosa 180g",
+    "brand": "Laive",
+    "linkText": "queso-edam-laive-sin-lactosa-180g-991122-2",
+    "link": "/queso-edam-laive-sin-lactosa-180g-991122-2/p",
+    "productReference": "991122",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39266954",
+      "name": "Queso Edam Laive Sin Lactosa 180g",
+      "measurementUnit": "un",
+      "ean": "7750151007979",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/636521/Queso-Edam-Laive-Sin-Lactosa-180g-1-351649496.jpg?v=638216265963770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3589",
+    "productName": "Queso Edam Laive 180g",
+    "brand": "Laive",
+    "linkText": "queso-edam-laive-180g-194006-2",
+    "link": "/queso-edam-laive-180g-194006-2/p",
+    "productReference": "194006",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "3591",
+      "name": "Queso Edam Laive 180g",
+      "measurementUnit": "un",
+      "ean": "7750151003926",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/699296/frontal-2761.jpg?v=638483890074200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977331",
+    "productName": "Queso Edam Gloria en Tajadas 500g",
+    "brand": "Gloria",
+    "linkText": "queso-edam-gloria-en-tajadas-500g-2-2",
+    "link": "/queso-edam-gloria-en-tajadas-500g-2-2/p",
+    "productReference": "973248",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39214233",
+      "name": "Queso Edam Gloria en Tajadas 500g",
+      "measurementUnit": "un",
+      "ean": "7751271031912",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791003/Queso-Edam-Gloria-en-Tajadas-500g-1-338686268.jpg?v=638938245901970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.6,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61085",
+    "productName": "Queso Edam Laive + Jamón Pizzero Suiza 300g",
+    "brand": "Laive",
+    "linkText": "queso-edam-laive-jam-n-pizzero-suiza-300g-768128",
+    "link": "/queso-edam-laive-jam-n-pizzero-suiza-300g-768128/p",
+    "productReference": "768128",
+    "categories": [
+     "/Lácteos/La Quesería/Tablas de Quesos/"
+    ],
+    "items": [
+     {
+      "itemId": "39141741",
+      "name": "Queso Edam Laive + Jamón Pizzero Suiza 300g",
+      "measurementUnit": "un",
+      "ean": "7750151009010",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/760198/Queso-Edam-Laive-Jam-n-Americano-Suiza-300g-1-70675836.jpg?v=638786075837830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108304",
+    "productName": "Queso Edam en Cubos Braedt 150g",
+    "brand": "Braedt",
+    "linkText": "queso-edam-en-cubos-braedt-150g-1066634",
+    "link": "/queso-edam-en-cubos-braedt-150g-1066634/p",
+    "productReference": "1066634",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39343859",
+      "name": "Queso Edam en Cubos Braedt 150g",
+      "measurementUnit": "un",
+      "ean": "7752346008051",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828927/QUESO-EDAM-CUBOS-BRAEDT-150G-1-351722378.jpg?v=639130165134170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61228",
+    "productName": "Queso Edam President en Tajadas 150g",
+    "brand": "Président",
+    "linkText": "queso-edam-president-en-tajadas-150g-2-2",
+    "link": "/queso-edam-president-en-tajadas-150g-2-2/p",
+    "productReference": "771233",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39141843",
+      "name": "Queso Edam President en Tajadas 150g",
+      "measurementUnit": "un",
+      "ean": "8718444725084",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/583734/Queso-Edam-President-en-Tajadas-150g-1-87588156.jpg?v=638004486697170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 12.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1084479",
+    "productName": "Queso Edam Light Tajadas Cuisine & Co 150g",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-edam-light-tajadas-cuisine-co-150g-1042859",
+    "link": "/queso-edam-light-tajadas-cuisine-co-150g-1042859/p",
+    "productReference": "1042859",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39320028",
+      "name": "Queso Edam Light Tajadas Cuisine & Co 150g",
+      "measurementUnit": "un",
+      "ean": "7750618003827",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/850681/Queso-Edam-Light-Tajadas-Cuisine-Co-150g-1-351699167.jpg?v=639257925812330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1021971",
+    "productName": "Queso Edam Cuisine & Co Tajadas 150g",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-edam-cuisine-co-tajadas-150g-983939",
+    "link": "/queso-edam-cuisine-co-tajadas-150g-983939/p",
+    "productReference": "983939",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39257771",
+      "name": "Queso Edam Cuisine & Co Tajadas 150g",
+      "measurementUnit": "un",
+      "ean": "7750618003377",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/647083/Queso-Edam-Cuisine-Co-Tajadas-150g-1-351642314.jpg?v=638253849687700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083164",
+    "productName": "Queso Edam Duman Laminado 300g",
+    "brand": "Duman",
+    "linkText": "queso-edam-duman-laminado-300g-1041643",
+    "link": "/queso-edam-duman-laminado-300g-1041643/p",
+    "productReference": "1041643",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39318707",
+      "name": "Queso Edam Duman Laminado 300g",
+      "measurementUnit": "un",
+      "ean": "7758759000453",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/771554/Queso-Edam-Duman-Laminado-300g-1-351697913.jpg?v=638839641670000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091079",
+    "productName": "Queso Edam Laminado Kraft 440g",
+    "brand": "Kraft",
+    "linkText": "queso-edam-laminado-kraft-440g-1049596",
+    "link": "/queso-edam-laminado-kraft-440g-1049596/p",
+    "productReference": "1049596",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39326628",
+      "name": "Queso Edam Laminado Kraft 440g",
+      "measurementUnit": "un",
+      "ean": "7759605000078",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791814/Queso-Edam-Laminado-Kraft-180g-1-351705668.jpg?v=638944294022400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3667",
+    "productName": "Queso Edam Cuisine & Co x kg",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-edam-cuisine-co-x-kg-404749",
+    "link": "/queso-edam-cuisine-co-x-kg-404749/p",
+    "productReference": "404749",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "3669",
+      "name": "Queso Edam Cuisine & Co x kg",
+      "measurementUnit": "kg",
+      "ean": "2563070000007",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692511/frontal-2725.jpg?v=638442742967700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.9,
+         "ListPrice": 50.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61230",
+    "productName": "Queso Edam Président en Tajadas x kg",
+    "brand": "Président",
+    "linkText": "queso-edam-pr-sident-en-tajadas-x-kg-771234",
+    "link": "/queso-edam-pr-sident-en-tajadas-x-kg-771234/p",
+    "productReference": "771234",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39141844",
+      "name": "Queso Edam Président en Tajadas x kg",
+      "measurementUnit": "kg",
+      "ean": "2050043676029",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690997/Queso-Edam-Pr-sident-en-Tajadas-x-kg-1-87588157.jpg?v=638433777805200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 54.9,
+         "ListPrice": 69.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558833",
+    "productName": "Queso Edam Président 225g",
+    "brand": "Président",
+    "linkText": "queso-edam-pr-sident-225g-771232-2",
+    "link": "/queso-edam-pr-sident-225g-771232-2/p",
+    "productReference": "771232",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39156639",
+      "name": "Queso Edam Président 225g",
+      "measurementUnit": "un",
+      "ean": "8718444725268",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/550779/Queso-President-Edam-Bola-225g-1-87588155.jpg?v=637897921100570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.5,
+         "ListPrice": 20.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3686",
+    "productName": "Queso Edam Bonlé en tajadas paquete 185 g",
+    "brand": "Bonlé",
+    "linkText": "queso-edam-bonle-en-tajadas-paquete-185-g-467157-2",
+    "link": "/queso-edam-bonle-en-tajadas-paquete-185-g-467157-2/p",
+    "productReference": "467157",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "3688",
+      "name": "Queso Edam Bonlé en tajadas paquete 185 g",
+      "measurementUnit": "un",
+      "ean": "7751271009706",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/306460/467157-1.jpg?v=636982022123500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.2,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977329",
+    "productName": "Queso Edam Gloria en Tajadas 250g",
+    "brand": "Gloria",
+    "linkText": "queso-edam-gloria-en-tajadas-250g-2-2",
+    "link": "/queso-edam-gloria-en-tajadas-250g-2-2/p",
+    "productReference": "973246",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39214231",
+      "name": "Queso Edam Gloria en Tajadas 250g",
+      "measurementUnit": "un",
+      "ean": "7751271031622",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791002/Queso-Edam-Gloria-en-Tajadas-250g-1-338686266.jpg?v=638938245898030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.5,
+         "ListPrice": 17.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "16082",
+    "productName": "Queso Maduro Edam Vonk Bola al Vacío x Kilo",
+    "brand": "Vonk",
+    "linkText": "queso-maduro-edam-vonk-bola-al-vacio-x-kilo-2",
+    "link": "/queso-maduro-edam-vonk-bola-al-vacio-x-kilo-2/p",
+    "productReference": "162191",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "27489",
+      "name": "Queso Maduro Edam Vonk Bola al Vacío x Kilo",
+      "measurementUnit": "kg",
+      "ean": "2564380000008",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/540538/162191-01-112581.jpg?v=637868095055100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 129.5,
+         "ListPrice": 129.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1033715",
+    "productName": "Queso Edam Braedt en Tajadas x kg",
+    "brand": "Braedt",
+    "linkText": "queso-edam-braedt-en-tajadas-x-kg-990563",
+    "link": "/queso-edam-braedt-en-tajadas-x-kg-990563/p",
+    "productReference": "990563",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269484",
+      "name": "Queso Edam Braedt en Tajadas x kg",
+      "measurementUnit": "kg",
+      "ean": "2562360000000",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/690999/Queso-Edam-Braedt-en-Tajadas-x-kg-1-351648654.jpg?v=638433777811370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 64.9,
+         "ListPrice": 64.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1021972",
+    "productName": "Queso Edam Cuisine & Co Tajadas 390g",
+    "brand": "Cuisine & Co",
+    "linkText": "queso-edam-cuisine-co-tajadas-390g-983940",
+    "link": "/queso-edam-cuisine-co-tajadas-390g-983940/p",
+    "productReference": "983940",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39257772",
+      "name": "Queso Edam Cuisine & Co Tajadas 390g",
+      "measurementUnit": "un",
+      "ean": "7750618003360",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/646570/Queso-Edam-Cuisine-Co-Tajadas-390g-1-351642315.jpg?v=638248989940300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562526",
+    "productName": "Queso Edam Gloria Paquete 185 gr",
+    "brand": "Gloria",
+    "linkText": "queso-edam-gloria-paquete-185-gr-2",
+    "link": "/queso-edam-gloria-paquete-185-gr-2/p",
+    "productReference": "892502",
+    "categories": [
+     "/Lácteos/La Quesería/Quesos Semiblandos/"
+    ],
+    "items": [
+     {
+      "itemId": "39160345",
+      "name": "Queso Edam Gloria Paquete 185 gr",
+      "measurementUnit": "un",
+      "ean": "7751271029872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790997/Queso-Edam-Gloria-Paquete-185-gr-1-169701432.jpg?v=638938245863570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

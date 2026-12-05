@@ -18,6 +18,11 @@ la PO, prototipo esperando su ok). Evals B-040, C-042…045. **Marca sin tipo** 
 solo con los de esa marca (decisión de la PO); si lo escrito nombra uno solo, ese va. La hoja de
 elegir muestra 12 y un botón «Ver N opciones más» (hasta 24). Si la tienda no contesta, un
 reintento y nunca la búsqueda genérica («¿Cuál pan?» por «pan de molde» venía de un 500 de Wong).
+**Buscador, barrido de ~130 términos** (Wong, Metro, Plaza Vea): plurales, tildes y tipeos («arros»,
+«aseite», «papel igienico», «quedo edam», «inka kola») ya los resuelve el buscador de la tienda. Se
+arregló: sin resultado se afloja quitando palabras del final (no salta a la primera palabra) y se
+ordena contra lo escrito («mayonesa alacena» → primero Alacena); si una búsqueda larga trae otra cosa,
+se prueba aflojando y gana la más parecida. Evals B-041…050 (grabadas) y H-022.
 
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 

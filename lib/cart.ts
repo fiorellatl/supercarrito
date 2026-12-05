@@ -330,19 +330,22 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido): n
   //    pendiente con «Llevar 1 de 30» (prueba de punta a punta, 2026-12-05).
   //    Al peso, todo calza (lo que no da justo se propone de un toque): pedir
   //    «250 g de jamón» pone delante el jamón al peso, no el paquete de 200 g.
-  const alPeso = pedido?.unidad === "kg" && p.unidadVenta === "kg";
+  //    Solo entre los que dicen todo lo escrito: «aceite primor 1L» no sube
+  //    un aceite de oliva de 1 L por delante de los Primor.
+  const cubreTodo = puntuarResultado(consulta, p) >= 0.99;
+  const alPeso = cubreTodo && pedido?.unidad === "kg" && p.unidadVenta === "kg";
   //    Solo cuenta si el envase dice cuánto trae: «6 huevos» contra unas
   //    claras de huevo de 500 g «calzan» por no decir nada (evals C-023).
   const diceCuanto =
     pedido?.unidad === "un" ? (tamanoTotal(p.nombre ?? "")?.unidad === "un" || !!piezasDelEnvase(p.nombre ?? "")) : true;
-  if (alPeso || (diceCuanto && pedido?.cantidad && pedido.unidad && cantidadSegunVenta(p, pedido.cantidad, pedido.unidad, pedido.producto).cantidad != null))
+  if (alPeso || (cubreTodo && diceCuanto && pedido?.cantidad && pedido.unidad && cantidadSegunVenta(p, pedido.cantidad, pedido.unidad, pedido.producto).cantidad != null))
     punto += 0.4;
   // «six pack» es de 6: el de 12 va detrás.
   const piezasPedidas = pidioPack ? piezasDelEnvase(consulta) : null;
   if (piezasPedidas && piezasDelEnvase(p.nombre ?? "") === piezasPedidas) punto += 0.3;
   const quiere = tamanoTotal(limpiar(terminoDeBusqueda(consulta)));
   const tiene = quiere && tamanoTotal(p.nombre ?? "");
-  if (quiere && tiene && quiere.unidad === tiene.unidad) {
+  if (cubreTodo && quiere && tiene && quiere.unidad === tiene.unidad) {
     const dif = Math.abs(tiene.valor - quiere.valor) / quiere.valor;
     if (dif <= 0.02) punto += 0.4;
     else if (dif <= 0.15) punto += 0.3;
@@ -474,7 +477,26 @@ async function buscarConAlternativa(
   // Se prueba con y sin sufijo de venta; el ingrediente que se le muestra al
   // usuario sigue siendo el suyo: no le cambiamos las palabras.
   const exacto = await buscarMejor(ingrediente, cadena, traza, pedido);
-  if (exacto.encontrado) {
+  const encontradoTal = () => {
+    if (traza) traza.elegido = exacto.nombre;
+    return {
+      ...exacto,
+      terminoUsado: ingrediente,
+      alternativa: false,
+      cantidad: cantidadAplicable(exacto, pedido),
+      cantidadPedida: pedido.cantidad,
+      unidadPedida: pedido.unidad,
+      envasePedido: pedido.envase,
+    };
+  };
+  // Con muchas palabras la tienda a veces contesta otra cosa: «galletas soda
+  // field extra crocantes» traía unas Field de vainilla. Si lo primero no
+  // tiene ni la mitad de lo escrito, también se prueba aflojando, y gana el
+  // que más se parece (2026-12-05).
+  const nPalabras = clavesDe(ingrediente).length;
+  const parecido = exacto.encontrado ? puntuarResultado(ingrediente, exacto) : 0;
+  const flojo = exacto.encontrado && nPalabras >= 3 && parecido < 0.6;
+  if (exacto.encontrado && !flojo) {
     if (traza) traza.elegido = exacto.nombre;
     return {
       ...exacto,
@@ -494,14 +516,25 @@ async function buscarConAlternativa(
     return { ...exacto, terminoUsado: ingrediente, alternativa: false, cantidadPedida: pedido.cantidad, unidadPedida: pedido.unidad, envasePedido: pedido.envase };
   }
 
+  // Sin resultado: se afloja de a poco, quitando palabras del final
+  // («pan de molde integral sin sal» → «pan de molde integral» → «pan de molde»),
+  // nunca de golpe a la primera palabra. Hasta dos intentos. Y lo que llega se
+  // ordena contra lo que escribió la familia: con «mayonesa alacena» van
+  // primero las Alacena aunque se haya buscado «mayonesa» (2026-12-05).
   const limpio = terminoDeBusqueda(ingrediente);
-  const generico = limpio.split(" ")[0];
-  if (generico.toLowerCase() !== limpio.toLowerCase()) {
-    const alt = reordenarPorClase(generico, await buscarEnWong(generico, cadena), pedido);
-    if (traza) {
-      traza.intentos.push(anotar("alternativa genérica", generico, alt));
-    }
-    if (alt.encontrado) {
+  const palabras = limpio.split(" ").filter(Boolean);
+  const intentos: string[] = [];
+  for (let n = palabras.length - 1; n >= 1 && intentos.length < 2; n--) {
+    if (/^(?:de|del|la|el|los|las|en|con|y|para|sin|x)$/i.test(palabras[n - 1])) continue;
+    intentos.push(palabras.slice(0, n).join(" "));
+  }
+  for (const generico of intentos) {
+    const r = await buscarEnWong(generico, cadena);
+    const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
+    const alt = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+    if (traza) traza.intentos.push(anotar("alternativa genérica", generico, alt));
+    if (alt.degradado) break;
+    if (alt.encontrado && (!flojo || puntuarResultado(ingrediente, alt) > parecido)) {
       if (traza) {
         traza.elegido = alt.nombre;
         traza.motivo += ` · sin match directo, cae a alternativa genérica "${generico}"`;
@@ -518,6 +551,7 @@ async function buscarConAlternativa(
     }
   }
 
+  if (flojo) return encontradoTal();
   if (traza) traza.motivo += " · sin resultado en ninguna estrategia";
   return {
     ...exacto,
