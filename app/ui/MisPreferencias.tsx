@@ -516,6 +516,16 @@ function Comer({ prefs, onCambiar }: { prefs: MisPreferencias; onCambiar: Cambia
     });
   return (
     <div>
+      <dl className="sc-pref-leyenda">
+        <div>
+          <dt>Me gusta</dt>
+          <dd>Te lo muestro primero, pero igual ves lo demás.</dd>
+        </div>
+        <div>
+          <dt data-necesito>Lo necesito</dt>
+          <dd>Por salud o porque en casa no se come. Saco lo que no sirve: con «Sin lactosa», nada de leche ni queso normales.</dd>
+        </div>
+      </dl>
       <ul className="sc-pref-dietas">
         {DIETAS.map((d) => {
           const actual = prefs.comer[d.id] ?? "no";
@@ -547,11 +557,9 @@ function Comer({ prefs, onCambiar }: { prefs: MisPreferencias; onCambiar: Cambia
           );
         })}
       </ul>
-      <Explica>
-        <b style={{ color: color.tinta }}>Me gusta</b>: lo pongo primero. <b style={{ color: color.tinta }}>Lo necesito</b>: saco
-        lo que claramente lo lleva y nunca lo pongo solo. Me guío por el nombre del producto, así que igual revisa la
-        etiqueta.
-      </Explica>
+      <p style={{ ...lapiz, fontSize: 13.5, margin: "14px 0 0" }}>
+        Me guío por el nombre del producto, así que igual revisa la etiqueta.
+      </p>
     </div>
   );
 }

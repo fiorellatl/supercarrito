@@ -872,3 +872,8 @@ nav,
   .sc-listo h1 { font-size: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-listo-check path { animation: none; stroke-dashoffset: 0; } }
+.sc-pref-leyenda { display: grid; gap: 10px; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1.5px solid var(--tinta); }
+.sc-pref-leyenda > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.sc-pref-leyenda dt { font-size: 14px; font-weight: 700; color: var(--tinta); }
+.sc-pref-leyenda dt[data-necesito] { color: #c8321f; }
+.sc-pref-leyenda dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--lapiz); }
