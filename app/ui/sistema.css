@@ -656,7 +656,8 @@ nav,
 .sc-k-pie::before { content: ""; display: block; height: 12px; margin: 0 -16px; background: radial-gradient(circle at 10px 0, var(--kraft) 9.5px, transparent 10px) 0 0 / 20px 12px repeat-x; }
 .sc-k-pie-in { max-width: 520px; margin: 0 auto; padding-top: 32px; display: grid; gap: 24px; }
 .sc-k-pie-marca { display: grid; gap: 12px; justify-items: start; }
-.sc-k-pie-marca .sc-k-logo { color: var(--carbon); }
+/* Sobre el pie oscuro: la palabra en blanco y el check sigue rojo (2026-12-05: salía negro sobre negro). */
+.sc-k-pie-marca .sc-k-logo > span[role=img] { color: var(--boleta) !important; }
 .sc-k-pie p { margin: 0; font-size: var(--t-cuerpo); color: var(--boleta); font-weight: 500; }
 .sc-k-pie p.sc-k-pie-voz { font-size: var(--t-sec); font-weight: 400; color: var(--linea); line-height: 1.5; max-width: 44ch; }
 .sc-k-pie-datos { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1.5px dashed var(--gris); display: grid; gap: 4px; font-size: var(--t-sec); line-height: 1.5; }
