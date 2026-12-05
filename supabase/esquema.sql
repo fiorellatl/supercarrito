@@ -267,3 +267,32 @@ create policy "cada quien cambia sus preferencias" on public.preferencias_de_usu
 drop policy if exists "cada quien borra sus preferencias" on public.preferencias_de_usuario;
 create policy "cada quien borra sus preferencias" on public.preferencias_de_usuario
   for delete using (auth.uid() = usuario);
+
+-- ---------------------------------------------------------------------------
+-- Encuesta para quienes prueban solas (2026-12-05, pedido de la PO): la página
+-- /encuesta (lib/encuesta.ts). Sin datos personales: cinco respuestas cortas.
+-- Igual que los conteos: la tabla NO tiene políticas (nadie la lee desde el
+-- navegador) y solo se escribe por la función, que acepta un objeto chico.
+-- Las respuestas se leen aquí, en el SQL Editor:
+--   select creada, respuestas from public.encuestas order by creada desc;
+
+create table if not exists public.encuestas (
+  id bigint generated always as identity primary key,
+  creada timestamptz not null default now(),
+  respuestas jsonb not null check (jsonb_typeof(respuestas) = 'object' and pg_column_size(respuestas) < 8000)
+);
+
+alter table public.encuestas enable row level security;
+revoke all on public.encuestas from anon, authenticated;
+
+create or replace function public.guardar_encuesta(p_respuestas jsonb)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.encuestas (respuestas) values (p_respuestas);
+$$;
+
+revoke all on function public.guardar_encuesta(jsonb) from public;
+grant execute on function public.guardar_encuesta(jsonb) to anon, authenticated;

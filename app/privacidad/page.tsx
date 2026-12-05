@@ -51,6 +51,10 @@ export default function Privacidad() {
         paso y un número al azar que no dice quién eres. No mandamos tu nombre, tu dirección ni lo que compras, y no
         usamos cookies. Se guarda en Supabase.
       </p>
+      <p>
+        Si contestas la encuesta de prueba, guardamos tus respuestas tal como las escribes, sin tu nombre ni tu
+        número. No pongas ahí datos personales.
+      </p>
 
       <h2 style={s.h2}>La Lista de la casa</h2>
       <p>

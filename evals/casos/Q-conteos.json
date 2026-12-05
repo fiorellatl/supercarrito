@@ -1,6 +1,6 @@
 {
   "categoria": "Q",
-  "nombre": "Conteos anónimos",
+  "nombre": "Conteos anónimos y encuesta",
   "nota": "Siete pasos, a lo más uno por día y por celular; «volvió» = abrió otra vez entre 1 y 14 días después de la primera vez (lib/conteos.ts).",
   "casos": [
     {
@@ -304,6 +304,97 @@
       "alcance": "hoy",
       "dimensiones": [
         "contexto"
+      ]
+    },
+    {
+      "id": "Q-010",
+      "titulo": "Encuesta vacía: faltan las dos obligatorias",
+      "entrada": {
+        "funcion": "encuestaFalta",
+        "args": [
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "carrito",
+          "facil"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "Q-011",
+      "titulo": "Con las dos obligatorias ya se puede mandar",
+      "entrada": {
+        "funcion": "encuestaFalta",
+        "args": [
+          {
+            "carrito": "Sí, y lo pagué",
+            "facil": "6"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": []
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "Q-012",
+      "titulo": "Solo viajan las preguntas de la encuesta, sin espacios ni vacíos",
+      "entrada": {
+        "funcion": "encuestaViaja",
+        "args": [
+          {
+            "carrito": " No, me quedé antes ",
+            "facil": "3",
+            "confuso": "  ",
+            "correo": "x@y.com"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "carrito": "No, me quedé antes",
+          "facil": "3"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ],
+      "por_que": "Nada que la pantalla no haya preguntado sale del celular."
+    },
+    {
+      "id": "Q-013",
+      "titulo": "Un texto muy largo se corta en 1000 letras",
+      "entrada": {
+        "funcion": "encuestaViaja",
+        "args": [
+          {
+            "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
       ]
     }
   ]

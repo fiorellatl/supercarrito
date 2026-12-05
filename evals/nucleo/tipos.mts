@@ -28,7 +28,7 @@ export const CATEGORIAS: Record<Categoria, string> = {
   M: "Lista de la casa y cuenta",
   N: "Voz (dictar y buscar)",
   P: "Mis preferencias",
-  Q: "Conteos anónimos",
+  Q: "Conteos anónimos y encuesta",
 };
 
 export type Dimension =
