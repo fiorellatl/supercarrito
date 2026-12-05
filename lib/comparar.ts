@@ -26,7 +26,7 @@ import type { ProductoWong } from "@/lib/catalog";
 import type { Cadena } from "@/lib/cadenas";
 import { formatearCantidad } from "@/lib/cantidades";
 import { buscarEnWongVtex, mapear, type VtexProduct } from "@/lib/wongvtex";
-import { consultaPara, consultasMasCortas, frescoSinMarca, parentesco } from "@/lib/homologar";
+import { consultaPara, consultasMasCortas, frescoSinMarca, parentesco, semejanzaOtraMarca } from "@/lib/homologar";
 import { catalogoDeTienda, type EnvioDeTienda, type Lugar, type Tienda } from "@/lib/tienda";
 
 const TIMEOUT_MS = 9000;
@@ -138,6 +138,24 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
         );
         if (parecido) {
           porSku.set(l.sku, { ...parecido, alternativas: undefined });
+          parecidos.add(l.sku);
+          return;
+        }
+        // Y si su marca no está allá, el mismo producto de otra marca, del
+        // mismo tamaño (Cuisine & Co → Bell's). Se busca sin la marca.
+        if (!candidatos.some((c) => c.marca && l.marca && c.marca.toLowerCase() === l.marca.toLowerCase())) {
+          const sinMarca = consultasMasCortas(l)[0];
+          if (sinMarca && !consultas.includes(sinMarca)) {
+            const r = await buscarEnWongVtex(sinMarca, cadena);
+            candidatos.push(...[r, ...(r.alternativas ?? [])].filter((c) => c.encontrado));
+          }
+        }
+        const otraMarca = candidatos
+          .map((c) => ({ c, s: semejanzaOtraMarca(l, c) }))
+          .filter((x) => x.s > 0 && x.c.disponible !== false)
+          .sort((x, y) => y.s - x.s)[0]?.c;
+        if (otraMarca) {
+          porSku.set(l.sku, { ...otraMarca, alternativas: undefined });
           parecidos.add(l.sku);
         }
       } catch {

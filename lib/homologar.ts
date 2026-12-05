@@ -156,13 +156,30 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
 
 // La consulta para buscarlo en otra cadena: marca + lo que dice qué es. Sin el
 // tamaño: si allá solo hay otro, que salga como parecido.
+// Otra marca, mismo producto (PO, 2026-12-05: «compraba Cuisine & Co, que
+// solo hay en Wong, y en Plaza Vea está el mismo de Bell's»). Es PARECIDO,
+// nunca mismo: dice lo mismo en las dos direcciones y trae el mismo tamaño
+// (±2%). Devuelve qué tanto se parece (0 = nada), para quedarse con el más
+// cercano. Al peso no aplica: eso lo resuelve `frescoSinMarca`.
+export function semejanzaOtraMarca(nuestro: Producto, otro: Producto): number {
+  if (!nuestro.nombre || !otro.nombre || nuestro.unidadVenta === "kg" || otro.unidadVenta === "kg") return 0;
+  const ta = tamanoTotal(nuestro.nombre);
+  const tb = tamanoTotal(otro.nombre);
+  if (!ta || !tb || ta.unidad !== tb.unidad || Math.abs(ta.valor - tb.valor) > Math.max(2, ta.valor * 0.02)) return 0;
+  const a = palabras(nuestro.nombre, nuestro.marca);
+  const b = palabras(otro.nombre, otro.marca);
+  const ida = cubre(a, b);
+  const vuelta = cubre(b, a);
+  return ida >= 0.75 && vuelta >= 0.75 ? ida + vuelta : 0;
+}
+
 // Lo que dice qué es, sin marca ni tamaño, de más a menos palabras:
 // «trucha deshuesada corte mariposa» → «trucha deshuesada corte» → «trucha
 // deshuesada». Para cuando la otra cadena lo nombra más corto.
 export function consultasMasCortas(p: Producto, minimo = 2): string[] {
   const ws = [...palabras(p.nombre ?? "", p.marca)];
   const r: string[] = [];
-  for (let n = ws.length - 1; n >= minimo; n--) r.push(ws.slice(0, n).join(" "));
+  for (let n = ws.length; n >= minimo; n--) r.push(ws.slice(0, n).join(" "));
   return r;
 }
 

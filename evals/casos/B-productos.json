@@ -1008,6 +1008,90 @@
     "valor": null
    },
    "por_que": "La regla de fresco sin marca es solo al peso."
+  },
+  {
+   "id": "B-055",
+   "titulo": "Otra marca, mismo producto: azúcar rubia Cuisine & Co 5 kg ↔ Bell's 5 kg",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Azúcar Rubia Cuisine & Co 5kg",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Azúcar Rubia BELL'S Bolsa 5Kg",
+      "marca": "BELL'S",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": true
+   },
+   "por_que": "PO 2026-12-05: Cuisine & Co solo está en Wong; en Plaza Vea, Bell's."
+  },
+  {
+   "id": "B-056",
+   "titulo": "Otra marca de otro tamaño no cuenta: azúcar 5 kg ↔ 1 kg",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Azúcar Rubia Cuisine & Co 5kg",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Azúcar Rubia BELL'S Bolsa 1Kg",
+      "marca": "BELL'S",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Solo mismo tamaño ±2%."
+  },
+  {
+   "id": "B-057",
+   "titulo": "Otra marca que dice otra cosa no cuenta: spaghetti sin gluten ↔ spaghetti",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Spaghetti Sin Gluten Cuisine & Co 400g",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Fideos Spaghetti MOLITALIA Bolsa 400g",
+      "marca": "MOLITALIA",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "«sin gluten» es otro producto."
   }
  ]
 }
