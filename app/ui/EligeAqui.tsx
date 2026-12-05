@@ -27,6 +27,7 @@ export default function EligeAqui({
   onNinguno,
   onQuitar,
   enHoja,
+  notaDe,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -36,6 +37,8 @@ export default function EligeAqui({
   onQuitar?: () => void;
   // Dentro de la hoja de elegir (de a una): la hoja ya pone el título y el fondo.
   enHoja?: boolean;
+  // Lo que la familia nos contó (Mis preferencias): «Tu marca», «Lleva gluten».
+  notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
   // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
@@ -106,6 +109,7 @@ export default function EligeAqui({
               >
                 {o.nombre ?? o.marca}
               </span>
+              <NotaOpcion nota={notaDe?.(o)} />
               <span>
                 {agotado ? (
                   <Sello tono="problema">hoy no hay</Sello>
@@ -164,6 +168,17 @@ export function Precio({ o }: { o: ProductoWong }) {
         {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
       </span>
       {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
+    </span>
+  );
+}
+
+// «Tu marca» en tinta; «Lleva gluten» en el rojo de error. Texto, no pastilla.
+export function NotaOpcion({ nota }: { nota?: { texto: string; tono: "bien" | "fuera" } }) {
+  if (!nota) return null;
+  return (
+    <span style={{ fontSize: 11, fontWeight: 700, lineHeight: 1.2, color: nota.tono === "fuera" ? color.ladrillo : color.tinta }}>
+      {nota.tono === "bien" && <span aria-hidden style={{ color: color.papaya }}>✓ </span>}
+      {nota.texto}
     </span>
   );
 }

@@ -1,0 +1,16 @@
+{
+  "_nota": "Marcas comunes en los supermercados de Lima, por góndola, para que la familia elija sin escribir. Es solo una ayuda para encontrar: cualquier otra marca se puede escribir. Las de la familia (de sus compras) salen primero.",
+  "categorias": [
+    { "id": "lacteos", "nombre": "Leche, yogur y quesos", "marcas": ["Gloria", "Laive", "Pura Vida", "Bonlé", "Nestlé", "Danlac", "Milkito"] },
+    { "id": "abarrotes", "nombre": "Arroz, aceite y menestras", "marcas": ["Costeño", "Paisana", "Faraón", "Valle Norte", "Primor", "Cocinero", "Capri", "Sao"] },
+    { "id": "fideos", "nombre": "Fideos, harinas y salsas", "marcas": ["Don Vittorio", "Molitalia", "Lavaggi", "Nicolini", "Blanca Flor", "Alacena", "Maggi", "Ajinomoto"] },
+    { "id": "pan", "nombre": "Pan, galletas y desayuno", "marcas": ["Bimbo", "Unión", "Field", "Costa", "Victoria", "Ángel", "Quaker", "Nesquik"] },
+    { "id": "conservas", "nombre": "Conservas", "marcas": ["Florida", "Campomar", "A-1", "Real", "Fanny", "Compass"] },
+    { "id": "carnes", "nombre": "Pollo, carnes y embutidos", "marcas": ["San Fernando", "Redondos", "Otto Kunz", "Braedt", "Razzeto", "La Segoviana"] },
+    { "id": "bebidas", "nombre": "Bebidas y café", "marcas": ["Inca Kola", "Coca-Cola", "San Luis", "Cielo", "San Mateo", "Frugos", "Altomayo", "Nescafé", "Cafetal", "McColin's"] },
+    { "id": "limpieza", "nombre": "Limpieza", "marcas": ["Bolívar", "Opal", "Ariel", "Ace", "Sapolio", "Clorox", "Poett", "Ayudín"] },
+    { "id": "cuidado", "nombre": "Papel y cuidado personal", "marcas": ["Elite", "Suave", "Paracas", "Noble", "Colgate", "Dento", "Babysec", "Huggies"] },
+    { "id": "propias", "nombre": "Marcas de cada supermercado", "marcas": ["Bell's", "Cuisine & Co", "Wong", "Metro"] },
+    { "id": "mascotas", "nombre": "Mascotas", "soloConMascotas": true, "marcas": ["Ricocan", "Ricocat", "Mimaskot", "Dog Chow", "Cat Chow", "Pedigree", "Whiskas", "Thor"] }
+  ]
+}

@@ -71,6 +71,7 @@ export default function Semana({
   onPasar,
   conCuenta = false,
   onEntrar,
+  hogar,
 }: {
   lugar: LugarSemana;
   onLugar: (l: LugarSemana) => void;
@@ -79,6 +80,9 @@ export default function Semana({
   // Sin sesión (y con cuenta disponible): una línea para entrar, nunca un muro.
   onEntrar?: () => void;
   onPasar: (l: LineaDeSemana[]) => void;
+  // Mis preferencias: cuántos son en casa. Es lo primero que se propone en un
+  // plato nuevo; lo último que se usó en la semana va después.
+  hogar?: { adultos?: number; ninos?: number };
 }) {
   const [filtro, setFiltro] = useState<Filtro>("todas");
   // El día desde el que se tocó «+»: el plato que se elija entra ese día.
@@ -133,8 +137,8 @@ export default function Semana({
         : {
             id: nuevoId("p"),
             recetaId: receta.id,
-            adultos: lonchera ? 0 : (ultimo?.adultos ?? 2),
-            ninos: lonchera ? Math.max(1, ultimo?.ninos ?? 1) : (ultimo?.ninos ?? 0),
+            adultos: lonchera ? 0 : (hogar?.adultos ?? ultimo?.adultos ?? 2),
+            ninos: lonchera ? Math.max(1, hogar?.ninos ?? ultimo?.ninos ?? 1) : (hogar?.ninos ?? ultimo?.ninos ?? 0),
             factorNino: factorNinoPorDefecto(receta.momento),
             dias: conDia([]),
           },
