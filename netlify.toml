@@ -22,6 +22,9 @@
   # La Lista de la casa (lib/lista-casa-store.ts): compartida entre celulares
   # por Supabase. Necesita las tablas y funciones de supabase/esquema.sql.
   NEXT_PUBLIC_LISTA_CASA = "supabase"
+  # Siete conteos anónimos del viaje (lib/conteos.ts → Supabase contar_paso).
+  # Necesita la tabla conteos y la función contar_paso de supabase/esquema.sql.
+  NEXT_PUBLIC_CONTEOS = "1"
 
 # La clave de Anthropic NO se pone aquí: es un secreto y vive solo en las
 # variables de entorno del panel de Netlify. Sin ella, la lectura de capturas

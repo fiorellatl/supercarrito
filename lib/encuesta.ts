@@ -2,7 +2,7 @@
 // 2026-12-05, plan de pruebas con familias). Las preguntas viven aquí y no en la
 // pantalla: lo que se guarda es { id de pregunta: respuesta }.
 //
-// Cinco preguntas (la PO la pidió corta). Las dos últimas son la prueba del nombre: si lo recuerdan, cómo lo escriben y si
+// Seis preguntas (la PO la pidió corta; «lo más útil» lo sumó ella el 2026-12-05). Las dos últimas son la prueba del nombre: si lo recuerdan, cómo lo escriben y si
 // lo dicen con naturalidad. Por eso la página no muestra el nombre ni el logo.
 // Nunca se pregunta si el nombre gusta.
 
@@ -30,6 +30,7 @@ export const PREGUNTAS: Pregunta[] = [
     obligatoria: true,
     ayuda: "1 = muy difícil · 7 = muy fácil",
   },
+  { id: "util", texto: "¿Qué fue lo más útil, o lo que más te gustó?", tipo: "larga" },
   { id: "confuso", texto: "¿Qué te confundió, o dónde te quedaste?", tipo: "larga" },
   { id: "nombre_web", texto: "Sin mirar el link: ¿cómo se llama la web que usaste?", tipo: "corta" },
   { id: "recomendar", texto: "Si se la recomendaras a alguien por WhatsApp, ¿qué le escribirías?", tipo: "larga" },

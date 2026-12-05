@@ -132,7 +132,7 @@ export default function Formulario() {
 
       <h2 style={{ ...s.h1, fontSize: 24, marginTop: 32 }}>Después, cuéntame cómo te fue</h2>
       <p style={{ ...lapiz, fontSize: 16, margin: 0 }}>
-        5 preguntas, 2 minutos. No hay respuestas buenas ni malas: si algo no se entendió, es culpa de la web.
+        {PREGUNTAS.length} preguntas, 2 minutos. No hay respuestas buenas ni malas: si algo no se entendió, es culpa de la web.
       </p>
 
       {PREGUNTAS.map((p, i) => {
