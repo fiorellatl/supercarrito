@@ -234,24 +234,7 @@ export default function Semana({
                 : "Pon un plato en cada día. Yo saco los kilos."}
             </p>
             <Dias platos={enLaSemana} porReceta={porReceta} onAbrir={(p) => abrir(porReceta.get(p.recetaId)!)} onMas={elegirPara} />
-            {enLaSemana.length > 0 && (
-              <>
-                <div style={{ ...rotulo, margin: "20px 0 8px" }}>Tus platos de la semana</div>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  {enLaSemana.map((p) => {
-                    const r = porReceta.get(p.recetaId)!;
-                    return (
-                      <Chip key={p.id} onClick={() => abrir(r)}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                          <IconoPlato emoji={r.emoji} propia={r.propia} px={20} />
-                          {r.nombre}
-                        </span>
-                      </Chip>
-                    );
-                  })}
-                </div>
-              </>
-            )}
+            {enLaSemana.length === 0 && <Sugeridos porReceta={porReceta} onElegir={(r) => abrir(r, 0)} />}
           </>
         ) : (
           <>
@@ -451,56 +434,67 @@ function Dias({
   onAbrir: (p: Plato) => void;
   onMas: (d: Dia) => void;
 }) {
-  const vacia = platos.length === 0;
+  // La pizarra del menú del día, como la de un huarique (revisión «Listaza por
+  // dentro», 2026-12-05): fondo tinta, días en Bricolage y los platos en tiza.
   return (
-    <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
-      {DIAS_LARGOS.map((nombre, i) => {
-        const d = i as Dia;
-        const delDia = platos.filter((p) => p.dias.includes(d));
-        return (
-          <li key={nombre} style={{ display: "grid", gridTemplateColumns: "44px minmax(0, 1fr)", alignItems: "start", gap: 8 }}>
-            <span style={{ ...rotulo, paddingTop: 14, color: delDia.length ? color.tinta : color.lapiz2, textTransform: "capitalize" }}>
-              {nombre.slice(0, 3)}
-            </span>
-            <div
-              style={{
-                borderRadius: 14,
-                background: color.papel,
-                border: delDia.length ? `1px solid ${color.renglon}` : `1.5px dashed ${color.renglon}`,
-                padding: 4,
-                display: "grid",
-                gap: 2,
-              }}
-            >
-              {delDia.map((p) => {
-                const r = porReceta.get(p.recetaId)!;
-                return (
-                  <button
-                    key={p.id}
-                    className="sc-boton"
-                    onClick={() => onAbrir(p)}
-                    aria-label={`${r.nombre}, ${nombre}`}
-                    style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "4px 8px", border: 0, borderRadius: 10, background: "none", font: "inherit", textAlign: "left", cursor: "pointer" }}
-                  >
-                    <IconoPlato emoji={r.emoji} propia={r.propia} px={24} />
-                    <span style={{ fontWeight: 500, color: color.tinta, fontSize: 15, lineHeight: 1.2 }}>{r.nombre}</span>
-                  </button>
-                );
-              })}
-              <button
-                className="sc-boton"
-                onClick={() => onMas(d)}
-                aria-label={`Poner un plato el ${nombre}`}
-                style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: "4px 8px", border: 0, borderRadius: 10, background: "none", font: "inherit", textAlign: "left", cursor: "pointer", color: color.lapiz }}
-              >
-                <span aria-hidden style={{ width: 24, textAlign: "center", fontSize: 22, lineHeight: 1, color: color.tinta }}>+</span>
-                {vacia && i === 0 && <span style={{ fontSize: 14.5 }}>Toca para elegir el plato de este día</span>}
+    <section className="sc-pizarra" aria-label="Menú de la semana">
+      <div className="sc-pizarra-titulo" aria-hidden>Menú de la semana</div>
+      <ol>
+        {DIAS_LARGOS.map((nombre, i) => {
+          const d = i as Dia;
+          const delDia = platos.filter((p) => p.dias.includes(d));
+          return (
+            <li key={nombre} className={delDia.length ? "sc-pizarra-dia con" : "sc-pizarra-dia"}>
+              <span className="sc-pizarra-nombre">{nombre.slice(0, 3)}</span>
+              <div className="sc-pizarra-platos">
+                {delDia.map((p) => {
+                  const r = porReceta.get(p.recetaId)!;
+                  const foto = r.propia ? null : fotoDe(r.id);
+                  return (
+                    <button key={p.id} className="sc-boton sc-pizarra-plato" onClick={() => onAbrir(p)} aria-label={`${r.nombre}, ${nombre}`}>
+                      <span>{r.nombre}</span>
+                      {foto ? <Miniatura foto={foto} px={36} /> : null}
+                    </button>
+                  );
+                })}
+                <button className="sc-boton sc-pizarra-mas" onClick={() => onMas(d)} aria-label={`Poner un plato el ${nombre}`}>
+                  {delDia.length ? "+ otro" : "+ elegir"}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+// Para la semana vacía: tres platos de casa que casi nadie rechaza.
+const SUGERIDOS = ["lomo-saltado", "causa-limena", "lentejas-con-arroz"];
+
+function Sugeridos({ porReceta, onElegir }: { porReceta: Map<string, Receta>; onElegir: (r: Receta) => void }) {
+  const rs = SUGERIDOS.map((id) => porReceta.get(id)).filter((r): r is Receta => !!r);
+  if (!rs.length) return null;
+  return (
+    <div style={{ marginTop: 22 }}>
+      <div style={{ ...rotulo, margin: "0 0 10px" }}>¿No sabes qué poner?</div>
+      <ul className="sc-sugeridos">
+        {rs.map((r) => {
+          const foto = fotoDe(r.id);
+          return (
+            <li key={r.id}>
+              <button className="sc-boton sc-sugerido" onClick={() => onElegir(r)}>
+                <span className="sc-sugerido-foto">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {foto ? <img src={foto.foto} alt="" loading="lazy" decoding="async" /> : <IconoPlato emoji={r.emoji} px={32} />}
+                </span>
+                <span className="sc-sugerido-nombre">{r.nombre}</span>
               </button>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
