@@ -207,7 +207,7 @@ export default function Semana({
             {vista === "necesito" ? (
               <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 0 8px" }}>
                 <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
-                <h1 style={{ flex: 1, margin: 0, fontSize: 26, letterSpacing: "-0.02em", color: "#fff" }}>Para tu semana</h1>
+                <h1 style={{ flex: 1, margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: "-0.035em", color: "#fff" }}>Para tu semana.</h1>
               </div>
             ) : (
               <Pestanas lugar={lugar} onLugar={onLugar} />
@@ -421,9 +421,9 @@ function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSe
               background: "none",
               padding: "4px 0 6px",
               font: "inherit",
-              fontSize: 26,
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
+              fontSize: 28,
+              fontWeight: 800,
+              letterSpacing: "-0.035em",
               // Sobre el rojo del toldo: la activa en blanco con su raya, la otra apagada.
               color: activa ? "#fff" : "rgba(255,255,255,.62)",
               borderBottom: `3px solid ${activa ? "#fff" : "transparent"}`,

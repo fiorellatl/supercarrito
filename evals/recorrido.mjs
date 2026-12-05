@@ -181,7 +181,7 @@ async function recorrido(browser, tamano) {
     await s.page.waitForTimeout(700);
     await revisar(t, tamano, "la compra no ofrece «Repetir esta compra»", s.page.getByRole("button", { name: "Repetir esta compra" }).count().then((n) => n === 1));
     await atras(s.page);
-    await revisar(t, tamano, "«atrás» en la compra no volvió a Mis compras", ve(s.page, /Mis compras/), () => lista(s.page));
+    await revisar(t, tamano, "«atrás» en la compra no volvió a Mis compras", ve(s.page, /Tus compras/), () => lista(s.page));
     await atras(s.page);
     await revisar(t, tamano, "«atrás» en Mis compras no volvió a Mi lista", ve(s.page, /lista/i), () => lista(s.page));
     await revisar(t, tamano, "se salió de Listaza antes del inicio", enApp(s.page));
@@ -266,7 +266,7 @@ async function recorrido(browser, tamano) {
     const muestra = await s.page.evaluate(() => localStorage.getItem("listaza.casa.muestra.v1"));
     const clave = await s.page.evaluate(() => JSON.parse(localStorage.getItem("listaza.casa.lista.v1") || "{}").clave);
     await atras(s.page);
-    await revisar(t, tamano, "«atrás» en la lista no volvió a Mis compras", ve(s.page, /Mis compras/), () => lista(s.page));
+    await revisar(t, tamano, "«atrás» en la lista no volvió a Mis compras", ve(s.page, /Tus compras/), () => lista(s.page));
     await revisar(t, tamano, "«atrás» sacó de Listaza", enApp(s.page));
     await s.ctx.close();
 
