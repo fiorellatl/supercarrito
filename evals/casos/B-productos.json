@@ -896,6 +896,118 @@
      }
     ]
    }
+  },
+  {
+   "id": "B-051",
+   "titulo": "Fresco al peso: el tomate italiano de Wong es el de Plaza Vea aunque cada uno le ponga su marca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Tomate Italiano x kg",
+      "marca": "Genérico",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Tomate Italiano x kg",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "mismo"
+   },
+   "por_que": "PO 2026-12-05: salía «Plaza Vea lo vende en otra medida»."
+  },
+  {
+   "id": "B-052",
+   "titulo": "Fresco al peso: la trucha mariposa se compara con la deshuesada más parecida",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Trucha Deshuesada Corte Mariposa x kg",
+      "marca": "Wong",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Trucha Congelada Deshuesada",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "parecido"
+   },
+   "por_que": "PO 2026-12-05: salía «no lo encontré en Plaza Vea»."
+  },
+  {
+   "id": "B-053",
+   "titulo": "Fresco al peso: trucha eviscerada no es parecida a una deshuesada",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Trucha Deshuesada Corte Mariposa x kg",
+      "marca": "Wong",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Trucha Eviscerada",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Lo principal coincide, lo demás no."
+  },
+  {
+   "id": "B-054",
+   "titulo": "Envasado de marca propia sigue sin coincidir: huevos Wong no son huevos Metro",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Huevos Pardos Wong x 15un",
+      "marca": "Wong",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Huevos Pardos Metro x 15un",
+      "marca": "Metro",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "La regla de fresco sin marca es solo al peso."
   }
  ]
 }

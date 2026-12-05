@@ -241,7 +241,7 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
 
     const porSku = new Map<
       string,
-      { price?: number; listPrice?: number; sellingPrice?: number; tax?: number; availability?: string }
+      { price?: number; listPrice?: number; sellingPrice?: number; tax?: number; availability?: string; unitMultiplier?: number }
     >();
     for (const it of d?.items ?? []) porSku.set(String(it.id), it);
     const teasers = await promos;
@@ -255,10 +255,13 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         // `price` es el de lista; `sellingPrice`, el que se cobra tras las
         // rebajas de la tienda (Plaza Vea: leche Gloria 24.60 → 19.90, y el
         // total ya lo resta en «Discounts»). Se enseña el que se cobra.
-        const cobra =
-          it?.sellingPrice != null && it.sellingPrice > 0 && it.price != null && it.sellingPrice < it.price
-            ? it.sellingPrice
-            : it?.price;
+        // ⚠️ `price` es por kilo, pero `sellingPrice` es por PASO de venta
+        // (`unitMultiplier`): tomate italiano de 150 en 150 g da price 719 y
+        // sellingPrice 107 (2026-12-05: la app decía S/ 0.92 el kilo). Se lleva
+        // al kilo antes de comparar; menos de 2% de diferencia es redondeo del paso.
+        const multiplo = it?.unitMultiplier && it.unitMultiplier > 0 ? it.unitMultiplier : 1;
+        const vende = it?.sellingPrice != null && it.sellingPrice > 0 ? it.sellingPrice / multiplo : undefined;
+        const cobra = vende != null && it?.price != null && vende < it.price * 0.98 ? Math.round(vende) : it?.price;
         // Flora y Fauna publica sin IGV y lo suma en `tax` (por unidad): se
         // enseña lo que se paga. En Wong/Metro/Plaza Vea `tax` es 0.
         const precio = cobra != null ? (cobra + (it?.tax ?? 0)) / 100 : undefined;

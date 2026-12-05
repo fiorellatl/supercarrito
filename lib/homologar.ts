@@ -23,7 +23,7 @@ const VACIAS = new Set(
     "de del la el los las con y en x para al a por " +
     "bolsa botella lata caja frasco sachet doypack paquete paq tetrapack tarro " +
     "sobre unidad unidades un und unid pote envase bandeja vaso tubo bidon galonera " +
-    "pack twopack tripack sixpack"
+    "pack twopack tripack sixpack kg"
   ).split(" ")
 );
 
@@ -111,8 +111,28 @@ const cubre = (a: Set<string>, b: Set<string>) => {
 export type Producto = { nombre?: string; marca?: string; unidadVenta?: string };
 export type Parentesco = "mismo" | "parecido" | null;
 
+// Lo fresco al peso (tomate, pechuga, trucha) no tiene marca de verdad: cada
+// cadena le pone la suya o «Genérico». Entre dos así, la marca no cuenta
+// (PO, 2026-12-05: «la trucha mariposa debería compararse con la más parecida»).
+// Solo al peso: los envasados de marca propia («Huevos Pardos Wong») siguen sin
+// coincidir nunca.
+const SIN_MARCA = new Set(["generico", "wong", "metro", "plaza vea", "plazavea", "makro", "flora y fauna", "f f", "tottus", "bells", "bell s"]);
+export const frescoSinMarca = (p: Producto) =>
+  p.unidadVenta === "kg" && (!p.marca || SIN_MARCA.has(normal(p.marca)));
+
 export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
-  if (!nuestro.nombre || !otro.nombre || !nuestro.marca || !otro.marca) return null;
+  if (!nuestro.nombre || !otro.nombre) return null;
+  if (frescoSinMarca(nuestro) && frescoSinMarca(otro)) {
+    const a = palabras(nuestro.nombre, nuestro.marca);
+    const b = palabras(otro.nombre, otro.marca);
+    if (cubre(a, b) >= 0.75 && cubre(b, a) >= 0.75) return "mismo";
+    // Lo más parecido: lo mismo en lo principal («trucha») y la mitad de lo
+    // demás («deshuesada»). «Trucha eviscerada» no lo es de una deshuesada.
+    const [principal] = [...a];
+    if (principal && b.has(principal) && cubre(a, b) >= 0.5 && cubre(b, a) >= 0.5) return "parecido";
+    return null;
+  }
+  if (!nuestro.marca || !otro.marca) return null;
   if (normal(nuestro.marca).replace(/\s/g, "") !== normal(otro.marca).replace(/\s/g, "")) return null;
   const a = palabras(nuestro.nombre, nuestro.marca);
   const b = palabras(otro.nombre, otro.marca);
@@ -136,6 +156,16 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
 
 // La consulta para buscarlo en otra cadena: marca + lo que dice qué es. Sin el
 // tamaño: si allá solo hay otro, que salga como parecido.
+// Lo que dice qué es, sin marca ni tamaño, de más a menos palabras:
+// «trucha deshuesada corte mariposa» → «trucha deshuesada corte» → «trucha
+// deshuesada». Para cuando la otra cadena lo nombra más corto.
+export function consultasMasCortas(p: Producto, minimo = 2): string[] {
+  const ws = [...palabras(p.nombre ?? "", p.marca)];
+  const r: string[] = [];
+  for (let n = ws.length - 1; n >= minimo; n--) r.push(ws.slice(0, n).join(" "));
+  return r;
+}
+
 export function consultaPara(p: Producto): string {
   return [p.marca, ...palabras(p.nombre ?? "", p.marca)].filter(Boolean).join(" ");
 }

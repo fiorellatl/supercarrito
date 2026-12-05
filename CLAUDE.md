@@ -184,7 +184,7 @@ sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra),
 `NEXT_PUBLIC_LISTA_CASA` (`supabase`|`muestra`; sin ella no se ofrece la Lista de la casa).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 354 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 362 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones
 frente a `evals/linea-base.json`, y `npm run recorrido` (`evals/recorrido.mjs`). Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a
