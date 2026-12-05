@@ -1017,6 +1017,13 @@ export default function App() {
 
   // --- Las cuatro puertas ----------------------------------------------------
 
+  // Cuándo se escribió algo a mano en Mi lista (ver «se abren solas»).
+  const recienEscrito = useRef<number | null>(null);
+  function anotarEscrito(texto: string) {
+    recienEscrito.current = Date.now();
+    return anotarTexto(texto);
+  }
+
   function anotarTexto(texto: string, origen: Parameters<typeof anotar>[2] = "escrita") {
     const cuantas = partir(texto).length;
     if (!cuantas) return 0;
@@ -1724,6 +1731,22 @@ export default function App() {
     });
   }, [cola, hoja, siguiente, perfil]);
 
+  // Lo que se acaba de escribir en Mi lista y no dice cuál («agua»): sus
+  // opciones se abren solas apenas llegan, sin tocar «Elegir» (pedido de la
+  // PO, 2026-12-05: «ya me deberían salir las opciones»). Solo para lo
+  // escrito o dictado a mano; una lista pegada sigue con «Elegir los N».
+  useEffect(() => {
+    const desde = recienEscrito.current;
+    if (desde == null || buscandoIds.size > 0 || hoja || cola) return;
+    const nuevas = libreta.lineas.filter((l) => l.ts >= desde).map((l) => l.id);
+    if (nuevas.length === 0) return;
+    if (!nuevas.every((id) => (items ?? []).some((it) => it.lineaId === id))) return;
+    recienEscrito.current = null;
+    const nuevo = vivos.find((it) => it.lineaId && nuevas.includes(it.lineaId) && it.porElegir);
+    if (nuevo) setHoja({ tipo: "opciones", ingrediente: nuevo.ingrediente });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, buscandoIds, libreta, hoja, cola]);
+
   const pasoCola = cola
     ? `${Math.min(cola.total, Math.max(1, cola.total - porDecidir.length + 1))} de ${cola.total}`
     : undefined;
@@ -2404,7 +2427,7 @@ export default function App() {
                   marcador={vacia ? "leche, pan, 2 kg de papa…" : "agrega algo más…"}
                   onEscribir={setBorrador}
                   onEnter={() => {
-                    if (anotarTexto(borrador)) setBorrador("");
+                    if (anotarEscrito(borrador)) setBorrador("");
                   }}
                   onPegar={alPegar}
                 />
@@ -2413,7 +2436,7 @@ export default function App() {
                     variante="lleno"
                     chico
                     onClick={() => {
-                      if (anotarTexto(borrador)) setBorrador("");
+                      if (anotarEscrito(borrador)) setBorrador("");
                       compRef.current?.focus();
                     }}
                   >
