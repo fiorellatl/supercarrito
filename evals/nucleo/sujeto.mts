@@ -28,7 +28,7 @@ import { leerIngrediente } from "../../lib/receta-importada.ts";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
-import { parentesco } from "../../lib/homologar.ts";
+import { parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
 import { distritoDe, quienDespacha } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
@@ -206,7 +206,13 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         const p = mapear(ing, producto, cadenaDe(cadena)) as Record<string, unknown>;
         return { encontrado: p.encontrado, precio: p.precio ?? null, unidadVenta: p.unidadVenta ?? null, cantidadMinima: p.cantidadMinima ?? null, conTarjeta: p.conTarjeta ?? null };
       },
+      // «Oferta · antes S/ X»: solo con el precio regular que publica la tienda.
+      ofertaDe: (ListPrice, Price, Tax, cadena) => {
+        const p = mapear("x", { productName: "X", items: [{ itemId: "1", sellers: [{ commertialOffer: { ListPrice, Price, Tax, IsAvailable: true } }] }] }, cadenaDe(cadena));
+        return { precio: p.precio ?? null, precioAntes: p.precioAntes ?? null };
+      },
       parentesco: (a, b) => parentesco(a, b),
+      otraMarca: (a, b) => semejanzaOtraMarca(a, b) > 0,
       cantidadSegunVenta,
       porcionesDe,
       // La barra: lo que la familia ve después de cada toque.

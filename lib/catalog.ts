@@ -27,6 +27,10 @@ export type ProductoWong = {
   precio?: number; // soles por `unidadVenta`
   unidadVenta?: UnidadVenta; // "kg" = se vende al peso · "un" = por pieza
   cantidadMinima?: number; // mínimo (y paso) de compra, en `unidadVenta`
+  // El precio de siempre, cuando la TIENDA dice que hoy cobra menos (su
+  // «precio regular» tachado). Solo si es al menos 3% más; nunca lo
+  // calculamos nosotros (PO, 2026-12-05: «Buena oferta» en las opciones).
+  precioAntes?: number;
 
   presentacion?: string; // "500 g", "Pack x6"… solo para productos envasados
   categoria?: string; // hoja legible: "Arroz Extra y Superior"

@@ -19,6 +19,7 @@
 // que cobra la tienda; uno que nos da la tienda, no.
 
 import { cadenaDe, type Cadena, type CadenaId } from "@/lib/cadenas";
+import { buscarEnWongVtex } from "@/lib/wongvtex";
 import { preciosConTarjeta, teasersDeCatalogo, type ConTarjeta, type Teaser } from "@/lib/tarjetas";
 
 const TIMEOUT_MS = 9000;
@@ -44,6 +45,8 @@ export type PrecioEnTienda = {
   sku: string;
   precio?: number; // soles por unidad de venta (kg o pieza)
   disponible: boolean;
+  // Si esta tienda rebaja hoy: su precio regular (se tacha como «antes»).
+  precioAntes?: number;
   // Precio con tarjeta sobre el precio de ESTA tienda. Ausente = no se pudo
   // preguntar (se conserva lo que ya sabíamos); [] = hoy no hay.
   conTarjeta?: ConTarjeta[];
@@ -243,7 +246,7 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
 
     const porSku = new Map<
       string,
-      { price?: number; listPrice?: number; sellingPrice?: number; tax?: number; availability?: string }
+      { price?: number; listPrice?: number; sellingPrice?: number; tax?: number; availability?: string; unitMultiplier?: number }
     >();
     for (const it of d?.items ?? []) porSku.set(String(it.id), it);
     const teasers = await promos;
@@ -257,16 +260,24 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         // `price` es el de lista; `sellingPrice`, el que se cobra tras las
         // rebajas de la tienda (Plaza Vea: leche Gloria 24.60 → 19.90, y el
         // total ya lo resta en «Discounts»). Se enseña el que se cobra.
-        const cobra =
-          it?.sellingPrice != null && it.sellingPrice > 0 && it.price != null && it.sellingPrice < it.price
-            ? it.sellingPrice
-            : it?.price;
+        // ⚠️ `price` es por kilo, pero `sellingPrice` es por PASO de venta
+        // (`unitMultiplier`): tomate italiano de 150 en 150 g da price 719 y
+        // sellingPrice 107 (2026-12-05: la app decía S/ 0.92 el kilo). Se lleva
+        // al kilo antes de comparar; menos de 2% de diferencia es redondeo del paso.
+        const multiplo = it?.unitMultiplier && it.unitMultiplier > 0 ? it.unitMultiplier : 1;
+        const vende = it?.sellingPrice != null && it.sellingPrice > 0 ? it.sellingPrice / multiplo : undefined;
+        const cobra = vende != null && it?.price != null && vende < it.price * 0.98 ? Math.round(vende) : it?.price;
         // Flora y Fauna publica sin IGV y lo suma en `tax` (por unidad): se
         // enseña lo que se paga. En Wong/Metro/Plaza Vea `tax` es 0.
         const precio = cobra != null ? (cobra + (it?.tax ?? 0)) / 100 : undefined;
+        // El regular es `listPrice` (o `price`, si la tienda no lo da).
+        const lista = Math.max(it?.listPrice ?? 0, it?.price ?? 0);
+        const regular = cobra != null && lista > cobra ? Math.round(lista * (1 + (it?.tax ?? 0) / cobra)) / 100 : undefined;
+        const precioAntes = regular && precio && regular >= precio * 1.03 && regular <= precio * 2 ? regular : undefined;
         return {
           sku: l.sku,
           precio,
+          precioAntes,
           disponible: it?.availability === "available",
           conTarjeta:
             teasers && precio
@@ -315,12 +326,14 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
   // (`deliveryIds[].warehouseId` = «T115-Comun» → Wong Aldabas). Hace falta un
   // producto cualquiera para simular: se toma el primero que dé el buscador.
   async despacha(lugar) {
-    const busqueda = await fetch(
-      `${base}/api/io/_v/api/intelligent-search/product_search/?query=arroz&count=1&locale=es-PE`,
-      { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) }
-    );
-    if (!busqueda.ok) throw new Error(`busqueda ${busqueda.status}`);
-    const sku = (await busqueda.json())?.products?.[0]?.items?.[0]?.itemId as string | undefined;
+    // Un producto cualquiera que la cadena venda, con el buscador de siempre,
+    // que sigue las redirecciones. Plaza Vea y Makro contestan a «arroz» (y a
+    // casi todo) con una redirección a su categoría y SIN productos: por eso
+    // Plaza Vea nunca «despachaba» y la app proponía un Wong a 2 km aunque
+    // hubiera un Plaza Vea a dos cuadras (PO, 2026-12-05).
+    const muestra = await buscarEnWongVtex("arroz", cadena);
+    if (muestra.degradado) throw new Error("buscador");
+    const sku = muestra.encontrado ? muestra.sku : undefined;
     if (!sku) return null;
     const res = await fetch(`${base}/api/checkout/pub/orderForms/simulation?sc=${canal}`, {
       method: "POST",

@@ -888,6 +888,118 @@
     ]
    },
    "por_que": "Un peso al final suele ser el tamaño de la bolsa; leerlo como 5 kg de arroz sería inventar."
+  },
+  {
+   "id": "C-042",
+   "titulo": "«½ kg de carne molida» y se vende de 400 en 400 g: se propone 800 g, no se suma 500 g",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Carne Molida Especial Nacional x kg",
+      "unidadVenta": "kg",
+      "cantidadMinima": 0.4
+     },
+     0.5,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "propuesta": {
+      "cantidad": 0.8,
+      "boton": "Llevar 800 g",
+      "explicacion": "pediste 500 g; se vende de 400 g en 400 g"
+     }
+    }
+   },
+   "por_que": "Prueba de punta a punta (2026-12-05): la lista decía 500 g y S/ 12,45 y al carrito de Wong viajaban 800 g."
+  },
+  {
+   "id": "C-043",
+   "titulo": "«1 kg de papa» y se vende de 100 en 100 g: calza, 1 kg",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Papa Amarilla x kg",
+      "unidadVenta": "kg",
+      "cantidadMinima": 0.1
+     },
+     1,
+     "kg"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 1
+    }
+   }
+  },
+  {
+   "id": "C-044",
+   "titulo": "«leche gloria 6» y lo que hay es el paquete de 6 latas: 1 paquete, no 6",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Leche Reconstituida Entera GLORIA Lata 390g Paquete 6un",
+      "unidadVenta": "un"
+     },
+     6,
+     "un",
+     "leche gloria"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 1
+    }
+   },
+   "por_que": "Prueba de punta a punta (2026-12-05): en Plaza Vea salían 36 latas y S/ 125,40."
+  },
+  {
+   "id": "C-045",
+   "titulo": "«2 six pack de cerveza» ya cuenta paquetes: son 2",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Sixpack Cerveza Pilsen Callao Lata 355ml",
+      "unidadVenta": "un"
+     },
+     2,
+     "un",
+     "six pack de cerveza pilsen"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 2
+    }
+   }
   }
  ]
 }

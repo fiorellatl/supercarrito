@@ -25,6 +25,26 @@ Guardado: celular (`listaza.preferencias.v1`) y, con sesión, tabla `preferencia
 cada quien lee, cambia y borra la suya). «Borrar lo que me contaste» borra las dos.
 Por aprender: ¿cuántos abren la pantalla? ¿qué sección contestan primero? ¿aceptan la marca notada?
 
+## ▶️ Prueba de punta a punta al agregar productos (2026-12-05, antes de mostrarla)
+
+Lista real de WhatsApp contra Wong, Metro, Plaza Vea y Makro de verdad. Arreglado: la **plancha de
+24 latas** de Makro pasaba por «parecida» a una lata y Makro salía S/ 494 más caro (`piezasDelEnvase`,
+lib/homologar.ts); **«leche gloria 6»** en Plaza Vea ponía 6 paquetes de 6 (36 latas, S/ 125): ahora
+6 latas = 1 paquete; **al peso también hay paso**: «½ kg de carne molida» (de 400 en 400 g) decía
+500 g y al carrito viajaban 800 g → ahora propone «Llevar 800 g» (y «2 kg de pollo» propone 2,1 kg;
+eval F-010 cambiada). El orden de opciones: «limones» ya no trae marshmallows, «six pack de cerveza»
+ya no pone un combo de pollo ni la Cero, lo que calza va primero (bandeja de 15, bolsa de 1 kg, jamón
+al peso). Lo escrito a mano sin marca («agua») abre sus opciones solo, sin tocar «Elegir» (pedido de
+la PO, prototipo esperando su ok). Evals B-040, C-042…045. **Marca sin tipo** («leche gloria», «detergente bolívar»): se pregunta
+solo con los de esa marca (decisión de la PO); si lo escrito nombra uno solo, ese va. La hoja de
+elegir muestra 12 y un botón «Ver N opciones más» (hasta 24). Si la tienda no contesta, un
+reintento y nunca la búsqueda genérica («¿Cuál pan?» por «pan de molde» venía de un 500 de Wong).
+**Buscador, barrido de ~130 términos** (Wong, Metro, Plaza Vea): plurales, tildes y tipeos («arros»,
+«aseite», «papel igienico», «quedo edam», «inka kola») ya los resuelve el buscador de la tienda. Se
+arregló: sin resultado se afloja quitando palabras del final (no salta a la primera palabra) y se
+ordena contra lo escrito («mayonesa alacena» → primero Alacena); si una búsqueda larga trae otra cosa,
+se prueba aflojando y gana la más parecida. Evals B-041…050 (grabadas) y H-022.
+
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 
 Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:

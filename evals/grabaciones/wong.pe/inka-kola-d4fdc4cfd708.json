@@ -1,0 +1,1497 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=inka%20kola&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-05T12:06:42.102Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "58865",
+    "productName": "Sixpack Gaseosa Inca Kola Sin Azúcar Botella 300ml",
+    "brand": "Inca Kola",
+    "linkText": "sixpack-gaseosa-inca-kola-sin-az-car-botella-300ml-713719",
+    "link": "/sixpack-gaseosa-inca-kola-sin-az-car-botella-300ml-713719/p",
+    "productReference": "713719",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39140072",
+      "name": "Sixpack Gaseosa Inca Kola Sin Azúcar Botella 300ml",
+      "measurementUnit": "un",
+      "ean": "7750182004855",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/631302/Sixpack-Gaseosa-Inca-Kola-Sin-Az-car-Botella-300ml-1-181835.jpg?v=638188303576300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 10,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "273",
+    "productName": "Twopack Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+    "brand": "Inca Kola",
+    "linkText": "twopack-gaseosa-inca-kola-sin-azucar-botella-1-5l-517411",
+    "link": "/twopack-gaseosa-inca-kola-sin-azucar-botella-1-5l-517411/p",
+    "productReference": "517411",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "273",
+      "name": "Twopack Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182003452",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/600152/517411-01-4644.jpg?v=638049298557870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095743",
+    "productName": "Sixpack Gaseosa Inca Kola Zero Azúcar Botella 600ml",
+    "brand": "Inca Kola",
+    "linkText": "sixpack-gaseosa-inca-kola-zero-az-car-botella-600ml-1054098",
+    "link": "/sixpack-gaseosa-inca-kola-zero-az-car-botella-600ml-1054098/p",
+    "productReference": "1054098",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39331304",
+      "name": "Sixpack Gaseosa Inca Kola Zero Azúcar Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "2050044448748",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807370/Sixpack-Gaseosa-Inca-Kola-Zero-Az-car-Botella-600ml-1-351710072.jpg?v=639027226668670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19,
+         "ListPrice": 19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10956",
+    "productName": "Gaseosa Inca Kola Sin Azúcar Botella 2.25 Lt",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sin-azucar-botella-2-25-lt",
+    "link": "/gaseosa-inca-kola-sin-azucar-botella-2-25-lt/p",
+    "productReference": "546085",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "10968",
+      "name": "Gaseosa Inca Kola Sin Azúcar Botella 2.25 Lt",
+      "measurementUnit": "un",
+      "ean": "7750182003933",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/344253/546085-01-34397.jpg?v=637153129699700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "44887",
+    "productName": "Gaseosa Inca Kola Sin Azúcar Botella 1L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sin-azucar-botella-1l-716268-2",
+    "link": "/gaseosa-inca-kola-sin-azucar-botella-1l-716268-2/p",
+    "productReference": "716268",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "44768",
+      "name": "Gaseosa Inca Kola Sin Azúcar Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182005463",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/609338/Gaseosa-Inca-Kola-Sin-Az-car-Botella-1L-1-219874.jpg?v=638089911467770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23",
+    "productName": "Gaseosa Inca Kola Sabor Original Botella 3L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sabor-original-botella-3l-45190",
+    "link": "/gaseosa-inca-kola-sabor-original-botella-3l-45190/p",
+    "productReference": "45190",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "23",
+      "name": "Gaseosa Inca Kola Sabor Original Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182001243",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696284/45190-01-4833.jpg?v=638469960738370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095742",
+    "productName": "Sixpack Gaseosa Inca Kola Original Botella 600ml",
+    "brand": "Inca Kola",
+    "linkText": "sixpack-gaseosa-inca-kola-original-botella-600ml-1054097",
+    "link": "/sixpack-gaseosa-inca-kola-original-botella-600ml-1054097/p",
+    "productReference": "1054097",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39331303",
+      "name": "Sixpack Gaseosa Inca Kola Original Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "2050044448731",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807369/Sixpack-Gaseosa-Inca-Kola-Original-Botella-600ml-1-351710070.jpg?v=639139690957600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19,
+         "ListPrice": 19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "272",
+    "productName": "Gaseosa Inca Kola Botella 1.5 Lt Pack de 2 unid",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-botella-1-5-lt-pack-de-2-unid-517410",
+    "link": "/gaseosa-inca-kola-botella-1-5-lt-pack-de-2-unid-517410/p",
+    "productReference": "517410",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "272",
+      "name": "Gaseosa Inca Kola Botella 1.5 Lt Pack de 2 unid",
+      "measurementUnit": "un",
+      "ean": "7750182003438",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473729/517410-01-4645.jpg?v=637680478516370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10803",
+    "productName": "Gaseosa Inca Kola Sabor Original Botella 1L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sabor-original-botella-1l-534755",
+    "link": "/gaseosa-inca-kola-sabor-original-botella-1l-534755/p",
+    "productReference": "534755",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "10815",
+      "name": "Gaseosa Inca Kola Sabor Original Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182003339",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681529/534755-01-33581.jpg?v=638381183587300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575979",
+    "productName": "Gaseosa Inca Kola Zero Botella PET 600 ml",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-zero-botella-pet-600ml-879197",
+    "link": "/gaseosa-inca-kola-zero-botella-pet-600ml-879197/p",
+    "productReference": "879197",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39174205",
+      "name": "Gaseosa Inca Kola Zero Botella PET 600 ml",
+      "measurementUnit": "un",
+      "ean": "7750182006194",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447451/Gaseosa-Inca-Kola-Zero-Botella-PET-600-ml-1-158401101.jpg?v=637599844715230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.8,
+         "ListPrice": 3.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "151",
+    "productName": "Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sin-azucar-botella-1-5l-418033",
+    "link": "/gaseosa-inca-kola-sin-azucar-botella-1-5l-418033/p",
+    "productReference": "418033",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "151",
+      "name": "Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182001809",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/588252/418033-01-4733.jpg?v=638016480529700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "976978",
+    "productName": "Sixpack Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+    "brand": "Inca Kola",
+    "linkText": "sixpack-gaseosa-inca-kola-sin-azucar-botella-1-5l",
+    "link": "/sixpack-gaseosa-inca-kola-sin-azucar-botella-1-5l/p",
+    "productReference": "959808",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39213880",
+      "name": "Sixpack Gaseosa Inca Kola Sin Azúcar Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "2050044106600",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/577275/Sixpack-Gaseosa-Inca-Kola-Sin-Az-car-Botella-1-5L-1-296107953.jpg?v=637986260612100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.9,
+         "ListPrice": 34.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "935989",
+    "productName": "Gaseosa Inca Kola Lata 355 ml",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-lata-355-ml-788857-2",
+    "link": "/gaseosa-inca-kola-lata-355-ml-788857-2/p",
+    "productReference": "788857",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39176682",
+      "name": "Gaseosa Inca Kola Lata 355 ml",
+      "measurementUnit": "un",
+      "ean": "499860",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/461138/Gaseosa-Inca-Kola-Lata-355-ml-1-144330818.jpg?v=637638900001500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12",
+    "productName": "Gaseosa Inca Kola Botella 2.25 Lt",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-botella-2-25-lt-11556",
+    "link": "/gaseosa-inca-kola-botella-2-25-lt-11556/p",
+    "productReference": "11556",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "12",
+      "name": "Gaseosa Inca Kola Botella 2.25 Lt",
+      "measurementUnit": "un",
+      "ean": "7750236000246",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473735/11556-01-4842.jpg?v=637680478536330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40753",
+    "productName": "Gaseosa Coca Cola Original 3L + Gaseosa Inca Kola Original 3L 2un",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-coca-cola-original-3l-gaseosa-inca-kola-original-3l-2un-722253",
+    "link": "/gaseosa-coca-cola-original-3l-gaseosa-inca-kola-original-3l-2un-722253/p",
+    "productReference": "722253",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "40416",
+      "name": "Gaseosa Coca Cola Original 3L + Gaseosa Inca Kola Original 3L 2un",
+      "measurementUnit": "un",
+      "ean": "7750182005678",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681534/Pack-Gaseosa-Coca-Cola-3L-Twopack-Inca-Kola-3L-1-7986591.jpg?v=638381183611900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.3,
+         "ListPrice": 37.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575977",
+    "productName": "Gaseosa Inca Kola Botella PET 600 ml",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-botella-pet-600-ml-879195-2",
+    "link": "/gaseosa-inca-kola-botella-pet-600-ml-879195-2/p",
+    "productReference": "879195",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39174203",
+      "name": "Gaseosa Inca Kola Botella PET 600 ml",
+      "measurementUnit": "un",
+      "ean": "7750182006088",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/852339/Gaseosa-Inca-Kola-Botella-PET-600-ml-1-158401099.jpg?v=639264946731170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.8,
+         "ListPrice": 3.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "340",
+    "productName": "Gaseosa Inca Kola Botella 1.5L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-botella-1-5l-59538001",
+    "link": "/gaseosa-inca-kola-botella-1-5l-59538001/p",
+    "productReference": "59538001",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "340",
+      "name": "Gaseosa Inca Kola Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750236016711",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/727398/59538001-01-4598.jpg?v=638633469939570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "976708",
+    "productName": "Pack Gaseosa: Coca Cola Sin Azúcar 1.5L + Inca Kola Sin Azúcar 1.5L",
+    "brand": "Coca Cola",
+    "linkText": "pack-gaseosa-coca-cola-sin-azucar-1-5l-inca-kola-sin-azucar-1-5l-974355-2",
+    "link": "/pack-gaseosa-coca-cola-sin-azucar-1-5l-inca-kola-sin-azucar-1-5l-974355-2/p",
+    "productReference": "974355",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39213610",
+      "name": "Pack Gaseosa: Coca Cola Sin Azúcar 1.5L + Inca Kola Sin Azúcar 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182007580",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/727424/Pack-Gaseosa-Coca-Cola-Sin-Az-car-1-5L-Inca-Kola-Sin-Az-car-1-5L-1-345331856.jpg?v=638633471842670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1057971",
+    "productName": "Pack x12 Gaseosa Botella 300ml: Coca Cola + Inca Kola + Fanta + Sprite",
+    "brand": "Coca Cola",
+    "linkText": "pack-x12-gaseosa-botella-300ml-coca-cola-inca-kola-fanta-sprite-1022107",
+    "link": "/pack-x12-gaseosa-botella-300ml-coca-cola-inca-kola-fanta-sprite-1022107/p",
+    "productReference": "1022107",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39294388",
+      "name": "Pack x12 Gaseosa Botella 300ml: Coca Cola + Inca Kola + Fanta + Sprite",
+      "measurementUnit": "un",
+      "ean": "7750182008334",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717800/GASEOSA-IK-SA-CC-SA-SP-FT-X300ML-X12UN-1-351677697.jpg?v=638578175586030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1114556",
+    "productName": "Pack Gaseosa 2.25L: Coca Cola 2un + Inca Kola",
+    "brand": "Coca Cola",
+    "linkText": "pack-gaseosa-2-25l-coca-cola-2un-inca-kola-1073226",
+    "link": "/pack-gaseosa-2-25l-coca-cola-2un-inca-kola-1073226/p",
+    "productReference": "1073226",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39350099",
+      "name": "Pack Gaseosa 2.25L: Coca Cola 2un + Inca Kola",
+      "measurementUnit": "un",
+      "ean": "7750182009416",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/847869/Pack-Gaseosa-2-25L-Coca-Cola-2un-Inca-Kola-1-351727966.jpg?v=639238270004030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.7,
+         "ListPrice": 26.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109407",
+    "productName": "Ahorrapack Gaseosas 2.25L: Coca Cola + Inca Kola",
+    "brand": "Coca Cola",
+    "linkText": "ahorrapack-gaseosas-2-25l-coca-cola-inca-kola-1067911",
+    "link": "/ahorrapack-gaseosas-2-25l-coca-cola-inca-kola-1067911/p",
+    "productReference": "1067911",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39344958",
+      "name": "Ahorrapack Gaseosas 2.25L: Coca Cola + Inca Kola",
+      "measurementUnit": "un",
+      "ean": "7750182009171",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832658/2PACK-INCA-KOLA-COCA-COLA-2-25L-1-351723404.jpg?v=639154245819470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 18.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104999",
+    "productName": "Pack Gaseosa 1.5L: Coca Cola + Inca Kola",
+    "brand": "Coca Cola",
+    "linkText": "pack-gaseosa-1-5l-coca-cola-inca-kola-1063285",
+    "link": "/pack-gaseosa-1-5l-coca-cola-inca-kola-1063285/p",
+    "productReference": "1063285",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39340558",
+      "name": "Pack Gaseosa 1.5L: Coca Cola + Inca Kola",
+      "measurementUnit": "un",
+      "ean": "7750182007597",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/822111/GASEOSA-COCA-COLA-INCA-KOLA-X1-5-C-U-1-351719158.jpg?v=639088582459230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40752",
+    "productName": "Gaseosa Coca Cola Original 3L 2un + Gaseosa Inca Kola Original 3L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-original-3l-2un-gaseosa-inca-kola-original-3l-722252",
+    "link": "/gaseosa-coca-cola-original-3l-2un-gaseosa-inca-kola-original-3l-722252/p",
+    "productReference": "722252",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "40415",
+      "name": "Gaseosa Coca Cola Original 3L 2un + Gaseosa Inca Kola Original 3L",
+      "measurementUnit": "un",
+      "ean": "7750182005661",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681533/Pack-Gaseosa-Twopack-Coca-Cola-3L-Inca-Kola-3L-1-7986590.jpg?v=638381183606130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.3,
+         "ListPrice": 37.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109408",
+    "productName": "Ahorrapack Gaseosas 2.25L: Coca Cola + Inca Kola + Fanta",
+    "brand": "Coca Cola",
+    "linkText": "ahorrapack-gaseosas-2-25l-coca-cola-inca-kola-fanta-1067913",
+    "link": "/ahorrapack-gaseosas-2-25l-coca-cola-inca-kola-fanta-1067913/p",
+    "productReference": "1067913",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39344959",
+      "name": "Ahorrapack Gaseosas 2.25L: Coca Cola + Inca Kola + Fanta",
+      "measurementUnit": "un",
+      "ean": "7750182009157",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832660/3PACK-INCA-KOLA-COCA-C-FANTA-2-25L-1-351723405.jpg?v=639154245831000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 24.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

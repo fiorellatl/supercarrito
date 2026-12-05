@@ -1,0 +1,1003 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=limones&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-05T12:06:42.811Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2821",
+    "productName": "Limón x kg",
+    "brand": "Genérico",
+    "linkText": "lim-n-x-kg-4029",
+    "link": "/lim-n-x-kg-4029/p",
+    "productReference": "4029",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2823",
+      "name": "Limón x kg",
+      "measurementUnit": "kg",
+      "ean": "2540880000007",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/652066/frontal-3109.jpg?v=638284197763770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.19,
+         "ListPrice": 5.39,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14062",
+    "productName": "Limón Dulce x kg",
+    "brand": "Genérico",
+    "linkText": "limon-dulce-x-kg-4096",
+    "link": "/limon-dulce-x-kg-4096/p",
+    "productReference": "4096",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Nativas y Exóticas/"
+    ],
+    "items": [
+     {
+      "itemId": "14074",
+      "name": "Limón Dulce x kg",
+      "measurementUnit": "kg",
+      "ean": "2541160000007",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472566/Lim-n-Dulce-x-kg-1-83202.jpg?v=637674867245530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1044036",
+    "productName": "YOG. GRIEGO PIE DE LIMON LAIVE VASO 115G",
+    "brand": "Laive",
+    "linkText": "yog-griego-pie-de-limon-laive-vaso-115g",
+    "link": "/yog-griego-pie-de-limon-laive-vaso-115g/p",
+    "productReference": "1011357",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39279690",
+      "name": "YOG. GRIEGO PIE DE LIMON LAIVE VASO 115G",
+      "measurementUnit": "un",
+      "ean": "7750151008624",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/688961/YOG-GRIEGO-PIE-DE-LIMON-LAIVE-VASO-115G-1-351668986.jpg?v=638427513836570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3115",
+    "productName": "Marshmellows Mr. Mallo Limones Bolsa 100 g",
+    "brand": "Mr. Mallo",
+    "linkText": "marshmellows-mr-mallo-limones-bolsa-100-g-381906",
+    "link": "/marshmellows-mr-mallo-limones-bolsa-100-g-381906/p",
+    "productReference": "381906",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Marshmellows, Gomas y Chicles/"
+    ],
+    "items": [
+     {
+      "itemId": "3117",
+      "name": "Marshmellows Mr. Mallo Limones Bolsa 100 g",
+      "measurementUnit": "un",
+      "ean": "8437008252070",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/208239/381906-01-8256.jpg?v=636541454498200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8286",
+    "productName": "Gelatina Sabor Limón Diet Universal 19g",
+    "brand": "Universal",
+    "linkText": "gelatina-sabor-limon-diet-universal-19g-70841002",
+    "link": "/gelatina-sabor-limon-diet-universal-19g-70841002/p",
+    "productReference": "70841002",
+    "categories": [
+     "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+    ],
+    "items": [
+     {
+      "itemId": "8288",
+      "name": "Gelatina Sabor Limón Diet Universal 19g",
+      "measurementUnit": "un",
+      "ean": "7752230867450",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711354/frontal-141.jpg?v=638538106015630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2610",
+    "productName": "Sardinas con Limón en Aceite de Oliva Palacio del Oriente 120g",
+    "brand": "Palacio del Oriente",
+    "linkText": "sardinas-con-lim-n-en-aceite-de-oliva-palacio-del-oriente-120g-59490002",
+    "link": "/sardinas-con-lim-n-en-aceite-de-oliva-palacio-del-oriente-120g-59490002/p",
+    "productReference": "59490002",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2612",
+      "name": "Sardinas con Limón en Aceite de Oliva Palacio del Oriente 120g",
+      "measurementUnit": "un",
+      "ean": "8410205081360",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472868/59490002-01-9075.jpg?v=637677579603670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064922",
+    "productName": "Chicle Sin Azúcar Trident X Splash Fresa - Limón 9un",
+    "brand": "Trident",
+    "linkText": "chicle-sin-azucar-trident-x-splash-fresa-limon-9un-1025587",
+    "link": "/chicle-sin-azucar-trident-x-splash-fresa-limon-9un-1025587/p",
+    "productReference": "1025587",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "39300462",
+      "name": "Chicle Sin Azúcar Trident X Splash Fresa - Limón 9un",
+      "measurementUnit": "un",
+      "ean": "7622202394799",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/753804/Chicle-Sin-Az-car-Trident-X-Splash-Fresa-Lim-n-9un-1-351683016.jpg?v=638748273812500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.7,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8303",
+    "productName": "Gelatina en Polvo Royal Sabor Limón 160g",
+    "brand": "Royal",
+    "linkText": "gelatina-en-polvo-royal-sabor-limon-160g-332010004",
+    "link": "/gelatina-en-polvo-royal-sabor-limon-160g-332010004/p",
+    "productReference": "332010004",
+    "categories": [
+     "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+    ],
+    "items": [
+     {
+      "itemId": "8305",
+      "name": "Gelatina en Polvo Royal Sabor Limón 160g",
+      "measurementUnit": "un",
+      "ean": "7622300290238",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660388/frontal-129.jpg?v=638309686933500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3017",
+    "productName": "Caramelos Ambrosoli Cocoroko Limón 350g",
+    "brand": "Ambrosoli",
+    "linkText": "caramelos-ambrosoli-cocoroko-lim-n-350g-49667001",
+    "link": "/caramelos-ambrosoli-cocoroko-lim-n-350g-49667001/p",
+    "productReference": "49667001",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "3019",
+      "name": "Caramelos Ambrosoli Cocoroko Limón 350g",
+      "measurementUnit": "un",
+      "ean": "7750885003681",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/500814/49667001-01-8984.jpg?v=637739145529370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "551817",
+    "productName": "Caramelo de Limón Ambrosoli Gajos 100un",
+    "brand": "Ambrosoli",
+    "linkText": "caramelo-de-limon-ambrosoli-gajos-100un-15017-2",
+    "link": "/caramelo-de-limon-ambrosoli-gajos-100un-15017-2/p",
+    "productReference": "15017",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "39149783",
+      "name": "Caramelo de Limón Ambrosoli Gajos 100un",
+      "measurementUnit": "un",
+      "ean": "7750885276153",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/500890/Caramelo-de-Lim-n-Ambrosoli-Gajos-Bolsa-100-unid-1-222857.jpg?v=637739151284700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8308",
+    "productName": "Gelatina Universal de Limón Sobre 130g",
+    "brand": "Universal",
+    "linkText": "gelatina-universal-de-limon-sobre-130g-396035005",
+    "link": "/gelatina-universal-de-limon-sobre-130g-396035005/p",
+    "productReference": "396035005",
+    "categories": [
+     "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+    ],
+    "items": [
+     {
+      "itemId": "8310",
+      "name": "Gelatina Universal de Limón Sobre 130g",
+      "measurementUnit": "un",
+      "ean": "7752230004459",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711346/frontal-125.jpg?v=638538105986030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4,
+         "ListPrice": 4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064920",
+    "productName": "Chicle Sin Azúcar Trident X Splash Sandía - Limón 9un",
+    "brand": "Trident",
+    "linkText": "chicle-sin-azucar-trident-x-splash-sandia-limon-9un-1025588",
+    "link": "/chicle-sin-azucar-trident-x-splash-sandia-limon-9un-1025588/p",
+    "productReference": "1025588",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "39300460",
+      "name": "Chicle Sin Azúcar Trident X Splash Sandía - Limón 9un",
+      "measurementUnit": "un",
+      "ean": "7622202395130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/753805/Chicle-Sin-Az-car-Trident-X-Splash-Sand-a-Lim-n-9un-1-351683014.jpg?v=638748273814430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.7,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3025",
+    "productName": "Caramelos Arcor Limón Bolsa 390 g",
+    "brand": "Arcor",
+    "linkText": "caramelos-arcor-limon-bolsa-390-g-23976",
+    "link": "/caramelos-arcor-limon-bolsa-390-g-23976/p",
+    "productReference": "23976",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "3027",
+      "name": "Caramelos Arcor Limón Bolsa 390 g",
+      "measurementUnit": "un",
+      "ean": "7757174384926",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/358984/23976-1.jpg?v=637261950401230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "32373",
+    "productName": "Galletas Grisbi Limón 135g",
+    "brand": "Vicenzi",
+    "linkText": "galletas-grisbi-lim-n-135g-559918",
+    "link": "/galletas-grisbi-lim-n-135g-559918/p",
+    "productReference": "559918",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "32030",
+      "name": "Galletas Grisbi Limón 135g",
+      "measurementUnit": "un",
+      "ean": "8000350007935",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/854285/559918-01-93012.jpg?v=639274233674270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091643",
+    "productName": "Galleta Gretel Pie de Limón 6un",
+    "brand": "Gretel",
+    "linkText": "galleta-gretel-pie-de-lim-n-6un-1050089",
+    "link": "/galleta-gretel-pie-de-lim-n-6un-1050089/p",
+    "productReference": "1050089",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "39327191",
+      "name": "Galleta Gretel Pie de Limón 6un",
+      "measurementUnit": "un",
+      "ean": "7750885026130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791834/Galleta-Gretel-Pie-de-Lim-n-6un-1-351706227.jpg?v=638944294125030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14805",
+    "productName": "Sazonador Pimienta y Limón Badía Frasco 184 g",
+    "brand": "Badia",
+    "linkText": "sazonador-pimienta-y-limon-badia-frasco-184-g-37783",
+    "link": "/sazonador-pimienta-y-limon-badia-frasco-184-g-37783/p",
+    "productReference": "37783",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Condimentos y Sazonadores/"
+    ],
+    "items": [
+     {
+      "itemId": "29463",
+      "name": "Sazonador Pimienta y Limón Badía Frasco 184 g",
+      "measurementUnit": "un",
+      "ean": "2050002909854",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/719619/Sazonador-Pimienta-y-Lim-n-Bad-a-Frasco-184-g-1-86506.jpg?v=638588326457870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.2,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1055641",
+    "productName": "Papas Nativas Fritas Tiyapuy Sabor Limón y Pimienta 142g",
+    "brand": "Tiyapuy",
+    "linkText": "papas-nativas-fritas-tiyapuy-sabor-lim-n-y-pimienta-142g-1019804",
+    "link": "/papas-nativas-fritas-tiyapuy-sabor-lim-n-y-pimienta-142g-1019804/p",
+    "productReference": "1019804",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39291909",
+      "name": "Papas Nativas Fritas Tiyapuy Sabor Limón y Pimienta 142g",
+      "measurementUnit": "un",
+      "ean": "7750481340135",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722564/Papas-Nativas-Fritas-Tiyapuy-Sabor-Lim-n-y-Pimienta-142g-1-351677194.jpg?v=638610251582600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.7,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080850",
+    "productName": "Chicle Sin Azúcar Trident X Splash Fresa y Limón 23un",
+    "brand": "Trident",
+    "linkText": "chicle-sin-az-car-trident-x-splash-fresa-y-lim-n-23un-1040467",
+    "link": "/chicle-sin-az-car-trident-x-splash-fresa-y-lim-n-23un-1040467/p",
+    "productReference": "1040467",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "39316393",
+      "name": "Chicle Sin Azúcar Trident X Splash Fresa y Limón 23un",
+      "measurementUnit": "un",
+      "ean": "7622202209031",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/768423/Chicle-Sin-Az-car-Trident-X-Splash-Fresa-y-Lim-n-23un-1-351696710.jpg?v=638821066029270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043030",
+    "productName": "Maní Oriental Granuts Kraks Sabor Limón 180g",
+    "brand": "Granuts",
+    "linkText": "mani-oriental-granuts-kraks-sabor-limon-180g-1009034",
+    "link": "/mani-oriental-granuts-kraks-sabor-limon-180g-1009034/p",
+    "productReference": "1009034",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39278686",
+      "name": "Maní Oriental Granuts Kraks Sabor Limón 180g",
+      "measurementUnit": "un",
+      "ean": "7702007081466",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/719264/Man-Oriental-Granuts-Kraks-Sabor-Lim-n-180g-1-351666797.jpg?v=638586706808970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032717",
+    "productName": "Salpimienta Culantro y Limón Badia 227g",
+    "brand": "Badia",
+    "linkText": "salpimienta-culantro-y-lim-n-badia-227g-993051-2",
+    "link": "/salpimienta-culantro-y-lim-n-badia-227g-993051-2/p",
+    "productReference": "993051",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Sal, Sal Parrillera y Sal Especial/"
+    ],
+    "items": [
+     {
+      "itemId": "39268495",
+      "name": "Salpimienta Culantro y Limón Badia 227g",
+      "measurementUnit": "un",
+      "ean": "33844001865",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/649308/Salpimienta-Culantro-y-Lim-n-Badia-227g-1-351654165.jpg?v=638267349764400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "952639",
+    "productName": "Sazonador Badia Chile con Limón 184g",
+    "brand": "Badia",
+    "linkText": "sazonador-badia-chile-con-limon-184g-946344",
+    "link": "/sazonador-badia-chile-con-limon-184g-946344/p",
+    "productReference": "946344",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas y Bases Instantáneas/"
+    ],
+    "items": [
+     {
+      "itemId": "39193225",
+      "name": "Sazonador Badia Chile con Limón 184g",
+      "measurementUnit": "un",
+      "ean": "33844601560",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/719755/Sazonador-Badia-Chile-con-Lim-n-184g-1-243114240.jpg?v=638591025711200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108475",
+    "productName": "Sixpack x3 Galleta Casino Sabor Pie Limón 43g",
+    "brand": "Casino",
+    "linkText": "sixpack-x3-galleta-casino-sabor-pie-limon-43g-1066817",
+    "link": "/sixpack-x3-galleta-casino-sabor-pie-limon-43g-1066817/p",
+    "productReference": "1066817",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Galletas/"
+    ],
+    "items": [
+     {
+      "itemId": "39344030",
+      "name": "Sixpack x3 Galleta Casino Sabor Pie Limón 43g",
+      "measurementUnit": "un",
+      "ean": "2050044480878",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827366/Sixpack-x3-Galleta-Casino-Sabor-Pie-Lim-n-43g-1-351722535.jpg?v=639119901717370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2530",
+    "productName": "Sardinas al Limón en Aceite Vegetal Vigilante 120g",
+    "brand": "Vigilante",
+    "linkText": "sardinas-al-limon-en-aceite-vegetal-vigilante-120g-45685",
+    "link": "/sardinas-al-limon-en-aceite-vegetal-vigilante-120g-45685/p",
+    "productReference": "45685",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2532",
+      "name": "Sardinas al Limón en Aceite Vegetal Vigilante 120g",
+      "measurementUnit": "un",
+      "ean": "8410234311056",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/564212/frontal-3298.jpg?v=637937648234200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.5,
+         "ListPrice": 17.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549783",
+    "productName": "Maní Cervecero Sabor Limón y Pimienta Granuts 180g",
+    "brand": "Granuts",
+    "linkText": "mani-cervecero-sabor-limon-y-pimienta-granuts-180g-2",
+    "link": "/mani-cervecero-sabor-limon-y-pimienta-granuts-180g-2/p",
+    "productReference": "774685",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39147779",
+      "name": "Maní Cervecero Sabor Limón y Pimienta Granuts 180g",
+      "measurementUnit": "un",
+      "ean": "7702007060669",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/508942/Man-Cervecero-Sabor-Lim-n-y-Pimienta-Granuts-Doypack-180-g-1-111088814.jpg?v=637770335636930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
