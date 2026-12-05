@@ -95,6 +95,7 @@ import { useCapa, volverAtras } from "@/lib/atras";
 import Boton from "@/app/ui/Boton";
 import Fila from "@/app/ui/Fila";
 import Gastos from "@/app/ui/Gastos";
+import ComprasEjemplo from "@/app/ui/ComprasEjemplo";
 import Hoja from "@/app/ui/Hoja";
 import HojaCuenta from "@/app/ui/HojaCuenta";
 import BotonCuenta, { avatarDe } from "@/app/ui/BotonCuenta";
@@ -113,7 +114,7 @@ import { Compositor } from "@/app/ui/Libreta";
 import HojaDictado from "@/app/ui/HojaDictado";
 import { BotonMicrofono } from "@/app/ui/Microfono";
 import LineaCarrito, { type EstadoLinea } from "@/app/ui/LineaCarrito";
-import { Pantalla, Seccion, Vacio } from "@/app/ui/Pantalla";
+import { Pantalla, Seccion } from "@/app/ui/Pantalla";
 import {
   Desplegable,
   FilaPago,
@@ -3208,17 +3209,10 @@ export default function App() {
               />
             )}
             {nPrefs === 0 && compras.length === 0 && !perfil.tienda ? (
-              <Vacio
-                titulo="Todavía no sé nada de tu casa."
-                texto="Aquí irán apareciendo tu tienda, tus marcas y tus compras, solo de verte comprar. No hay nada que llenar."
-                accion={
-                  <Boton variante="lleno" onClick={() => irA("lista")}>
-                    Armar mi primera lista
-                  </Boton>
-                }
-              />
+              <ComprasEjemplo onArmar={() => irA("lista")} />
             ) : (
               <>
+                {compras.length === 0 && <ComprasEjemplo onArmar={() => irA("lista")} />}
                 {/* «Repetir» arriba (PO, 2026-12-04): volver cada semana empieza
                     por la última compra, no por los gastos. */}
                 {compras[0] && (() => {

@@ -906,4 +906,7 @@ nav,
 }
 .sc-boleta-lista .sc-fila { background: transparent !important; border-radius: 0 !important; margin: 0 !important; padding: 12px 0 !important; border-bottom: 1.5px dashed var(--renglon); }
 .sc-boleta-lista > .sc-fila:last-child, .sc-boleta-lista > div:last-child > .sc-fila:last-child { border-bottom: 0; }
+/* Mis compras vacía: la boleta de ejemplo, en lápiz y tachada (2026-12-05). */
+.sc-boleta-ejemplo { position: relative; font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; color: var(--lapiz2, #6B675F); }
+.sc-boleta-ejemplo::after { content: ""; position: absolute; inset: 18px 10px 30px; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(20,20,20,.35) 50%, transparent calc(50% + 1px)); pointer-events: none; }
 .sc-cartelito:hover { text-decoration: underline; text-underline-offset: 3px; }
