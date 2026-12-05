@@ -64,3 +64,28 @@ export function distritoDe(p: Punto): string | null {
   }
   return mejor?.nombre ?? null;
 }
+
+// Lo que se puede decir de la tienda que te toca (queja de la PO, 2026-12-05:
+// la app decía «Wong Tomas Marsano es la que despacha a tu casa, a 2 km» y a
+// ella le llega de Wong Aurora). Medido ese día: Wong no despacha desde la más
+// cercana sino por zonas, y en Surco el borde entre dos tiendas cambia con
+// moverse 300–500 m. Así que:
+//   · «te despacha» solo con la dirección escrita o una ubicación de ±300 m,
+//     y dicho como lo que es: la respuesta de la cadena («Según Wong»).
+//   · con el distrito solo o una ubicación aproximada, «una de las que despacha».
+//   · si la cadena no contestó, «la más cerca», sin ✓.
+//   · nunca distancia: los km en línea recta no dicen quién despacha.
+export const PRECISION_PARA_DECIR_TU_CASA_M = 300;
+export type ComoSeUbico = { punto: boolean; escrita?: boolean; precisionM?: number; distrito: string };
+export function quienDespacha(
+  despacha: boolean,
+  como: ComoSeUbico,
+  nombreCadena: string
+): { segura: boolean; texto: string } {
+  const exacta =
+    como.punto && (como.escrita || (como.precisionM ?? Infinity) <= PRECISION_PARA_DECIR_TU_CASA_M);
+  if (despacha && exacta) return { segura: true, texto: `Según ${nombreCadena}, es la que despacha a tu casa` };
+  if (despacha)
+    return { segura: false, texto: `Según ${nombreCadena}, una de las que despacha a ${como.punto ? "tu zona" : como.distrito}` };
+  return { segura: false, texto: `La más cerca de ${exacta ? "tu casa" : como.punto ? "tu zona" : como.distrito}` };
+}

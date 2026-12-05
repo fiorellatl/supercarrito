@@ -13,6 +13,7 @@ import Logo from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
 import distritos from "@/data/distritos.json";
 import { tiendaDelAlmacen, type Tienda } from "@/lib/tienda";
+import { PRECISION_PARA_DECIR_TU_CASA_M, quienDespacha } from "@/lib/ubicacion";
 
 import { CADENAS, type CadenaId } from "@/lib/cadenas";
 
@@ -23,10 +24,14 @@ const NOMBRE_CADENA: Record<string, string> = Object.fromEntries(
 export function ListaTiendas({
   tiendas,
   elegidaId,
+  desde,
   onElegir,
 }: {
   tiendas: Tienda[];
   elegidaId?: string;
+  // Con la dirección de la familia, las tiendas van de la más cercana a la más
+  // lejana: la que de verdad le despacha suele estar entre las primeras.
+  desde?: { lat: number; lon: number };
   onElegir: (t: Tienda) => void;
 }) {
   const [filtro, setFiltro] = useState("");
@@ -45,10 +50,11 @@ export function ListaTiendas({
       .normalize("NFD")
       .replace(/\p{Diacritic}/gu, "");
     const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
-    return tiendas
+    const suyas = tiendas
       .filter((t) => cadenas.length < 2 || (t.cadena ?? "wong") === cadena)
       .filter((t) => !f || norm(`${t.nombre} ${t.distrito ?? ""}`).includes(f));
-  }, [tiendas, filtro, cadena, cadenas.length]);
+    return desde ? [...suyas].sort((a, b) => km(desde, a) - km(desde, b)) : suyas;
+  }, [tiendas, filtro, cadena, cadenas.length, desde]);
 
   return (
     <div style={{ display: "grid", gap: 10 }}>
@@ -165,35 +171,44 @@ function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
   return Math.sqrt(x * x + y * y) * 6371;
 }
 
-async function distritoDelPunto(p: { lat: number; lon: number }): Promise<string | null> {
+async function distritoDelPunto(p: { lat: number; lon: number }): Promise<{ distrito: string | null; cerca: string | null }> {
   try {
     const r = await fetch(`/api/ubicacion?lat=${p.lat}&lon=${p.lon}`);
-    const j = (await r.json()) as { distrito?: string | null };
-    return j.distrito ?? null;
+    const j = (await r.json()) as { distrito?: string | null; cerca?: string | null };
+    return { distrito: j.distrito ?? null, cerca: j.cerca ?? null };
   } catch {
-    return null;
+    return { distrito: null, cerca: null };
   }
 }
 
+type Origen = { etiqueta?: string; cerca?: string; precisionM?: number };
+
 // Lo que entendimos, a la vista, antes de elegir la tienda: el distrito decide
-// el envío, así que la familia lo confirma o lo cambia (nunca en silencio).
+// el envío y el punto decide qué tienda despacha, así que la familia ve los dos
+// y los cambia si no son (nunca en silencio). Desde 2026-12-05 se ve también la
+// calle del punto: a la PO la ubicación la ponía en la zona de otra tienda y no
+// había cómo notarlo.
 function Confirmacion({
   distrito,
   origen,
   onCambiar,
 }: {
   distrito: string;
-  origen: { etiqueta?: string; precisionM?: number } | null;
+  origen: Origen | null;
   onCambiar: () => void;
 }) {
-  const aproximada = (origen?.precisionM ?? 0) > 1000;
+  const precision = origen?.etiqueta ? 0 : origen?.precisionM ?? 0;
+  const aproximada = precision > PRECISION_PARA_DECIR_TU_CASA_M;
+  const donde = origen?.etiqueta ?? (origen?.cerca && !aproximada ? `Cerca de ${origen.cerca}` : null);
+  const km = (m: number) => (m < 1000 ? `${Math.round(m / 100) * 100} m` : `${(Math.round(m / 100) / 10).toLocaleString("es-PE")} km`);
   return (
     <div style={{ borderRadius: 16, border: `2px solid ${color.tinta}`, background: color.blanco, padding: "14px 16px", display: "grid", gap: 4 }}>
-      <span style={{ ...lapiz, fontSize: 13 }}>{origen?.etiqueta ? origen.etiqueta : "Estás en"}</span>
+      <span style={{ ...lapiz, fontSize: 13 }}>Estás en</span>
       <span style={{ fontSize: 20, fontWeight: 700, color: color.tinta, letterSpacing: "-0.02em" }}>{distrito}</span>
+      {donde && <span style={{ fontSize: 14, fontWeight: 500, color: color.tinta }}>{donde}</span>}
       {aproximada && (
         <span style={{ ...lapiz, fontSize: 13 }}>
-          Tu celular me dio una ubicación aproximada (±{Math.round((origen!.precisionM ?? 0) / 100) / 10} km). Si no es aquí, cámbiala.
+          Tu ubicación es aproximada (±{km(precision)}). Para acertar con la tienda que te despacha, escribe tu dirección.
         </span>
       )}
       <button
@@ -201,7 +216,7 @@ function Confirmacion({
         onClick={onCambiar}
         style={{ justifySelf: "start", border: 0, background: "none", padding: 0, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, textDecoration: "underline", cursor: "pointer", minHeight: 36 }}
       >
-        ¿No es tu distrito? Cámbialo
+        {aproximada ? "Escribir mi dirección" : "¿No es ahí? Escribe tu dirección"}
       </button>
     </div>
   );
@@ -320,7 +335,7 @@ export default function EligeTienda({
   const nombre = "Mi casa";
   const [punto, setPunto] = useState<{ lat: number; lon: number } | null>(null);
   // Cómo se llegó al punto, para decirlo en la confirmación.
-  const [origen, setOrigen] = useState<{ etiqueta?: string; precisionM?: number } | null>(null);
+  const [origen, setOrigen] = useState<Origen | null>(null);
   const [ubicando, setUbicando] = useState<"no" | "buscando" | "sin-permiso" | "fuera">("no");
 
   // «Usar mi ubicación» (decisión de la PO, 2026-11-29): el punto exacto elige
@@ -334,16 +349,16 @@ export default function EligeTienda({
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        const d = await distritoDelPunto(p);
+        const { distrito: d, cerca } = await distritoDelPunto(p);
         if (!d) return setUbicando("fuera");
-        fijar(p, d, { precisionM: pos.coords.accuracy });
+        fijar(p, d, { precisionM: pos.coords.accuracy, ...(cerca ? { cerca } : {}) });
         setUbicando("no");
       },
       () => setUbicando("sin-permiso"),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
     );
   }
-  function fijar(p: { lat: number; lon: number }, d: string, como: { etiqueta?: string; precisionM?: number }) {
+  function fijar(p: { lat: number; lon: number }, d: string, como: Origen) {
     setPunto(p);
     setDistrito(d);
     setOrigen(como);
@@ -354,7 +369,14 @@ export default function EligeTienda({
     setPunto(null);
     setOrigen(null);
   }
+  // «Compro en otra tienda» o «¿Te llega de otra? Cámbiala» (2026-12-05): la
+  // lista entera, con la que propusimos marcada. Lo que la familia elige ahí
+  // queda como su tienda y no se vuelve a corregir.
   const [verTodas, setVerTodas] = useState(false);
+  function quedarse(t: Tienda) {
+    if (distrito) onDistrito?.(distrito, { nombre, ...(punto ? { punto } : {}) });
+    onElegir(t);
+  }
   const lugar = punto ?? distritos.find((d) => d.nombre === distrito);
   // Sin fila de supermercados (PO, 2026-12-03): los precios de Mi lista son los
   // de la tienda más cercana de cualquiera de las cadenas; se cambia con «▾» y
@@ -404,6 +426,13 @@ export default function EligeTienda({
     }
     return mejor;
   }, [lugar, tiendas, despachan, preguntando]);
+  const dicho = cercana
+    ? quienDespacha(
+        !!cercana.despacha,
+        { punto: !!punto, escrita: !!origen?.etiqueta, precisionM: origen?.precisionM, distrito },
+        NOMBRE_CADENA[cercana.t.cadena ?? "wong"] ?? "la cadena"
+      )
+    : null;
 
   return (
     <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
@@ -480,7 +509,7 @@ export default function EligeTienda({
             >
               ‹ Volver a elegir por distrito
             </button>
-            <ListaTiendas tiendas={tiendas} onElegir={onElegir} />
+            <ListaTiendas tiendas={tiendas} elegidaId={cercana?.t.id} desde={lugar ? { lat: lugar.lat, lon: lugar.lon } : undefined} onElegir={quedarse} />
           </>
         ) : (
           <>
@@ -548,25 +577,28 @@ export default function EligeTienda({
             {lugar && preguntando && !cercana && (
               <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a {punto ? "tu casa" : distrito}…</p>
             )}
-            {cercana && (
-              <div style={{ display: "flex", alignItems: "center", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
-                <span aria-hidden style={{ width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>
-                  ✓
-                </span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: color.tinta }}>{cercana.t.nombre}</span>
-                  <span style={{ ...lapiz, fontSize: 13 }}>
-                    {/* Con solo el distrito no sabemos dónde está tu casa: no se
-                        dice «tu casa» ni metros, que serían al centro del distrito
-                        (revisión 2026-12-03, mapa del viaje 2026-12-04). */}
-                    {punto
-                      ? `${cercana.despacha ? "es la que despacha a tu casa" : "la más cerca de tu casa"}, a ${
-                          cercana.d < 1 ? `${Math.max(100, Math.round(cercana.d * 10) * 100)} m` : `${Math.round(cercana.d)} km`
-                        }`
-                      : cercana.despacha
-                        ? `despacha a ${distrito}`
-                        : `la más cerca de ${distrito}`}
+            {cercana && dicho && (
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
+                {/* El ✓ solo cuando la cadena lo confirmó para tu dirección. */}
+                {dicho.segura && (
+                  <span
+                    aria-hidden
+                    style={{ flex: "none", width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}
+                  >
+                    ✓
                   </span>
+                )}
+                <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: color.tinta }}>{cercana.t.nombre}</span>
+                  {cercana.t.direccion && <span style={{ ...lapiz, fontSize: 13 }}>{cercana.t.direccion}</span>}
+                  <span style={{ fontSize: 13.5, fontWeight: 500, color: color.tinta }}>{dicho.texto}</span>
+                  <button
+                    type="button"
+                    onClick={() => setVerTodas(true)}
+                    style={{ justifySelf: "start", border: 0, background: "none", padding: 0, marginTop: 2, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, textDecoration: "underline", cursor: "pointer", minHeight: 36 }}
+                  >
+                    ¿Te llega de otra tienda? Cámbiala
+                  </button>
                 </span>
               </div>
             )}
@@ -576,8 +608,7 @@ export default function EligeTienda({
               disabled={!cercana}
               onClick={() => {
                 if (!cercana) return;
-                onDistrito?.(distrito, { nombre, ...(punto ? { punto } : {}) });
-                onElegir(cercana.t);
+                quedarse(cercana.t);
               }}
               className="sc-boton"
               style={{
