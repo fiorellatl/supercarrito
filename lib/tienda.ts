@@ -19,6 +19,7 @@
 // que cobra la tienda; uno que nos da la tienda, no.
 
 import { cadenaDe, type Cadena, type CadenaId } from "@/lib/cadenas";
+import { buscarEnWongVtex } from "@/lib/wongvtex";
 import { preciosConTarjeta, teasersDeCatalogo, type ConTarjeta, type Teaser } from "@/lib/tarjetas";
 
 const TIMEOUT_MS = 9000;
@@ -325,12 +326,14 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
   // (`deliveryIds[].warehouseId` = «T115-Comun» → Wong Aldabas). Hace falta un
   // producto cualquiera para simular: se toma el primero que dé el buscador.
   async despacha(lugar) {
-    const busqueda = await fetch(
-      `${base}/api/io/_v/api/intelligent-search/product_search/?query=arroz&count=1&locale=es-PE`,
-      { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) }
-    );
-    if (!busqueda.ok) throw new Error(`busqueda ${busqueda.status}`);
-    const sku = (await busqueda.json())?.products?.[0]?.items?.[0]?.itemId as string | undefined;
+    // Un producto cualquiera que la cadena venda, con el buscador de siempre,
+    // que sigue las redirecciones. Plaza Vea y Makro contestan a «arroz» (y a
+    // casi todo) con una redirección a su categoría y SIN productos: por eso
+    // Plaza Vea nunca «despachaba» y la app proponía un Wong a 2 km aunque
+    // hubiera un Plaza Vea a dos cuadras (PO, 2026-12-05).
+    const muestra = await buscarEnWongVtex("arroz", cadena);
+    if (muestra.degradado) throw new Error("buscador");
+    const sku = muestra.encontrado ? muestra.sku : undefined;
     if (!sku) return null;
     const res = await fetch(`${base}/api/checkout/pub/orderForms/simulation?sc=${canal}`, {
       method: "POST",

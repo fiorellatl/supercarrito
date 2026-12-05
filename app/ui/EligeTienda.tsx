@@ -405,34 +405,32 @@ export default function EligeTienda({
       .map(([c, cod]) => (cod ? tiendaDelAlmacen(tiendas, c, cod) : undefined))
       .filter((t): t is Tienda => !!t);
   }, [almacenes, tiendas]);
-  const cercana = useMemo(() => {
-    if (!lugar || !tiendas) return null;
-    if (despachan.length > 0) {
-      let mejor: { t: Tienda; d: number; despacha: true } | null = null;
-      for (const t of despachan) {
-        const d = km(lugar, t);
-        if (!mejor || d < mejor.d) mejor = { t, d, despacha: true };
+  // Una opción por supermercado (PO, 2026-12-05: «me recomienda un Wong a 2 km
+  // pero tengo un Plaza Vea a 2 cuadras»). De cada cadena general, la tienda que
+  // ella dice que despacha o, si no lo dice, la más cerca; de la más cercana a
+  // la más lejana, y la primera ya marcada. La familia elige de un toque.
+  const opciones = useMemo(() => {
+    if (!lugar || !tiendas || preguntando) return [];
+    const r: { t: Tienda; d: number; despacha: boolean }[] = [];
+    for (const c of ["wong", "metro", "plazavea"]) {
+      const suya = despachan.find((t) => (t.cadena ?? "wong") === c);
+      if (suya) {
+        r.push({ t: suya, d: km(lugar, suya), despacha: true });
+        continue;
       }
-      return mejor;
+      let mejor: { t: Tienda; d: number; despacha: boolean } | null = null;
+      for (const t of tiendas.filter((t) => (t.cadena ?? "wong") === c)) {
+        const d = km(lugar, t);
+        if (!mejor || d < mejor.d) mejor = { t, d, despacha: false };
+      }
+      if (mejor) r.push(mejor);
     }
-    if (preguntando) return null;
-    // Makro (mayorista) y Flora y Fauna (tienda especializada) no se ponen
-    // solas: quedan en «Compro en otra tienda» y en la comparación.
-    const suyas = tiendas.filter((t) => ["wong", "metro", "plazavea"].includes(t.cadena ?? "wong"));
-    let mejor: { t: Tienda; d: number; despacha?: boolean } | null = null;
-    for (const t of suyas) {
-      const d = km(lugar, t);
-      if (!mejor || d < mejor.d) mejor = { t, d };
-    }
-    return mejor;
+    return r.sort((a, b) => a.d - b.d);
   }, [lugar, tiendas, despachan, preguntando]);
-  const dicho = cercana
-    ? quienDespacha(
-        !!cercana.despacha,
-        { punto: !!punto, escrita: !!origen?.etiqueta, precisionM: origen?.precisionM, distrito },
-        NOMBRE_CADENA[cercana.t.cadena ?? "wong"] ?? "la cadena"
-      )
-    : null;
+  const [marcadaId, setMarcadaId] = useState<string | null>(null);
+  const marcada = opciones.find((o) => o.t.id === marcadaId) ?? opciones[0];
+  const como = { punto: !!punto, escrita: !!origen?.etiqueta, precisionM: origen?.precisionM, distrito };
+
 
   return (
     <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
@@ -510,7 +508,7 @@ export default function EligeTienda({
             >
               ‹ Volver a elegir por distrito
             </button>
-            <ListaTiendas tiendas={tiendas} elegidaId={cercana?.t.id} desde={lugar ? { lat: lugar.lat, lon: lugar.lon } : undefined} onElegir={quedarse} />
+            <ListaTiendas tiendas={tiendas} elegidaId={marcada?.t.id} desde={lugar ? { lat: lugar.lat, lon: lugar.lon } : undefined} onElegir={quedarse} />
           </>
         ) : (
           <>
@@ -575,54 +573,84 @@ export default function EligeTienda({
               </>
             )}
 
-            {lugar && preguntando && !cercana && (
+            {lugar && preguntando && opciones.length === 0 && (
               <p className="sc-pulso" style={{ ...lapiz, margin: 0, fontSize: 14 }}>Viendo qué supermercado despacha a {punto ? "tu casa" : distrito}…</p>
             )}
-            {cercana && dicho && (
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 12, borderRadius: 16, background: color.papel2, padding: "14px 16px" }}>
-                {/* El ✓ solo cuando la cadena lo confirmó para tu dirección. */}
-                {dicho.segura && (
-                  <span
-                    aria-hidden
-                    style={{ flex: "none", width: 28, height: 28, borderRadius: 999, background: color.tinta, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}
-                  >
-                    ✓
-                  </span>
-                )}
-                <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: color.tinta }}>{cercana.t.nombre}</span>
-                  {cercana.t.direccion && <span style={{ ...lapiz, fontSize: 13 }}>{cercana.t.direccion}</span>}
-                  <span style={{ fontSize: 13.5, fontWeight: 500, color: color.tinta }}>{dicho.texto}</span>
-                  <button
-                    type="button"
-                    onClick={() => setVerTodas(true)}
-                    style={{ justifySelf: "start", border: 0, background: "none", padding: 0, marginTop: 2, color: color.tinta, fontFamily: fuente, fontSize: 14, fontWeight: 700, textDecoration: "underline", cursor: "pointer", minHeight: 36 }}
-                  >
-                    ¿Te llega de otra tienda? Cámbiala
-                  </button>
-                </span>
+            {opciones.length > 0 && (
+              <div role="radiogroup" aria-label="Tu supermercado" style={{ display: "grid", gap: 8 }}>
+                {opciones.map((o) => {
+                  const on = o.t.id === marcada?.t.id;
+                  const d = quienDespacha(o.despacha, como, NOMBRE_CADENA[o.t.cadena ?? "wong"] ?? "la cadena");
+                  return (
+                    <button
+                      key={o.t.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setMarcadaId(o.t.id)}
+                      className="sc-boton"
+                      style={{
+                        display: "flex",
+                        alignItems: "flex-start",
+                        gap: 12,
+                        textAlign: "left",
+                        borderRadius: 16,
+                        background: on ? color.papel : color.papel2,
+                        border: `${on ? 2 : 1}px solid ${on ? color.tinta : color.renglon}`,
+                        padding: on ? "13px 15px" : "14px 16px",
+                        cursor: "pointer",
+                        font: "inherit",
+                        width: "100%",
+                      }}
+                    >
+                      <span
+                        aria-hidden
+                        style={{
+                          flex: "none",
+                          width: 26,
+                          height: 26,
+                          borderRadius: 999,
+                          border: on ? 0 : `2px solid ${color.renglon}`,
+                          background: on ? color.tinta : "transparent",
+                          color: "#fff",
+                          display: "grid",
+                          placeItems: "center",
+                          fontWeight: 700,
+                          fontSize: 14,
+                        }}
+                      >
+                        {on ? "✓" : ""}
+                      </span>
+                      <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
+                        <span style={{ fontSize: 16, fontWeight: 700, color: color.tinta }}>{o.t.nombre}</span>
+                        {o.t.direccion && <span style={{ ...lapiz, fontSize: 13 }}>{o.t.direccion}</span>}
+                        <span style={{ fontSize: 13.5, fontWeight: 500, color: color.tinta }}>{d.texto}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             )}
 
             <button
               type="button"
-              disabled={!cercana}
+              disabled={!marcada}
               onClick={() => {
-                if (!cercana) return;
-                quedarse(cercana.t);
+                if (!marcada) return;
+                quedarse(marcada.t);
               }}
               className="sc-boton"
               style={{
                 border: 0,
                 borderRadius: 999,
-                background: cercana ? color.tinta : color.apagado,
-                boxShadow: cercana ? `0 4px 0 ${color.papaya}` : "none",
+                background: marcada ? color.tinta : color.apagado,
+                boxShadow: marcada ? `0 4px 0 ${color.papaya}` : "none",
                 color: "#fff",
                 fontFamily: fuente,
                 fontWeight: 700,
                 fontSize: 16,
                 padding: "15px 22px",
-                cursor: cercana ? "pointer" : "default",
+                cursor: marcada ? "pointer" : "default",
               }}
             >
               Ver mi lista
