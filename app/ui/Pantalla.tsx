@@ -101,11 +101,13 @@ export function Pantalla({
             flex: 1,
             minWidth: 0,
             margin: 0,
-            fontSize: 24,
-            fontWeight: 700,
+            // Títulos con la voz del inicio (revisión «Listaza por dentro», 2026-12-05):
+            // Bricolage 800 apretado y una frase con punto.
+            fontSize: 28,
+            fontWeight: 800,
             color: "#fff",
-            letterSpacing: "-0.02em",
-            lineHeight: 1.15,
+            letterSpacing: "-0.035em",
+            lineHeight: 1.1,
             textWrap: "balance",
           }}
         >

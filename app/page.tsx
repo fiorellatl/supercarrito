@@ -1580,7 +1580,7 @@ export default function App() {
     cambiarListas((ls) => [lista, ...ls.filter((x) => x.id !== lista.id)]);
     setListaActualId(lista.id);
     setHojaGuardar(false);
-    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Mis compras.` });
+    setAviso({ texto: `Guardé «${lista.nombre}». La encuentras al empezar y en Compras.` });
     ofrecerCuenta();
   }
 
@@ -2681,7 +2681,7 @@ export default function App() {
               monograma={monograma(casa)}
               botonCuenta={botonCuenta}
               nombre={casa.nombre}
-              titulo={vacia ? "Arma tu lista" : saludo(casa) ? `Tu lista, ${saludo(casa)}` : "Tu lista"}
+              titulo={vacia ? "Arma tu lista." : saludo(casa) ? `Tu lista, ${saludo(casa)}.` : "Tu lista."}
               cuenta={vivos.length || undefined}
               tienda={perfil.tienda?.nombre}
               tarjeta={
@@ -3189,7 +3189,7 @@ export default function App() {
         <Pantalla
           sentido={sentido}
           accion={botonCuenta}
-          titulo={casa.nombre.trim() ? `Mis compras · ${casa.nombre}` : "Mis compras"}
+          titulo={casa.nombre.trim() ? `Tus compras · ${casa.nombre}` : "Tus compras."}
           // Sin flecha: Compras es una pestaña de la barra, no un paso (2026-12-05).
           // «Atrás» del navegador sigue volviendo como antes.
           navegacion={
