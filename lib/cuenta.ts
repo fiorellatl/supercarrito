@@ -16,6 +16,7 @@ import type { ListaGuardada, RepositorioListas } from "@/lib/perfil-store";
 import { fusionarListas, juntarPorId } from "@/lib/compartir";
 import type { LeidaDeCasa, ListaDeCasa, RepositorioListaDeCasa } from "@/lib/lista-casa";
 import type { Plato, Receta } from "@/lib/semana";
+import { juntarPreferencias, sanearPreferencias, type MisPreferencias } from "@/lib/mis-preferencias";
 
 export type Sesion = { id: string; correo: string | null };
 
@@ -97,6 +98,7 @@ export async function salir(): Promise<void> {
   try {
     window.localStorage.removeItem(CLAVE_ENLAZADO);
     window.localStorage.removeItem("listaza.cuenta.recetas.enlazado");
+    window.localStorage.removeItem("listaza.cuenta.preferencias.enlazado");
   } catch {}
 }
 
@@ -269,6 +271,75 @@ export async function sincronizarRecetas(
     escribir(CLAVE_RECETAS_PENDIENTE, null);
   }
   return final;
+}
+
+// --- Mis preferencias en la cuenta (2026-12-05) -------------------------------
+// Igual que las listas: el celular es la copia de trabajo y, con sesión, sube.
+// La primera vez se JUNTAN (nada se pierde). Borrar en el celular con sesión
+// también borra la fila de la cuenta: «borrar» tiene que significar borrar.
+
+const CLAVE_PREFS_ENLAZADO = "listaza.cuenta.preferencias.enlazado";
+const CLAVE_PREFS_PENDIENTE = "listaza.cuenta.preferencias.pendiente";
+
+type RepoPrefs = { cargar(): Promise<MisPreferencias>; guardar(p: MisPreferencias): Promise<void>; borrar(): Promise<void> };
+
+async function subirPreferencias(sb: SupabaseClient, usuario: string, p: MisPreferencias): Promise<boolean> {
+  const { error } = await sb
+    .from("preferencias_de_usuario")
+    .upsert({ usuario, preferencias: p, actualizada: new Date().toISOString() });
+  return !error;
+}
+
+export class MisPreferenciasConCuenta {
+  constructor(private local: RepoPrefs) {}
+
+  cargar() {
+    return this.local.cargar();
+  }
+
+  async guardar(p: MisPreferencias): Promise<void> {
+    await this.local.guardar(p);
+    const sb = supabase();
+    if (!sb) return;
+    const usuario = await usuarioActual(sb);
+    if (!usuario || leer(CLAVE_PREFS_ENLAZADO) !== usuario) return;
+    escribir(CLAVE_PREFS_PENDIENTE, (await subirPreferencias(sb, usuario, p)) ? null : "1");
+  }
+
+  // Devuelve false si con sesión no se pudo borrar en la cuenta: la pantalla
+  // lo dice, en vez de dar por borrado algo que sigue guardado.
+  async borrar(): Promise<boolean> {
+    await this.local.borrar();
+    const sb = supabase();
+    if (!sb) return true;
+    const usuario = await usuarioActual(sb);
+    if (!usuario) return true;
+    const { error } = await sb.from("preferencias_de_usuario").delete().eq("usuario", usuario);
+    return !error;
+  }
+
+  async sincronizar(): Promise<MisPreferencias | null> {
+    const sb = supabase();
+    if (!sb) return null;
+    const usuario = await usuarioActual(sb);
+    if (!usuario) return null;
+    const { data, error } = await sb
+      .from("preferencias_de_usuario")
+      .select("preferencias")
+      .eq("usuario", usuario)
+      .maybeSingle();
+    if (error) return null;
+    const enCuenta = sanearPreferencias(data?.preferencias);
+    const enCelular = await this.local.cargar();
+    const juntar = leer(CLAVE_PREFS_ENLAZADO) !== usuario || leer(CLAVE_PREFS_PENDIENTE) === "1";
+    const final = juntar ? juntarPreferencias(enCelular, enCuenta) : data ? enCuenta : enCelular;
+    await this.local.guardar(final);
+    if (await subirPreferencias(sb, usuario, final)) {
+      escribir(CLAVE_PREFS_ENLAZADO, usuario);
+      escribir(CLAVE_PREFS_PENDIENTE, null);
+    }
+    return final;
+  }
 }
 
 // --- Borrar mi cuenta (2026-12-03) --------------------------------------------

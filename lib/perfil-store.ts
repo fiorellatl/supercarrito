@@ -14,7 +14,8 @@ import { historialVacio, registrar, type Hecho, type Historial } from "@/lib/his
 import { libretaVacia, type Libreta } from "@/lib/libreta";
 import { casaVacia, type Casa } from "@/lib/casa";
 import type { CarritoGuardado, ItemResuelto } from "@/lib/carrito";
-import { ListasConCuenta } from "@/lib/cuenta";
+import { ListasConCuenta, MisPreferenciasConCuenta } from "@/lib/cuenta";
+import { preferenciasVacias, sanearPreferencias, type MisPreferencias } from "@/lib/mis-preferencias";
 
 export interface RepositorioPerfil {
   cargar(): Promise<Perfil>;
@@ -410,3 +411,45 @@ export class CasaLocalStorage implements RepositorioCasa {
 }
 
 export const repositorioCasa: RepositorioCasa = new CasaLocalStorage();
+
+// --- Mis preferencias (2026-12-05) --------------------------------------------
+// Lo que la familia nos cuenta de cómo compra (lib/mis-preferencias.ts). Mismo
+// puerto, misma disciplina: vive en el celular sin cuenta; con sesión, además
+// sube a la cuenta (lib/cuenta.ts). Se puede borrar entero desde la pantalla.
+
+export interface RepositorioMisPreferencias {
+  cargar(): Promise<MisPreferencias>;
+  guardar(p: MisPreferencias): Promise<void>;
+  borrar(): Promise<void>;
+}
+
+const CLAVE_MIS_PREFERENCIAS = "listaza.preferencias.v1";
+
+export class MisPreferenciasLocalStorage implements RepositorioMisPreferencias {
+  async cargar(): Promise<MisPreferencias> {
+    if (typeof window === "undefined") return preferenciasVacias();
+    try {
+      return sanearPreferencias(JSON.parse(window.localStorage.getItem(CLAVE_MIS_PREFERENCIAS) ?? "null"));
+    } catch {
+      return preferenciasVacias();
+    }
+  }
+
+  async guardar(p: MisPreferencias): Promise<void> {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(CLAVE_MIS_PREFERENCIAS, JSON.stringify(p));
+    } catch {
+      // Lo que nos contó se queda en pantalla aunque no se pueda guardar.
+    }
+  }
+
+  async borrar(): Promise<void> {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.removeItem(CLAVE_MIS_PREFERENCIAS);
+    } catch {}
+  }
+}
+
+export const repositorioMisPreferencias = new MisPreferenciasConCuenta(new MisPreferenciasLocalStorage());

@@ -4,6 +4,27 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Mis preferencias (2026-12-05, pedido de la PO; en PR, esperando su ok)
+
+Nueva pantalla desde el menú de cuenta (también **sin cuenta**: el menú ahora se abre para todos,
+con «Entrar a tu cuenta» arriba) y desde Compras. Cinco preguntas que se abren una a una, se
+guardan al tocar y se pueden dejar «para después»: marcas (me gustan / prefiero evitarlas, por
+góndola o buscando, las de tus compras primero), cómo comes (8 opciones con **Me gusta** u **Lo
+necesito**), qué valoras (+ «¿te aviso si hay uno parecido más barato?»), tu hogar (adultos,
+niños, mascotas) y dónde compras (tu supermercado de siempre, uno o comparar, delivery o recojo).
+Lo que **sí cambia hoy** (`lib/mis-preferencias.ts`, evals P): «Lo necesito» **saca** de las
+opciones lo que el nombre o la góndola dicen que lo lleva (y lo dice: «Saqué 5 que llevan lactosa ·
+Verlas igual»; si ninguna sirve, nada se pone solo); «Me gusta» y tus marcas **solo ordenan** (lo
+escrito manda: «arroz faraón» pone Faraón primero); «Ahorrar» ordena por precio del kilo; «parecido
+y más barato» aparece en la línea solo si dijo que sí; el hogar es lo primero que propone Semana;
+«siempre en el mismo» apaga la barra «En Metro te sale…» de Mi lista y «recojo» compara sin envío.
+Calidad, ofertas, comer sano y equilibrio **se guardan pero aún no cambian nada** (la pantalla lo
+dice). **Aprender sin preguntar:** si eliges la misma marca 3 veces entre varias (del historial),
+Mi lista pregunta una vez «¿Es tu marca?»; «No, gracias» no vuelve a preguntar.
+Guardado: celular (`listaza.preferencias.v1`) y, con sesión, tabla `preferencias_de_usuario` (RLS:
+cada quien lee, cambia y borra la suya). «Borrar lo que me contaste» borra las dos.
+Por aprender: ¿cuántos abren la pantalla? ¿qué sección contestan primero? ¿aceptan la marca notada?
+
 ## ▶️ Prueba de punta a punta al agregar productos (2026-12-05, antes de mostrarla)
 
 Lista real de WhatsApp contra Wong, Metro, Plaza Vea y Makro de verdad. Arreglado: la **plancha de
