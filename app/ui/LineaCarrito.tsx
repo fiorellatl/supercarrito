@@ -92,7 +92,7 @@ export default function LineaCarrito({
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
           </div>
-          <div className="sc-pulso" style={{ ...lapiz, fontSize: 11.5, marginTop: 2 }}>
+          <div className="sc-pulso" style={{ ...lapiz, fontSize: 13, marginTop: 2 }}>
             buscando en {cadena}…
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function LineaCarrito({
           <div style={{ fontSize: 14.5, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
             {ingrediente}
           </div>
-          <div style={{ ...lapiz, fontSize: 11.5, marginTop: 2 }}>
+          <div style={{ ...lapiz, fontSize: 13, marginTop: 2 }}>
             {nota ?? `no lo encontré en ${cadena}`}
           </div>
           {acciones && acciones.length > 0 && <AccionesLinea acciones={acciones} />}
@@ -147,7 +147,10 @@ export default function LineaCarrito({
             textAlign: "left",
             border: 0,
             background: "none",
-            padding: 0,
+            // Área de toque de 44 px sin mover el renglón (revisión de
+            // tendencias, 2026-12-05): el texto mide ~19 px de alto.
+            padding: "12px 0",
+            margin: "-12px 0",
             cursor: "pointer",
             fontFamily: "inherit",
             fontSize: 15,
@@ -169,7 +172,7 @@ export default function LineaCarrito({
         <div
           style={{
             ...lapiz,
-            fontSize: 11.5,
+            fontSize: 13,
             marginTop: 3,
             fontVariantNumeric: "tabular-nums",
             color: agotado ? color.ladrillo : color.lapiz,
@@ -217,7 +220,7 @@ export default function LineaCarrito({
           <div
             style={{
               ...lapiz,
-              fontSize: 11.5,
+              fontSize: 13,
               marginTop: 3,
               fontVariantNumeric: "tabular-nums",
               color: color.tinta,
@@ -234,7 +237,7 @@ export default function LineaCarrito({
         )}
 
         {abierta && (producto?.marca || producto?.presentacion) && (
-          <div style={{ ...lapiz, fontSize: 11, color: color.lapiz2, marginTop: 2 }}>
+          <div style={{ ...lapiz, fontSize: 13, color: color.lapiz2, marginTop: 2 }}>
             {[producto.marca, producto.presentacion].filter(Boolean).join(" · ")}
           </div>
         )}
@@ -246,7 +249,7 @@ export default function LineaCarrito({
           <div
             style={{
               ...lapiz,
-              fontSize: 11,
+              fontSize: 13,
               color: color.lapiz2,
               marginTop: 2,
               overflow: "hidden",
@@ -321,9 +324,10 @@ function Contador({
           background: "none",
           cursor: "pointer",
           color: color.tinta,
-          fontSize: 12,
-          minWidth: 42,
-          minHeight: 26,
+          fontSize: 13,
+          minWidth: 44,
+          minHeight: 44,
+          margin: "-9px 0",
           padding: "0 2px",
           fontVariantNumeric: "tabular-nums",
         }}
@@ -358,8 +362,9 @@ function Paso({
         color: color.lapiz,
         fontSize: 15,
         lineHeight: 1,
-        width: 26,
-        height: 26,
+        width: 44,
+        height: 44,
+        margin: "-9px -6px",
         borderRadius: 999,
         display: "grid",
         placeItems: "center",
@@ -473,10 +478,11 @@ function AccionesLinea({ acciones }: { acciones: { texto: string; onClick: () =>
             border: "none",
             background: "none",
             padding: 0,
-            minHeight: 32,
+            minHeight: 44,
+            minWidth: 44,
             cursor: "pointer",
             font: "inherit",
-            fontSize: 12.5,
+            fontSize: 13,
             fontWeight: 500,
             color: color.tinta,
             textDecoration: "underline",
