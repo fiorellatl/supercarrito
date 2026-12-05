@@ -147,7 +147,7 @@ Reglas permanentes:
   `RestrictionsBins`; `[TCENCO]` = Tarjeta Cencosud), en `PromotionTeasers` del
   catálogo. Se enseña por producto a quien tiene la tarjeta; no se resta del total
   (`lib/tarjetas.ts`).
-- Menús/recetas: JSON estático en `data/`; `/editar` solo persiste en local.
+- Menús/recetas: JSON estático en `data/`; `/editar` y `/api/data` solo existen en local (`npm run dev`); en la web publicada responden 404.
   Planificador (`lib/semana.ts`, `data/recetas.json`): cantidades de la receta
   entera ÷ `rinde`; porciones = (adultos + niños × factor) × días; niño = ½
   (lonchera = 1); piezas hacia arriba y dicho; despensa no se suma sola.
