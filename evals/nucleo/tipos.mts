@@ -10,7 +10,7 @@ export type Capa =
   | "tienda" // comprarLibreta contra respuestas de Wong/Metro GRABADAS (o caídas a propósito)
   | "capturas"; // el lector con IA. Decisión de la PO (2026-11-29): sin gasto, no se ejecuta
 
-export type Categoria = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "Q";
+export type Categoria = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "P" | "Q";
 
 export const CATEGORIAS: Record<Categoria, string> = {
   A: "Lenguaje peruano",
@@ -27,6 +27,7 @@ export const CATEGORIAS: Record<Categoria, string> = {
   L: "Mis gastos",
   M: "Lista de la casa y cuenta",
   N: "Voz (dictar y buscar)",
+  P: "Mis preferencias",
   Q: "Conteos anónimos",
 };
 

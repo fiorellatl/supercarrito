@@ -1,0 +1,915 @@
+{
+  "categoria": "P",
+  "nombre": "Mis preferencias",
+  "casos": [
+    {
+      "id": "P-001",
+      "titulo": "Leche evaporada lleva lactosa",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-lactosa",
+          {
+            "nombre": "Leche Evaporada Gloria Azul 400 g",
+            "marca": "Gloria"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "no-cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-002",
+      "titulo": "«Sin lactosa» en la etiqueta cumple",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-lactosa",
+          {
+            "nombre": "Leche Gloria Sin Lactosa 400 g",
+            "marca": "Gloria"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-003",
+      "titulo": "Bebida de almendras vive en Lácteos y no tiene leche",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-lactosa",
+          {
+            "nombre": "Bebida de Almendras Original 946 ml",
+            "categoriaRuta": "Lácteos y Huevos/Bebidas Vegetales"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-004",
+      "titulo": "Los huevos viven en «Lácteos y Huevos» y no se excluyen por lactosa",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-lactosa",
+          {
+            "nombre": "Huevos Pardos La Calera x15",
+            "categoriaRuta": "Lácteos y Huevos/Huevos"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "no-se"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "P-005",
+      "titulo": "Pan de molde lleva gluten",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-gluten",
+          {
+            "nombre": "Pan de Molde Blanco Bimbo 600 g",
+            "marca": "Bimbo"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "no-cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-006",
+      "titulo": "«pan» no es «panela»: lo que no se sabe no se excluye",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "sin-gluten",
+          {
+            "nombre": "Panela Orgánica 500 g"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "no-se"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "P-007",
+      "titulo": "Un hot dog de pollo no es vegetariano",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "vegetariano",
+          {
+            "nombre": "Hot Dog de Pollo San Fernando 240 g",
+            "marca": "San Fernando"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "no-cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-008",
+      "titulo": "Hamburguesa vegetal sí es vegetariana",
+      "entrada": {
+        "funcion": "dieta",
+        "args": [
+          "vegetariano",
+          {
+            "nombre": "Hamburguesa Vegetal de Soya x4"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": "cumple"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-009",
+      "titulo": "Lo que necesita evitar sale de las opciones, y se dice por qué",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Leche Gloria Entera 1 L",
+              "marca": "Gloria"
+            },
+            {
+              "nombre": "Leche Laive Sin Lactosa 1 L",
+              "marca": "Laive"
+            }
+          ],
+          {
+            "comer": {
+              "sin-lactosa": "necesito"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Leche Laive Sin Lactosa 1 L"
+          ],
+          "fuera": [
+            "Leche Gloria Entera 1 L: lleva lactosa"
+          ],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-010",
+      "titulo": "Si ninguna sirve, se muestran todas y ninguna se pone sola",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Pan de Molde Bimbo 600 g",
+              "marca": "Bimbo"
+            },
+            {
+              "nombre": "Pan Francés x6"
+            }
+          ],
+          {
+            "comer": {
+              "sin-gluten": "necesito"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Pan de Molde Bimbo 600 g",
+            "Pan Francés x6"
+          ],
+          "fuera": [
+            "Pan de Molde Bimbo 600 g: lleva gluten",
+            "Pan Francés x6: lleva gluten"
+          ],
+          "ningunaSirve": true
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "P-011",
+      "titulo": "«Me gusta» solo ordena: no saca nada",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Pan de Molde Bimbo 600 g"
+            },
+            {
+              "nombre": "Pan Sin Gluten Schär 250 g"
+            }
+          ],
+          {
+            "comer": {
+              "sin-gluten": "prefiero"
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Pan Sin Gluten Schär 250 g",
+            "Pan de Molde Bimbo 600 g"
+          ],
+          "fuera": [],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-012",
+      "titulo": "Tu marca primero, la que evitas al final",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Arroz Extra Bell's 5 kg",
+              "marca": "Bell's"
+            },
+            {
+              "nombre": "Arroz Extra Paisana 5 kg",
+              "marca": "Paisana"
+            },
+            {
+              "nombre": "Arroz Extra Costeño 5 kg",
+              "marca": "Costeño"
+            }
+          ],
+          {
+            "marcas": {
+              "favoritas": [
+                "Costeño"
+              ],
+              "evitar": [
+                "Bell's"
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Arroz Extra Costeño 5 kg",
+            "Arroz Extra Paisana 5 kg",
+            "Arroz Extra Bell's 5 kg"
+          ],
+          "fuera": [],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-013",
+      "titulo": "Sin preferencias, el orden del catálogo queda intacto",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Arroz B 1 kg",
+              "precio": 4
+            },
+            {
+              "nombre": "Arroz A 1 kg",
+              "precio": 3
+            }
+          ],
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Arroz B 1 kg",
+            "Arroz A 1 kg"
+          ],
+          "fuera": [],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-014",
+      "titulo": "«Ahorrar» ordena por el precio del kilo, no del envase",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Arroz B 1 kg",
+              "precio": 4.5
+            },
+            {
+              "nombre": "Arroz A 5 kg",
+              "precio": 20
+            }
+          ],
+          {
+            "valoras": [
+              "ahorrar"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Arroz A 5 kg",
+            "Arroz B 1 kg"
+          ],
+          "fuera": [],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "calculos"
+      ]
+    },
+    {
+      "id": "P-015",
+      "titulo": "Parecido y más barato: mismo tamaño, misma góndola, el kilo sale menos",
+      "entrada": {
+        "funcion": "parecidoMasBarato",
+        "args": [
+          {
+            "nombre": "Arroz Extra Costeño 750 g",
+            "sku": "1",
+            "marca": "Costeño",
+            "precio": 5.4,
+            "categoriaRuta": "Abarrotes/Arroz"
+          },
+          [
+            {
+              "nombre": "Arroz Extra Paisana 750 g",
+              "sku": "2",
+              "marca": "Paisana",
+              "precio": 4.2,
+              "categoriaRuta": "Abarrotes/Arroz"
+            }
+          ],
+          {
+            "parecidos": "si"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "nombre": "Arroz Extra Paisana 750 g",
+          "ahorro": 1.6,
+          "medida": "kg",
+          "porEnvase": 1.2
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "calculos"
+      ]
+    },
+    {
+      "id": "P-016",
+      "titulo": "Sin el «sí» de la familia no se sugiere nada",
+      "entrada": {
+        "funcion": "parecidoMasBarato",
+        "args": [
+          {
+            "nombre": "Arroz Extra Costeño 750 g",
+            "sku": "1",
+            "precio": 5.4,
+            "categoriaRuta": "Abarrotes/Arroz"
+          },
+          [
+            {
+              "nombre": "Arroz Extra Paisana 750 g",
+              "sku": "2",
+              "precio": 4.2,
+              "categoriaRuta": "Abarrotes/Arroz"
+            }
+          ],
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-017",
+      "titulo": "Nunca se sugiere una marca que evita",
+      "entrada": {
+        "funcion": "parecidoMasBarato",
+        "args": [
+          {
+            "nombre": "Arroz Extra Costeño 750 g",
+            "sku": "1",
+            "precio": 5.4,
+            "categoriaRuta": "Abarrotes/Arroz"
+          },
+          [
+            {
+              "nombre": "Arroz Extra Bell's 750 g",
+              "sku": "2",
+              "marca": "Bell's",
+              "precio": 4.0,
+              "categoriaRuta": "Abarrotes/Arroz"
+            }
+          ],
+          {
+            "parecidos": "si",
+            "marcas": {
+              "evitar": [
+                "Bell's"
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-018",
+      "titulo": "Un combo de otra góndola no es «parecido»",
+      "entrada": {
+        "funcion": "parecidoMasBarato",
+        "args": [
+          {
+            "nombre": "Arroz Extra Costeño 750 g",
+            "sku": "1",
+            "precio": 5.4,
+            "categoriaRuta": "Abarrotes/Arroz"
+          },
+          [
+            {
+              "nombre": "Combo Arroz Chaufa 750 g",
+              "sku": "2",
+              "precio": 3.0,
+              "categoriaRuta": "Comidas Preparadas/Combos"
+            }
+          ],
+          {
+            "parecidos": "si"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "P-019",
+      "titulo": "Un envase del doble y pico no compite con uno chico",
+      "entrada": {
+        "funcion": "parecidoMasBarato",
+        "args": [
+          {
+            "nombre": "Aceite Primor 1 L",
+            "sku": "1",
+            "precio": 12.0,
+            "categoriaRuta": "Abarrotes/Aceites"
+          },
+          [
+            {
+              "nombre": "Aceite Cocinero 5 L",
+              "sku": "2",
+              "precio": 40.0,
+              "categoriaRuta": "Abarrotes/Aceites"
+            }
+          ],
+          {
+            "parecidos": "si"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-020",
+      "titulo": "Elegiste Gloria 3 veces entre varias: se sugiere",
+      "entrada": {
+        "funcion": "marcaParaSugerir",
+        "args": [
+          [
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            }
+          ],
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "marca": "Gloria",
+          "veces": 3
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-021",
+      "titulo": "Dos veces no es costumbre todavía",
+      "entrada": {
+        "funcion": "marcaParaSugerir",
+        "args": [
+          [
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            }
+          ],
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-022",
+      "titulo": "Si dijo «No, gracias», no se vuelve a sugerir",
+      "entrada": {
+        "funcion": "marcaParaSugerir",
+        "args": [
+          [
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            }
+          ],
+          {
+            "descartadas": [
+              "gloria"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-023",
+      "titulo": "Si no había otra marca, elegirla no dice nada",
+      "entrada": {
+        "funcion": "marcaParaSugerir",
+        "args": [
+          [
+            {
+              "marca": "Gloria",
+              "otras": []
+            },
+            {
+              "marca": "Gloria",
+              "otras": []
+            },
+            {
+              "marca": "Gloria",
+              "otras": []
+            }
+          ],
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos",
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "P-024",
+      "titulo": "Ya es tu marca: no se pregunta",
+      "entrada": {
+        "funcion": "marcaParaSugerir",
+        "args": [
+          [
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            },
+            {
+              "marca": "Gloria"
+            }
+          ],
+          {
+            "marcas": {
+              "favoritas": [
+                "Gloria"
+              ]
+            }
+          }
+        ]
+      },
+      "esperado": {
+        "valor": null
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    },
+    {
+      "id": "P-025",
+      "titulo": "Al entrar a la cuenta, nada se pierde y gana lo más nuevo",
+      "entrada": {
+        "funcion": "juntarPreferencias",
+        "args": [
+          {
+            "marcas": {
+              "favoritas": [
+                "Gloria"
+              ]
+            },
+            "comer": {
+              "vegano": "prefiero"
+            },
+            "actualizado": "2026-12-05T10:00:00Z"
+          },
+          {
+            "marcas": {
+              "favoritas": [
+                "Costeño"
+              ],
+              "evitar": [
+                "Gloria"
+              ]
+            },
+            "hogar": {
+              "adultos": 2
+            },
+            "actualizado": "2026-12-01T10:00:00Z"
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "favoritas": [
+            "Gloria",
+            "Costeño"
+          ],
+          "evitar": [],
+          "comer": {
+            "vegano": "prefiero"
+          },
+          "hogar": {
+            "adultos": 2
+          }
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "P-026",
+      "titulo": "Lo guardado roto o raro no rompe nada",
+      "entrada": {
+        "funcion": "sanearPreferencias",
+        "args": [
+          {
+            "version": 1,
+            "marcas": {
+              "favoritas": [
+                "Gloria",
+                3,
+                ""
+              ],
+              "evitar": [
+                "gloria",
+                "Bell's"
+              ]
+            },
+            "comer": {
+              "organico": "necesito",
+              "marciano": "prefiero"
+            },
+            "valoras": [
+              "ahorrar",
+              "volar"
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "favoritas": [
+            "Gloria"
+          ],
+          "evitar": [
+            "Bell's"
+          ],
+          "comer": {
+            "organico": "prefiero"
+          },
+          "valoras": [
+            "ahorrar"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "robustez"
+      ]
+    },
+    {
+      "id": "P-027",
+      "titulo": "Lo escrito manda: «arroz faraón» pone Faraón primero aunque tu marca sea Costeño",
+      "entrada": {
+        "funcion": "opcionesConPrefs",
+        "args": [
+          [
+            {
+              "nombre": "Arroz Extra Costeño 5 kg",
+              "marca": "Costeño"
+            },
+            {
+              "nombre": "Arroz Extra Faraón 5 kg",
+              "marca": "Faraón"
+            }
+          ],
+          {
+            "marcas": {
+              "favoritas": [
+                "Costeño"
+              ]
+            }
+          },
+          "arroz faraon"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "orden": [
+            "Arroz Extra Faraón 5 kg",
+            "Arroz Extra Costeño 5 kg"
+          ],
+          "fuera": [],
+          "ningunaSirve": false
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "productos"
+      ]
+    }
+  ]
+}

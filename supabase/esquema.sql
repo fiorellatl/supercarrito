@@ -179,6 +179,7 @@ begin
   if yo is null then return false; end if;
   delete from public.listas_de_usuario where usuario = yo;
   delete from public.recetas_de_usuario where usuario = yo;
+  delete from public.preferencias_de_usuario where usuario = yo; -- 2026-12-05
   delete from auth.users where id = yo;
   return true;
 end $$;
@@ -239,3 +240,30 @@ grant execute on function public.contar_paso(text, uuid) to anon, authenticated;
 --   where dia >= (now() at time zone 'America/Lima')::date - 14
 --   group by paso
 --   order by array_position(array['abrio','anoto','direccion','precios','comparo','carrito','volvio'], paso);
+-- Mis preferencias (2026-12-05): marcas, cómo come la casa, qué valora, el
+-- hogar y dónde le gusta comprar. Una fila por persona; cada quien lee,
+-- cambia y BORRA solo la suya (borrar todo desde la pantalla borra la fila).
+
+create table if not exists public.preferencias_de_usuario (
+  usuario uuid primary key default auth.uid() references auth.users on delete cascade,
+  preferencias jsonb not null default '{}'::jsonb,
+  actualizada timestamptz not null default now()
+);
+
+alter table public.preferencias_de_usuario enable row level security;
+
+drop policy if exists "cada quien ve sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien ve sus preferencias" on public.preferencias_de_usuario
+  for select using (auth.uid() = usuario);
+
+drop policy if exists "cada quien crea sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien crea sus preferencias" on public.preferencias_de_usuario
+  for insert with check (auth.uid() = usuario);
+
+drop policy if exists "cada quien cambia sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien cambia sus preferencias" on public.preferencias_de_usuario
+  for update using (auth.uid() = usuario) with check (auth.uid() = usuario);
+
+drop policy if exists "cada quien borra sus preferencias" on public.preferencias_de_usuario;
+create policy "cada quien borra sus preferencias" on public.preferencias_de_usuario
+  for delete using (auth.uid() = usuario);

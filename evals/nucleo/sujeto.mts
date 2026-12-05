@@ -37,6 +37,7 @@ import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, f
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId } from "../../lib/compartir.ts";
 import { queContar, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
+import { juntarPreferencias, marcaParaSugerir, opcionesCon, parecidoMasBarato, sanearPreferencias, veredicto, type MisPreferencias } from "../../lib/mis-preferencias.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
 import limites from "../../data/distritos-limites.json" with { type: "json" };
 
@@ -298,6 +299,41 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         return mandados;
       },
       juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
+      // Mis preferencias (lib/mis-preferencias.ts): lo que se excluye, lo que
+      // va primero, el parecido más barato y la marca que se nota sola.
+      dieta: (d, producto) => veredicto(d, producto),
+      opcionesConPrefs: (candidatos, prefs, escrito?: string) => {
+        const o = opcionesCon(candidatos.map((c: object) => ({ encontrado: true, ...c })), sanearPreferencias({ version: 1, ...prefs }), escrito);
+        return { orden: o.candidatos.map((c) => c.nombre), fuera: o.fuera.map((f) => `${f.producto.nombre}: ${f.motivo}`), ningunaSirve: o.ningunaSirve };
+      },
+      parecidoMasBarato: (elegido, candidatos, prefs) => {
+        const conE = (c: object) => ({ encontrado: true, ...c });
+        const r = parecidoMasBarato(conE(elegido), candidatos.map(conE), sanearPreferencias({ version: 1, ...prefs }));
+        return r ? { nombre: r.producto.nombre, ahorro: r.ahorro, medida: r.medida, ...(r.porEnvase ? { porEnvase: r.porEnvase } : {}) } : null;
+      },
+      marcaParaSugerir: (elecciones: { marca: string; otras?: string[] }[], prefs) =>
+        marcaParaSugerir(
+          {
+            version: 1,
+            hechos: elecciones.map((e, i) => ({
+              tipo: "eligio",
+              ts: `2026-12-0${(i % 9) + 1}T10:00:00Z`,
+              ingrediente: "x",
+              marca: e.marca,
+              origen: {},
+              candidatos: [{ marca: e.marca }, ...(e.otras ?? ["Otra"]).map((m) => ({ marca: m }))],
+            })),
+          } as any,
+          sanearPreferencias({ version: 1, ...prefs })
+        ) ?? null,
+      juntarPreferencias: (celular, cuenta) => {
+        const j: MisPreferencias = juntarPreferencias(sanearPreferencias({ version: 1, ...celular }), sanearPreferencias({ version: 1, ...cuenta }));
+        return { favoritas: j.marcas.favoritas, evitar: j.marcas.evitar, comer: j.comer, hogar: j.hogar ?? null };
+      },
+      sanearPreferencias: (crudo) => {
+        const p = sanearPreferencias(crudo);
+        return { favoritas: p.marcas.favoritas, evitar: p.marcas.evitar, comer: p.comer, valoras: p.valoras };
+      },
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).
       semana: (platos: Plato[], recetas?: Receta[]) => {
