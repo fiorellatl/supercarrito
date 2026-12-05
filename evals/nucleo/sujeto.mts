@@ -36,6 +36,7 @@ import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/
 import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId } from "../../lib/compartir.ts";
+import { queContar, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
 import limites from "../../data/distritos-limites.json" with { type: "json" };
 
@@ -283,6 +284,19 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       casaAnota: (lista, nombre) => opAnotar(lista, nombre, "yo", 1) != null,
       casaAlComprar: (lista, textos) => opsAlComprar(lista, textos, "yo", 9).map((o) => (o as { id: string }).id),
       claveDeEnlace: (busqueda) => claveDeEnlace(busqueda),
+      // Conteos anónimos (lib/conteos.ts): qué pasos se mandan tras una serie
+      // de eventos [paso, día], partiendo de un celular nuevo. Devuelve lo
+      // mandado, en orden, como «día paso».
+      conteos: (eventos: [Paso, string][]) => {
+        let m: MemoriaConteos | null = null;
+        const mandados: string[] = [];
+        for (const [paso, dia] of eventos) {
+          const r = queContar(m, paso, dia, () => "id-al-azar");
+          m = r.memoria;
+          mandados.push(...r.contar.map((p) => `${dia} ${p}`));
+        }
+        return mandados;
+      },
       juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
       // La semana entera, como la ve la familia: producto → lo que se pide.
       // Sin recetas en el caso, usa las del producto (data/recetas.json).

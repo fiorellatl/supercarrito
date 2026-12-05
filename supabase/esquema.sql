@@ -200,3 +200,42 @@ grant execute on function public.borrar_mi_cuenta() to authenticated;
 --    en Redirect URLs, https://listaza.netlify.app y https://deploy-preview-*--listaza.netlify.app
 -- 4. NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_KEY (la «publishable key»)
 --    van en netlify.toml. Sin ellas, Listaza funciona igual y no ofrece cuenta.
+
+-- ---------------------------------------------------------------------------
+-- Conteos anónimos (2026-12-05, aprobado por la PO). Siete pasos del viaje, a
+-- lo más uno por día y por celular (lib/conteos.ts). Lo único que llega es el
+-- paso y un número al azar del celular: sin nombre, correo, dirección ni
+-- productos. El día lo pone la base, en hora de Lima.
+-- La tabla NO tiene políticas: desde el navegador nadie la lee. Solo se
+-- escribe por la función, que acepta los siete pasos y nada más.
+
+create table if not exists public.conteos (
+  paso text not null check (paso in ('abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio')),
+  visitante uuid not null,
+  dia date not null default (now() at time zone 'America/Lima')::date,
+  primary key (paso, visitante, dia)
+);
+
+alter table public.conteos enable row level security;
+revoke all on public.conteos from anon, authenticated;
+
+create or replace function public.contar_paso(p_paso text, p_visitante uuid)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.conteos (paso, visitante)
+  values (p_paso, p_visitante)
+  on conflict do nothing;
+$$;
+
+revoke all on function public.contar_paso(text, uuid) from public;
+grant execute on function public.contar_paso(text, uuid) to anon, authenticated;
+
+-- Para mirar (SQL Editor). Personas distintas por paso en los últimos 14 días:
+--   select paso, count(distinct visitante) as personas
+--   from public.conteos
+--   where dia >= (now() at time zone 'America/Lima')::date - 14
+--   group by paso
+--   order by array_position(array['abrio','anoto','direccion','precios','comparo','carrito','volvio'], paso);

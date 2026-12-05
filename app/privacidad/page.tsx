@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacidad" };
 
-const ACTUALIZADA = "3 de diciembre de 2026";
+const ACTUALIZADA = "5 de diciembre de 2026";
 
 const s = {
   main: { maxWidth: 680, margin: "0 auto", padding: "32px 22px 64px", color: "#141414", lineHeight: 1.6, fontSize: 16 },
@@ -42,6 +42,14 @@ export default function Privacidad() {
         Entrar es opcional y sirve para ver tus listas y recetas en otro celular o computadora. Guardamos tu correo,
         tus listas guardadas, tus recetas propias y tu semana planificada. No guardamos tu contraseña ni tus
         contactos. Lo guardamos en Supabase (servidores en Estados Unidos) y solo tú puedes leerlo.
+      </p>
+
+      <h2 style={s.h2}>Cuántas personas llegan a cada paso</h2>
+      <p>
+        Para saber dónde se traba la gente, contamos siete pasos: abrir Listaza, anotar algo, decir dónde vives, ver
+        precios, comparar, abrir el carrito en el supermercado y volver otro día. Cada celular manda el nombre del
+        paso y un número al azar que no dice quién eres. No mandamos tu nombre, tu dirección ni lo que compras, y no
+        usamos cookies. Se guarda en Supabase.
       </p>
 
       <h2 style={s.h2}>La Lista de la casa</h2>

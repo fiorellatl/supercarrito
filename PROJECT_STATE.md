@@ -4,6 +4,18 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Pruebas con familias y siete conteos anónimos (2026-12-05, aprobado por la PO)
+
+Siguiente paso decidido: dos semanas sin funciones nuevas para ver a 5 casas hacer su compra real con
+Listaza (piloto con Wenz, sesiones del 9 al 13 de diciembre, decisión el 21). Plan, guion y reglas de
+decisión en el doc «Listaza: semana de pruebas con familias» (claude.ai/artifact/MtLmDzT1WNbhWdLYG4rZNN).
+Lo observado va a `design/bitacora-de-uso.md`.
+**Conteos** (`lib/conteos.ts`): abrió · anotó · dio su dirección · vio precios · comparó · abrió el carrito ·
+volvió (abrió otra vez entre 1 y 14 días después). Cada paso, a lo más una vez por día y por celular; viaja
+solo el paso y un número al azar del celular, por la función `contar_paso` de Supabase (tabla `conteos` sin
+políticas: nadie la lee desde el navegador). Apagado sin `NEXT_PUBLIC_CONTEOS=1`. Evals Q (9 casos).
+/privacidad lo dice. Por aprender: en qué paso se va la gente cuando nadie la mira.
+
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 
 Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:
