@@ -758,6 +758,26 @@ nav,
 @media (min-width: 1100px) { .sc-recetario { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .sc-receta-foto img { transition: none; } .sc-receta:hover .sc-receta-foto img { transform: none; } }
 
+/* Semana como pizarra del menú del día (revisión «Listaza por dentro», 2026-12-05). */
+.sc-pizarra { background: var(--tinta, #141414); color: #fff; border-radius: 18px; padding: 18px 16px 10px; box-shadow: inset 0 0 0 6px #2a2824; }
+.sc-pizarra-titulo { font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); padding: 0 4px 10px; border-bottom: 1px dashed rgba(255,255,255,.22); }
+.sc-pizarra ol { list-style: none; margin: 0; padding: 0; }
+.sc-pizarra-dia { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 8px; padding: 6px 4px; border-bottom: 1px dashed rgba(255,255,255,.14); }
+.sc-pizarra-dia:last-child { border-bottom: 0; }
+.sc-pizarra-nombre { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 44px; text-transform: capitalize; color: rgba(255,255,255,.5); }
+.sc-pizarra-dia.con .sc-pizarra-nombre { color: #fff; }
+.sc-pizarra-platos { display: grid; gap: 2px; }
+.sc-pizarra-plato { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 4px 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: 17px; line-height: 1.2; color: #fff; text-align: left; cursor: pointer; }
+.sc-pizarra-plato img { flex: 0 0 auto; border-radius: 99px !important; }
+.sc-pizarra-mas { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: rgba(255,255,255,.55); cursor: pointer; }
+.sc-pizarra-dia.con .sc-pizarra-mas { min-height: 32px; font-size: 13.5px; color: rgba(255,255,255,.4); }
+.sc-pizarra-mas:hover, .sc-pizarra-mas:focus-visible { color: #fff; }
+.sc-sugeridos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sc-sugerido { width: 100%; display: grid; gap: 6px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.sc-sugerido-foto { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--papel, #fff); }
+.sc-sugerido-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-sugerido-nombre { font-weight: 600; font-size: 14px; line-height: 1.2; color: var(--tinta, #141414); }
+
 /* Franja de Mi lista al bajar (mapa del viaje, W2): solo en el celular; en la computadora la barra ya acompaña. */
 @media (min-width: 900px) { .sc-franja { display: none !important; } }
 
