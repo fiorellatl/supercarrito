@@ -16,6 +16,7 @@ import { useState } from "react";
 import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
 import Foto from "@/app/ui/Foto";
+import Boton from "@/app/ui/Boton";
 import Sello from "@/app/ui/Sello";
 import { referenciaDe } from "@/lib/presentacion";
 
@@ -27,6 +28,7 @@ export default function EligeAqui({
   onNinguno,
   onQuitar,
   enHoja,
+  marcadaSku,
   notaDe,
 }: {
   ingrediente: string;
@@ -37,14 +39,18 @@ export default function EligeAqui({
   onQuitar?: () => void;
   // Dentro de la hoja de elegir (de a una): la hoja ya pone el título y el fondo.
   enHoja?: boolean;
+  // La que se tocó y espera el peso abajo: se ve marcada.
+  marcadaSku?: string;
   // Lo que la familia nos contó (Mis preferencias): «Tu marca», «Lleva gluten».
   notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
 }) {
   const retraso = Math.min(orden ?? 0, 7) * 26;
   // Muchas opciones a la vista (PO, 2026-11-29): en cuadrícula de tres, con
-  // foto y precio; las primeras nueve, y el resto a un toque.
+  // foto y precio; las primeras doce, y el resto con un botón que se ve
+  // (PO, 2026-12-05: «Ver más» era un enlace chico y no se notaba).
+  const PRIMERAS = 12;
   const [todas, setTodas] = useState(false);
-  const visibles = todas ? opciones : opciones.slice(0, 9);
+  const visibles = todas ? opciones : opciones.slice(0, PRIMERAS);
   return (
     <div
       className="sc-entra"
@@ -74,8 +80,9 @@ export default function EligeAqui({
               role="listitem"
               type="button"
               onClick={() => onElegir(o)}
+              aria-pressed={marcadaSku ? o.sku === marcadaSku : undefined}
               className="sc-boton"
-              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${agotado ? ", hoy no hay" : ""}`}
+              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
                 display: "grid",
                 gridTemplateRows: "auto 1fr auto",
@@ -85,7 +92,8 @@ export default function EligeAqui({
                 padding: "8px 6px 8px",
                 borderRadius: 14,
                 background: color.blanco,
-                border: `1px solid ${color.renglon}`,
+                border: `1px solid ${marcadaSku && o.sku === marcadaSku ? color.tinta : color.renglon}`,
+                boxShadow: marcadaSku && o.sku === marcadaSku ? `0 0 0 1.5px ${color.tinta}` : "none",
                 cursor: "pointer",
                 font: "inherit",
                 textAlign: "center",
@@ -121,11 +129,11 @@ export default function EligeAqui({
           );
         })}
       </div>
-      {!todas && opciones.length > 9 && (
-        <div style={{ padding: enHoja ? "8px 0 0" : "8px 12px 0" }}>
-          <button type="button" onClick={() => setTodas(true)} style={{ ...enlace, fontWeight: 700 }}>
-            Ver {opciones.length - 9} más
-          </button>
+      {!todas && opciones.length > PRIMERAS && (
+        <div style={{ padding: enHoja ? "10px 0 0" : "10px 12px 0" }}>
+          <Boton type="button" onClick={() => setTodas(true)} style={{ width: "100%", fontWeight: 700 }}>
+            Ver {opciones.length - PRIMERAS} opciones más
+          </Boton>
         </div>
       )}
 
@@ -156,17 +164,31 @@ const enlace: React.CSSProperties = {
 
 // Tamaño grande y precio por kilo o litro chico (auditoría, 2026-12-03): dos
 // arroces con el mismo nombre solo se comparan si se ve cuánto trae cada uno.
+//
+// Oferta (PO, 2026-12-05): solo cuando la tienda misma publica que hoy cobra
+// menos que su precio regular. «antes S/ X» deja ver de dónde sale.
 export function Precio({ o }: { o: ProductoWong }) {
   const ref = referenciaDe(o);
+  const oferta = o.precioAntes != null && o.precio != null && o.precioAntes > o.precio;
   return (
     <span style={{ display: "grid", gap: 1, justifyItems: "center" }}>
       {ref.tamano && (
         <span style={{ fontSize: 12, fontWeight: 700, color: color.tinta }}>{ref.tamano}</span>
       )}
-      <span style={{ ...plata, fontSize: 13.5 }}>
+      {oferta && (
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: color.rojo, letterSpacing: "0.02em" }}>
+          Oferta
+        </span>
+      )}
+      <span style={{ ...plata, fontSize: 13.5, color: oferta ? color.rojo : color.tinta }}>
         {o.precio != null ? soles(o.precio) : "—"}
         {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 10.5 }}> /kg</span>}
       </span>
+      {oferta && (
+        <span style={{ ...lapiz, fontSize: 10.5 }}>
+          antes <s>{soles(o.precioAntes!)}</s>
+        </span>
+      )}
       {ref.porUnidad && <span style={{ ...lapiz, fontSize: 10.5 }}>{ref.porUnidad}</span>}
     </span>
   );

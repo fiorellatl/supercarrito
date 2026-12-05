@@ -675,6 +675,423 @@
      }
     ]
    }
+  },
+  {
+   "id": "B-040",
+   "titulo": "Equivalentes: la plancha de 24 latas de Makro no es «parecida» a una lata",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Leche Reconstituida Gloria Lata 390g",
+      "marca": "Gloria",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Leche Reconstituida Entera GLORIA Plancha 24 Latas 390g c/u",
+      "marca": "GLORIA",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Prueba de punta a punta (2026-12-05): Makro salía S/ 494 más caro porque se sumaban 6 planchas de 24 latas por 6 latas."
+  },
+  {
+   "id": "B-041",
+   "titulo": "Con tipeo: «arros» es arroz",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "arros"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "arroz"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-042",
+   "titulo": "Con tipeo: «aseite» es aceite",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "aseite"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "aceite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-043",
+   "titulo": "Sin h: «papel igienico» es papel higiénico",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papel igienico"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papel higi"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-044",
+   "titulo": "Con tipeo: «quedo edam» es queso edam",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "quedo edam"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "queso edam"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-045",
+   "titulo": "«inka kola» con k es Inca Kola",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "inka kola"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "inca kola"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-046",
+   "titulo": "«2 limones» es limón, no unos marshmallows «Limones»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "2 limones"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "lim[oó]n",
+      "noNombre": "marshmell"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-047",
+   "titulo": "Plural: «tomates» es tomate",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "tomates"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "tomate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-048",
+   "titulo": "«six pack de cerveza pilsen» es un six pack, ni la Cero ni un combo",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "six pack de cerveza pilsen"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pilsen",
+      "noNombre": "cero|\\+"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-049",
+   "titulo": "Dos palabras: «aceite de oliva» es aceite de oliva",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "aceite de oliva"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "oliva"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-050",
+   "titulo": "«pan de molde» es pan de molde",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pan de molde"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "molde"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B-051",
+   "titulo": "Fresco al peso: el tomate italiano de Wong es el de Plaza Vea aunque cada uno le ponga su marca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Tomate Italiano x kg",
+      "marca": "Genérico",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Tomate Italiano x kg",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "mismo"
+   },
+   "por_que": "PO 2026-12-05: salía «Plaza Vea lo vende en otra medida»."
+  },
+  {
+   "id": "B-052",
+   "titulo": "Fresco al peso: la trucha mariposa se compara con la deshuesada más parecida",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Trucha Deshuesada Corte Mariposa x kg",
+      "marca": "Wong",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Trucha Congelada Deshuesada",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "parecido"
+   },
+   "por_que": "PO 2026-12-05: salía «no lo encontré en Plaza Vea»."
+  },
+  {
+   "id": "B-053",
+   "titulo": "Fresco al peso: trucha eviscerada no es parecida a una deshuesada",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Trucha Deshuesada Corte Mariposa x kg",
+      "marca": "Wong",
+      "unidadVenta": "kg"
+     },
+     {
+      "nombre": "Trucha Eviscerada",
+      "marca": "PLAZA VEA",
+      "unidadVenta": "kg"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Lo principal coincide, lo demás no."
+  },
+  {
+   "id": "B-054",
+   "titulo": "Envasado de marca propia sigue sin coincidir: huevos Wong no son huevos Metro",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Huevos Pardos Wong x 15un",
+      "marca": "Wong",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Huevos Pardos Metro x 15un",
+      "marca": "Metro",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "La regla de fresco sin marca es solo al peso."
+  },
+  {
+   "id": "B-055",
+   "titulo": "Otra marca, mismo producto: azúcar rubia Cuisine & Co 5 kg ↔ Bell's 5 kg",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Azúcar Rubia Cuisine & Co 5kg",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Azúcar Rubia BELL'S Bolsa 5Kg",
+      "marca": "BELL'S",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": true
+   },
+   "por_que": "PO 2026-12-05: Cuisine & Co solo está en Wong; en Plaza Vea, Bell's."
+  },
+  {
+   "id": "B-056",
+   "titulo": "Otra marca de otro tamaño no cuenta: azúcar 5 kg ↔ 1 kg",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Azúcar Rubia Cuisine & Co 5kg",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Azúcar Rubia BELL'S Bolsa 1Kg",
+      "marca": "BELL'S",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Solo mismo tamaño ±2%."
+  },
+  {
+   "id": "B-057",
+   "titulo": "Otra marca que dice otra cosa no cuenta: spaghetti sin gluten ↔ spaghetti",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Spaghetti Sin Gluten Cuisine & Co 400g",
+      "marca": "Cuisine & Co",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Fideos Spaghetti MOLITALIA Bolsa 400g",
+      "marca": "MOLITALIA",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "«sin gluten» es otro producto."
   }
  ]
 }

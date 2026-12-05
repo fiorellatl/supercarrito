@@ -1,7 +1,7 @@
 {
  "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-11-30T02:21:56.553Z",
+ "grabado": "2026-12-05T12:06:44.781Z",
  "cuerpo": {
   "products": [
    {
@@ -137,43 +137,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 12.7,
-         "ListPrice": 14.8,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "11700",
-    "productName": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
-    "brand": "Bimbo",
-    "linkText": "pan-de-molde-multicereal-bimbo-vital-bolsa-600-g",
-    "link": "/pan-de-molde-multicereal-bimbo-vital-bolsa-600-g/p",
-    "productReference": "467491",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "11712",
-      "name": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
-      "measurementUnit": "un",
-      "ean": "7750727004685",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717474/467491-01-40655.jpg?v=638576122559470000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 12.7,
+         "Price": 12.8,
          "ListPrice": 14.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -221,6 +185,42 @@
     ]
    },
    {
+    "productId": "11700",
+    "productName": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-multicereal-bimbo-vital-bolsa-600-g",
+    "link": "/pan-de-molde-multicereal-bimbo-vital-bolsa-600-g/p",
+    "productReference": "467491",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "11712",
+      "name": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+      "measurementUnit": "un",
+      "ean": "7750727004685",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717474/467491-01-40655.jpg?v=638576122559470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "productId": "1098711",
     "productName": "Pan de Molde Blanco Bimbo Sin Corteza 590g",
     "brand": "Bimbo",
@@ -257,42 +257,6 @@
     ]
    },
    {
-    "productId": "1104638",
-    "productName": "Pan de Molde Integral Bimbo Extra Grande 810g",
-    "brand": "Bimbo",
-    "linkText": "pan-de-molde-integral-bimbo-extra-grande-810g-1061520",
-    "link": "/pan-de-molde-integral-bimbo-extra-grande-810g-1061520/p",
-    "productReference": "1061520",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "39340198",
-      "name": "Pan de Molde Integral Bimbo Extra Grande 810g",
-      "measurementUnit": "un",
-      "ean": "7750727015063",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/818778/PAN-INTEGRAL-X810GR-EXTRA-GRANDE-BIMBO-1-351718787.jpg?v=639068601828100000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 12.5,
-         "ListPrice": 12.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "1074013",
     "productName": "Pan de Molde Blanco Bimbo 590g",
     "brand": "Bimbo",
@@ -319,6 +283,42 @@
         "commertialOffer": {
          "Price": 10.5,
          "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1104638",
+    "productName": "Pan de Molde Integral Bimbo Extra Grande 810g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-extra-grande-810g-1061520",
+    "link": "/pan-de-molde-integral-bimbo-extra-grande-810g-1061520/p",
+    "productReference": "1061520",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39340198",
+      "name": "Pan de Molde Integral Bimbo Extra Grande 810g",
+      "measurementUnit": "un",
+      "ean": "7750727015063",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/818778/PAN-INTEGRAL-X810GR-EXTRA-GRANDE-BIMBO-1-351718787.jpg?v=639068601828100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": []
@@ -401,6 +401,42 @@
     ]
    },
    {
+    "productId": "1051005",
+    "productName": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357",
+    "link": "/pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357/p",
+    "productReference": "1016357",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39286648",
+      "name": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+      "measurementUnit": "un",
+      "ean": "7750727013779",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717579/Pan-de-Molde-Bimbo-Vital-Mix-de-Quinuas-600g-1-351674588.jpg?v=638576122960000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "productId": "1074012",
     "productName": "Pan de Molde Integral Bimbo Cero Cero 650g",
     "brand": "Bimbo",
@@ -427,42 +463,6 @@
         "commertialOffer": {
          "Price": 12.2,
          "ListPrice": 12.2,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "1051005",
-    "productName": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
-    "brand": "Bimbo",
-    "linkText": "pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357",
-    "link": "/pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357/p",
-    "productReference": "1016357",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "39286648",
-      "name": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
-      "measurementUnit": "un",
-      "ean": "7750727013779",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717579/Pan-de-Molde-Bimbo-Vital-Mix-de-Quinuas-600g-1-351674588.jpg?v=638576122960000000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 12.7,
-         "ListPrice": 14.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": []
@@ -581,42 +581,6 @@
     ]
    },
    {
-    "productId": "12965",
-    "productName": "Pan de Molde Blanco Bimbo 480g",
-    "brand": "Bimbo",
-    "linkText": "pan-de-molde-blanco-bimbo-480g",
-    "link": "/pan-de-molde-blanco-bimbo-480g/p",
-    "productReference": "141803",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "12977",
-      "name": "Pan de Molde Blanco Bimbo 480g",
-      "measurementUnit": "un",
-      "ean": "7750727110904",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/635696/141803-01-69799.jpg?v=638211621732300000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 11.9,
-         "ListPrice": 11.9,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "1014314",
     "productName": "Pan de Molde Blanco Bimbo Cero Cero 530g",
     "brand": "Bimbo",
@@ -643,6 +607,42 @@
         "commertialOffer": {
          "Price": 12.5,
          "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12965",
+    "productName": "Pan de Molde Blanco Bimbo 480g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-480g",
+    "link": "/pan-de-molde-blanco-bimbo-480g/p",
+    "productReference": "141803",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "12977",
+      "name": "Pan de Molde Blanco Bimbo 480g",
+      "measurementUnit": "un",
+      "ean": "7750727110904",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/635696/141803-01-69799.jpg?v=638211621732300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": []
@@ -713,7 +713,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 12,
+         "Price": 10.13,
          "ListPrice": 13.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -749,7 +749,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 12,
+         "Price": 10.13,
          "ListPrice": 13.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -785,7 +785,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 12,
+         "Price": 10.13,
          "ListPrice": 13.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -857,7 +857,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 12,
+         "Price": 10.13,
          "ListPrice": 13.5,
          "Tax": 0,
          "AvailableQuantity": 10000,

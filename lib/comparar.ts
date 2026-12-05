@@ -24,8 +24,9 @@
 
 import type { ProductoWong } from "@/lib/catalog";
 import type { Cadena } from "@/lib/cadenas";
+import { formatearCantidad } from "@/lib/cantidades";
 import { buscarEnWongVtex, mapear, type VtexProduct } from "@/lib/wongvtex";
-import { consultaPara, parentesco } from "@/lib/homologar";
+import { consultaPara, consultasMasCortas, frescoSinMarca, parentesco, semejanzaOtraMarca } from "@/lib/homologar";
 import { catalogoDeTienda, type EnvioDeTienda, type Lugar, type Tienda } from "@/lib/tienda";
 
 const TIMEOUT_MS = 9000;
@@ -112,7 +113,13 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
   await Promise.all(
     porNombre.map(async (l) => {
       try {
-        const consultas = [l.nombre, ...(l.marca ? [consultaPara(l)] : [])];
+        // Y si nada, con menos palabras: Plaza Vea no tiene «Trucha Deshuesada
+        // Corte Mariposa», pero sí «Trucha Congelada Deshuesada».
+        const consultas = [
+          l.nombre,
+          ...(l.marca && !frescoSinMarca(l) ? [consultaPara(l)] : []),
+          ...consultasMasCortas(l).slice(0, 3),
+        ];
         const candidatos: ProductoWong[] = [];
         for (const q of consultas) {
           const r = await buscarEnWongVtex(q, cadena);
@@ -132,6 +139,24 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
         if (parecido) {
           porSku.set(l.sku, { ...parecido, alternativas: undefined });
           parecidos.add(l.sku);
+          return;
+        }
+        // Y si su marca no está allá, el mismo producto de otra marca, del
+        // mismo tamaño (Cuisine & Co → Bell's). Se busca sin la marca.
+        if (!candidatos.some((c) => c.marca && l.marca && c.marca.toLowerCase() === l.marca.toLowerCase())) {
+          const sinMarca = consultasMasCortas(l)[0];
+          if (sinMarca && !consultas.includes(sinMarca)) {
+            const r = await buscarEnWongVtex(sinMarca, cadena);
+            candidatos.push(...[r, ...(r.alternativas ?? [])].filter((c) => c.encontrado));
+          }
+        }
+        const otraMarca = candidatos
+          .map((c) => ({ c, s: semejanzaOtraMarca(l, c) }))
+          .filter((x) => x.s > 0 && x.c.disponible !== false)
+          .sort((x, y) => y.s - x.s)[0]?.c;
+        if (otraMarca) {
+          porSku.set(l.sku, { ...otraMarca, alternativas: undefined });
+          parecidos.add(l.sku);
         }
       } catch {
         // Si la otra cadena no contesta para este, queda fuera y se dice.
@@ -140,6 +165,13 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
   );
   return { porSku, parecidos };
 }
+
+const alPeso = (p: { unidadVenta?: string }) => p.unidadVenta === "kg";
+// Al peso con otro paso (Wong de 150 en 150 g, Plaza Vea de 250 en 250 g):
+// se compara el MISMO peso, al precio por kilo de cada tienda (PO, 2026-12-05).
+const otroPaso = (l: LineaAComparar, eq: ProductoWong) =>
+  alPeso(l) && alPeso(eq) && (eq.cantidadMinima ?? 1) !== (l.cantidadMinima ?? 1);
+const kilos = (l: LineaAComparar) => Math.round(l.unidades * (l.cantidadMinima ?? 1) * 1000) / 1000;
 
 const normal = (s?: string) =>
   (s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
@@ -162,19 +194,28 @@ export async function comparar(
   if (tiendasDestino.length === 0) throw new Error("sin tiendas en la otra cadena");
   // Con «Mi casa» (2026-11-29), la más cercana a la casa, no a la otra tienda.
   const ref = lugarEnvio ?? origen.tienda;
-  const tiendaDestino = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref))[0];
+  const cercanas = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref)).slice(0, 3);
+  let tiendaDestino = cercanas[0];
 
   const { porSku: equivalentes, parecidos } = await equivalentesEn(destino, lineas);
 
   // Primera pasada: qué hay hoy en cada tienda.
   const mapeadas = lineas.filter((l) => equivalentes.has(l.sku));
-  const [hoyOrigen, hoyDestino] = await Promise.all([
-    catOrigen.precios(lineas.map((l) => ({ sku: l.sku, unidades: l.unidades })), origen.tienda),
-    catDestino.precios(
-      mapeadas.map((l) => ({ sku: equivalentes.get(l.sku)!.sku!, unidades: l.unidades })),
-      tiendaDestino
-    ),
-  ]);
+  // La más cercana puede no repartir ahí: Metro Atocongo contesta
+  // «cannotBeDelivered» a sus propias coordenadas (2026-12-05) y todo salía «hoy
+  // no hay». Si no tiene nada, se prueba la siguiente (hasta tres) y se dice cuál.
+  const deMapeadas = mapeadas.map((l) => ({ sku: equivalentes.get(l.sku)!.sku!, unidades: l.unidades }));
+  const hoyOrigenP = catOrigen.precios(lineas.map((l) => ({ sku: l.sku, unidades: l.unidades })), origen.tienda);
+  let hoyDestino = await catDestino.precios(deMapeadas, tiendaDestino);
+  for (const otra of cercanas.slice(1)) {
+    if (deMapeadas.length === 0 || hoyDestino.lineas.some((l) => l.disponible)) break;
+    const r = await catDestino.precios(deMapeadas, otra).catch(() => undefined);
+    if (r?.lineas.some((l) => l.disponible)) {
+      hoyDestino = r;
+      tiendaDestino = otra;
+    }
+  }
+  const hoyOrigen = await hoyOrigenP;
   const hayOrigen = new Set(hoyOrigen.lineas.filter((l) => l.disponible).map((l) => l.sku));
   const hayDestino = new Set(hoyDestino.lineas.filter((l) => l.disponible).map((l) => l.sku));
 
@@ -183,7 +224,7 @@ export async function comparar(
   for (const l of lineas) {
     const eq = equivalentes.get(l.sku);
     if (!eq) fuera.push({ nombre: l.nombre, motivo: `no lo encontré en ${destino.nombre}` });
-    else if ((eq.cantidadMinima ?? 1) !== (l.cantidadMinima ?? 1))
+    else if ((eq.cantidadMinima ?? 1) !== (l.cantidadMinima ?? 1) && !(alPeso(l) && alPeso(eq)))
       fuera.push({ nombre: l.nombre, motivo: `${destino.nombre} lo vende en otra medida` });
     else if (!hayOrigen.has(l.sku))
       fuera.push({ nombre: l.nombre, motivo: `hoy no hay en ${origen.tienda.nombre}` });
@@ -197,15 +238,27 @@ export async function comparar(
   const deOrigen = (ls: LineaAComparar[]) => ls.map((l) => ({ sku: l.sku, unidades: l.unidades }));
   const deDestino = (ls: LineaAComparar[]) =>
     ls.map((l) => ({ sku: equivalentes.get(l.sku)!.sku!, unidades: l.unidades }));
-  const iguales = comparables.filter((l) => !parecidos.has(l.sku));
-  const similares = comparables.filter((l) => parecidos.has(l.sku));
+  // Los de otro paso van con los parecidos: no es el mismo carrito, es el mismo
+  // peso. Allá se valoran con su precio por kilo × el peso de acá.
+  const esOtroPaso = (l: LineaAComparar) => otroPaso(l, equivalentes.get(l.sku)!);
+  const iguales = comparables.filter((l) => !parecidos.has(l.sku) && !esOtroPaso(l));
+  const similares = comparables.filter((l) => parecidos.has(l.sku) || esOtroPaso(l));
+  const porKiloAlla = new Map(hoyDestino.lineas.map((x) => [x.sku, x.precio]));
+  const pesados = similares.filter(esOtroPaso);
+  const alPesoAlla = pesados.reduce(
+    (t, l) => t + Math.round((porKiloAlla.get(equivalentes.get(l.sku)!.sku!) ?? 0) * kilos(l) * 100) / 100,
+    0
+  );
+  const similaresPorCarrito = similares.filter((l) => !esOtroPaso(l));
   const valorar = (cat: typeof catOrigen, ls: { sku: string; unidades: number }[], t: Tienda) =>
     ls.length ? cat.precios(ls, t).then((r) => r.total) : Promise.resolve(0);
   const [oIg, oPa, dIg, dPa, eOrigen, eDestino] = await Promise.all([
     valorar(catOrigen, deOrigen(iguales), origen.tienda),
     valorar(catOrigen, deOrigen(similares), origen.tienda),
     valorar(catDestino, deDestino(iguales), tiendaDestino),
-    valorar(catDestino, deDestino(similares), tiendaDestino),
+    valorar(catDestino, deDestino(similaresPorCarrito), tiendaDestino).then((t) =>
+      t == null ? t : Math.round((t + alPesoAlla) * 100) / 100
+    ),
     lugarEnvio && comparables.length ? catOrigen.envio(deOrigen(comparables), lugarEnvio).catch(() => undefined) : undefined,
     lugarEnvio && comparables.length ? catDestino.envio(deDestino(comparables), lugarEnvio).catch(() => undefined) : undefined,
   ]);
@@ -214,7 +267,17 @@ export async function comparar(
 
   return {
     comparados: iguales.length,
-    parecidos: similares.map((l) => ({ nombre: l.nombre, otro: equivalentes.get(l.sku)!.nombre ?? "" })),
+    parecidos: similares.map((l) => {
+      const eq = equivalentes.get(l.sku)!;
+      const kg = porKiloAlla.get(eq.sku!);
+      const peso = formatearCantidad(kilos(l), "kg");
+      return {
+        nombre: l.nombre,
+        otro: esOtroPaso(l) && kg
+          ? `${eq.nombre ?? ""} · ${peso} a S/ ${kg.toFixed(2)} el kg`
+          : eq.nombre ?? "",
+      };
+    }),
     origen: { tienda: origen.tienda, total: suma(oIg, oPa), iguales: oIg, parecidos: oPa, envio: eOrigen },
     destino: { tienda: tiendaDestino, total: suma(dIg, dPa), iguales: dIg, parecidos: dPa, envio: eDestino },
     fuera,
