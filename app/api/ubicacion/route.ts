@@ -3,7 +3,8 @@ import { distritoDe } from "@/lib/ubicacion";
 import { buscadorDeDirecciones } from "@/lib/direcciones";
 
 // Dónde vive la familia, sin que el navegador hable con terceros:
-//   ?lat=&lon=  → en qué distrito cae ese punto («Usar mi ubicación»)
+//   ?lat=&lon=  → en qué distrito cae ese punto («Usar mi ubicación») y cerca
+//                 de qué calle, para que la familia vea qué punto usamos
 //   ?q=texto    → direcciones de Lima que se parecen a lo escrito
 // Los límites pesan ~120 KB: viven aquí, no en el celular.
 export async function GET(req: Request) {
@@ -22,5 +23,7 @@ export async function GET(req: Request) {
   if (!p.has("lat") || !p.has("lon") || !Number.isFinite(lat) || !Number.isFinite(lon)) {
     return NextResponse.json({ ok: false, distrito: null });
   }
-  return NextResponse.json({ ok: true, distrito: distritoDe({ lat, lon }) });
+  // La calle es un extra: si el proveedor no contesta, el distrito vale igual.
+  const cerca = await buscadorDeDirecciones().cerca({ lat, lon }).catch(() => null);
+  return NextResponse.json({ ok: true, distrito: distritoDe({ lat, lon }), cerca });
 }

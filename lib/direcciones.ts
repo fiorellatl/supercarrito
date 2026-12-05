@@ -20,6 +20,10 @@ export type Direccion = { etiqueta: string; distrito: string; lat: number; lon: 
 
 export interface BuscadorDeDirecciones {
   buscar(texto: string): Promise<Direccion[]>;
+  // La calle donde cae un punto («Cerca de Av. Huaylas 1200»), para que la
+  // familia vea qué punto usamos y lo corrija si no es su casa (2026-12-05).
+  // null si no se sabe: entonces no se dice nada.
+  cerca(p: { lat: number; lon: number }): Promise<string | null>;
 }
 
 // Lima Metropolitana y Callao, para que «Primavera» no traiga otra ciudad.
@@ -77,6 +81,16 @@ const photon: BuscadorDeDirecciones = {
     if (!r.ok) throw new Error(`photon ${r.status}`);
     return leerPhoton(await r.json());
   },
+  async cerca({ lat, lon }) {
+    const url = new URL("https://photon.komoot.io/reverse");
+    url.searchParams.set("lat", String(lat));
+    url.searchParams.set("lon", String(lon));
+    url.searchParams.set("limit", "1");
+    const r = await fetch(url, { headers: { "User-Agent": "Listaza/1.0 (listas de supermercado)" }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error(`photon ${r.status}`);
+    const props = ((await r.json()) as { features?: RasgoPhoton[] }).features?.[0]?.properties;
+    return (props && etiquetaPhoton(props)) || null;
+  },
 };
 
 // Lugares públicos y conocidos, con su punto aproximado. Solo para desarrollar.
@@ -98,6 +112,12 @@ const muestra: BuscadorDeDirecciones = {
       .map((d) => ({ ...d, distrito: distritoDe(d) ?? "" }))
       .filter((d) => d.distrito)
       .slice(0, MAXIMO);
+  },
+  // El lugar de la muestra más próximo, si está a menos de 1 km.
+  async cerca({ lat, lon }) {
+    const lejos = (d: { lat: number; lon: number }) => Math.hypot((d.lat - lat) * 111, (d.lon - lon) * 109);
+    const mejor = [...MUESTRA].sort((a, b) => lejos(a) - lejos(b))[0];
+    return mejor && lejos(mejor) < 1 ? mejor.etiqueta : null;
   },
 };
 
