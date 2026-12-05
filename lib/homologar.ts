@@ -72,16 +72,32 @@ export function tamanoTotal(nombre: string): Tamano | null {
     else if (/^l/.test(u)) contenido = { valor: v * 1000, unidad: "ml" };
     else unidades = v;
   }
-  const prefijo = n.match(/\b(two|tri|six)pack\b/);
-  const porPack = n.match(/\b(?:pack|paquete|x)\s*(\d+)\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
-  const multiplicador =
-    prefijo ? { two: 2, tri: 3, six: 6 }[prefijo[1] as "two" | "tri" | "six"] : porPack ? Number(porPack[1]) : 1;
+  const multiplicador = piezasDelEnvase(nombre) ?? 1;
   if (contenido) {
     // «8un» junto a un contenido es el número de piezas del paquete.
     const veces = Math.max(multiplicador, unidades && unidades > 1 && /paquete|pack|x\s*\d/.test(n) ? unidades : 1);
     return { valor: Math.round(contenido.valor * veces), unidad: contenido.unidad };
   }
-  if (unidades) return { valor: unidades * multiplicador, unidad: "un" };
+  // «Paquete 30un»: el 30 es el mismo número dos veces, no 30 × 30.
+  if (unidades) return { valor: unidades === multiplicador ? unidades : unidades * multiplicador, unidad: "un" };
+  return null;
+}
+
+// Cuántas piezas trae un envase que junta varias: «Sixpack», «Paquete 6un»,
+// «Pack x6», «Plancha 24 Latas». Sin eso, la plancha de 24 latas de Makro
+// pasaba por «parecida» a UNA lata y la comparación sumaba 6 planchas
+// (S/ 515 por seis latas de leche; prueba de punta a punta, 2026-12-05).
+// null si el nombre no dice que sean varias.
+export function piezasDelEnvase(nombre: string): number | null {
+  const n = normal(nombre);
+  const prefijo = n.match(/\b(two|tri|six)\s?pack\b/);
+  if (prefijo) return { two: 2, tri: 3, six: 6 }[prefijo[1] as "two" | "tri" | "six"];
+  const contadas = n.match(/\b(\d+)\s*(?:latas|botellas|sobres|bolsitas|cajitas|tarros|frascos|vasos|pouches)\b/);
+  if (contadas && Number(contadas[1]) > 1) return Number(contadas[1]);
+  const nPack = n.match(/\b(\d+)\s*pack\b/);
+  if (nPack && Number(nPack[1]) > 1) return Number(nPack[1]);
+  const porPack = n.match(/\b(?:pack|paquete|plancha|x)\s*(?:x\s*)?(\d+)\s*(?:un|und|unid|unidades)?\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
+  if (porPack && Number(porPack[1]) > 1) return Number(porPack[1]);
   return null;
 }
 

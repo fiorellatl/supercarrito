@@ -194,7 +194,7 @@
   },
   {
    "id": "F-010",
-   "titulo": "Con Wong: «2 kg de pollo» suma 2 × precio del kilo",
+   "titulo": "Con Wong: «2 kg de pollo» y el pollo entero va de 2,1 kg en 2,1 kg: se propone «Llevar 2,1 kg», no se suma 2 kg en silencio",
    "capa": "tienda",
    "alcance": "hoy",
    "dimensiones": [
@@ -206,8 +206,9 @@
    },
    "esperado": {
     "totalExplicable": true,
-    "pendientes": 0
-   }
+    "pendientes": 1
+   },
+   "revisar": "Hasta el 2026-12-05 sumaba 2 × precio del kilo y al carrito de Wong viajaba 1 pollo de 2,1 kg (el enlace redondea hacia arriba). Ahora la línea propone lo que de verdad se lleva."
   },
   {
    "id": "F-011",

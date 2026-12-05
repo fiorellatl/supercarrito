@@ -675,6 +675,35 @@
      }
     ]
    }
+  },
+  {
+   "id": "B-040",
+   "titulo": "Equivalentes: la plancha de 24 latas de Makro no es «parecida» a una lata",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Leche Reconstituida Gloria Lata 390g",
+      "marca": "Gloria",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Leche Reconstituida Entera GLORIA Plancha 24 Latas 390g c/u",
+      "marca": "GLORIA",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Prueba de punta a punta (2026-12-05): Makro salía S/ 494 más caro porque se sumaban 6 planchas de 24 latas por 6 latas."
   }
  ]
 }

@@ -57,12 +57,15 @@ export default function HojaCantidad({
         )} g`
       : "";
 
+  // «de 400 en 400 g» ya está dicho: la nota no lo repite.
+  const notaSinRepetir = paso && nota ? nota.replace(/;\s*(?:se vende de|lo mínimo es).*$/, "") : nota;
+
   return (
     <Hoja
       titulo={producto.nombre ?? ingrediente}
       sub={`${
         producto.precio != null ? soles(producto.precio) : "—"
-      }${etiquetaUnitaria(unidad)}${paso}${nota ? ` · ${nota}` : ""}`}
+      }${etiquetaUnitaria(unidad)}${paso}${notaSinRepetir ? ` · ${notaSinRepetir}` : ""}`}
       onCerrar={onCerrar}
       paso={etapa}
       pie={

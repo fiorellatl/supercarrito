@@ -4,6 +4,19 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Prueba de punta a punta al agregar productos (2026-12-05, antes de mostrarla)
+
+Lista real de WhatsApp contra Wong, Metro, Plaza Vea y Makro de verdad. Arreglado: la **plancha de
+24 latas** de Makro pasaba por «parecida» a una lata y Makro salía S/ 494 más caro (`piezasDelEnvase`,
+lib/homologar.ts); **«leche gloria 6»** en Plaza Vea ponía 6 paquetes de 6 (36 latas, S/ 125): ahora
+6 latas = 1 paquete; **al peso también hay paso**: «½ kg de carne molida» (de 400 en 400 g) decía
+500 g y al carrito viajaban 800 g → ahora propone «Llevar 800 g» (y «2 kg de pollo» propone 2,1 kg;
+eval F-010 cambiada). El orden de opciones: «limones» ya no trae marshmallows, «six pack de cerveza»
+ya no pone un combo de pollo ni la Cero, lo que calza va primero (bandeja de 15, bolsa de 1 kg, jamón
+al peso). Lo escrito a mano sin marca («agua») abre sus opciones solo, sin tocar «Elegir» (pedido de
+la PO, prototipo esperando su ok). Evals B-040, C-042…045. Por decidir: marca sin tipo («leche
+gloria», «yogurt gloria», «detergente bolívar») se pone sola la primera opción.
+
 ## ▶️ Mapa del viaje: seis arreglos chicos (2026-12-04, aprobado por la PO: «arregla todo»)
 
 Journey map de punta a punta (7 etapas, 4 momentos de verdad). Lo que mentía o cansaba, arreglado:
