@@ -102,6 +102,14 @@ export default function Regreso({
               {ultima.lineas.length === 1 ? "1 producto" : `${ultima.lineas.length} productos`} · {soles(ultima.total)}
             </b>
             {ultima.tienda && <span style={{ ...lapiz, fontSize: 14 }}>{ultima.tienda}</span>}
+            {/* Qué se va a repetir, con nombre (revisión de tendencias, 2026-12-05):
+                «5 productos» solo no deja saber si es la compra que quieres. */}
+            <span style={{ fontSize: 15, color: color.tinta, lineHeight: 1.45 }}>
+              {ultima.lineas.slice(0, 4).map((l) => l.nombre).join(" · ")}
+              {ultima.lineas.length > 4 && (
+                <span style={{ color: color.lapiz }}> y {ultima.lineas.length - 4} más</span>
+              )}
+            </span>
             <Boton variante={lista.length > 0 ? "fantasma" : "lleno"} style={{ marginTop: 6 }} onClick={() => onRepetir(ultima)}>
               Repetir esta compra
             </Boton>
