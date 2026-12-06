@@ -110,8 +110,13 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
   // o, si no, la misma marca, tipo y tamaño (lib/homologar.ts). Las marcas
   // cambian el código de barras entre cadenas: el pan Bimbo de 770 g lo hace.
   const porNombre = lineas.filter((l) => !porSku.has(l.sku));
-  await Promise.all(
-    porNombre.map(async (l) => {
+  // De a pocos: con 60 productos eran ~300 búsquedas a la vez, la otra cadena
+  // dejaba de contestar y esos salían «no lo encontré» aunque estaban (el
+  // detergente Bolívar de 4 kg en Plaza Vea, 2026-12-06).
+  const sinRespuesta = new Set<string>();
+  await deAPocos(
+    porNombre,
+    async (l) => {
       try {
         // Y si nada, con menos palabras: Plaza Vea no tiene «Trucha Deshuesada
         // Corte Mariposa», pero sí «Trucha Congelada Deshuesada».
@@ -159,11 +164,25 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[]) {
           parecidos.add(l.sku);
         }
       } catch {
-        // Si la otra cadena no contesta para este, queda fuera y se dice.
+        // Si la otra cadena no contesta para este, queda fuera y se dice que
+        // no contestó: no es lo mismo que no tenerlo.
+        sinRespuesta.add(l.sku);
       }
+    },
+    A_LA_VEZ
+  );
+  return { porSku, parecidos, sinRespuesta };
+}
+
+const A_LA_VEZ = 6;
+
+async function deAPocos<T>(xs: T[], f: (x: T) => Promise<void>, n: number) {
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, xs.length) }, async () => {
+      while (i < xs.length) await f(xs[i++]);
     })
   );
-  return { porSku, parecidos };
 }
 
 const alPeso = (p: { unidadVenta?: string }) => p.unidadVenta === "kg";
@@ -197,7 +216,7 @@ export async function comparar(
   const cercanas = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref)).slice(0, 3);
   let tiendaDestino = cercanas[0];
 
-  const { porSku: equivalentes, parecidos } = await equivalentesEn(destino, lineas);
+  const { porSku: equivalentes, parecidos, sinRespuesta } = await equivalentesEn(destino, lineas);
 
   // Primera pasada: qué hay hoy en cada tienda.
   const mapeadas = lineas.filter((l) => equivalentes.has(l.sku));
@@ -223,7 +242,11 @@ export async function comparar(
   const comparables: LineaAComparar[] = [];
   for (const l of lineas) {
     const eq = equivalentes.get(l.sku);
-    if (!eq) fuera.push({ nombre: l.nombre, motivo: `no lo encontré en ${destino.nombre}` });
+    if (!eq)
+      fuera.push({
+        nombre: l.nombre,
+        motivo: sinRespuesta.has(l.sku) ? `${destino.nombre} no contestó a tiempo` : `no lo encontré en ${destino.nombre}`,
+      });
     else if ((eq.cantidadMinima ?? 1) !== (l.cantidadMinima ?? 1) && !(alPeso(l) && alPeso(eq)))
       fuera.push({ nombre: l.nombre, motivo: `${destino.nombre} lo vende en otra medida` });
     else if (!hayOrigen.has(l.sku))

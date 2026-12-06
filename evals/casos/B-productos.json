@@ -1092,6 +1092,35 @@
     "valor": false
    },
    "por_que": "«sin gluten» es otro producto."
+  },
+  {
+   "id": "B-058",
+   "titulo": "Equivalentes: la caja de 48 latas de atún de Makro no es «otra marca» de una lata",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Trozos de Atún en Aceite Vegetal Florida 140g",
+      "marca": "Florida",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Trozos de Atún en Aceite Vegetal INCA MAR Lata 140g Caja 48un",
+      "marca": "INCA MAR",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Comparación entre supermercados (2026-12-06): una lata de S/ 6.70 en Wong se comparaba con la caja de 48 latas de S/ 215 en Makro."
   }
  ]
 }

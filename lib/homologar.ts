@@ -87,6 +87,8 @@ export function tamanoTotal(nombre: string): Tamano | null {
 // «Pack x6», «Plancha 24 Latas». Sin eso, la plancha de 24 latas de Makro
 // pasaba por «parecida» a UNA lata y la comparación sumaba 6 planchas
 // (S/ 515 por seis latas de leche; prueba de punta a punta, 2026-12-05).
+// «Lata 140g Caja 48un» también: Makro la daba por parecida a UNA lata de atún
+// (S/ 215 contra S/ 6.50; medido el 2026-12-06).
 // null si el nombre no dice que sean varias.
 export function piezasDelEnvase(nombre: string): number | null {
   const n = normal(nombre);
@@ -96,7 +98,7 @@ export function piezasDelEnvase(nombre: string): number | null {
   if (contadas && Number(contadas[1]) > 1) return Number(contadas[1]);
   const nPack = n.match(/\b(\d+)\s*pack\b/);
   if (nPack && Number(nPack[1]) > 1) return Number(nPack[1]);
-  const porPack = n.match(/\b(?:pack|paquete|plancha|x)\s*(?:x\s*)?(\d+)\s*(?:un|und|unid|unidades)?\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
+  const porPack = n.match(/\b(?:pack|paquete|plancha|caja|x)\s*(?:x\s*)?(\d+)\s*(?:un|und|unid|unidades)?\b(?!\s*(?:g|gr|kg|ml|l|lt)\b)/);
   if (porPack && Number(porPack[1]) > 1) return Number(porPack[1]);
   return null;
 }
