@@ -396,6 +396,157 @@
       "dimensiones": [
         "robustez"
       ]
+    },
+    {
+      "id": "Q-014",
+      "titulo": "Leer la encuesta: la fila de prueba no cuenta",
+      "entrada": {
+        "funcion": "encuestaResumen",
+        "args": [
+          [
+            {
+              "creada": "2026-12-05T16:31:07Z",
+              "respuestas": {
+                "carrito": "Sí, y lo pagué",
+                "facil": "7",
+                "nombre_web": "prueba-claude"
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "total": 0,
+          "carrito": [
+            [
+              "Sí, y lo pagué",
+              0
+            ],
+            [
+              "Sí, pero no lo pagué",
+              0
+            ],
+            [
+              "No, me quedé antes",
+              0
+            ]
+          ],
+          "facil": {
+            "conteo": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "promedio": null
+          },
+          "util": [],
+          "confuso": [],
+          "nombre_web": [],
+          "recomendar": []
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "La fila que dejamos al probar no es de una familia: contarla inventa una respuesta."
+    },
+    {
+      "id": "Q-015",
+      "titulo": "Leer la encuesta: ceros a la vista, promedio explicable y el nombre como lo escribieron",
+      "entrada": {
+        "funcion": "encuestaResumen",
+        "args": [
+          [
+            {
+              "creada": "2026-12-07T10:00:00Z",
+              "respuestas": {
+                "carrito": "Sí, y lo pagué",
+                "facil": "6",
+                "nombre_web": "Listaza",
+                "util": "Que pegué la lista de WhatsApp"
+              }
+            },
+            {
+              "creada": "2026-12-08T10:00:00Z",
+              "respuestas": {
+                "carrito": "No, me quedé antes",
+                "facil": "3",
+                "nombre_web": "listaza ",
+                "confuso": "No encontré mi distrito"
+              }
+            },
+            {
+              "creada": "2026-12-09T10:00:00Z",
+              "respuestas": {
+                "carrito": "Sí, y lo pagué",
+                "facil": "5",
+                "nombre_web": "Listasa"
+              }
+            }
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "total": 3,
+          "carrito": [
+            [
+              "Sí, y lo pagué",
+              2
+            ],
+            [
+              "Sí, pero no lo pagué",
+              0
+            ],
+            [
+              "No, me quedé antes",
+              1
+            ]
+          ],
+          "facil": {
+            "conteo": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            "promedio": 4.7
+          },
+          "util": [
+            "2026-12-07T10:00:00Z Que pegué la lista de WhatsApp"
+          ],
+          "confuso": [
+            "2026-12-08T10:00:00Z No encontré mi distrito"
+          ],
+          "nombre_web": [
+            [
+              "listaza",
+              2
+            ],
+            [
+              "Listasa",
+              1
+            ]
+          ],
+          "recomendar": []
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Una opción que nadie eligió también es dato; «Listasa» no se junta con «Listaza» porque cómo lo escriben es lo que mide la prueba del nombre."
     }
   ]
 }

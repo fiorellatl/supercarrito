@@ -55,12 +55,15 @@ export function alCambiarSesion(f: (s: Sesion | null) => void): () => void {
   return () => data.subscription.unsubscribe();
 }
 
-export async function entrarConGoogle(): Promise<string | null> {
+// `volverA`: la ruta a la que se regresa después de Google (por defecto, el
+// inicio). Si Supabase no la tiene en su lista de direcciones permitidas,
+// regresa al inicio igual.
+export async function entrarConGoogle(volverA = "/"): Promise<string | null> {
   const sb = supabase();
   if (!sb) return "La cuenta no está disponible ahora.";
   const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: window.location.origin },
+    options: { redirectTo: window.location.origin + volverA },
   });
   return error ? "Google no contestó. Prueba con tu correo." : null;
 }
@@ -352,4 +355,22 @@ export async function borrarMiCuenta(): Promise<string | null> {
   if (error || data !== true) return "No pude borrar tu cuenta ahora. Revisa tu conexión e inténtalo otra vez.";
   await salir();
   return null;
+}
+
+// --- Las respuestas de la encuesta (solo la PO) -------------------------------
+// La función ver_encuestas (supabase/esquema.sql) mira quién entró y solo le
+// contesta a la cuenta de la PO; a cualquier otra le dice «no autorizada». La
+// clave pública de la web no alcanza para leer la tabla.
+
+export type LecturaEncuestas =
+  | { estado: "listo"; filas: { creada: string; respuestas: Record<string, string> }[] }
+  | { estado: "sin-cuenta" | "fuera" | "no-autorizada" | "error" };
+
+export async function leerEncuestas(): Promise<LecturaEncuestas> {
+  const sb = supabase();
+  if (!sb || !cuentaDisponible) return { estado: "sin-cuenta" };
+  if (!(await usuarioActual(sb))) return { estado: "fuera" };
+  const { data, error } = await sb.rpc("ver_encuestas");
+  if (error) return { estado: /no autorizada|permission denied/i.test(error.message) ? "no-autorizada" : "error" };
+  return { estado: "listo", filas: Array.isArray(data) ? data : [] };
 }

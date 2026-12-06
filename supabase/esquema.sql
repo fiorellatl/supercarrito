@@ -296,3 +296,26 @@ $$;
 
 revoke all on function public.guardar_encuesta(jsonb) from public;
 grant execute on function public.guardar_encuesta(jsonb) to anon, authenticated;
+
+-- Leer la encuesta fuera del SQL Editor (2026-12-06, pedido de la PO): la
+-- página /encuesta/respuestas llama a esta función. Solo le contesta a la cuenta
+-- de la PO (su id de usuario de Supabase, no su correo); a cualquier otra
+-- cuenta, o a quien no entró, le dice «no autorizada». La tabla sigue sin
+-- políticas: nadie la lee directo desde el navegador.
+create or replace function public.ver_encuestas()
+returns table (creada timestamptz, respuestas jsonb)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is distinct from '111490aa-0c28-45de-9a1e-2388959bcfd3'::uuid then
+    raise exception 'no autorizada' using errcode = '42501';
+  end if;
+  return query select e.creada, e.respuestas from public.encuestas e order by e.creada desc;
+end;
+$$;
+
+revoke all on function public.ver_encuestas() from public, anon;
+grant execute on function public.ver_encuestas() to authenticated;
