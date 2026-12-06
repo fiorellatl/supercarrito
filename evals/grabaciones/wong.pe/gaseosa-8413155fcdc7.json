@@ -1,0 +1,1497 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=gaseosa&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-06T22:45:43.433Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "271",
+    "productName": "Gaseosa Coca Cola Botella 1.5 Lt Pack de 2 unid",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-botella-1-5-lt-pack-de-2-unid-517409",
+    "link": "/gaseosa-coca-cola-botella-1-5-lt-pack-de-2-unid-517409/p",
+    "productReference": "517409",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "271",
+      "name": "Gaseosa Coca Cola Botella 1.5 Lt Pack de 2 unid",
+      "measurementUnit": "un",
+      "ean": "7750182003445",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473730/517409-01-4646.jpg?v=637680478520200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10954",
+    "productName": "Gaseosa Coca Cola Sin Azúcar Botella 2.25 Lt",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sin-azucar-botella-2-25-lt",
+    "link": "/gaseosa-coca-cola-sin-azucar-botella-2-25-lt/p",
+    "productReference": "546078",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "10966",
+      "name": "Gaseosa Coca Cola Sin Azúcar Botella 2.25 Lt",
+      "measurementUnit": "un",
+      "ean": "7750182003919",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472299/546078-01-34395.jpg?v=637674324801300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22",
+    "productName": "Gaseosa Coca Cola Sabor Original Botella 3L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sabor-original-botella-3l-45035",
+    "link": "/gaseosa-coca-cola-sabor-original-botella-3l-45035/p",
+    "productReference": "45035",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "22",
+      "name": "Gaseosa Coca Cola Sabor Original Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182001250",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696277/45035-01-7.jpg?v=638469960710230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10956",
+    "productName": "Gaseosa Inca Kola Sin Azúcar Botella 2.25 Lt",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sin-azucar-botella-2-25-lt",
+    "link": "/gaseosa-inca-kola-sin-azucar-botella-2-25-lt/p",
+    "productReference": "546085",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "10968",
+      "name": "Gaseosa Inca Kola Sin Azúcar Botella 2.25 Lt",
+      "measurementUnit": "un",
+      "ean": "7750182003933",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/344253/546085-01-34397.jpg?v=637153129699700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10802",
+    "productName": "Gaseosa Coca Cola Botella 1L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-botella-1l-358463",
+    "link": "/gaseosa-coca-cola-botella-1l-358463/p",
+    "productReference": "358463",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "10814",
+      "name": "Gaseosa Coca Cola Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182001236",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/727409/358463-01-33580.jpg?v=638633469985000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "42",
+    "productName": "Gaseosa Sprite Lima Limón Botella 3L",
+    "brand": "Sprite",
+    "linkText": "gaseosa-sprite-lima-limon-botella-3l-159727",
+    "link": "/gaseosa-sprite-lima-limon-botella-3l-159727/p",
+    "productReference": "159727",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "42",
+      "name": "Gaseosa Sprite Lima Limón Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182000222",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694303/159727-01-4816.jpg?v=638458833869000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "44887",
+    "productName": "Gaseosa Inca Kola Sin Azúcar Botella 1L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sin-azucar-botella-1l-716268-2",
+    "link": "/gaseosa-inca-kola-sin-azucar-botella-1l-716268-2/p",
+    "productReference": "716268",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "44768",
+      "name": "Gaseosa Inca Kola Sin Azúcar Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182005463",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/609338/Gaseosa-Inca-Kola-Sin-Az-car-Botella-1L-1-219874.jpg?v=638089911467770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "44886",
+    "productName": "Gaseosa Coca Cola Sin Azúcar Botella 1L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sin-azucar-botella-1l-716269-2",
+    "link": "/gaseosa-coca-cola-sin-azucar-botella-1l-716269-2/p",
+    "productReference": "716269",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "44767",
+      "name": "Gaseosa Coca Cola Sin Azúcar Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182005456",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/729276/716269-1.jpg?v=638646237796700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23",
+    "productName": "Gaseosa Inca Kola Sabor Original Botella 3L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sabor-original-botella-3l-45190",
+    "link": "/gaseosa-inca-kola-sabor-original-botella-3l-45190/p",
+    "productReference": "45190",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "23",
+      "name": "Gaseosa Inca Kola Sabor Original Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182001243",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696284/45190-01-4833.jpg?v=638469960738370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107756",
+    "productName": "Gaseosa Hey Fit Summer Breeze Botella 600ml",
+    "brand": "Hey Fit",
+    "linkText": "gaseosa-hey-fit-summer-breeze-botella-600ml-1065650003",
+    "link": "/gaseosa-hey-fit-summer-breeze-botella-600ml-1065650003/p",
+    "productReference": "1065650003",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39343308",
+      "name": "Gaseosa Hey Fit Summer Breeze Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "7750670021876",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/823900/GASEOSA-HEY-FIT-PET-600-ML-Pi-a-1-351721860.jpg?v=639101973691930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "51891",
+    "productName": "Gaseosa Coca Cola Clasica Lata 355ml",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-clasica-lata-355ml-749655",
+    "link": "/gaseosa-coca-cola-clasica-lata-355ml-749655/p",
+    "productReference": "749655",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "51249",
+      "name": "Gaseosa Coca Cola Clasica Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "67000010118",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722042/Gaseosa-Coca-Cola-Clasica-Lata-355ml-1-30792726.jpg?v=638605500681800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107755",
+    "productName": "Gaseosa Hey Fit Tango Twist Botella 600ml",
+    "brand": "Hey Fit",
+    "linkText": "gaseosa-hey-fit-tango-twist-botella-600ml-1065650002",
+    "link": "/gaseosa-hey-fit-tango-twist-botella-600ml-1065650002/p",
+    "productReference": "1065650002",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39343307",
+      "name": "Gaseosa Hey Fit Tango Twist Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "7750670021852",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/823899/GASEOSA-HEY-FIT-PET-600-ML-Camu-1-351721859.jpg?v=639101973687870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "47",
+    "productName": "Gaseosa Coca Cola Sin Azúcar Botella 1.5L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sin-azucar-botella-1-5l-203646",
+    "link": "/gaseosa-coca-cola-sin-azucar-botella-1-5l-203646/p",
+    "productReference": "203646",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "47",
+      "name": "Gaseosa Coca Cola Sin Azúcar Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182000857",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/729275/203646-1.jpg?v=638646235902270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "272",
+    "productName": "Gaseosa Inca Kola Botella 1.5 Lt Pack de 2 unid",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-botella-1-5-lt-pack-de-2-unid-517410",
+    "link": "/gaseosa-inca-kola-botella-1-5-lt-pack-de-2-unid-517410/p",
+    "productReference": "517410",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "272",
+      "name": "Gaseosa Inca Kola Botella 1.5 Lt Pack de 2 unid",
+      "measurementUnit": "un",
+      "ean": "7750182003438",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473729/517410-01-4645.jpg?v=637680478516370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074284",
+    "productName": "Gaseosa Coca Cola Sin Azúcar Lata 350ml",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sin-az-car-lata-350ml-1033173",
+    "link": "/gaseosa-coca-cola-sin-az-car-lata-350ml-1033173/p",
+    "productReference": "1033173",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39309822",
+      "name": "Gaseosa Coca Cola Sin Azúcar Lata 350ml",
+      "measurementUnit": "un",
+      "ean": "2050044381212",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/747027/GASEOSA-COCA-COLA-SIN-AZ-CAR-LATA-350ML-1-351690742.jpg?v=638720517660700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096300",
+    "productName": "Gaseosa Prebiótica Mein Guaraná Lata 355ml",
+    "brand": "Mein",
+    "linkText": "gaseosa-prebi-tica-mein-guaran-lata-355ml-1050044003",
+    "link": "/gaseosa-prebi-tica-mein-guaran-lata-355ml-1050044003/p",
+    "productReference": "1050044003",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39331862",
+      "name": "Gaseosa Prebiótica Mein Guaraná Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "677144172599",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831646/1050044003-1.jpg?v=639147304167870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10803",
+    "productName": "Gaseosa Inca Kola Sabor Original Botella 1L",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-inca-kola-sabor-original-botella-1l-534755",
+    "link": "/gaseosa-inca-kola-sabor-original-botella-1l-534755/p",
+    "productReference": "534755",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "10815",
+      "name": "Gaseosa Inca Kola Sabor Original Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7750182003339",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681529/534755-01-33581.jpg?v=638381183587300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 5.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1092766",
+    "productName": "Gaseosa Prebiótica Mein Hierba Luisa Lata 355ml",
+    "brand": "Mein",
+    "linkText": "gaseosa-prebi-tica-mein-hierba-luisa-lata-355ml-1050044001",
+    "link": "/gaseosa-prebi-tica-mein-hierba-luisa-lata-355ml-1050044001/p",
+    "productReference": "1050044001",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39331854",
+      "name": "Gaseosa Prebiótica Mein Hierba Luisa Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "677144172605",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831644/1050044001-1.jpg?v=639147303735170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096297",
+    "productName": "Gaseosa Prebiótica Mein Camu Camu Lata 355ml",
+    "brand": "Mein",
+    "linkText": "gaseosa-prebi-tica-mein-camu-camu-lata-355ml-1050044002",
+    "link": "/gaseosa-prebi-tica-mein-camu-camu-lata-355ml-1050044002/p",
+    "productReference": "1050044002",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39331859",
+      "name": "Gaseosa Prebiótica Mein Camu Camu Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "677144172582",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831645/1050044002-1.jpg?v=639147303932200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575980",
+    "productName": "Gaseosa Coca Cola Zero Botella PET 600 ml",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-zero-botella-pet-600ml-879198",
+    "link": "/gaseosa-coca-cola-zero-botella-pet-600ml-879198/p",
+    "productReference": "879198",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Light y Zero/"
+    ],
+    "items": [
+     {
+      "itemId": "39174206",
+      "name": "Gaseosa Coca Cola Zero Botella PET 600 ml",
+      "measurementUnit": "un",
+      "ean": "7750182006200",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447452/Gaseosa-Coca-Cola-Zero-Botella-PET-600-ml-1-158401102.jpg?v=637599844717900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.8,
+         "ListPrice": 3.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29783",
+    "productName": "Gaseosa Sprite Lima Limón Botella 2.25L",
+    "brand": "Sprite",
+    "linkText": "gaseosa-sprite-lima-limon-botella-2-25l-66880",
+    "link": "/gaseosa-sprite-lima-limon-botella-2-25l-66880/p",
+    "productReference": "66880",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "29062",
+      "name": "Gaseosa Sprite Lima Limón Botella 2.25L",
+      "measurementUnit": "un",
+      "ean": "7750182187848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694307/Gaseosa-Sprite-Lima-Lim-n-Botella-2-25L-1-74283.jpg?v=638458833883930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 6.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "25",
+    "productName": "Gaseosa Fanta Botella 3L",
+    "brand": "Fanta",
+    "linkText": "gaseosa-fanta-botella-3l-62288",
+    "link": "/gaseosa-fanta-botella-3l-62288/p",
+    "productReference": "62288",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "25",
+      "name": "Gaseosa Fanta Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182495301",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/727406/62288-01-4831.jpg?v=638633469973930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108925",
+    "productName": "Gaseosa Hey Fit Golden Fizz Botella 600ml",
+    "brand": "Hey Fit",
+    "linkText": "gaseosa-hey-fit-golden-fizz-botella-600ml-1065650001",
+    "link": "/gaseosa-hey-fit-golden-fizz-botella-600ml-1065650001/p",
+    "productReference": "1065650001",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39344480",
+      "name": "Gaseosa Hey Fit Golden Fizz Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "7750670021869",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828908/GASEOSA-HEY-FIT-PET-600-ML-Cola-A-1-351722963.jpg?v=639130165052230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110257",
+    "productName": "Gaseosa Hey Fit Black Fizz Botella 600ml",
+    "brand": "Hey Fit",
+    "linkText": "gaseosa-hey-fit-black-fizz-botella-600ml-1068386",
+    "link": "/gaseosa-hey-fit-black-fizz-botella-600ml-1068386/p",
+    "productReference": "1068386",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39345846",
+      "name": "Gaseosa Hey Fit Black Fizz Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "2050044490198",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/836615/Gaseosa-Hey-Fit-Black-Fizz-Botella-600ml-1-351724234.jpg?v=639171419163500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

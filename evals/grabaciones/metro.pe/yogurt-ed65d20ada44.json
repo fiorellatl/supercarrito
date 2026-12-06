@@ -1,0 +1,1027 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=yogurt&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-06T22:45:44.850Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "61011",
+    "productName": "Yogurt Griego Vakimu Original 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-original-960g-769533",
+    "link": "/yogurt-griego-vakimu-original-960g-769533/p",
+    "productReference": "769533",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141623",
+      "name": "Yogurt Griego Vakimu Original 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001015",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/617646/769533-1-18529.jpg?v=638998509982400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5421",
+    "productName": "Yogurt Bebible Gloria Fresa Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-fresa-galonera-1-6kg-110363002-2",
+    "link": "/yogurt-bebible-gloria-fresa-galonera-1-6kg-110363002-2/p",
+    "productReference": "110363002",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5423",
+      "name": "Yogurt Bebible Gloria Fresa Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271036504",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674796/110363002-01-23359.jpg?v=639301017699700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5422",
+    "productName": "Yogurt Bebible Gloria Vainilla Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-vainilla-galonera-1-6kg-110363003-2",
+    "link": "/yogurt-bebible-gloria-vainilla-galonera-1-6kg-110363003-2/p",
+    "productReference": "110363003",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5424",
+      "name": "Yogurt Bebible Gloria Vainilla Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271032490",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674794/110363003-01-23360.jpg?v=639301017689470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "994628",
+    "productName": "Yogurt Griego Descremado Danlac Sabor Natural Frasco 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-griego-descremado-danlac-sabor-natural-frasco-900g-2-2",
+    "link": "/yogurt-griego-descremado-danlac-sabor-natural-frasco-900g-2-2/p",
+    "productReference": "975117",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39233240",
+      "name": "Yogurt Griego Descremado Danlac Sabor Natural Frasco 900g",
+      "measurementUnit": "un",
+      "ean": "7750632006507",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/396390/Yogurt-Griego-Natural-Danlac-900g-1-347391310.jpg?v=638180790006330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.7,
+         "ListPrice": 20.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "60944",
+    "productName": "Yogurt Griego Vakimu Frutos del Bosque 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-frutos-del-bosque-960g-769534",
+    "link": "/yogurt-griego-vakimu-frutos-del-bosque-960g-769534/p",
+    "productReference": "769534",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141600",
+      "name": "Yogurt Griego Vakimu Frutos del Bosque 960g",
+      "measurementUnit": "un",
+      "ean": "7756305000995",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/618775/769534-1-18530.jpg?v=638999592373300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "996898",
+    "productName": "Yogurt Bebible Gloria Lúcuma Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-l-cuma-galonera-1-6kg-110363004",
+    "link": "/yogurt-bebible-gloria-l-cuma-galonera-1-6kg-110363004/p",
+    "productReference": "110363004",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39235502",
+      "name": "Yogurt Bebible Gloria Lúcuma Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271012201",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674799/110363004-01-144218.jpg?v=639301017712930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5348",
+    "productName": "Yogurt Gloria Battimix Vainilla 146g",
+    "brand": "Gloria",
+    "linkText": "yogurt-gloria-battimix-vainilla-146g-49186001",
+    "link": "/yogurt-gloria-battimix-vainilla-146g-49186001/p",
+    "productReference": "49186001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Infantil/"
+    ],
+    "items": [
+     {
+      "itemId": "5350",
+      "name": "Yogurt Gloria Battimix Vainilla 146g",
+      "measurementUnit": "un",
+      "ean": "7751271149761",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/654256/49186001-01-72898.jpg?v=639189669798230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p4x11.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5350,39190173,39163876,39246460"
+             }
+            ],
+            "minimumQuantity": 4
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "298"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5420",
+    "productName": "Yogurt Bebible Gloria Durazno Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-durazno-galonera-1-6kg-110363001-2",
+    "link": "/yogurt-bebible-gloria-durazno-galonera-1-6kg-110363001-2/p",
+    "productReference": "110363001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5422",
+      "name": "Yogurt Bebible Gloria Durazno Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271002028",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674793/110363001-01-23358.jpg?v=639301017684600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "996889",
+    "productName": "Yogurt Gloria Griego Sabor Frutos Rojos 800g",
+    "brand": "Gloria",
+    "linkText": "yogurt-gloria-griego-sabor-frutos-rojos-800g-2",
+    "link": "/yogurt-gloria-griego-sabor-frutos-rojos-800g-2/p",
+    "productReference": "961520",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39235493",
+      "name": "Yogurt Gloria Griego Sabor Frutos Rojos 800g",
+      "measurementUnit": "un",
+      "ean": "7751271031233",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/664933/961520-01-144209.jpg?v=639262354471830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1007304",
+    "productName": "Yogurt Gloria Griego Sabor Natural 800g",
+    "brand": "Gloria",
+    "linkText": "yogurt-gloria-griego-sabor-natural-800g-2",
+    "link": "/yogurt-gloria-griego-sabor-natural-800g-2/p",
+    "productReference": "983555",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39246131",
+      "name": "Yogurt Gloria Griego Sabor Natural 800g",
+      "measurementUnit": "un",
+      "ean": "7751271037822",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/664938/983555-01-162688.jpg?v=639262354491570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1028461",
+    "productName": "Yogurt Bebible Gloria Fresa Plátano Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-fresa-pl-tano-galonera-1-6kg-110363007",
+    "link": "/yogurt-bebible-gloria-fresa-pl-tano-galonera-1-6kg-110363007/p",
+    "productReference": "110363007",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39267487",
+      "name": "Yogurt Bebible Gloria Fresa Plátano Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271036559",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674802/Yogurt-Bebible-Gloria-Fresa-Pl-tano-Galonera-1-6kg-1-240906.jpg?v=639301017728400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11285",
+    "productName": "Yogurt Frutado con Fresa Danlac Botella 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-frutado-con-fresa-danlac-botella-900g-2",
+    "link": "/yogurt-frutado-con-fresa-danlac-botella-900g-2/p",
+    "productReference": "511082001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "11297",
+      "name": "Yogurt Frutado con Fresa Danlac Botella 900g",
+      "measurementUnit": "un",
+      "ean": "7750632004916",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/559228/511082001-01-27219.jpg?v=638689630220770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61010",
+    "productName": "Yogurt Griego Vakimu Arándano 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-ar-ndano-960g-769535",
+    "link": "/yogurt-griego-vakimu-ar-ndano-960g-769535/p",
+    "productReference": "769535",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39141622",
+      "name": "Yogurt Griego Vakimu Arándano 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001022",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/617645/769535-1-18531.jpg?v=638998509977400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037157",
+    "productName": "Yogurt Frutado Danlac Maracumango 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-frutado-danlac-maracumango-900g-511082005",
+    "link": "/yogurt-frutado-danlac-maracumango-900g-511082005/p",
+    "productReference": "511082005",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39276111",
+      "name": "Yogurt Frutado Danlac Maracumango 900g",
+      "measurementUnit": "un",
+      "ean": "7750632002943",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/559608/Yogurt-Frutado-Danlac-Maracumango-900g-1-264959.jpg?v=638690386291100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10188",
+    "productName": "Yogurt Entero Danlac Sabor Natural Botella 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-entero-danlac-sabor-natural-botella-900g-2",
+    "link": "/yogurt-entero-danlac-sabor-natural-botella-900g-2/p",
+    "productReference": "511082004",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "10201",
+      "name": "Yogurt Entero Danlac Sabor Natural Botella 900g",
+      "measurementUnit": "un",
+      "ean": "7750632005067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/246070/511082004-01-30536.jpg?v=638173941645400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "577132",
+    "productName": "Yogurt Griego Vakimu Mango Pasión 960g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-griego-vakimu-mango-pasi-n-960g-902699",
+    "link": "/yogurt-griego-vakimu-mango-pasi-n-960g-902699/p",
+    "productReference": "902699",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39174818",
+      "name": "Yogurt Griego Vakimu Mango Pasión 960g",
+      "measurementUnit": "un",
+      "ean": "7756305001008",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/617641/902699-01-18532.jpg?v=638998509958800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "996782",
+    "productName": "Yogurt Bebible Gloria Guanábana Galonera 1.6kg",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-guan-bana-galonera-1-6kg-110363005",
+    "link": "/yogurt-bebible-gloria-guan-bana-galonera-1-6kg-110363005/p",
+    "productReference": "110363005",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "39235387",
+      "name": "Yogurt Bebible Gloria Guanábana Galonera 1.6kg",
+      "measurementUnit": "un",
+      "ean": "7751271030946",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674798/110363005-01-144113.jpg?v=639301017708770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2x16.90|Tag - Metro Yogurt Gloria del 01al06 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5423,39235502,39235387,5422,5424,39267487"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "MaximumUnitPriceDiscount",
+              "value": "845"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5297",
+    "productName": "Yogurt Bebible Laive Sbelt Sabor Fresa 1.7kg",
+    "brand": "Laive",
+    "linkText": "yogurt-bebible-laive-sbelt-sabor-fresa-1-7kg-183009001-2",
+    "link": "/yogurt-bebible-laive-sbelt-sabor-fresa-1-7kg-183009001-2/p",
+    "productReference": "183009001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "5299",
+      "name": "Yogurt Bebible Laive Sbelt Sabor Fresa 1.7kg",
+      "measurementUnit": "un",
+      "ean": "7750151008495",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/490322/183009001-01-18500.jpg?v=638327831513030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043989",
+    "productName": "Yogurt Descremado Sin Lactosa Quark Sabor Vainilla 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-descremado-sin-lactosa-quark-sabor-vainilla-500g-1021511",
+    "link": "/yogurt-descremado-sin-lactosa-quark-sabor-vainilla-500g-1021511/p",
+    "productReference": "1021511",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39284229",
+      "name": "Yogurt Descremado Sin Lactosa Quark Sabor Vainilla 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001251",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/538163/Yogurt-Descremado-Sin-Lactosa-Quark-Sabor-Vainilla-500g-1-266516.jpg?v=638578173741700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11287",
+    "productName": "Yogurt Frutado con Frutos del Bosque Danlac Botella 900g",
+    "brand": "Danlac",
+    "linkText": "yogurt-frutado-con-frutos-del-bosque-danlac-botella-900g-2",
+    "link": "/yogurt-frutado-con-frutos-del-bosque-danlac-botella-900g-2/p",
+    "productReference": "511082003",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "11299",
+      "name": "Yogurt Frutado con Frutos del Bosque Danlac Botella 900g",
+      "measurementUnit": "un",
+      "ean": "7750632004435",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/559230/511082003-01-27221.jpg?v=638689630229000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5452",
+    "productName": "Yogurt Bebible Laive con Fresa 1.7kg",
+    "brand": "Laive",
+    "linkText": "yogurt-bebible-laive-con-fresa-1-7kg-166570002-2",
+    "link": "/yogurt-bebible-laive-con-fresa-1-7kg-166570002-2/p",
+    "productReference": "166570002",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5454",
+      "name": "Yogurt Bebible Laive con Fresa 1.7kg",
+      "measurementUnit": "un",
+      "ean": "7750151008440",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/615926/166570002-01-18496.jpg?v=639288027533470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.4,
+         "ListPrice": 11.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5406",
+    "productName": "Yogurt Bebible Gloria Fresa Botella 946g",
+    "brand": "Gloria",
+    "linkText": "yogurt-bebible-gloria-fresa-botella-946g-48255001-2",
+    "link": "/yogurt-bebible-gloria-fresa-botella-946g-48255001-2/p",
+    "productReference": "48255001",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Bebible/"
+    ],
+    "items": [
+     {
+      "itemId": "5408",
+      "name": "Yogurt Bebible Gloria Fresa Botella 946g",
+      "measurementUnit": "un",
+      "ean": "7751271027526",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/674795/48255001-01-22056.jpg?v=639301017693500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "952523",
+    "productName": "Yogurt Descremado Vakimu Quark 500g",
+    "brand": "Vakimu",
+    "linkText": "yogurt-descremado-vakimu-quark-500g-2",
+    "link": "/yogurt-descremado-vakimu-quark-500g-2/p",
+    "productReference": "957904",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39192686",
+      "name": "Yogurt Descremado Vakimu Quark 500g",
+      "measurementUnit": "un",
+      "ean": "7756305001237",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/355299/Yogurt-Descremado-Vakimu-Quark-500g-Yogurt-Vakimu-Descremado-Natural-Quark-500-g-1-275539494.jpg?v=638180580608530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "59567",
+    "productName": "Yogurt Natural SKYR Plusa 500g",
+    "brand": "Plusa",
+    "linkText": "yogurt-natural-skyr-plusa-500g-2",
+    "link": "/yogurt-natural-skyr-plusa-500g-2/p",
+    "productReference": "756030",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39140559",
+      "name": "Yogurt Natural SKYR Plusa 500g",
+      "measurementUnit": "un",
+      "ean": "7750587001015",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/426618/Yogurt-Est-lo-Islandes-SKYR-Plusa-Natural-Pote-500-g-1-45301364.jpg?v=638280593454900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

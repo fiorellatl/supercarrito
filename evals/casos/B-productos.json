@@ -243,6 +243,197 @@
    }
   },
   {
+   "id": "B-070",
+   "titulo": "«atún» empieza por la lata de siempre, no por una española en aceite de oliva",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "atún"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "at[uú]n",
+      "noNombre": "oliva|pat[eé]|gato|pack"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-071",
+   "titulo": "«lata de atún» no es comida de gato ni paté",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "lata de atún"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "at[uú]n",
+      "noNombre": "gato|pat[eé]|oliva"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-072",
+   "titulo": "«atún en lata» igual que «atún»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "atún en lata"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "at[uú]n",
+      "noNombre": "gato|pat[eé]|oliva"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-073",
+   "titulo": "«gaseosa» no empieza por la sin azúcar",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "gaseosa"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "gaseosa",
+      "noNombre": "sin az[uú]car|zero|light"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-074",
+   "titulo": "«champú» no es un distribuidor de champú",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "champú"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "",
+      "noNombre": "distribuidor|dispensador"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-075",
+   "titulo": "«leche» no es condensada, light ni deslactosada",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^leche",
+      "noNombre": "condensada|light|deslactosada|sin lactosa"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-076",
+   "titulo": "«yogurt» en Metro no empieza por el griego",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "yogurt",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "yogurt",
+      "noNombre": "griego|\\+ ?pro|sin lactosa"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-077",
+   "titulo": "«chocolate» no empieza por el sin azúcar",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "chocolate"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "chocolate",
+      "noNombre": "sin az[uú]car"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
+   "id": "B-078",
+   "titulo": "«lata de atún» en Metro no es comida de gato",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "lata de atún",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "at[uú]n",
+      "noNombre": "gato|pat[eé]|oliva"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
+  },
+  {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",
    "capa": "tienda",

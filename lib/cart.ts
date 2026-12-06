@@ -214,7 +214,13 @@ export function terminoDeBusqueda(texto: string): string {
   return sinCantidad.replace(SUFIJO_DE_VENTA, "").replace(/\s+/g, " ").trim() || texto.trim();
 }
 
-const ENVASE_DELANTE = /^\s*(?:six\s?pack|two\s?pack|tri\s?pack|pack|paquete|plancha|caja|cajita)\s+(?:de\s+)?(?=\S)/i;
+const ENVASE_DELANTE = /^\s*(?:six\s?pack|two\s?pack|tri\s?pack|pack|paquete|plancha|caja|cajita|latas?|latitas?|tarros?|botellas?|frascos?)\s+(?:de\s+)?(?=\S)/i;
+// «atún en lata»: el envase dicho al final tampoco se le pregunta a la tienda.
+// Wong contestaba «lata de atún» con 3 latas de atún y 10 de comida para gato,
+// porque buscaba la palabra «lata» (medido el 2026-12-06). Con «atún» trae 40.
+const ENVASE_DETRAS = /\s+en\s+(?:latas?|tarros?|botellas?|frascos?)\s*$/i;
+const ENVASE_SIMPLE = /^\s*(?:latas?|latitas?|tarros?|botellas?|frascos?)\s+(?:de\s+)?(?=\S)/i;
+const sinEnvase = (q: string) => q.replace(ENVASE_DELANTE, "").replace(ENVASE_DETRAS, "").trim() || q;
 
 function unidadDelSufijo(texto: string): "kg" | "un" | undefined {
   const m = texto.match(SUFIJO_DE_VENTA);
@@ -271,16 +277,61 @@ function puntuarResultado(
 // Nada se esconde ni se descarta: los candidatos siguen todos ahí como
 // alternativas, que es de donde sale el aprendizaje. Solo cambia el orden.
 const UTENSILIO =
-  /\b(cortador(?:a|es)?|rallador(?:a|es)?|molde(?:s)?|exprimidor(?:a|es)?|batidor(?:a|es)?|licuadora(?:s)?|pelador(?:a|es)?|mandolina(?:s)?|colador(?:es)?|escurridor(?:es)?|cocedor(?:a|es)?|hervidor(?:a|es)?|separador(?:a|es)?|sartenes?|sarten|olla(?:s)?|cuchillo(?:s)?|espatula(?:s)?|cucharon(?:es)?|batidora(?:s)?|tostadora(?:s)?|waflera(?:s)?|freidora(?:s)?)\b/i;
+  /\b(cortador(?:a|es)?|rallador(?:a|es)?|molde(?:s)?|exprimidor(?:a|es)?|batidor(?:a|es)?|licuadora(?:s)?|pelador(?:a|es)?|mandolina(?:s)?|colador(?:es)?|escurridor(?:es)?|cocedor(?:a|es)?|hervidor(?:a|es)?|separador(?:a|es)?|sartenes?|sarten|olla(?:s)?|cuchillo(?:s)?|espatula(?:s)?|cucharon(?:es)?|batidora(?:s)?|tostadora(?:s)?|waflera(?:s)?|freidora(?:s)?|distribuidor(?:a|es)?|dispensador(?:a|es)?|dosificador(?:a|es)?)\b/i;
 
 const MASCOTA = /\b(?:mascotas?|perros?|perritos?|gatos?|gatitos?|cachorros?|ricocan|ricocat)\b/;
-const PACK = /\b(?:twopack|tripack|sixpack|pack)\b/;
+// «Paquete 6un» es como Plaza Vea y Makro escriben un pack («Leche Gloria Lata
+// 390g Paquete 6un»): sin esto, «leche» salía con seis latas por defecto.
+// Solo si cada envase dice cuánto trae (g, ml…) y son hasta 12: «Huevos Paquete
+// 30un», «Servilletas Paquete 100un» o «Papel Higiénico Paquete 8un» son una
+// sola cosa, no un pack.
+const PAQUETE = /\bpaquete\s?(?:[2-9]|1[0-2])\s?un\b/;
+const CON_TAMANO = /\d\s?(?:g|gr|kg|ml|l|lt)\b/;
+const esPack = (nombre: string) => /\b(?:twopack|tripack|sixpack|pack)\b/.test(nombre) || (PAQUETE.test(nombre) && CON_TAMANO.test(nombre));
+
+
+// --- Lo que la gente suele querer: base antes que derivado ------------------
+//
+// Pedido de la PO (2026-12-06): «quien busca atún busca latas de atún, no un
+// paté de atún». Regla general, sin lista de productos: en el nombre de un
+// producto, en español, la palabra que manda va primero. «Filete de Atún
+// Florida» es atún; «Paté Sabor Atún», «Galletas de Arroz», «Chocolate con
+// Leche» o «Distribuidor de Champú» no lo son: el atún, el arroz o la leche
+// son su ingrediente o su sabor. Delante solo puede ir cómo se presenta
+// (filete, trozos, lata, pack…), nunca otro producto.
+const PRESENTACION = new Set([
+  "filete", "filetes", "trozo", "trozos", "lomo", "lomos", "grated", "porcion", "porciones",
+  "twopack", "tripack", "sixpack", "pack", "paquete", "lata", "latas", "bolsa", "caja", "botella",
+  "frasco", "tarro", "doypack", "x",
+]);
+const palabrasDe = (s: string) => limpiar(s).split(/[^a-z0-9]+/).filter(Boolean);
+
+// true = lo pedido es el producto; false = lo pedido es su ingrediente o sabor;
+// undefined = el nombre no lo dice (otra palabra: «Shampoo» para «champú»).
+function esElProducto(clave: string, nombre: string): boolean | undefined {
+  const palabras = palabrasDe(nombre);
+  const i = palabras.findIndex((w) => raiz(w) === raiz(clave));
+  if (i < 0) return undefined;
+  return palabras.slice(0, i).every((w) => PRESENTACION.has(w) || SIN_VALOR.has(w) || /^\d/.test(w));
+}
+
+// Versiones especiales: buenas para quien las pide, pero no la apuesta por
+// defecto. Wong ponía primero «Coca Cola Sin Azúcar» para «gaseosa», Plaza Vea
+// «Yogurt Griego» para «yogurt» y «Leche Light» para «leche». Quien las necesita
+// lo dice en Mis preferencias (y ahí «lo necesito» deja solo esas).
+// La leche condensada o chocolatada es leche, pero no la que se pide al decir «leche».
+// «Parcialmente descremado» es como se llama el yogurt Gloria de siempre: no cuenta.
+const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal)\b/;
 
 // ¿Qué tan buen candidato es, más allá del orden que trajo el proveedor?
-function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido): number {
+type Contexto = { hayBase: boolean; haySuelto: boolean };
+function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ctx: Contexto = { hayBase: false, haySuelto: true }): number {
   if (!p.encontrado) return -99;
   const nombre = limpiar(p.nombre ?? "");
-  let punto = puntuarResultado(consulta, p);
+  // «lata de atún»: la palabra «lata» no hace a un atún mejor que otro (Wong
+  // escribe «Lata» en unos nombres y en otros no).
+  const loPedido = consulta.replace(ENVASE_SIMPLE, "").replace(ENVASE_DETRAS, "").trim() || consulta;
+  let punto = puntuarResultado(loPedido, p);
 
   const claves = clavesDe(consulta);
 
@@ -295,21 +346,41 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido): n
   //    «Pan de Molde» es pan, no un molde; y si la familia pidió el utensilio
   //    («molde para torta»), no se castiga (evals B-026/B-033, 2026-11-29).
   const sinPanDeMolde = nombre.replace(/\bpan(?:es)? de molde\b/g, "pan");
-  if (UTENSILIO.test(sinPanDeMolde) && !UTENSILIO.test(limpiar(consulta))) punto -= 1;
+  if (UTENSILIO.test(sinPanDeMolde) && !UTENSILIO.test(limpiar(consulta))) punto -= 1.5;
 
   // 3. Desempate: en español el sustantivo principal del producto va primero.
-  if (claves.length > 0 && nombre.startsWith(claves[0])) punto += 0.3;
+  //    Lo que va delante puede ser solo la presentación: «Filete de Atún» empieza
+  //    por atún igual que «Atún Claro Palacio de Oriente» (antes solo valía la
+  //    segunda, y «atún» salía con una lata española de aceite de oliva).
+  const nucleo = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
+  if (nucleo.length > 0 && esElProducto(nucleo[0], p.nombre ?? "")) punto += 0.3;
+
+  // 3b. Base antes que derivado: si entre los candidatos hay el producto mismo,
+  //     lo que solo lo lleva de ingrediente o sabor va detrás («paté de atún»,
+  //     «galletas de arroz», «chocolate con leche»). No aplica si lo escrito es
+  //     la marca («gloria», «inca kola»). Nada se esconde: sigue como opción.
+  if (ctx.hayBase && nucleo.length > 0 && esElProducto(nucleo[0], p.nombre ?? "") === false && !limpiar(p.marca ?? "").includes(nucleo[0]))
+    punto -= 0.8;
+
+  // 3c. La versión de siempre antes que la especial, salvo que se pida.
+  if (ESPECIAL.test(nombre) && !ESPECIAL.test(limpiar(consulta))) punto -= 0.4;
 
   // 4. Un pack no es la apuesta por defecto si nadie pidió un pack. La tienda
   //    pone primero «Twopack Aceite Primor» y «Sixpack Leche Gloria»: es su
   //    forma de vender más, no lo que escribió la familia. Medido el 2026-11-27.
   //    Sigue ahí como alternativa, y la memoria de compra lo sube si es su formato.
-  if (PACK.test(nombre) && !PACK.test(limpiar(consulta))) punto -= 0.5;
+  //    Solo si la tienda tiene también el suelto: en Makro todo el atún viene
+  //    de 6 en 6, y castigarlos a todos ponía primero el único que no dice su
+  //    tamaño («Grated de Atún Paquete 6un»).
+  if (ctx.haySuelto && esPack(nombre) && !esPack(limpiar(consulta))) punto -= 0.5;
 
   // 5. La comida de mascota no es la apuesta por defecto si nadie habló de una
   //    mascota: «atún» traía un Ricocat y «pollo», un Purina. Mismo trato que
   //    el utensilio: al fondo, nunca fuera.
-  if (/^mascotas\b/.test(ruta) && !MASCOTA.test(limpiar(consulta))) punto -= 1;
+  //    Makro no la llama «Mascotas» sino «Comida para gatos»: vale la palabra.
+  if ((/^mascotas\b/.test(ruta) || MASCOTA.test(ruta)) && !MASCOTA.test(limpiar(consulta))) punto -= 1.5;
+  //    Igual lo del auto: «champú» traía en Plaza Vea un champú para el carro.
+  if (/\bauto(?:s|motriz)?\b/.test(ruta) && !/\b(?:auto|autos|carro|carros)\b/.test(limpiar(consulta))) punto -= 1.5;
 
   // 6. Lo que la familia sí pidió como pack («six pack de cerveza») va delante.
   const pidioPack = /\b(?:six\s?pack|two\s?pack|tri\s?pack|pack|paquete|plancha)\b/.test(limpiar(consulta));
@@ -332,7 +403,7 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido): n
   //    «250 g de jamón» pone delante el jamón al peso, no el paquete de 200 g.
   //    Solo entre los que dicen todo lo escrito: «aceite primor 1L» no sube
   //    un aceite de oliva de 1 L por delante de los Primor.
-  const cubreTodo = puntuarResultado(consulta, p) >= 0.99;
+  const cubreTodo = puntuarResultado(loPedido, p) >= 0.99;
   const alPeso = cubreTodo && pedido?.unidad === "kg" && p.unidadVenta === "kg";
   //    Solo cuenta si el envase dice cuánto trae: «6 huevos» contra unas
   //    claras de huevo de 500 g «calzan» por no decir nada (evals C-023).
@@ -363,8 +434,15 @@ function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): 
   if (!p.encontrado || !alternativas?.length) return p;
 
   const candidatos = [cabeza as ProductoWong, ...alternativas];
+  // ¿Trajo la tienda el producto mismo? Solo entonces el derivado va detrás.
+  // ¿Y lo trajo suelto, sin paquete? Solo entonces el pack va detrás.
+  const nucleo = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
+  const hayBase = nucleo.length > 0 && candidatos.some((c) => c.encontrado && esElProducto(nucleo[0], c.nombre ?? ""));
+  const haySuelto = candidatos.some(
+    (c) => c.encontrado && !/\b(?:pack|paquete|twopack|tripack|sixpack)\b/.test(limpiar(c.nombre ?? "")) && (!hayBase || esElProducto(nucleo[0], c.nombre ?? "") === true)
+  );
   const ordenados = candidatos
-    .map((c, i) => ({ c, i, punto: puntuarCandidato(consulta, c, pedido) }))
+    .map((c, i) => ({ c, i, punto: puntuarCandidato(consulta, c, pedido, { hayBase, haySuelto }) }))
     // En empate manda el orden del proveedor: no cambiamos nada sin razón.
     .sort((a, b) => b.punto - a.punto || a.i - b.i)
     .map((x) => x.c);
@@ -430,7 +508,7 @@ async function buscarMejor(
   // punta, 2026-12-05). La línea sigue llamándose como la escribió la familia,
   // y el orden sabe que pidió un pack porque mira lo escrito.
   const buscar = async (q: string) => {
-    const r = await buscarEnWong(q.replace(ENVASE_DELANTE, "").trim() || q, cadena);
+    const r = await buscarEnWong(sinEnvase(q), cadena);
     const comoLoEscribio = (c: ProductoWong) => ({ ...c, ingrediente: q });
     return reordenarPorClase(q, { ...comoLoEscribio(r), alternativas: r.alternativas?.map(comoLoEscribio) }, pedido);
   };

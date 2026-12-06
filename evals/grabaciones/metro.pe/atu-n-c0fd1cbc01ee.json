@@ -1,0 +1,1497 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=at%C3%BAn&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-06T22:45:47.982Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1074310",
+    "productName": "Twopack Trozos de Atún en Aceite Primor 140g",
+    "brand": "Primor",
+    "linkText": "twopack-trozos-de-atun-en-aceite-primor-140g-1039753",
+    "link": "/twopack-trozos-de-atun-en-aceite-primor-140g-1039753/p",
+    "productReference": "1039753",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39312612",
+      "name": "Twopack Trozos de Atún en Aceite Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044400043",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/583026/Twopack-Trozos-de-At-n-en-Aceite-Primor-140g-1-292744.jpg?v=638804325785330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.4,
+         "ListPrice": 13,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "990663",
+    "productName": "Filete de Atún en Aceite Vegetal Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-aceite-vegetal-florida-140g-960487",
+    "link": "/filete-de-at-n-en-aceite-vegetal-florida-140g-960487/p",
+    "productReference": "960487",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39229294",
+      "name": "Filete de Atún en Aceite Vegetal Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158011969",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/634781/960487-1.jpg?v=639075367159930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548972",
+    "productName": "Filete de Atún en Agua Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-agua-florida-140g-773433",
+    "link": "/filete-de-at-n-en-agua-florida-140g-773433/p",
+    "productReference": "773433",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39146949",
+      "name": "Filete de Atún en Agua Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158010337",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/634780/773433-1.jpg?v=639075366768400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "51535",
+    "productName": "Filete de Atún en Aceite de Girasol Florida 140g",
+    "brand": "Florida",
+    "linkText": "filete-de-at-n-en-aceite-de-girasol-florida-140g-752390",
+    "link": "/filete-de-at-n-en-aceite-de-girasol-florida-140g-752390/p",
+    "productReference": "752390",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "50874",
+      "name": "Filete de Atún en Aceite de Girasol Florida 140g",
+      "measurementUnit": "un",
+      "ean": "7751158009027",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/634779/752390-1.jpg?v=639075366528900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074314",
+    "productName": "Twopack Filete de Atún en Agua Primor 140g",
+    "brand": "Primor",
+    "linkText": "twopack-filete-de-atun-en-agua-primor-140g-1039755",
+    "link": "/twopack-filete-de-atun-en-agua-primor-140g-1039755/p",
+    "productReference": "1039755",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39312616",
+      "name": "Twopack Filete de Atún en Agua Primor 140g",
+      "measurementUnit": "un",
+      "ean": "2050044400067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/583028/Twopack-Filete-de-At-n-en-Agua-Primor-140g-1-292748.jpg?v=638804325791900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.8,
+         "ListPrice": 13.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15839",
+    "productName": "Atún Claro en Aceite de Oliva Palacio de Oriente Lata 111 g",
+    "brand": "Palacio del Oriente",
+    "linkText": "atun-claro-en-aceite-de-oliva-palacio-de-oriente-lata-111-g-4916",
+    "link": "/atun-claro-en-aceite-de-oliva-palacio-de-oriente-lata-111-g-4916/p",
+    "productReference": "4916",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "27696",
+      "name": "Atún Claro en Aceite de Oliva Palacio de Oriente Lata 111 g",
+      "measurementUnit": "un",
+      "ean": "8410205022042",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/269245/4916-1.jpg?v=638176586688030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548940",
+    "productName": "Trozos de Atún en Aceite Vegetal Metro 140g",
+    "brand": "Metro",
+    "linkText": "trozos-de-atun-en-aceite-vegetal-metro-140g-756794",
+    "link": "/trozos-de-atun-en-aceite-vegetal-metro-140g-756794/p",
+    "productReference": "756794",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39146968",
+      "name": "Trozos de Atún en Aceite Vegetal Metro 140g",
+      "measurementUnit": "un",
+      "ean": "7807910045397",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/416878/756794-1.jpg?v=639100843687100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 4.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1078218",
+    "productName": "Sixpack Trozos de Atún en Aceite Vegetal Primor 140g",
+    "brand": "Primor",
+    "linkText": "sixpack-trozos-de-at-n-en-aceite-vegetal-primor-140g-1043556",
+    "link": "/sixpack-trozos-de-at-n-en-aceite-vegetal-primor-140g-1043556/p",
+    "productReference": "1043556",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39316517",
+      "name": "Sixpack Trozos de Atún en Aceite Vegetal Primor 140g",
+      "measurementUnit": "un",
+      "ean": "7750243088848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/593382/TROZOS-DE-ATUN-PRIMOR-SIXPACK-X140GR-1-296366.jpg?v=638864805750600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2617",
+    "productName": "Lomos de Atún en Aceite Campomar Lata 150g",
+    "brand": "Campomar",
+    "linkText": "lomos-de-at-n-en-aceite-campomar-lata-150g-147017001",
+    "link": "/lomos-de-at-n-en-aceite-campomar-lata-150g-147017001/p",
+    "productReference": "147017001",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2619",
+      "name": "Lomos de Atún en Aceite Campomar Lata 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003259",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/536028/147017001-1.jpg?v=638566663908900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1065107",
+    "productName": "Sixpack Trozos de Atún en Aceite Vegetal Metro 140g",
+    "brand": "Metro",
+    "linkText": "sixpack-trozos-de-at-n-en-aceite-vegetal-metro-140g-1030641",
+    "link": "/sixpack-trozos-de-at-n-en-aceite-vegetal-metro-140g-1030641/p",
+    "productReference": "1030641",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39303437",
+      "name": "Sixpack Trozos de Atún en Aceite Vegetal Metro 140g",
+      "measurementUnit": "un",
+      "ean": "7807910048718",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/578839/6PACK-TROZOS-ATUN-ACEITE-METRO-140G-1-284899.jpg?v=638787153873700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.9,
+         "ListPrice": 25.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548938",
+    "productName": "Filete de Atún en Agua y Sal Metro 140g",
+    "brand": "Metro",
+    "linkText": "filete-de-atun-en-agua-y-sal-metro-140g-756790",
+    "link": "/filete-de-atun-en-agua-y-sal-metro-140g-756790/p",
+    "productReference": "756790",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39146966",
+      "name": "Filete de Atún en Agua y Sal Metro 140g",
+      "measurementUnit": "un",
+      "ean": "2050043570846",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/581625/756790-1.jpg.jpg?v=638797244450930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.2,
+         "ListPrice": 4.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11226",
+    "productName": "Lomos de Atún en Agua y Sal Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "lomos-de-atun-en-agua-y-sal-campomar-150g-147017002",
+    "link": "/lomos-de-atun-en-agua-y-sal-campomar-150g-147017002/p",
+    "productReference": "147017002",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "11238",
+      "name": "Lomos de Atún en Agua y Sal Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003242",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248137/147017002-01-37635.jpg?v=638173947005370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2615",
+    "productName": "Filete de Atún en Aceite Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "filete-de-atun-en-aceite-campomar-150g-104464001",
+    "link": "/filete-de-atun-en-aceite-campomar-150g-104464001/p",
+    "productReference": "104464001",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2617",
+      "name": "Filete de Atún en Aceite Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003235",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/239829/frontal-3233.jpg?v=638173824958300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "548939",
+    "productName": "Filete de Atún en Aceite Vegetal Metro 140g",
+    "brand": "Metro",
+    "linkText": "filete-de-atun-en-aceite-vegetal-metro-140g-756791",
+    "link": "/filete-de-atun-en-aceite-vegetal-metro-140g-756791/p",
+    "productReference": "756791",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39146967",
+      "name": "Filete de Atún en Aceite Vegetal Metro 140g",
+      "measurementUnit": "un",
+      "ean": "2050043570853",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/581626/756791-1.jpg.jpg?v=638797245161770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.2,
+         "ListPrice": 4.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "997930",
+    "productName": "Pack x6 Trozos Atún Aceite Vegetal Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "pack-x6-trozos-atun-aceite-vegetal-campomar-150g",
+    "link": "/pack-x6-trozos-atun-aceite-vegetal-campomar-150g/p",
+    "productReference": "976616",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39236555",
+      "name": "Pack x6 Trozos Atún Aceite Vegetal Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408003303",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/399240/Pack-x6-Trozos-At-n-Aceite-Vegetal-Campomar-150g-1-351634391.jpg?v=638181123391100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.4,
+         "ListPrice": 35.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1065104",
+    "productName": "Sixpack Filete de Atún en Agua Metro 140g",
+    "brand": "Metro",
+    "linkText": "sixpack-filete-de-at-n-en-agua-metro-140g-1030640",
+    "link": "/sixpack-filete-de-at-n-en-agua-metro-140g-1030640/p",
+    "productReference": "1030640",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39303434",
+      "name": "Sixpack Filete de Atún en Agua Metro 140g",
+      "measurementUnit": "un",
+      "ean": "7807910048701",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/578838/6PACK-FILETE-ATUN-AGUA-METRO-140G-1-284896.jpg?v=638787153870600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2565",
+    "productName": "Trozos de Atún en Aceite Vegetal Campomar 150g",
+    "brand": "Campomar",
+    "linkText": "trozos-de-atun-en-aceite-vegetal-campomar-150g",
+    "link": "/trozos-de-atun-en-aceite-vegetal-campomar-150g/p",
+    "productReference": "364915",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "2567",
+      "name": "Trozos de Atún en Aceite Vegetal Campomar 150g",
+      "measurementUnit": "un",
+      "ean": "7750408001675",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/239783/frontal-3274.jpg?v=638173824720370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13245",
+    "productName": "Filete de Atún Primor 140g",
+    "brand": "Primor",
+    "linkText": "filete-de-atun-primor-140g",
+    "link": "/filete-de-atun-primor-140g/p",
+    "productReference": "560748",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "13257",
+      "name": "Filete de Atún Primor 140g",
+      "measurementUnit": "un",
+      "ean": "7750243049658",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633400/560748-01-30031.jpg?v=639062553962200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13246",
+    "productName": "Trozos de Atún en Aceite Primor 140g",
+    "brand": "Primor",
+    "linkText": "trozos-de-atun-en-aceite-primor-140g",
+    "link": "/trozos-de-atun-en-aceite-primor-140g/p",
+    "productReference": "560749",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "13258",
+      "name": "Trozos de Atún en Aceite Primor 140g",
+      "measurementUnit": "un",
+      "ean": "7750243049665",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633401/560749-01-23397.jpg?v=639062553966900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.1,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "964918",
+    "productName": "Pack x6 Trozos de Atún Florida en Aceite Vegetal",
+    "brand": "Florida",
+    "linkText": "pack-x6-trozos-de-atun-florida-en-aceite-vegetal",
+    "link": "/pack-x6-trozos-de-atun-florida-en-aceite-vegetal/p",
+    "productReference": "975315",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39203702",
+      "name": "Pack x6 Trozos de Atún Florida en Aceite Vegetal",
+      "measurementUnit": "un",
+      "ean": "7751158011846",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/391901/Pack-x6-Trozos-de-At-n-Florida-en-Aceite-Vegetal-1-349154813.jpg?v=638180607262770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.9,
+         "ListPrice": 38.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "568248",
+    "productName": "Trozos de Atún en Aceite Vegetal Cuisine & Co 140g",
+    "brand": "Cuisine & Co",
+    "linkText": "trozos-de-at-n-en-aceite-vegetal-cuisine-co-140g-789708",
+    "link": "/trozos-de-at-n-en-aceite-vegetal-cuisine-co-140g-789708/p",
+    "productReference": "789708",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39166055",
+      "name": "Trozos de Atún en Aceite Vegetal Cuisine & Co 140g",
+      "measurementUnit": "un",
+      "ean": "7807910045342",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/512638/Trozos-de-At-n-en-Aceite-Vegetal-Cuisine-Co-140g-1-25134.jpg?v=638430970883730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "994721",
+    "productName": "Pack x6 Filete de Atún Florida en Aceite Vegetal",
+    "brand": "Florida",
+    "linkText": "pack-x6-filete-de-atun-florida-en-aceite-vegetal-2",
+    "link": "/pack-x6-filete-de-atun-florida-en-aceite-vegetal-2/p",
+    "productReference": "975313",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39233331",
+      "name": "Pack x6 Filete de Atún Florida en Aceite Vegetal",
+      "measurementUnit": "un",
+      "ean": "7751158012027",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/396519/Pack-x6-Filete-de-At-n-Florida-en-Aceite-Vegetal-1-349154811.jpg?v=638180790752770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1014351",
+    "productName": "Filete de Atún en Agua Primor 140g",
+    "brand": "Primor",
+    "linkText": "filete-de-atun-en-agua-primor-140g-2",
+    "link": "/filete-de-atun-en-agua-primor-140g-2/p",
+    "productReference": "986465",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39253923",
+      "name": "Filete de Atún en Agua Primor 140g",
+      "measurementUnit": "un",
+      "ean": "7750243071581",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633416/986465-1-170485.jpg?v=639062554038500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.2,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "998482",
+    "productName": "Sixpack Filete de Atún en Agua Real 140g",
+    "brand": "Real",
+    "linkText": "sixpack-filete-de-atun-en-agua-real-140g-976850",
+    "link": "/sixpack-filete-de-atun-en-agua-real-140g-976850/p",
+    "productReference": "976850",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Pescado en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39237094",
+      "name": "Sixpack Filete de Atún en Agua Real 140g",
+      "measurementUnit": "un",
+      "ean": "7862100605409",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/502802/976850-01-147184.jpg?v=638375889881200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.9,
+         "ListPrice": 36.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 1er Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

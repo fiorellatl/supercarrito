@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=chocolate&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-06T22:45:45.525Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "571710",
+    "productName": "Chocolate con Leche sin Azúcar 40% Cacao Milky La Ibérica Barra 20 g Bolsa 10 unid",
+    "brand": "La Iberica",
+    "linkText": "chocolate-con-leche-sin-azucar-40-cacao-milky-la-iberica-barra-20-g-bolsa-10-unid-2-2",
+    "link": "/chocolate-con-leche-sin-azucar-40-cacao-milky-la-iberica-barra-20-g-bolsa-10-unid-2-2/p",
+    "productReference": "897917",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates Diet y Sin Azúcar/"
+    ],
+    "items": [
+     {
+      "itemId": "39169631",
+      "name": "Chocolate con Leche sin Azúcar 40% Cacao Milky La Ibérica Barra 20 g Bolsa 10 unid",
+      "measurementUnit": "un",
+      "ean": "7750060002034",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491438/Chocolate-con-Leche-sin-Az-car-40-Cacao-Milky-La-Ib-rica-Barra-20-g-Bolsa-10-unid-1-173382157.jpg?v=637714717865400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.6,
+         "ListPrice": 36.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1055618",
+    "productName": "Chocolate con Leche Milky Bite Size 20un",
+    "brand": "La Iberica",
+    "linkText": "chocolate-con-leche-milky-bite-size-20un-1019793",
+    "link": "/chocolate-con-leche-milky-bite-size-20un-1019793/p",
+    "productReference": "1019793",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39291886",
+      "name": "Chocolate con Leche Milky Bite Size 20un",
+      "measurementUnit": "un",
+      "ean": "7750060004120",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/716068/Chocolate-con-Leche-Milky-Bite-Size-20un-1-351677182.jpg?v=638568561814570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.5,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "936006",
+    "productName": "Chocolate con Leche con Maní Sublime Sonrisa 8un",
+    "brand": "Sublime",
+    "linkText": "chocolate-con-leche-con-mani-sublime-sonrisa-8un-935573",
+    "link": "/chocolate-con-leche-con-mani-sublime-sonrisa-8un-935573/p",
+    "productReference": "935573",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39176704",
+      "name": "Chocolate con Leche con Maní Sublime Sonrisa 8un",
+      "measurementUnit": "un",
+      "ean": "8445292079082",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722124/Chocolate-con-Leche-con-Man-Sublime-Sonrisa-8un-1-214355700.jpg?v=638605713774530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.43,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3233",
+    "productName": "Chocolate Pastillas La Ibérica Caja 300 g",
+    "brand": "La Ibérica",
+    "linkText": "chocolate-pastillas-la-iberica-caja-300-g-170645",
+    "link": "/chocolate-pastillas-la-iberica-caja-300-g-170645/p",
+    "productReference": "170645",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3235",
+      "name": "Chocolate Pastillas La Ibérica Caja 300 g",
+      "measurementUnit": "un",
+      "ean": "7750060000054",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491402/frontal-5172.jpg?v=637714716046700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.9,
+         "ListPrice": 45.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1112668",
+    "productName": "Chocolate con Leche y Pistachos Ritter Sport 100g",
+    "brand": "Ritter Sport",
+    "linkText": "chocolate-con-leche-y-pistachos-ritter-sport-100g-1071295",
+    "link": "/chocolate-con-leche-y-pistachos-ritter-sport-100g-1071295/p",
+    "productReference": "1071295",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39348218",
+      "name": "Chocolate con Leche y Pistachos Ritter Sport 100g",
+      "measurementUnit": "un",
+      "ean": "4000417670915",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845121/CHOCOLATE-RITTER-LECH-CON-PISTACHOS-100G-1-351726127.jpg?v=639220017932430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3236",
+    "productName": "Chocolate Relleno con Toffe Helena Peccanroll Caja 100 g",
+    "brand": "Helena",
+    "linkText": "chocolate-relleno-con-toffe-helena-peccanroll-caja-100-g-5071",
+    "link": "/chocolate-relleno-con-toffe-helena-peccanroll-caja-100-g-5071/p",
+    "productReference": "5071",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates Rellenos/"
+    ],
+    "items": [
+     {
+      "itemId": "3238",
+      "name": "Chocolate Relleno con Toffe Helena Peccanroll Caja 100 g",
+      "measurementUnit": "un",
+      "ean": "7753534129503",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/422688/frontal-2962.jpg?v=637678362907330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 20.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083532",
+    "productName": "Chocolate con Leche Milka 100g",
+    "brand": "Milka",
+    "linkText": "chocolate-con-leche-milka-100g-1042102",
+    "link": "/chocolate-con-leche-milka-100g-1042102/p",
+    "productReference": "1042102",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39319076",
+      "name": "Chocolate con Leche Milka 100g",
+      "measurementUnit": "un",
+      "ean": "7622210999221",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/774813/CHOCOLATE-MILKA-ALPINE-MILK-100-G-1-351698263.jpg?v=638854329868170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "936009",
+    "productName": "Chocolate con Leche Triángulo Barra 30 g Caja 10 unid",
+    "brand": "Triángulo",
+    "linkText": "chocolate-con-leche-triangulo-barra-30-g-caja-10-unid-2",
+    "link": "/chocolate-con-leche-triangulo-barra-30-g-caja-10-unid-2/p",
+    "productReference": "935576",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39176707",
+      "name": "Chocolate con Leche Triángulo Barra 30 g Caja 10 unid",
+      "measurementUnit": "un",
+      "ean": "8445292079747",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/464085/Chocolate-con-Leche-Tri-ngulo-Barra-30-g-Caja-10-unid-1-214355703.jpg?v=637653691045870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1077758",
+    "productName": "Chocolate con Leche Sin Azúcar Milky Almendra 50g",
+    "brand": "La Iberica",
+    "linkText": "chocolate-con-leche-sin-az-car-milky-almendra-50g-1037333",
+    "link": "/chocolate-con-leche-sin-az-car-milky-almendra-50g-1037333/p",
+    "productReference": "1037333",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39313300",
+      "name": "Chocolate con Leche Sin Azúcar Milky Almendra 50g",
+      "measurementUnit": "un",
+      "ean": "7750060004298",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/759182/Chocolate-con-Leche-Sin-Az-car-Milky-Almendra-50g-1-351693844.jpg?v=638779269943870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "60150",
+    "productName": "Chocolate Orgánico Q'uma 70% Cacao con Sal De Maras 70g",
+    "brand": "Q'uma",
+    "linkText": "chocolate-organico-quma-70-cacao-con-sal-de-maras-70g-752692002-2",
+    "link": "/chocolate-organico-quma-70-cacao-con-sal-de-maras-70g-752692002-2/p",
+    "productReference": "752692002",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39140964",
+      "name": "Chocolate Orgánico Q'uma 70% Cacao con Sal De Maras 70g",
+      "measurementUnit": "un",
+      "ean": "7758149000063",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/316690/Chocolate-Organico-Con-Sal-De-Maras-70--Cacao-Q-uma-Tableta-70-g-1-35730927.jpg?v=637042474679530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14600",
+    "productName": "Chocolate de Leche Ritter Sport Leche de los Alpes Tableta 100 gr",
+    "brand": "Ritter Sport",
+    "linkText": "choc-en-tab-alpenmilch-x100-ritter-sport",
+    "link": "/choc-en-tab-alpenmilch-x100-ritter-sport/p",
+    "productReference": "48495013",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "17748",
+      "name": "Chocolate de Leche Ritter Sport Leche de los Alpes Tableta 100 gr",
+      "measurementUnit": "un",
+      "ean": "4000417018007",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/255008/48495013-01-86190.jpg?v=636766201246630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "551869",
+    "productName": "Chocolate Bitter con Maní 41% Cacao Sublime 38g",
+    "brand": "Sublime",
+    "linkText": "chocolate-bitter-con-mani-41-cacao-sublime-38g-724134-2",
+    "link": "/chocolate-bitter-con-mani-41-cacao-sublime-38g-724134-2/p",
+    "productReference": "724134",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39149835",
+      "name": "Chocolate Bitter con Maní 41% Cacao Sublime 38g",
+      "measurementUnit": "un",
+      "ean": "8445290334725",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/573291/724134-1.jpg?v=637964502528270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.6,
+         "ListPrice": 3.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14563",
+    "productName": "Chocolate de Leche La Ibérica Milky Barra 50 g",
+    "brand": "La Ibérica",
+    "linkText": "chocolate-de-leche-la-iberica-milky-barra-50-g-294301",
+    "link": "/chocolate-de-leche-la-iberica-milky-barra-50-g-294301/p",
+    "productReference": "294301",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "29434",
+      "name": "Chocolate de Leche La Ibérica Milky Barra 50 g",
+      "measurementUnit": "un",
+      "ean": "7750060576832",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491405/294301-01-86109.jpg?v=637714716168200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3234",
+    "productName": "Chocolate Pastillas La Ibérica Caja 500 g",
+    "brand": "La Ibérica",
+    "linkText": "chocolate-pastillas-la-iberica-caja-500-g-307245",
+    "link": "/chocolate-pastillas-la-iberica-caja-500-g-307245/p",
+    "productReference": "307245",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3236",
+      "name": "Chocolate Pastillas La Ibérica Caja 500 g",
+      "measurementUnit": "un",
+      "ean": "7750060000047",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491383/frontal-2963.jpg?v=637714713655130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 65.8,
+         "ListPrice": 65.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13561",
+    "productName": "Chocolate KitKat Tableta 41.5 g",
+    "brand": "Kit Kat",
+    "linkText": "chocolate-kitkat-tableta-41-5-g-447000",
+    "link": "/chocolate-kitkat-tableta-41-5-g-447000/p",
+    "productReference": "447000",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "13573",
+      "name": "Chocolate KitKat Tableta 41.5 g",
+      "measurementUnit": "un",
+      "ean": "7891000248362",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/500772/447000-01-77508.jpg?v=637739141813200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10500",
+    "productName": "Chocolate con Leche Confitado Mini Chin Chin Pack Fiesta 32un",
+    "brand": "Chin Chin",
+    "linkText": "chocolate-con-leche-confitado-mini-chin-chin-pack-fiesta-32un-238750",
+    "link": "/chocolate-con-leche-confitado-mini-chin-chin-pack-fiesta-32un-238750/p",
+    "productReference": "238750",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Caramelos, Chupetes y Lentejitas/"
+    ],
+    "items": [
+     {
+      "itemId": "10512",
+      "name": "Chocolate con Leche Confitado Mini Chin Chin Pack Fiesta 32un",
+      "measurementUnit": "un",
+      "ean": "7752748008062",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/852140/23875-1.jpg?v=639264847100200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3221",
+    "productName": "Chocolate con Leche Milky Mini 10un",
+    "brand": "La Iberica",
+    "linkText": "chocolate-con-leche-milky-mini-10un-487676",
+    "link": "/chocolate-con-leche-milky-mini-10un-487676/p",
+    "productReference": "487676",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3223",
+      "name": "Chocolate con Leche Milky Mini 10un",
+      "measurementUnit": "un",
+      "ean": "7750060001211",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491388/frontal-2973.jpg?v=637714715500400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3222",
+    "productName": "Chocolate con Leche Milky Mini 20un",
+    "brand": "La Iberica",
+    "linkText": "chocolate-con-leche-milky-mini-20un-487675",
+    "link": "/chocolate-con-leche-milky-mini-20un-487675/p",
+    "productReference": "487675",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3224",
+      "name": "Chocolate con Leche Milky Mini 20un",
+      "measurementUnit": "un",
+      "ean": "7750060001228",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491387/frontal-2972.jpg?v=637714713669300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 48.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3182",
+    "productName": "Chocolate Bitter La Ibérica Fondant Pastillas Caja 150 g",
+    "brand": "La Iberica",
+    "linkText": "chocolate-bitter-la-iberica-fondant-pastillas-caja-150-g-330536",
+    "link": "/chocolate-bitter-la-iberica-fondant-pastillas-caja-150-g-330536/p",
+    "productReference": "330536",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates Bitter/"
+    ],
+    "items": [
+     {
+      "itemId": "3184",
+      "name": "Chocolate Bitter La Ibérica Fondant Pastillas Caja 150 g",
+      "measurementUnit": "un",
+      "ean": "7750060000504",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/491392/frontal-3000.jpg?v=637714715627570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25,
+         "ListPrice": 25,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "56309",
+    "productName": "Chocolate Negro 70% Cacao Sin Azúcar Añadida Valor Tableta 100 g",
+    "brand": "Valor",
+    "linkText": "chocolate-negro-70-cacao-sin-azucar-anadida-valor-tableta-100-g-737431-2-2",
+    "link": "/chocolate-negro-70-cacao-sin-azucar-anadida-valor-tableta-100-g-737431-2-2/p",
+    "productReference": "737431",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates Diet y Sin Azúcar/"
+    ],
+    "items": [
+     {
+      "itemId": "39138135",
+      "name": "Chocolate Negro 70% Cacao Sin Azúcar Añadida Valor Tableta 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043297217",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/445086/Chocolate-Negro-70-Cacao-Sin-Az-car-A-adida-Valor-Tableta-100-g-1-17196630.jpg?v=637590270174800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3251",
+    "productName": "Chocolate de Leche Ritter Sport Pasas y Avellanas Tableta 100 gr",
+    "brand": "Ritter Sport",
+    "linkText": "chocolate-ritter-sport-trauben-nuss-tableta-100-g-48495009",
+    "link": "/chocolate-ritter-sport-trauben-nuss-tableta-100-g-48495009/p",
+    "productReference": "48495009",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3253",
+      "name": "Chocolate de Leche Ritter Sport Pasas y Avellanas Tableta 100 gr",
+      "measurementUnit": "un",
+      "ean": "4000417022004",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/254974/frontal-2952.jpg?v=636766200391970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "60153",
+    "productName": "Chocolate Orgánico Q'uma 70% Cacao Canela Sin Azúcar 70g",
+    "brand": "Q'uma",
+    "linkText": "chocolate-organico-quma-70-cacao-canela-sin-azucar-70g-752692004-2",
+    "link": "/chocolate-organico-quma-70-cacao-canela-sin-azucar-70g-752692004-2/p",
+    "productReference": "752692004",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39140967",
+      "name": "Chocolate Orgánico Q'uma 70% Cacao Canela Sin Azúcar 70g",
+      "measurementUnit": "un",
+      "ean": "7758149000094",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/316692/Chocolate-Organico-Con-Canela-y-Sin-Azucar-70--Cacao-Q-uma-Tableta-70-g-1-35730929.jpg?v=637042490354000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1099388",
+    "productName": "Chocolate Sublime Galleta 28g",
+    "brand": "Sublime",
+    "linkText": "chocolate-sublime-galleta-28g-1057714",
+    "link": "/chocolate-sublime-galleta-28g-1057714/p",
+    "productReference": "1057714",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39334944",
+      "name": "SUBLIME CHOCOLATE GALLETA 28G",
+      "measurementUnit": "un",
+      "ean": "7613036086585",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/813005/SUBLIME-CHOCOLATE-GALLETA-28G-1-351715872.jpg?v=639044409670730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14290",
+    "productName": "Chocolate Semi Amargo Ritter Sport Avellanas Enteras Tableta 100 gr",
+    "brand": "Ritter Sport",
+    "linkText": "chocolate-negro-ritter-sport-avellas-100-g-566278",
+    "link": "/chocolate-negro-ritter-sport-avellas-100-g-566278/p",
+    "productReference": "566278",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "14302",
+      "name": "Chocolate Semi Amargo Ritter Sport Avellanas Enteras Tableta 100 gr",
+      "measurementUnit": "un",
+      "ean": "4000417702609",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/255026/566278-01-85246.jpg?v=636766201364500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
