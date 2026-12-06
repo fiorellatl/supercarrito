@@ -3,12 +3,14 @@ import { comparar, type LineaAComparar } from "@/lib/comparar";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { Tienda } from "@/lib/tienda";
 import distritos from "@/data/distritos.json";
+import { sanearPreferencias } from "@/lib/mis-preferencias";
 
 // La misma compra en otra cadena (una por llamada; la pantalla pregunta a cada una). Ver lib/comparar.ts: solo el MISMO
 // producto, y los dos totales los da cada tienda.
 export async function POST(req: Request) {
   try {
-    const { tienda, lineas, distrito, punto, destino: idDestino } = (await req.json()) as {
+    const { tienda, lineas, distrito, punto, destino: idDestino, prefs } = (await req.json()) as {
+      prefs?: unknown; // Mis preferencias: eligen la otra marca cuando la tuya no está
       destino?: string; // cuál de las otras cadenas; sin él, la primera
       tienda?: Tienda;
       lineas?: LineaAComparar[];
@@ -33,7 +35,8 @@ export async function POST(req: Request) {
       lineas.filter((l) => l?.sku && l.unidades > 0),
       { tienda, cadena: origen },
       destino,
-      lugar
+      lugar,
+      sanearPreferencias(prefs)
     );
     return NextResponse.json({ ok: true, ...r });
   } catch (e) {

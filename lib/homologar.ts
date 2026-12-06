@@ -147,11 +147,14 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
   if (mismoTamano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.75) return "mismo";
   // Parecido: casi todo lo nuestro está en el otro, y el otro no es otra cosa
   // con más ingredientes («Pack Mixto Queso Edam + Jamón» no es queso edam).
-  // Y de un tamaño que se pueda comparar: un pack de dos contra una botella
-  // no dice cuál es más barato (±35%: el pan de 480 g contra el de 590 g sí).
+  // Y de otra presentación de la misma marca (PO, 2026-12-06: «Makro la vende
+  // de 5 kg y el usuario quiere 3 kg: le damos la de 5 kg con el precio por
+  // kilo; si quiere 5 kg y allá solo hay de 2 kg, se llevan 3»). Cuántas se
+  // llevan lo decide lib/comparar.ts con lo que la familia pide; aquí solo se
+  // descarta lo que no tiene sentido cubrir: hasta 5 veces más o menos.
   const tamanoCercano =
     mismoTamano ||
-    (ta && tb && ta.unidad === tb.unidad && Math.abs(ta.valor - tb.valor) <= ta.valor * 0.35);
+    (ta && tb && ta.unidad === tb.unidad && tb.valor <= ta.valor * 5 && tb.valor * 5 >= ta.valor);
   if (tamanoCercano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.5) return "parecido";
   return null;
 }
@@ -187,4 +190,176 @@ export function consultasMasCortas(p: Producto, minimo = 2): string[] {
 
 export function consultaPara(p: Producto): string {
   return [p.marca, ...palabras(p.nombre ?? "", p.marca)].filter(Boolean).join(" ");
+}
+
+// --- Otra marca del mismo tipo ------------------------------------------------
+// PO, 2026-12-06: «si estoy comprando pan de molde Bimbo y no hay ese pan de
+// molde en otro supermercado, debe haber otra marca. Ahí está nuestro valor.»
+// Medido ese día con 60 productos de Wong: sin pareja, 10 en Plaza Vea y 23 en
+// Makro; casi todos eran marcas que ese supermercado no vende.
+//
+// Solo se usa cuando no está el mismo producto ni la misma marca en otro
+// tamaño. Es OTRA MARCA y así se dice en pantalla, nunca «igual». Las reglas:
+//   1. el mismo tipo: las dos primeras palabras que dicen qué es («pan molde»,
+//      «detergente polvo», «arroz extra»). Sin esto salía «Pan Dulce» por un
+//      pan de molde;
+//   2. lo que cambia el producto coincide (integral, light, sin lactosa,
+//      extra/superior, polvo/líquido, el sabor…): ante la duda, no;
+//   3. el tamaño a ±15% y el mismo número de piezas (nada de cajas contra una);
+//   4. que haya hoy.
+// Cuál va primero: la favorita de la familia; luego la de precio por kilo más
+// parecido al nuestro, la misma gama (PO, 2026-12-06); o la más barata si la
+// familia dijo que valora ahorrar.
+
+// Variantes que, si una dice y la otra no, son otro producto. Lo que no dice
+// ninguna es la versión de siempre (pan blanco, leche entera, arroz… el que
+// diga su grado).
+const VARIANTES: string[][] = [
+  ["integral", "salvado", "multicereal", "multigrano", "granos", "semillas", "multisemilla", "multisemillas", "avena", "quinua", "quinuas", "linaza", "centeno"],
+  ["light", "descremada", "descremado", "semidescremada", "0% grasa"],
+  ["sin lactosa", "zero lacto", "deslactosada", "deslactosado"],
+  ["sin sal"],
+  ["sin azucar", "zero", "cero", "stevia"],
+  ["sin gluten", "gluten free"],
+  ["bebe", "kids", "junior", "nino"],
+  ["finas hierbas", "ajo", "oregano", "queso", "mantequilla", "pasas", "chocolate", "vainilla", "fresa", "durazno", "limon", "naranja", "coco", "miel", "canela", "marmoleado", "chips", "dulce"],
+  ["organico", "organica"],
+  ["con quinua", "kiwicha", "canihua", "fortificada", "calcio", "hierro"],
+];
+// Grados y formas que se excluyen entre sí: si los dos dicen uno, el mismo.
+const EXCLUYENTES: string[][] = [
+  ["extra", "superior", "familiar", "corriente", "popular"],
+  ["extra virgen", "puro", "pomace"],
+  ["polvo", "liquido", "gel", "barra", "capsulas"],
+  ["evaporada", "reconstituida", "concentrada", "diluir", "uht", "fresca", "condensada"],
+  ["rubia", "blanca", "impalpable"],
+  ["con sal", "sin sal"],
+];
+
+const frase = (texto: string) => ` ${normal(texto).replace(/[^a-z0-9% ]/g, " ").replace(/\s+/g, " ")} `;
+const dice = (texto: string, palabra: string) => texto.includes(` ${palabra} `);
+
+function mismasVariantes(a: string, b: string) {
+  const ta = frase(a);
+  const tb = frase(b);
+  for (const fam of VARIANTES) for (const w of fam) if (dice(ta, w) !== dice(tb, w)) {
+    // «granos» y «multigrano» dicen lo mismo: basta que los dos digan alguna de la familia.
+    const algunaA = fam.some((x) => dice(ta, x));
+    const algunaB = fam.some((x) => dice(tb, x));
+    if (algunaA !== algunaB) return false;
+    if (fam === VARIANTES[7] || fam === VARIANTES[9]) return false; // el sabor es exacto
+  }
+  for (const fam of EXCLUYENTES) {
+    const ya = fam.filter((w) => dice(ta, w));
+    const yb = fam.filter((w) => dice(tb, w));
+    if (ya.length && yb.length && !ya.some((w) => yb.includes(w))) return false;
+    // «Arroz Extra» no es «Arroz» a secas: el grado que dice el nuestro, allá también.
+    if (fam === EXCLUYENTES[0] && ya.length && !yb.length) return false;
+  }
+  return true;
+}
+
+const SOBRAN_EN_TIPO = new Set(["nro", "tipo", "clasico", "clasica", "original", "tradicional", "premium", "selecto", "selecta", "especial", "grande", "mediano", "chico", "extra grande", "xl"]);
+
+/** Las palabras que dicen QUÉ es, sin marca, tamaño ni adjetivos de catálogo. */
+export function tipoDe(p: Producto): string[] {
+  return [...palabras(p.nombre ?? "", p.marca)].filter((w) => !SOBRAN_EN_TIPO.has(w) && !/^\d/.test(w)).slice(0, 2);
+}
+
+/** Cómo buscar el tipo en otra cadena, como lo escribiría una persona: «pan de molde». */
+export function consultaDeTipo(p: Producto): string | undefined {
+  const tipo = tipoDe(p);
+  if (tipo.length === 0) return undefined;
+  const ws = normal(p.nombre).split(" ");
+  const ultimo = ws.lastIndexOf(tipo[tipo.length - 1]);
+  const primero = ws.indexOf(tipo[0]);
+  if (primero < 0 || ultimo < primero) return tipo.join(" ");
+  return ws.slice(primero, ultimo + 1).filter((w) => !normal(p.marca).split(" ").includes(w)).join(" ");
+}
+
+export type PorMedida = { precio: number; medida: "kg" | "L" | "un" };
+
+/** Precio por kilo, litro o unidad, leyendo el tamaño TOTAL del nombre (packs incluidos). */
+export function porMedida(nombre?: string, precio?: number): PorMedida | undefined {
+  if (!nombre || precio == null || !(precio > 0)) return undefined;
+  const t = tamanoTotal(nombre);
+  if (!t || !(t.valor > 0)) return undefined;
+  if (t.unidad === "un") return { precio: precio / t.valor, medida: "un" };
+  return { precio: (precio * 1000) / t.valor, medida: t.unidad === "g" ? "kg" : "L" };
+}
+
+export type Candidato = Producto & { precio?: number; disponible?: boolean };
+
+export function otrasMarcasDelMismoTipo<T extends Candidato>(
+  nuestro: Candidato,
+  candidatos: T[],
+  opciones: { excluir?: (c: T) => boolean; favorita?: (c: T) => boolean; masBarata?: boolean; unidades?: number } = {}
+): T[] {
+  if (!nuestro.nombre || nuestro.unidadVenta === "kg" || !nuestro.marca) return [];
+  const ta = tamanoTotal(nuestro.nombre);
+  const tipo = tipoDe(nuestro);
+  if (!ta || tipo.length === 0) return [];
+  const piezas = piezasDelEnvase(nuestro.nombre) ?? 1;
+  const marca = normal(nuestro.marca).replace(/\s/g, "");
+  const vistos = new Set<string>();
+  const sirven = candidatos.filter((c) => {
+    if (!c.nombre || !c.marca || c.unidadVenta === "kg" || c.disponible === false) return false;
+    if (normal(c.marca).replace(/\s/g, "") === marca) return false;
+    if (vistos.has(c.nombre)) return false;
+    vistos.add(c.nombre);
+    const suyas = palabras(c.nombre, c.marca);
+    if (!tipo.every((w) => suyas.has(w))) return false;
+    const tb = tamanoTotal(c.nombre);
+    if (!tb || tb.unidad !== ta.unidad || Math.abs(tb.valor - ta.valor) > ta.valor * 0.15) return false;
+    if ((piezasDelEnvase(c.nombre) ?? 1) !== piezas) return false;
+    if (!mismasVariantes(nuestro.nombre!, c.nombre)) return false;
+    return !opciones.excluir?.(c);
+  });
+  const nuestroKg = porMedida(nuestro.nombre, nuestro.precio)?.precio;
+  const kg = (c: T) => porMedida(c.nombre, c.precio)?.precio ?? Infinity;
+  const distancia = (c: T) =>
+    opciones.masBarata || !nuestroKg ? kg(c) : Math.abs(Math.log(kg(c) / nuestroKg));
+  // Lo que sobra o falta al cubrir lo que se lleva: dos de 500 g por dos de
+  // 500 g antes que tres de 450 g, aunque el kilo cueste casi lo mismo.
+  const unidades = opciones.unidades ?? 1;
+  const desfase = (c: T) => {
+    const tb = tamanoTotal(c.nombre!)!;
+    const n = envasesParaCubrir(nuestro.nombre!, unidades, c.nombre!) ?? Math.max(1, Math.round((ta.valor * unidades) / tb.valor));
+    return Math.abs(n * tb.valor - ta.valor * unidades) / (ta.valor * unidades);
+  };
+  const puntaje = (c: T) => distancia(c) + (opciones.masBarata ? 0 : desfase(c) * 0.5);
+  return sirven.sort(
+    (x, y) =>
+      Number(!!opciones.favorita?.(y)) - Number(!!opciones.favorita?.(x)) ||
+      puntaje(x) - puntaje(y)
+  );
+}
+
+/**
+ * Cuántos envases de allá cubren lo que la familia lleva acá (PO, 2026-12-06):
+ * quiere 3 kg y allá viene de 5 kg → 1; quiere 5 kg y allá viene de 2 kg → 3.
+ * Si sobra apenas (2 × 560 g contra bolsas de 540 g) no se agrega otra bolsa
+ * entera: se lleva lo más cercano y la pantalla dice cuánto es. undefined si el
+ * tamaño no se lee o si cubrirlo es llevar más del doble (una caja de 48 latas
+ * por una lata).
+ */
+export function envasesParaCubrir(nuestro: string, unidades: number, otro: string): number | undefined {
+  const ta = tamanoTotal(nuestro);
+  const tb = tamanoTotal(otro);
+  if (!ta || !tb || ta.unidad !== tb.unidad || !(tb.valor > 0) || !(unidades > 0)) return undefined;
+  const quiere = ta.valor * unidades;
+  const x = quiere / tb.valor;
+  const n = Math.max(1, x - Math.floor(x) <= 0.15 ? Math.floor(x) : Math.ceil(x));
+  return n * tb.valor > quiere * 2 ? undefined : n;
+}
+
+/** «1.8 L», «560 g», «30 un»: el tamaño total, para decirlo en pantalla. */
+export function textoTamano(nombre?: string, veces = 1): string | undefined {
+  const t = nombre ? tamanoTotal(nombre) : null;
+  if (!t) return undefined;
+  const v = t.valor * veces;
+  const n = (x: number) => String(Math.round(x * 100) / 100);
+  if (t.unidad === "g") return v >= 1000 ? `${n(v / 1000)} kg` : `${n(v)} g`;
+  if (t.unidad === "ml") return v >= 1000 ? `${n(v / 1000)} L` : `${n(v)} ml`;
+  return `${n(v)} un`;
 }
