@@ -363,3 +363,43 @@ export function textoTamano(nombre?: string, veces = 1): string | undefined {
   if (t.unidad === "ml") return v >= 1000 ? `${n(v / 1000)} L` : `${n(v)} ml`;
   return `${n(v)} un`;
 }
+
+// --- Nombres cortos para la comparación ---------------------------------------
+// Fiore (2026-12-06): la tarjeta de comparación «está muy cargada». Cada cambio
+// repetía dos nombres de catálogo enteros («Pan de Molde Blanco DON MAMINO sin
+// Corteza Bolsa 560g»). Lo que dice qué es («pan de molde») va una vez, como
+// título; de cada producto queda la marca, lo que lo distingue y el tamaño.
+
+const titulo = (s: string) =>
+  s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a: string, b: string) => (a === "'" || a === "’" ? m : a + b.toUpperCase()));
+
+const ENVASE_O_TAMANO = /^(\d+([.,]\d+)?\s*(kg|kilos?|g|gr|grs|gramos|ml|l|lt|lts|litros?|un|und|unid|unidades)?|c\/u)$/i;
+
+/** «Don Mamino blanco sin corteza 560 g»: marca, lo que lo distingue y tamaño. */
+export function nombreCorto(p: Producto, sinPalabras: string[] = [...tipoDe(p), "de", "fideo", "fideos"]): string {
+  if (!p.nombre) return "";
+  const marca = normal(p.marca).split(" ").filter(Boolean);
+  const fuera = new Set([...sinPalabras.map(normal), ...VACIAS, ...SOBRAN_EN_TIPO]);
+  const quedan = p.nombre
+    .split(/\s+/)
+    .filter((w) => {
+      const n = normal(w).replace(/[^a-z0-9.%]/g, "");
+      return (
+        n &&
+        !ENVASE_O_TAMANO.test(n) &&
+        !/^(kg|g|gr|grs|ml|l|lt|lts|un|und|unid|nro|n°|#)$/.test(n) &&
+        !fuera.has(n) &&
+        !marca.includes(n) &&
+        n !== marca.join("") &&
+        !/^\d/.test(n)
+      );
+    })
+    .map((w) => w.toLowerCase());
+  return [p.marca ? titulo(p.marca) : "", ...quedan, textoTamano(p.nombre) ?? ""].filter(Boolean).join(" ");
+}
+
+/** «Pan de molde»: el tipo, para titular el cambio. */
+export function tituloDeTipo(p: Producto): string {
+  const t = consultaDeTipo(p) ?? "";
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}

@@ -59,7 +59,7 @@ export type EstadoComparar =
   | {
       tipo: "listo";
       comparados: number;
-      parecidos?: { nombre: string; otro: string }[];
+      parecidos?: ({ nombre: string; otro: string } & Partial<Corto>)[];
       otrasMarcas?: OtraMarca[];
       origen: Lado;
       destino: Lado;
@@ -70,14 +70,15 @@ export type EstadoComparar =
 
 // Otra marca del mismo tipo cuando la tuya no está allá (lib/comparar.ts).
 type PorMedida = { precio: number; medida: "kg" | "L" | "un" };
-export type OtraMarca = {
+type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida };
+export type OtraMarca = Partial<Corto> & {
   sku: string;
   nombre: string;
   otro: string;
   sku_alla: string;
   aca?: PorMedida;
   alla?: PorMedida;
-  opciones: { sku: string; nombre: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
+  opciones: { sku: string; nombre: string; corto?: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
 };
 const porMedidaTexto = (m?: PorMedida) => (m ? `${soles(m.precio)} ${m.medida === "un" ? "c/u" : `el ${m.medida}`}` : "");
 
@@ -528,6 +529,38 @@ export function OtraTienda({
     </div>
   );
 
+  // Lo que cambia allá, corto (Fiore, 2026-12-06: «está muy cargado»): una
+  // fila por producto, lo que va allá arriba y lo que reemplaza abajo, con la
+  // diferencia por kilo. La de otra marca se toca para cambiarla.
+  const delta = (aca?: PorMedida, alla?: PorMedida) => {
+    if (!aca || !alla || aca.medida !== alla.medida) return undefined;
+    const d = Math.round((alla.precio - aca.precio) * 100) / 100;
+    const por = alla.medida === "un" ? "c/u" : `el ${alla.medida}`;
+    return Math.abs(d) < 0.01 ? `mismo precio ${por}` : `${d < 0 ? "−" : "+"}${soles(Math.abs(d))} ${por}`;
+  };
+  const cambios = [
+    ...otrasMarcas.map((o) => ({
+      clave: `o${o.sku}`,
+      marca: true,
+      cortoAlla: o.cortoAlla ?? o.otro,
+      corto: o.corto ?? o.nombre,
+      tipo: o.tipo,
+      delta: delta(o.aca, o.alla),
+      masBarato: !!o.aca && !!o.alla && o.alla.precio < o.aca.precio,
+      otra: o as OtraMarca | undefined,
+    })),
+    ...parecidos.map((p) => ({
+      clave: `p${p.nombre}`,
+      marca: false,
+      cortoAlla: p.cortoAlla ?? p.otro,
+      corto: p.corto ?? p.nombre,
+      tipo: p.tipo,
+      delta: delta(p.aca, p.alla),
+      masBarato: !!p.aca && !!p.alla && p.alla.precio < p.aca.precio,
+      otra: undefined as OtraMarca | undefined,
+    })),
+  ];
+
   const cuenta = (
     <>
       {/* La cuenta, en dos columnas: los mismos productos en las dos. */}
@@ -557,46 +590,16 @@ export function OtraTienda({
         )}
         {parecidos.length > 0 && (
           <>
-            <span>Tu marca, otro tamaño ({parecidos.length})</span>
+            <span>Otro tamaño ({parecidos.length})</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.parecidos ?? 0)}</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.parecidos ?? 0)}</span>
-            {parecidos.map((p) => (
-              <span key={p.nombre} style={{ gridColumn: "1 / -1", minWidth: 0, overflowWrap: "anywhere", fontSize: 12, paddingLeft: 10 }}>
-                └ {p.nombre} → allá: {p.otro}
-              </span>
-            ))}
           </>
         )}
         {otrasMarcas.length > 0 && (
           <>
-            <span style={{ color: color.tinta, fontWeight: 700 }}>Otra marca ({otrasMarcas.length})</span>
+            <span>Otra marca ({otrasMarcas.length})</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.otraMarca ?? 0)}</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.otraMarca ?? 0)}</span>
-            {otrasMarcas.map((o) => (
-              <span key={o.sku} style={{ gridColumn: "1 / -1", minWidth: 0, overflowWrap: "anywhere", fontSize: 12, paddingLeft: 10, borderLeft: `2px solid ${color.renglon}`, margin: "2px 0 4px 2px" }}>
-                {o.nombre}
-                <br />
-                allá: <b style={{ color: color.tinta, fontWeight: 600 }}>{o.otro}</b>
-                {o.aca && o.alla && o.aca.medida === o.alla.medida && (
-                  <>
-                    <br />
-                    {porMedidaTexto(o.aca)} → {porMedidaTexto(o.alla)}
-                  </>
-                )}{" "}
-                {onOtraMarca && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setElegida(o.sku_alla);
-                      setCambiando(o);
-                    }}
-                    style={{ ...enlace, fontSize: 12, minHeight: 32, color: color.tinta, textDecoration: "underline" }}
-                  >
-                    Cambiar
-                  </button>
-                )}
-              </span>
-            ))}
           </>
         )}
         {conEnvio && (
@@ -617,7 +620,59 @@ export function OtraTienda({
         <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(total(origen))}</span>
         <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(total(destino))}</span>
       </div>
-
+      {cambios.length > 0 && (
+        <div style={{ marginTop: 14 }}>
+          <p style={{ ...lapiz, margin: "0 0 2px", fontSize: 13 }}>
+            {cambios.length === 1 ? "Lo que cambia allá" : `Lo que cambia allá (${cambios.length})`}
+          </p>
+          {cambios.map((c) => {
+            const dentro = (
+              <>
+                <span style={{ minWidth: 0, flex: 1 }}>
+                  <span style={{ ...lapiz, display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12.5 }}>
+                    <span>
+                      {c.tipo ? `${c.tipo} · ` : ""}
+                      {c.marca ? "otra marca" : "otro tamaño"}
+                    </span>
+                    {c.delta && <span style={{ whiteSpace: "nowrap", color: c.masBarato ? color.tinta : color.lapiz }}>{c.delta}</span>}
+                  </span>
+                  <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: color.tinta, margin: "1px 0" }}>{c.cortoAlla}</span>
+                  <span style={{ ...lapiz, display: "block", fontSize: 13 }}>en vez de {c.corto}</span>
+                </span>
+                {c.otra && onOtraMarca && <span aria-hidden style={{ ...lapiz, fontSize: 20, lineHeight: 1 }}>›</span>}
+              </>
+            );
+            const fila: React.CSSProperties = {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              padding: "10px 0",
+              minHeight: 44,
+              borderTop: `1px solid ${color.renglon}`,
+            };
+            return c.otra && onOtraMarca ? (
+              <button
+                key={c.clave}
+                type="button"
+                aria-label={`Cambiar ${c.cortoAlla}`}
+                onClick={() => {
+                  setElegida(c.otra!.sku_alla);
+                  setCambiando(c.otra!);
+                }}
+                className="sc-boton"
+                style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", fontFamily: fuente, ...fila }}
+              >
+                {dentro}
+              </button>
+            ) : (
+              <div key={c.clave} style={fila}>
+                {dentro}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </>
   );
 
@@ -632,7 +687,7 @@ export function OtraTienda({
       {cambiando && (
         <Hoja
           titulo={`Otra marca en ${otra}`}
-          sub={`En vez de: ${cambiando.nombre}${cambiando.aca ? ` · ${porMedidaTexto(cambiando.aca)}` : ""}`}
+          sub={`En vez de ${cambiando.corto ?? cambiando.nombre}${cambiando.aca ? ` · ${porMedidaTexto(cambiando.aca)}` : ""}`}
           onCerrar={() => setCambiando(null)}
           pie={
             <div style={{ display: "grid", gap: 8 }}>
@@ -693,7 +748,7 @@ export function OtraTienda({
                   }}
                 />
                 <span style={{ fontSize: 15, color: color.tinta }}>
-                  {op.nombre}
+                  {op.corto ?? op.nombre}
                   <span style={{ ...lapiz, display: "block", fontSize: 13 }}>
                     {op.precio != null ? soles(op.precio) : ""}
                     {op.porMedida ? ` · ${porMedidaTexto(op.porMedida)}` : ""}
@@ -741,8 +796,8 @@ export function OtraTienda({
         >
           {otrasMarcas.map((o) => (
             <div key={o.sku} style={{ padding: "10px 0", borderBottom: `1px solid ${color.renglon}` }}>
-              <span style={{ ...lapiz, display: "block", fontSize: 13 }}>{o.nombre}</span>
-              <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta }}>→ {o.otro}</span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta, display: "block" }}>{o.cortoAlla ?? o.otro}</span>
+              <span style={{ ...lapiz, display: "block", fontSize: 13 }}>en vez de {o.corto ?? o.nombre}</span>
             </div>
           ))}
         </Hoja>

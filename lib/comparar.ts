@@ -37,7 +37,9 @@ import {
   porMedida,
   semejanzaOtraMarca,
   tamanoTotal,
+  nombreCorto,
   textoTamano,
+  tituloDeTipo,
   type PorMedida,
 } from "@/lib/homologar";
 import { comoEs, motivoFuera, preferenciasVacias, type MisPreferencias } from "@/lib/mis-preferencias";
@@ -58,14 +60,18 @@ export type LineaAComparar = {
 
 // Otra marca del mismo tipo (PO, 2026-12-06): va aparte, con el precio por
 // kilo de los dos lados y las demás que sirven, para «Cambiar».
-export type OtraMarca = {
+// Lo que la tarjeta muestra de cada cambio, corto (Fiore, 2026-12-06: «está muy
+// cargado»): el tipo una vez, y de cada lado marca + lo que lo distingue + tamaño.
+export type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida };
+
+export type OtraMarca = Corto & {
   sku: string; // el de acá
   nombre: string;
   otro: string; // lo que va allá, con cuántos si no es uno por uno
   sku_alla: string;
   aca?: PorMedida;
   alla?: PorMedida;
-  opciones: { sku: string; nombre: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
+  opciones: { sku: string; nombre: string; corto: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
 };
 
 export type LadoComparado = {
@@ -81,7 +87,7 @@ export type Comparacion = {
   comparados: number; // el MISMO producto en las dos
   // Parecidos que entran en la cuenta, marcados (aprobado por la PO el
   // 2026-11-28): misma marca y tipo, otro tamaño o una palabra de más.
-  parecidos: { nombre: string; otro: string }[];
+  parecidos: ({ nombre: string; otro: string } & Partial<Corto>)[];
   otrasMarcas: OtraMarca[];
   origen: LadoComparado;
   destino: LadoComparado;
@@ -394,8 +400,15 @@ export async function comparar(
       const eq = equivalentes.get(l.sku)!;
       const kg = porKiloAlla.get(eq.sku!);
       const peso = formatearCantidad(kilos(l), "kg");
+      const n = alla.get(l.sku);
+      const aca = porMedida(l.nombre, precioAca.get(l.sku));
       return {
         nombre: l.nombre,
+        tipo: tituloDeTipo(l),
+        corto: nombreCorto(l),
+        cortoAlla: esOtroPaso(l) ? `${nombreCorto(eq)} · ${peso}` : `${n && n !== l.unidades ? `${n} × ` : ""}${nombreCorto(eq)}`,
+        aca: esOtroPaso(l) ? (precioAca.get(l.sku) ? { precio: precioAca.get(l.sku)!, medida: "kg" as const } : undefined) : aca,
+        alla: esOtroPaso(l) ? (kg ? { precio: kg, medida: "kg" as const } : undefined) : porMedida(eq.nombre, precioAlla.get(eq.sku!)),
         otro: esOtroPaso(l) && kg
           ? `${eq.nombre ?? ""} · ${peso} a S/ ${kg.toFixed(2)} el kg`
           : alla.has(l.sku) && porMedida(eq.nombre, precioAlla.get(eq.sku!))
@@ -406,9 +419,13 @@ export async function comparar(
     otrasMarcas: deOtraMarca.map((l) => {
       const eq = equivalentes.get(l.sku)!;
       const c = criterio(prefs);
+      const n = alla.get(l.sku);
       return {
         sku: l.sku,
         nombre: l.nombre,
+        tipo: tituloDeTipo(l),
+        corto: nombreCorto(l),
+        cortoAlla: `${n && n !== l.unidades ? `${n} × ` : ""}${nombreCorto(eq)}`,
         otro: cuantos(l, eq),
         sku_alla: eq.sku!,
         aca: porMedida(l.nombre, precioAca.get(l.sku) ?? l.precio),
@@ -416,6 +433,7 @@ export async function comparar(
         opciones: (otras.get(l.sku) ?? []).map((o) => ({
           sku: o.sku!,
           nombre: o.nombre ?? "",
+          corto: nombreCorto(o),
           precio: o.sku === eq.sku ? precioAlla.get(o.sku!) ?? o.precio : o.precio,
           porMedida: porMedida(o.nombre, o.sku === eq.sku ? precioAlla.get(o.sku!) ?? o.precio : o.precio),
           favorita: c.favorita(o) || undefined,
