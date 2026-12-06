@@ -8,6 +8,7 @@
 import { useState } from "react";
 import Hoja from "@/app/ui/Hoja";
 import Boton from "@/app/ui/Boton";
+import { Tachado } from "@/app/ui/Lapiz";
 import { color, lapiz, radio } from "@/app/ui/sistema";
 import { formatearCantidad } from "@/lib/cantidades";
 import {
@@ -418,8 +419,9 @@ function Renglon({
         </span>
       </button>
       <span style={{ flex: 1, minWidth: 0, opacity: marcado ? 0.55 : 1 }}>
-        <span style={{ display: "block", fontSize: 15.5, color: color.tinta, textDecoration: marcado ? "line-through" : "none", overflowWrap: "anywhere" }}>
-          {nombre}
+        <span style={{ display: "block", fontSize: 15.5, color: color.tinta, overflowWrap: "anywhere" }}>
+          {/* Lo comprado se tacha a lápiz, no con raya de imprenta (2026-12-05). */}
+          <Tachado activo={!!marcado}>{nombre}</Tachado>
           {cantidad && <span style={{ ...lapiz, fontSize: 13.5, fontVariantNumeric: "tabular-nums" }}> × {cantidad}</span>}
         </span>
         {quien && <span style={{ ...lapiz, fontSize: 12, display: "block" }}>{marcado ? `Comprado ${quien}` : quien}</span>}

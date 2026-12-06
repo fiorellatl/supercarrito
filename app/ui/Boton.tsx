@@ -39,7 +39,9 @@ const formas: Record<Variante, CSSProperties> = {
     fontWeight: 700,
     fontSize: 15.5,
     padding: "14px 22px",
-    boxShadow: `0 4px 0 ${color.papaya}`,
+    // Más alto que el resto y con su base roja en CSS (.sc-lleno): al tocarlo
+    // se hunde sobre ella (revisión de tendencias, 2026-12-05).
+    minHeight: 52,
   },
   fantasma: {
     border: `1px solid ${color.renglon}`,
@@ -65,7 +67,7 @@ export default function Boton({
   return (
     <button
       {...props}
-      className={`sc-boton ${props.className ?? ""}`}
+      className={`sc-boton${variante === "lleno" ? " sc-lleno" : ""} ${props.className ?? ""}`}
       style={{
         ...base,
         ...formas[variante],

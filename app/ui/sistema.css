@@ -170,6 +170,14 @@ nav,
 .sc-boton { transition: transform 90ms ease, border-color 140ms ease, background 140ms ease; }
 .sc-boton:active:not(:disabled) { transform: translateY(1px); }
 .sc-boton:disabled { cursor: default; }
+/* La acción principal se siente (revisión de tendencias, 2026-12-05, sobre la
+   investigación de Material 3 Expressive): está apoyada en su base roja y, al
+   tocarla, se hunde 3 px sobre ella. Solo transform y sombra; sin movimiento
+   para quien lo pidió. */
+.sc-lleno { box-shadow: 0 4px 0 var(--papaya); transition: transform 90ms ease, box-shadow 90ms ease, background 140ms ease; }
+.sc-lleno:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--papaya); }
+.sc-lleno:disabled { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .sc-lleno { transition: none; } }
 
 /* El foco se ve. Papaya, que es exactamente donde va el dedo. */
 .sc-boton:focus-visible,
@@ -532,7 +540,7 @@ nav,
 @keyframes sc-k-aqui { from { background-color: rgba(232, 65, 44, .14); } to { background-color: transparent; } }
 .sc-k-libreta textarea.sc-k-aqui { animation: sc-k-aqui 1.2s ease-out both; }
 .sc-k-armar { width: 100%; background: var(--carbon); color: var(--boleta); border: 0; border-radius: 8px; padding: 16px; font-family: inherit; font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 4px 0 var(--rojo); transition: transform .15s ease-out, box-shadow .15s ease-out; }
-.sc-k-armar:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--rojo); }
+.sc-k-armar:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rojo); }
 .sc-k-armar:focus-visible, .sc-k-atajo:focus-visible { outline: 3px solid var(--rojo); outline-offset: 4px; }
 
 .sc-k-supers { padding-bottom: 48px; }
@@ -939,3 +947,18 @@ nav,
 .sc-boleta-ejemplo { position: relative; font-family: 'Space Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; color: var(--lapiz2, #6B675F); }
 .sc-boleta-ejemplo::after { content: ""; position: absolute; inset: 18px 10px 30px; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(20,20,20,.35) 50%, transparent calc(50% + 1px)); pointer-events: none; }
 .sc-cartelito:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Transiciones del navegador (revisión de tendencias, 2026-12-05). La página no
+   se funde entera: solo viaja lo que tiene nombre (la foto del renglón a la
+   hoja). Al cambiar de pestaña, sí: un fundido corto. Con movimiento reducido
+   conTransicion() ni las empieza. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+html.sc-vt-pestana::view-transition-old(root) { animation: sc-vt-sale 150ms ease-in both; }
+html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms ease-out both; }
+@keyframes sc-vt-sale { to { opacity: 0; } }
+@keyframes sc-vt-entra { from { opacity: 0; } }
+::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.22,.61,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

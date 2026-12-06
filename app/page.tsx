@@ -84,7 +84,7 @@ import type { LineaAValorar, Tienda } from "@/lib/tienda";
 import { casaVacia, crearCasa, monograma, saludo, tieneCasa, type Casa } from "@/lib/casa";
 import { repositorioCasa } from "@/lib/perfil-store";
 
-import { color, fuente, lapiz, plata, rotulo, soles } from "@/app/ui/sistema";
+import { color, fuente, lapiz, plata, rotulo, soles, tic, conTransicion, nombreVt } from "@/app/ui/sistema";
 import Aviso from "@/app/ui/Aviso";
 import Bienvenida, { type Entrada } from "@/app/ui/Bienvenida";
 import Regreso from "@/app/ui/Regreso";
@@ -451,7 +451,12 @@ export default function App() {
   // «Empezar», un atajo o la barra.
   const [abriendo, setAbriendo] = useState(true);
   const [pestanaSemana, setPestanaSemana] = useState<LugarSemana>("semana");
-  const [hoja, setHoja] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
+  const [hoja, setHojaSeco] = useState<{ tipo: "cantidad" | "opciones"; ingrediente: string } | null>(null);
+  // Abrir y cerrar la hoja pasa por una transición del navegador: la foto del
+  // producto viaja del renglón a la hoja y vuelve (revisión de tendencias,
+  // 2026-12-05). Sin soporte o con movimiento reducido, es seco como antes.
+  const setHoja = (h: { tipo: "cantidad" | "opciones"; ingrediente: string } | null) =>
+    conTransicion(() => setHojaSeco(h));
   const [ultimaCompra, setUltimaCompra] = useState<{ n: number; quedaron: number } | null>(null);
   // Lo que se enseña después del salto: una foto del momento, porque en cuanto
   // se entrega la lista se resuelve y Revisar ya no tiene qué comparar.
@@ -1086,6 +1091,10 @@ export default function App() {
   // La barra de abajo: cuatro lugares. Semana y Recetas son la misma pantalla
   // (el planificador) abierta en otra pestaña; se cambian también arriba.
   function irA(l: Lugar) {
+    // Cambiar de pestaña funde una pantalla en la otra (150 ms), sin saltos.
+    conTransicion(() => irASeco(l), "sc-vt-pestana");
+  }
+  function irASeco(l: Lugar) {
     if (l === "semana" || l === "recetas") {
       setPestanaSemana(l);
       setSemanaAbierta(true);
@@ -1610,6 +1619,7 @@ export default function App() {
 
   // La captura de señal: corregir es el mecanismo de aprendizaje, no un fallo.
   function corregir(ingrediente: string, nuevo: ProductoWong) {
+    tic();
     const antes = items?.find((it) => it.ingrediente === ingrediente);
     const candidatos = antes?.candidatos ?? [];
     // El renglón dice «lo acabas de elegir»: no hace falta un aviso encima.
@@ -2145,6 +2155,7 @@ export default function App() {
         decision={decision}
         orden={i}
         mostrarPara={!nombreDice(it.elegido?.nombre, deLaLinea > 1 ? it.ingrediente : l.texto)}
+        vt={hoja?.ingrediente === it.ingrediente ? undefined : nombreVt(it.ingrediente)}
         conTarjeta={it.fuera ? undefined : tarjetaDeLaFamilia(it.elegido, perfil)}
         onCantidad={
           estado === "confirmado" && !it.fuera

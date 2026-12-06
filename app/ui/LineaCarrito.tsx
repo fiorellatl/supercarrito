@@ -42,7 +42,9 @@ export default function LineaCarrito({
   faltaElegir,
   conTarjeta,
   cadena = "tu supermercado",
+  vt,
 }: {
+  vt?: string; // nombre de transición de la foto (viaja a la hoja de elegir)
   cadena?: string; // el súper de la familia: «buscando en Metro…», no siempre Wong
   // El precio con la tarjeta de la familia, tal como lo publica la tienda.
   conTarjeta?: ConTarjeta;
@@ -129,10 +131,10 @@ export default function LineaCarrito({
           style={{ display: "block", flex: "0 0 auto" }}
           aria-label={`Ver ${producto.nombre ?? ingrediente} en ${cadena}`}
         >
-          <Foto src={producto.imagen} alt={producto.nombre ?? ingrediente} apagada={agotado} />
+          <Foto src={producto.imagen} alt={producto.nombre ?? ingrediente} apagada={agotado} vt={vt} />
         </a>
       ) : (
-        <Foto src={producto?.imagen} alt={producto?.nombre ?? ingrediente} apagada={agotado} porElegir={faltaElegir && !producto} />
+        <Foto src={producto?.imagen} alt={producto?.nombre ?? ingrediente} apagada={agotado} porElegir={faltaElegir && !producto} vt={producto ? vt : undefined} />
       )}
 
       <div style={{ flex: 1, minWidth: 0 }}>
