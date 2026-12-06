@@ -37,7 +37,7 @@ import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, f
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId } from "../../lib/compartir.ts";
 import { queContar, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
-import { faltan as faltanEncuesta, limpiar as limpiarEncuesta } from "../../lib/encuesta.ts";
+import { faltan as faltanEncuesta, limpiar as limpiarEncuesta, resumir as resumirEncuesta } from "../../lib/encuesta.ts";
 import { juntarPreferencias, marcaParaSugerir, opcionesCon, parecidoMasBarato, sanearPreferencias, veredicto, type MisPreferencias } from "../../lib/mis-preferencias.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
 import limites from "../../data/distritos-limites.json" with { type: "json" };
@@ -308,6 +308,20 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       // La encuesta (/encuesta): qué falta para mandar y qué viaja.
       encuestaFalta: (r: Record<string, string>) => faltanEncuesta(r),
       encuestaViaja: (r: Record<string, string>) => limpiarEncuesta(r),
+      // Leer la encuesta (/encuesta/respuestas): total y, por pregunta, lo que
+      // se dibuja. Las abiertas, como «fecha texto».
+      encuestaResumen: (filas: { creada: string; respuestas: Record<string, string> }[]) => {
+        const r = resumirEncuesta(filas);
+        return {
+          total: r.total,
+          ...Object.fromEntries(
+            r.preguntas.map((p) => [
+              p.id,
+              p.tipo === "larga" ? p.textos.map((t) => `${t.creada} ${t.texto}`) : p.tipo === "escala" ? { conteo: p.conteo, promedio: p.promedio } : p.conteo,
+            ])
+          ),
+        };
+      },
       juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
       // Mis preferencias (lib/mis-preferencias.ts): lo que se excluye, lo que
       // va primero, el parecido más barato y la marca que se nota sola.
