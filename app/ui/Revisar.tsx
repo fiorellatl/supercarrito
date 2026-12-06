@@ -29,6 +29,7 @@ import distritos from "@/data/distritos.json";
 import { CADENA_POR_DEFECTO, cadenasDisponibles } from "@/lib/cadenas";
 import { PRIME_EN_LA_COMPRA, primeEnEnvio, type ConPrime } from "@/lib/prime";
 import { Dice } from "@/app/ui/Elenco";
+import { Circulo, Tachado } from "@/app/ui/Lapiz";
 
 export const OTRO_DISTRITO = "Otro distrito";
 
@@ -44,7 +45,9 @@ export type Lado = {
   total?: number;
   iguales?: number;
   parecidos?: number;
-  envio?: { hay: boolean; precio?: number };
+  // desde/hasta: la primera franja a ese precio (revisión de tendencias,
+  // 2026-12-05: saber cuándo llega ANTES de ir a pagar, en cada supermercado).
+  envio?: { hay: boolean; precio?: number; desde?: string; hasta?: string };
 };
 
 export type EstadoComparar =
@@ -515,7 +518,7 @@ export function OtraTienda({
           fontVariantNumeric: "tabular-nums",
         }}
       >
-        <span>
+        <span style={{ whiteSpace: "nowrap" }}>
           Comparé {comparados + parecidos.length} de {todos}
         </span>
         <span style={{ textAlign: "right" }}>{nombreCadena(origen.tienda)}</span>
@@ -544,6 +547,13 @@ export function OtraTienda({
             <span>Envío</span>
             <span style={{ textAlign: "right" }}>{envioDe(origen)}</span>
             <span style={{ textAlign: "right", color: color.tinta }}>{envioDe(destino)}</span>
+            {(origen.envio?.desde || destino.envio?.desde) && (
+              <>
+                <span>Llega</span>
+                <span style={{ textAlign: "right" }}><Llega texto={franja(origen.envio?.desde, origen.envio?.hasta)} /></span>
+                <span style={{ textAlign: "right", color: color.tinta }}><Llega texto={franja(destino.envio?.desde, destino.envio?.hasta)} /></span>
+              </>
+            )}
           </>
         )}
         <span style={{ fontWeight: 700, color: color.tinta }}>Total</span>
@@ -559,7 +569,14 @@ export function OtraTienda({
       <div style={tarjeta(true)}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
-          <Sello>{etiqueta}</Sello>
+          {/* Lo que conviene, encerrado a lápiz como en una boleta (2026-12-05). */}
+          {masBarata ? (
+            <Circulo>
+              <span style={{ fontSize: 14, fontWeight: 700, color: color.tinta, whiteSpace: "nowrap" }}>{etiqueta}</span>
+            </Circulo>
+          ) : (
+            <Sello>{etiqueta}</Sello>
+          )}
         </div>
         {cuenta}
         {sinComparar}
@@ -1054,8 +1071,8 @@ export function HojaTottus({
                 style={{ width: 22, height: 22, flex: "0 0 auto", accentColor: color.tinta }}
               />
               <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: 14, fontWeight: 700, textDecoration: hecho ? "line-through" : "none" }}>
-                  {l.nombre}
+                <span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>
+                  <Tachado activo={hecho}>{l.nombre}</Tachado>
                 </span>
                 <span style={{ ...lapiz, display: "block", fontVariantNumeric: "tabular-nums" }}>
                   {l.unidades} × {soles(l.precio)}
@@ -1075,5 +1092,17 @@ export function HojaTottus({
         })}
       </div>
     </Hoja>
+  );
+}
+
+/** «mañana 9–11 am»: si no cabe, parte entre el día y la hora, nunca dentro de la hora. */
+function Llega({ texto }: { texto: string | null | undefined }) {
+  if (!texto) return <>—</>;
+  const m = texto.match(/^(.*?)\s*(\S+ (?:am|pm))$/);
+  if (!m) return <>{texto}</>;
+  return (
+    <>
+      {m[1]} <span style={{ whiteSpace: "nowrap" }}>{m[2]}</span>
+    </>
   );
 }

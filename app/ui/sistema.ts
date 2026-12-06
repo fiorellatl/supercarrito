@@ -9,6 +9,7 @@
 //    Misma tipografía para ambos; la diferencia la hacen color y peso, de forma
 //    que el producto nunca puede fingir ser ella.
 
+import { flushSync } from "react-dom";
 import type { CSSProperties } from "react";
 
 // Estilo «puesto de mercado» (elegido por la PO, 2026-11-26): toldo rojo
@@ -121,4 +122,61 @@ export const radio = { boton: 999, hoja: 26, foto: 12, fotoGrande: 14, fila: 16 
 
 export function soles(n: number): string {
   return `S/ ${n.toFixed(2)}`;
+}
+
+// Un toque en la mano al elegir un producto (revisión de tendencias,
+// 2026-12-05). Solo vibra donde el navegador deja (Android); en iPhone no hace
+// nada y no pasa nada. 10 ms: se siente, no molesta.
+export function tic() {
+  try {
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(10);
+  } catch {
+    // sin vibración, sin problema
+  }
+}
+
+// Transiciones nativas del navegador (revisión de tendencias, 2026-12-05).
+// Sin soporte (o con movimiento reducido), el cambio pasa seco, como antes.
+// `clase` se pone en <html> mientras dura, para elegir qué se anima en CSS:
+// por defecto nada (solo lo que tenga view-transition-name, como la foto que
+// viaja del renglón a la hoja); «sc-vt-pestana» funde al cambiar de pestaña.
+export function conTransicion(cambio: () => void, clase?: string) {
+  const doc = typeof document !== "undefined" ? (document as Document & {
+    startViewTransition?: (f: () => void) => {
+      finished: Promise<void>;
+      ready?: Promise<void>;
+      updateCallbackDone?: Promise<void>;
+    };
+  }) : undefined;
+  const quieto =
+    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!doc?.startViewTransition || quieto) {
+    cambio();
+    return;
+  }
+  if (clase) doc.documentElement.classList.add(clase);
+  try {
+    // flushSync: React pinta el cambio ya, dentro de la transición, para que
+    // el navegador tome la foto «nueva» (con requestAnimationFrame se trababa:
+    // durante la transición el navegador no pinta cuadros).
+    const t = doc.startViewTransition(() => flushSync(cambio));
+    // Una transición que se salta (otra empezó encima) no es un error de la app.
+    t.ready?.catch(() => {});
+    t.updateCallbackDone?.catch(() => {});
+    t.finished.catch(() => {}).finally(() => clase && doc.documentElement.classList.remove(clase));
+  } catch {
+    if (clase) doc.documentElement.classList.remove(clase);
+    cambio();
+  }
+}
+
+// «leche gloria» → «sc-foto-leche-gloria»: un nombre válido para CSS.
+export function nombreVt(ingrediente: string) {
+  const base = ingrediente
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `sc-foto-${base || "x"}`;
 }

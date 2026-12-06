@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { color, lapiz, soles } from "@/app/ui/sistema";
+import { color, lapiz, soles, nombreVt } from "@/app/ui/sistema";
 import { etiquetaUnitaria } from "@/lib/cantidades";
 import { ElegirCantidad } from "@/app/ui/HojaCantidad";
 import type { ProductoWong } from "@/lib/catalog";
@@ -173,7 +173,7 @@ export default function HojaOpciones({
               minHeight: 44,
             }}
           >
-            <Foto src={o.imagen} alt={o.nombre ?? ingrediente} grande apagada={agotado} />
+            <Foto src={o.imagen} alt={o.nombre ?? ingrediente} grande apagada={agotado} vt={o.sku === elegidaSku ? nombreVt(ingrediente) : undefined} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <span
                 style={{

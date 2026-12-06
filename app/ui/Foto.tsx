@@ -19,7 +19,11 @@ export default function Foto({
   grande = false,
   apagada = false,
   porElegir = false,
+  vt,
 }: {
+  // Nombre de transición: la misma foto en el renglón y en la hoja viaja de un
+  // lugar al otro (revisión de tendencias, 2026-12-05).
+  vt?: string;
   src?: string;
   alt: string;
   grande?: boolean;
@@ -44,6 +48,7 @@ export default function Foto({
         display: "grid",
         placeItems: "center",
         overflow: "hidden",
+        viewTransitionName: vt,
       }}
     >
       {src ? (
