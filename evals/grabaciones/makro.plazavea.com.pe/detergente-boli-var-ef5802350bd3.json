@@ -1,0 +1,9 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=detergente%20bol%C3%ADvar&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:42.033Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:/399/400/&fq=B:57925&ft=detergente",
+  "products": []
+ }
+}

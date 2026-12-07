@@ -626,6 +626,173 @@
    },
    "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
   },
+ {
+  "id": "B-088",
+  "titulo": "«curitas» en Makro: no lo encontré, no un quitaesmalte",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "curitas",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "."
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
+ },
+ {
+  "id": "B-089",
+  "titulo": "«hilo dental» en Makro: no lo encontré, no papas al hilo",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "hilo dental",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "."
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
+ },
+ {
+  "id": "B-090",
+  "titulo": "«comida de perro» en Wong sigue trayendo alimento para perro",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "comida de perro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "perro"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
+ },
+ {
+  "id": "B-091",
+  "titulo": "«manteca» en Wong sigue trayendo mantequilla",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "manteca"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "manteca|mantequilla"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
+ },
+ {
+  "id": "B-092",
+  "titulo": "«uva» en Metro: no lo encontré, no un arándano",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "uva",
+   "cadena": "metro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "."
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
+ },
+ {
+  "id": "B-093",
+  "titulo": "«cerveza» en Wong empieza por una nacional",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "cerveza"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "cerveza",
+     "noNombre": "stella|heineken|corona|budweiser|schofferhofer"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
+ },
+ {
+  "id": "B-094",
+  "titulo": "«cerveza» en Plaza Vea empieza por una nacional",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "cerveza",
+   "cadena": "plazavea"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "cerveza",
+     "noNombre": "stella|heineken|corona|budweiser"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
+ },
+ {
+  "id": "B-095",
+  "titulo": "«detergente bolívar» en Makro trae Bolívar",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "detergente bolívar",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "bol[ií]var"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-06: la marca escrita manda; Makro traía Sapolio."
+ },
   {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",

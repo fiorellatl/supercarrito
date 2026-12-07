@@ -1,0 +1,903 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=cerveza&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:41.977Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101922127",
+    "productName": "Cerveza Artesanal Zupay Belgian Tripel 325ml",
+    "brand": "CERVEZA ARTESANAL ZUPAY",
+    "linkText": "cerveza-artesanal-zupay-belgian-tripel-325ml-101922127",
+    "link": "/cerveza-artesanal-zupay-belgian-tripel-325ml-101922127/p",
+    "productReference": "",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Artesanales/"
+    ],
+    "items": [
+     {
+      "itemId": "12272344",
+      "name": "Cerveza Artesanal Zupay Belgian Tripel 325ml",
+      "measurementUnit": "un",
+      "ean": "2020104",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/33865238/image-0fb9306a9b434e70b03a3d8327cd0339.jpg?v=639070226962930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101922125",
+    "productName": "Cerveza Artesanal Zupay Fruit Beer 325ml",
+    "brand": "CERVEZA ARTESANAL ZUPAY",
+    "linkText": "cerveza-artesanal-zupay-fruit-beer-325ml-101922125",
+    "link": "/cerveza-artesanal-zupay-fruit-beer-325ml-101922125/p",
+    "productReference": "",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Artesanales/"
+    ],
+    "items": [
+     {
+      "itemId": "12272342",
+      "name": "Cerveza Artesanal Zupay Fruit Beer 325ml",
+      "measurementUnit": "un",
+      "ean": "2020103",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/33865228/image-46c7b5103904424eacce4048386dde3d.jpg?v=639070226104970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5316",
+    "productName": "Cerveza PILSEN Lata 355ml Pack 12un",
+    "brand": "PILSEN",
+    "linkText": "cerveza-pilsen-12-pack-lata-355ml",
+    "link": "/cerveza-pilsen-12-pack-lata-355ml/p",
+    "productReference": "979253",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "5512",
+      "name": "Cerveza PILSEN Lata 355ml Pack 12un",
+      "measurementUnit": "un",
+      "ean": "7753749000697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708815/979253.jpg?v=639149958323670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100152738",
+    "productName": "Cerveza PILSEN Callao Botella 305ml Paquete 6un",
+    "brand": "PILSEN",
+    "linkText": "cerveza-pilsen-callao-botella-305ml-paquete-6un",
+    "link": "/cerveza-pilsen-callao-botella-305ml-paquete-6un/p",
+    "productReference": "20253490",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "10256606",
+      "name": "Cerveza PILSEN Callao Botella 305ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005968",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711345/20253490.jpg?v=639149967295130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101199591",
+    "productName": "Cerveza CUSQUEÑA Trigo Botella 310ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-trigo-botella-310ml-paquete-6un-20253487",
+    "link": "/cerveza-cusquena-trigo-botella-310ml-paquete-6un-20253487/p",
+    "productReference": "20253487",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "11576591",
+      "name": "Cerveza CUSQUEÑA Trigo Botella 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005982",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36726867/20253487.jpg?v=639293245958000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99959625",
+    "productName": "Cerveza PILSEN Lata 473ml Paquete 6un",
+    "brand": "PILSEN",
+    "linkText": "cerveza-pilsen-lata-473ml-paquete-6un",
+    "link": "/cerveza-pilsen-lata-473ml-paquete-6un/p",
+    "productReference": "20205639",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "10053561",
+      "name": "Cerveza PILSEN Lata 473ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749004961",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711207/20205639.jpg?v=639149966246070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.2,
+         "ListPrice": 34.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101199590",
+    "productName": "Cerveza CUSQUEÑA Negra Botella 310ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-negra-botella-310ml-paquete-6un-20253492",
+    "link": "/cerveza-cusquena-negra-botella-310ml-paquete-6un-20253492/p",
+    "productReference": "20253492",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "11576590",
+      "name": "Cerveza CUSQUEÑA Negra Botella 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005999",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36726866/20253492.jpg?v=639293245953000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101071462",
+    "productName": "Cerveza HEINEKEN Lata 310ml Paquete 12un",
+    "brand": "HEINEKEN",
+    "linkText": "cerveza-heineken-lata-310ml-paquete-12un",
+    "link": "/cerveza-heineken-lata-310ml-paquete-12un/p",
+    "productReference": "20426042",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "11439179",
+      "name": "Cerveza HEINEKEN Lata 310ml Paquete 12un",
+      "measurementUnit": "un",
+      "ean": "7759847000737",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35940997/20426042.jpg?v=639234445437070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13246",
+    "productName": "Cerveza CORONA Extra Botella 330ml 6 Pack",
+    "brand": "CORONA",
+    "linkText": "cerveza-corona-6-pack-botella-355ml",
+    "link": "/cerveza-corona-6-pack-botella-355ml/p",
+    "productReference": "755306",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "11540",
+      "name": "Cerveza CORONA Extra Botella 330ml 6 Pack",
+      "measurementUnit": "un",
+      "ean": "7501064191398",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708792/755306.jpg?v=639149958240000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.9,
+         "ListPrice": 32.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "#PAGAXLLEVAY#[30345330]07/12/26 DSCTO%:37.59 SUCUR:264",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList1",
+              "value": "11540"
+             },
+             {
+              "name": "SkuIdsList2",
+              "value": "11439180"
+             }
+            ],
+            "minimumQuantity": 1
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscountSkusList1",
+              "value": "0"
+             },
+             {
+              "name": "PercentualDiscountSkusList2",
+              "value": "37.59"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5407",
+    "productName": "Cerveza PILSEN 6 Pack Lata 355ml",
+    "brand": "PILSEN",
+    "linkText": "cerveza-pilsen-6-pack-lata-355ml",
+    "link": "/cerveza-pilsen-6-pack-lata-355ml/p",
+    "productReference": "20055168",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "5587",
+      "name": "Cerveza PILSEN 6 Pack Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708805/20055168.jpg?v=639149958285500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101199589",
+    "productName": "Cerveza CUSQUEÑA Dorada Botella 310ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-dorada-botella-310ml-paquete-6un-20253493",
+    "link": "/cerveza-cusquena-dorada-botella-310ml-paquete-6un-20253493/p",
+    "productReference": "20253493",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "11576589",
+      "name": "Cerveza CUSQUEÑA Dorada Botella 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005975",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36726865/20253493.jpg?v=639293245944400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5284",
+    "productName": "Cerveza STELLA ARTOIS Botella 330ml 6 Pack",
+    "brand": "STELLA ARTOIS",
+    "linkText": "cerveza-stella-artois-6-pack-botella-330ml",
+    "link": "/cerveza-stella-artois-6-pack-botella-330ml/p",
+    "productReference": "948889",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "5157",
+      "name": "Cerveza STELLA ARTOIS Botella 330ml 6 Pack",
+      "measurementUnit": "un",
+      "ean": "7501064199158",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708807/948889.jpg?v=639149958294700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.9,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5579",
+    "productName": "Cerveza CORONITA 6Pack Botella 210ml",
+    "brand": "CORONA",
+    "linkText": "cerveza-coronita-6-pack-botella-207ml",
+    "link": "/cerveza-coronita-6-pack-botella-207ml/p",
+    "productReference": "20040132",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "5531",
+      "name": "Cerveza CORONITA 6Pack Botella 210ml",
+      "measurementUnit": "un",
+      "ean": "80660954011",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708801/20040132.jpg?v=639149958271130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50732",
+    "productName": "Cerveza CUSQUEÑA Trigo 6 Pack Lata 355ml",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-trigo-6-pack-lata-355ml",
+    "link": "/cerveza-cusquena-trigo-6-pack-lata-355ml/p",
+    "productReference": "20173643",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "51799",
+      "name": "Cerveza CUSQUEÑA Trigo 6 Pack Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34710992/20173643.jpg?v=639149964794000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.9,
+         "ListPrice": 25.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101101938",
+    "productName": "Cerveza BUDWEISER Paquete 6un Lata 355ml",
+    "brand": "BUDWEISER",
+    "linkText": "cerveza-budweiser-paquete-6un-lata-355ml",
+    "link": "/cerveza-budweiser-paquete-6un-lata-355ml/p",
+    "productReference": "20427551",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "11473622",
+      "name": "Cerveza BUDWEISER Paquete 6un Lata 355ml",
+      "measurementUnit": "un",
+      "ean": "7753749008402",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711792/20427551.jpg?v=639149970587870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 27,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5387",
+    "productName": "Cerveza HEINEKEN Botella 330ml Pack 6un",
+    "brand": "HEINEKEN",
+    "linkText": "cerveza-heineken-premium-6-pack-botella-330ml",
+    "link": "/cerveza-heineken-premium-6-pack-botella-330ml/p",
+    "productReference": "407618",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "5112",
+      "name": "Cerveza HEINEKEN Botella 330ml Pack 6un",
+      "measurementUnit": "un",
+      "ean": "8712000030605",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708826/407618.jpg?v=639149958358030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.5,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100014830",
+    "productName": "Cerveza CUSQUEÑA Negra Botella 310ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-negra-botella-310ml-paquete-6un",
+    "link": "/cerveza-cusquena-negra-botella-310ml-paquete-6un/p",
+    "productReference": "20210046",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "10113527",
+      "name": "Cerveza CUSQUEÑA Negra Botella 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005395",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711270/20210046.jpg?v=639149966677500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101239609",
+    "productName": "Cerveza TRES CRUCES Lager Lata 355ml Paquete 12un",
+    "brand": "TRES CRUCES",
+    "linkText": "cerveza-tres-cruces-lager-lata-355ml-paquete-12un",
+    "link": "/cerveza-tres-cruces-lager-lata-355ml-paquete-12un/p",
+    "productReference": "20468440",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "11616475",
+      "name": "Cerveza TRES CRUCES Lager Lata 355ml Paquete 12un",
+      "measurementUnit": "un",
+      "ean": "7759847000843",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711890/20468440.jpg?v=639149971342230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 37.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101071463",
+    "productName": "Cerveza CORONA Cero sin Alcohol Botella 355ml Paquete 6un",
+    "brand": "CORONA",
+    "linkText": "cerveza-corona-cero-sin-alcohol-botella-355ml-paquete-6un",
+    "link": "/cerveza-corona-cero-sin-alcohol-botella-355ml-paquete-6un/p",
+    "productReference": "20426041",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "11439180",
+      "name": "Cerveza CORONA Cero sin Alcohol Botella 355ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7503044233173",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711737/20426041.jpg?v=639149970183800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.9,
+         "ListPrice": 33.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101202404",
+    "productName": "Cerveza de Maíz KLAUHOFF Lata 310ml Paquete 6un",
+    "brand": "KLAUHOFF",
+    "linkText": "cerveza-de-maiz-klauhoff-lata-310ml-paquete-6un",
+    "link": "/cerveza-de-maiz-klauhoff-lata-310ml-paquete-6un/p",
+    "productReference": "20393856",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "11579301",
+      "name": "Cerveza de Maíz KLAUHOFF Lata 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7759847000683",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711597/20393856.jpg?v=639149969114200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "42602",
+    "productName": "Cerveza HEINEKEN Barril 5 L",
+    "brand": "HEINEKEN",
+    "linkText": "cerveza-heineken-barril-5l",
+    "link": "/cerveza-heineken-barril-5l/p",
+    "productReference": "915508",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "42843",
+      "name": "Cerveza HEINEKEN Barril 5 L",
+      "measurementUnit": "un",
+      "ean": "8712000025649",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34710878/915508.jpg?v=639149964007030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 84.9,
+         "ListPrice": 84.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100014832",
+    "productName": "Cerveza CUSQUEÑA Trigo Botella 310ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-trigo-botella-310ml-paquete-6un",
+    "link": "/cerveza-cusquena-trigo-botella-310ml-paquete-6un/p",
+    "productReference": "20210052",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "10113529",
+      "name": "Cerveza CUSQUEÑA Trigo Botella 310ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749005371",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711271/20210052.jpg?v=639149966686270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5317",
+    "productName": "Cerveza CRISTAL Lata 355ml Paquete 12un",
+    "brand": "CRISTAL",
+    "linkText": "cerveza-cristal-12-pack-lata-355ml",
+    "link": "/cerveza-cristal-12-pack-lata-355ml/p",
+    "productReference": "979367",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "5504",
+      "name": "Cerveza CRISTAL Lata 355ml Paquete 12un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34708796/979367.jpg?v=639149958253400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100921105",
+    "productName": "Cerveza CUSQUEÑA Trigo Lata 473ml Paquete 6un",
+    "brand": "CUSQUEÑA",
+    "linkText": "cerveza-cusquena-trigo-lata-473ml-paquete-6un",
+    "link": "/cerveza-cusquena-trigo-lata-473ml-paquete-6un/p",
+    "productReference": "20393466",
+    "categories": [
+     "/Vinos, licores y cervezas/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "11278161",
+      "name": "Cerveza CUSQUEÑA Trigo Lata 473ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7753749007962",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34711587/20393466.jpg?v=639149968993770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.5,
+         "ListPrice": 37.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

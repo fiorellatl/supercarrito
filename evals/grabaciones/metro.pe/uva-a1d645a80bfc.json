@@ -1,0 +1,873 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=uva&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:40.770Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "939153",
+    "productName": "Arándano Blueberry 500 g",
+    "brand": "Intipa Foods",
+    "linkText": "arandano-blueberry-500-g",
+    "link": "/arandano-blueberry-500-g/p",
+    "productReference": "702142",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39179848",
+      "name": "Arándano Blueberry 500 g",
+      "measurementUnit": "un",
+      "ean": "7754110000162",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/328778/BLUEBERRY-X-500-GR-1-242417.jpg?v=638180570194530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.49,
+         "ListPrice": 15.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33571",
+    "productName": "Palta Fuerte Metro x kg",
+    "brand": "Genérico",
+    "linkText": "palta-fuerte-metro-x-kg-71554-2",
+    "link": "/palta-fuerte-metro-x-kg-71554-2/p",
+    "productReference": "71554",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Paltas/"
+    ],
+    "items": [
+     {
+      "itemId": "33483",
+      "name": "Palta Fuerte Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2543820000006",
+      "unitMultiplier": 0.35,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/275816/71554-1.jpg?v=638179302568930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.89,
+         "ListPrice": 13.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33614",
+    "productName": "Plátano de Seda Metro x kg",
+    "brand": "Metro",
+    "linkText": "platano-de-seda-metro-x-kg-2-2",
+    "link": "/platano-de-seda-metro-x-kg-2-2/p",
+    "productReference": "190508",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "33648",
+      "name": "Plátano de Seda Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2549990000006",
+      "unitMultiplier": 0.16,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/276682/Platano-de-Seda-x-kg-1-169255.jpg?v=638179303532800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.69,
+         "ListPrice": 3.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "59009",
+    "productName": "Papaya Metro x kg",
+    "brand": "Genérico",
+    "linkText": "papaya-metro-x-kg-2",
+    "link": "/papaya-metro-x-kg-2/p",
+    "productReference": "758488",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Papayas/"
+    ],
+    "items": [
+     {
+      "itemId": "39140176",
+      "name": "Papaya Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2589990000002",
+      "unitMultiplier": 1.6,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/417246/Papaya-Metro-x-kg--Papaya-Metro-x-kg-1-53553303.jpg?v=639129311448070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.29,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39854",
+    "productName": "Mandarina Costa x kg",
+    "brand": "Metro",
+    "linkText": "mandarina-costa-x-kg-95623-2",
+    "link": "/mandarina-costa-x-kg-95623-2/p",
+    "productReference": "95623",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Naranjas y otros Cítricos/"
+    ],
+    "items": [
+     {
+      "itemId": "39775",
+      "name": "Mandarina Costa x kg",
+      "measurementUnit": "kg",
+      "ean": "2546170000009",
+      "unitMultiplier": 2,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/542252/95623-01-23864.jpg?v=638605821835270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.69,
+         "ListPrice": 5.69,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33613",
+    "productName": "Naranja para Jugo Chanchamayo x kg",
+    "brand": "Genérico",
+    "linkText": "naranja-para-jugo-chanchamayo-x-kg-152606-2",
+    "link": "/naranja-para-jugo-chanchamayo-x-kg-152606-2/p",
+    "productReference": "152606",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Naranjas y otros Cítricos/"
+    ],
+    "items": [
+     {
+      "itemId": "33647",
+      "name": "Naranja para Jugo Chanchamayo x kg",
+      "measurementUnit": "kg",
+      "ean": "2548560000002",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/542251/152606-01-18588.jpg?v=638605821828400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.3,
+         "ListPrice": 3.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2775",
+    "productName": "Pera Packhams x kg",
+    "brand": "Genérico",
+    "linkText": "pera-packhams-x-kg-67287-2",
+    "link": "/pera-packhams-x-kg-67287-2/p",
+    "productReference": "67287",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Manzanas, Peras y Membrillo/"
+    ],
+    "items": [
+     {
+      "itemId": "2777",
+      "name": "Pera Packhams x kg",
+      "measurementUnit": "kg",
+      "ean": "2544210000002",
+      "unitMultiplier": 0.18,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/517440/67287-02-23906.jpg?v=638466831721170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 8.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33560",
+    "productName": "Limón Sutil x kg",
+    "brand": "Genérico",
+    "linkText": "lim-n-sutil-x-kg-152410-2",
+    "link": "/lim-n-sutil-x-kg-152410-2/p",
+    "productReference": "152410",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "33472",
+      "name": "Limón Sutil x kg",
+      "measurementUnit": "kg",
+      "ean": "2549730000006",
+      "unitMultiplier": 2,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/544001/152410-1.jpg?v=638620988568000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.99,
+         "ListPrice": 4.29,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "555259",
+    "productName": "Fresa Entera El Frutero 1kg",
+    "brand": "El Frutero",
+    "linkText": "fresa-entera-el-frutero-1kg-789671",
+    "link": "/fresa-entera-el-frutero-1kg-789671/p",
+    "productReference": "789671",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Frutas Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39153153",
+      "name": "Fresa Entera El Frutero 1kg",
+      "measurementUnit": "un",
+      "ean": "7755499000491",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/545370/789671-1-29207.jpg?v=638624505876770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.99,
+         "ListPrice": 21.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2821",
+    "productName": "Limón x kg",
+    "brand": "Genérico",
+    "linkText": "limon-x-kg-2",
+    "link": "/limon-x-kg-2/p",
+    "productReference": "4029",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2823",
+      "name": "Limón x kg",
+      "measurementUnit": "kg",
+      "ean": "2540880000007",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/543991/4029-1.jpg?v=638620980220400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.99,
+         "ListPrice": 4.29,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33567",
+    "productName": "Granadilla Especial x unid",
+    "brand": "Genérico",
+    "linkText": "granadilla-especial-x-unid-2-2",
+    "link": "/granadilla-especial-x-unid-2-2/p",
+    "productReference": "67285",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Nativas y Exóticas/"
+    ],
+    "items": [
+     {
+      "itemId": "33479",
+      "name": "Granadilla Especial x unid",
+      "measurementUnit": "un",
+      "ean": "21012242",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/275798/Granadilla-Especial-x-unid-GRANADILLA--ESPECI-1-29544.jpg?v=638179302551730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.39,
+         "ListPrice": 1.39,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "936911",
+    "productName": "Palta Madura x kg",
+    "brand": "Metro",
+    "linkText": "palta-madura-x-kg",
+    "link": "/palta-madura-x-kg/p",
+    "productReference": "758486",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Paltas/"
+    ],
+    "items": [
+     {
+      "itemId": "39177599",
+      "name": "Palta Madura x kg",
+      "measurementUnit": "kg",
+      "ean": "89937",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/345532/758486-1.jpg?v=638180576846730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.49,
+         "ListPrice": 15.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33561",
+    "productName": "Fresa Americana 600g",
+    "brand": "Genérico",
+    "linkText": "fresa-americana-600g-2",
+    "link": "/fresa-americana-600g-2/p",
+    "productReference": "264272",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "33473",
+      "name": "Fresa Americana 600g",
+      "measurementUnit": "un",
+      "ean": "7754259000016",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/275777/Fresa-Americana-Bandeja-600-gr-1-28749.jpg?v=638179302531530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.49,
+         "ListPrice": 14.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "47825",
+    "productName": "Sandía Metro x kg",
+    "brand": "Metro",
+    "linkText": "sandia-metro-x-kg-3",
+    "link": "/sandia-metro-x-kg-3/p",
+    "productReference": "735429",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Sandías y Melones/"
+    ],
+    "items": [
+     {
+      "itemId": "47348",
+      "name": "Sandía Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2547840000008",
+      "unitMultiplier": 2.5,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/304606/735429-1.jpg?v=638179480734900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.49,
+         "ListPrice": 2.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33609",
+    "productName": "Mango Edward Metro x kg",
+    "brand": "Genérico",
+    "linkText": "mango-edward-metro-x-kg-2",
+    "link": "/mango-edward-metro-x-kg-2/p",
+    "productReference": "287",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Mangos/"
+    ],
+    "items": [
+     {
+      "itemId": "33760",
+      "name": "Mango Edward Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2544870000008",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/277396/Mango-Edward-x-kg-1-169047.jpg?v=638179304286500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 9.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33634",
+    "productName": "Piña Golden Metro x kg",
+    "brand": "Metro",
+    "linkText": "pina-golden-metro-x-kg-2",
+    "link": "/pina-golden-metro-x-kg-2/p",
+    "productReference": "71607",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Piñas y Procesados/"
+    ],
+    "items": [
+     {
+      "itemId": "33670",
+      "name": "Piña Golden Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2543890000005",
+      "unitMultiplier": 1.6,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/276882/Pi-a-Golden-Metro-Venta-x-kg-1-182607.jpg?v=638179303741870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.49,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "968250",
+    "productName": "Palta Hass x kg",
+    "brand": "Genérico",
+    "linkText": "palta-hass-x-kg-965424-2",
+    "link": "/palta-hass-x-kg-965424-2/p",
+    "productReference": "965424",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Paltas/"
+    ],
+    "items": [
+     {
+      "itemId": "39207032",
+      "name": "Palta Hass x kg",
+      "measurementUnit": "kg",
+      "ean": "2569590000008",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/392578/Palta-Hass-x-kg-1-312858232.jpg?v=638180610855400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.99,
+         "ListPrice": 10.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2791",
+    "productName": "Plátano Bizcocho Tipo Exportación x kg",
+    "brand": "Genérico",
+    "linkText": "platano-bizcocho-tipo-exportacion-x-kg-163001",
+    "link": "/platano-bizcocho-tipo-exportacion-x-kg-163001/p",
+    "productReference": "163001",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2793",
+      "name": "Plátano Bizcocho Tipo Exportación x kg",
+      "measurementUnit": "kg",
+      "ean": "2548960000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/240098/Platano-Biscocho-Wong-Tipo-Exportacion-163001.jpg?v=638173826419770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.49,
+         "ListPrice": 7.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2779",
+    "productName": "Naranja de Mesa Importada x kg",
+    "brand": "Generico",
+    "linkText": "naranja-de-mesa-importada-x-kg-3",
+    "link": "/naranja-de-mesa-importada-x-kg-3/p",
+    "productReference": "67296",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Naranjas y otros Cítricos/"
+    ],
+    "items": [
+     {
+      "itemId": "2781",
+      "name": "Naranja de Mesa Importada x kg",
+      "measurementUnit": "kg",
+      "ean": "2544640000009",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/240089/frontal-5198.jpg?v=638173826375470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 9.69,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1015593",
+    "productName": "Manzana Americana Washington x kg",
+    "brand": "Genérico",
+    "linkText": "manzana-americana-washington-x-kg-2",
+    "link": "/manzana-americana-washington-x-kg-2/p",
+    "productReference": "4108",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Manzanas, Peras y Membrillo/"
+    ],
+    "items": [
+     {
+      "itemId": "39255182",
+      "name": "Manzana Americana Washington x kg",
+      "measurementUnit": "kg",
+      "ean": "41270",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/471230/MANZANA-AMERICANA-WASHINGTON-X-KG-1-173596.jpg?v=638315660019700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 10.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "961228",
+    "productName": "Plátano Isla Metro x kg",
+    "brand": "Genérico",
+    "linkText": "platano-isla-metro-x-kg-2-2",
+    "link": "/platano-isla-metro-x-kg-2-2/p",
+    "productReference": "968370",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "39199726",
+      "name": "Plátano Isla Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2569310000004",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/366372/Pl-tano-Isla-Metro-x-kg-1-318810612.jpg?v=638180585184470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.99,
+         "ListPrice": 5.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "48595",
+    "productName": "Fresa Americana Metro x kg",
+    "brand": "Metro",
+    "linkText": "fresa-americana-metro-x-kg-2-2",
+    "link": "/fresa-americana-metro-x-kg-2-2/p",
+    "productReference": "4105",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "48117",
+      "name": "Fresa Americana Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2541250000009",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/304494/Fresa-Americana-Metro-x-kg-1-28748.jpg?v=638179480547800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.99,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2784",
+    "productName": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+    "brand": "Genérico",
+    "linkText": "platano-de-seda-tipo-exportacion-en-bolsa-x-kg-2",
+    "link": "/platano-de-seda-tipo-exportacion-en-bolsa-x-kg-2/p",
+    "productReference": "110329",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Plátanos/"
+    ],
+    "items": [
+     {
+      "itemId": "2786",
+      "name": "Plátano de Seda Tipo Exportación en Bolsa x kg",
+      "measurementUnit": "kg",
+      "ean": "2546590000009",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/478273/11032901-23907.jpg?v=638319518008900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.99,
+         "ListPrice": 5.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1015595",
+    "productName": "Manzana Americana Verde x kg",
+    "brand": "Genérico",
+    "linkText": "manzana-americana-verde-x-kg-11157",
+    "link": "/manzana-americana-verde-x-kg-11157/p",
+    "productReference": "11157",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Manzanas, Peras y Membrillo/"
+    ],
+    "items": [
+     {
+      "itemId": "39255184",
+      "name": "Manzana Americana Verde x kg",
+      "measurementUnit": "kg",
+      "ean": "2542310000007",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/471154/MANZANA-AMERICANA-VERDE-X-KG-1-173606.jpg?v=638315659713430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 11.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

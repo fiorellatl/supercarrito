@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=comida%20de%20perro&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:39.324Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "45833",
+    "productName": "Alimento Rambala Barf Natural para Perro Pollo Pavo",
+    "brand": "Rambala",
+    "linkText": "alimento-rambala-barf-natural-para-perro-pollo-pavo",
+    "link": "/alimento-rambala-barf-natural-para-perro-pollo-pavo/p",
+    "productReference": "733109",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Natural para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "45549",
+      "name": "Alimento Rambala Barf Natural para Perro Pollo Pavo",
+      "measurementUnit": "un",
+      "ean": "2050043287836",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/713203/Alimento-Rambala-Barf-Natural-para-Perro-Pollo-Pavo-1-17190679.jpg?v=638554737891770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.7,
+         "ListPrice": 15.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "45831",
+    "productName": "Alimento BARF Natural para Perros Rambala Pavo Res",
+    "brand": "Rambala",
+    "linkText": "alimento-barf-natural-para-perros-rambala-pavo-res",
+    "link": "/alimento-barf-natural-para-perros-rambala-pavo-res/p",
+    "productReference": "733107",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Natural para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "45547",
+      "name": "Alimento BARF Natural para Perros Rambala Pavo Res",
+      "measurementUnit": "un",
+      "ean": "606110295048",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/713201/Alimento-BARF-Natural-para-Perros-Rambala-Pavo-Res-1-17190677.jpg?v=638554737882030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "45834",
+    "productName": "Alimento Rambala Natural Barf Pavo Hipoalergénico",
+    "brand": "Rambala",
+    "linkText": "alimento-rambala-natural-barf-pavo-hipoalergenico",
+    "link": "/alimento-rambala-natural-barf-pavo-hipoalergenico/p",
+    "productReference": "733110",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Natural para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "45550",
+      "name": "Alimento Rambala Natural Barf Pavo Hipoalergénico",
+      "measurementUnit": "un",
+      "ean": "606110295031",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/713204/Alimento-Rambala-Natural-Barf-Pavo-Hipoalerg-nico-1-17190680.jpg?v=638554737894770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "45832",
+    "productName": "Alimento Rambala Natural para Perros Cordero Pavo",
+    "brand": "Rambala",
+    "linkText": "alimento-rambala-natural-para-perros-cordero-pavo",
+    "link": "/alimento-rambala-natural-para-perros-cordero-pavo/p",
+    "productReference": "733108",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Natural para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "45548",
+      "name": "Alimento Rambala Natural para Perros Cordero Pavo",
+      "measurementUnit": "un",
+      "ean": "606110295055",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/730769/Alimento-Rambala-Natural-para-Perros-Cordero-Pavo-1-17190678.jpg?v=638648592944030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50813",
+    "productName": "Alimento para Perros Adultos Ricocan Mediano Grande Cordero 15kg",
+    "brand": "Ricocan",
+    "linkText": "alimento-para-perros-adultos-ricocan-mediano-grande-cordero-15kg-752335",
+    "link": "/alimento-para-perros-adultos-ricocan-mediano-grande-cordero-15kg-752335/p",
+    "productReference": "752335",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "50164",
+      "name": "Alimento para Perros Adultos Ricocan Mediano Grande Cordero 15kg",
+      "measurementUnit": "un",
+      "ean": "7753176003834",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/371273/Ricocan-Alimento-para-Perros-Adultos-Raza-Mediana-Grande-Cordero-y-Cereales-Bolsa-15-Kg-1-34829213.jpg?v=637312320648000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 105.9,
+         "ListPrice": 149.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6269",
+    "productName": "Alimento Dog Chow para Perros Adultos Tamaño Mediano 15kg",
+    "brand": "Dog Chow",
+    "linkText": "alimento-dog-chow-para-perros-adultos-tamano-mediano-15kg",
+    "link": "/alimento-dog-chow-para-perros-adultos-tamano-mediano-15kg/p",
+    "productReference": "512612",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "6271",
+      "name": "Alimento Dog Chow para Perros Adultos Tamaño Mediano 15kg",
+      "measurementUnit": "un",
+      "ean": "8445291920064",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/852014/frontal-1349.jpg?v=639264622619300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 137.5,
+         "ListPrice": 168,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095119",
+    "productName": "Alimento Origo Fresh Pollo Camote",
+    "brand": "Origo",
+    "linkText": "alimento-origo-fresh-pollo-camote-1053453",
+    "link": "/alimento-origo-fresh-pollo-camote-1053453/p",
+    "productReference": "1053453",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39330675",
+      "name": "Alimento Origo Fresh Pollo Camote",
+      "measurementUnit": "un",
+      "ean": "637962331264",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800907/Alimento-Origo-Fresh-Pollo-Camote-1-351709652.jpg?v=638987388383730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095121",
+    "productName": "Alimento Origo Fresh Pavo Avena",
+    "brand": "Origo",
+    "linkText": "alimento-origo-fresh-pavo-avena-1053455",
+    "link": "/alimento-origo-fresh-pavo-avena-1053455/p",
+    "productReference": "1053455",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39330677",
+      "name": "Alimento Origo Fresh Pavo Avena",
+      "measurementUnit": "un",
+      "ean": "637962331189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800909/Alimento-Origo-Fresh-Pavo-Avena-1-351709654.jpg?v=638987388392500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095120",
+    "productName": "Alimento Origo Fresh Res Garbanzos",
+    "brand": "Origo",
+    "linkText": "alimento-origo-fresh-res-garbanzos-1053454",
+    "link": "/alimento-origo-fresh-res-garbanzos-1053454/p",
+    "productReference": "1053454",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39330676",
+      "name": "Alimento Origo Fresh Res Garbanzos",
+      "measurementUnit": "un",
+      "ean": "637962331172",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800908/Alimento-Origo-Fresh-Res-Garbanzos-1-351709653.jpg?v=638987388389030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50814",
+    "productName": "Ricocan Alimento para Perros Adultos Raza Pequeña Cordero y Cereales Bolsa 15 Kg",
+    "brand": "Ricocan",
+    "linkText": "ricocan-alimento-para-perros-adultos-raza-pequena-cordero-y-cereales-bolsa-15-kg-2",
+    "link": "/ricocan-alimento-para-perros-adultos-raza-pequena-cordero-y-cereales-bolsa-15-kg-2/p",
+    "productReference": "752336",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "50165",
+      "name": "Ricocan Alimento para Perros Adultos Raza Pequeña Cordero y Cereales Bolsa 15 Kg",
+      "measurementUnit": "un",
+      "ean": "7753176003896",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/371274/Ricocan-Alimento-para-Perros-Adultos-Raza-Peque-a-Cordero-y-Cereales-Bolsa-15-Kg-1-34829214.jpg?v=637312320649570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 105.9,
+         "ListPrice": 149.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "45830",
+    "productName": "Alimento BARF Natural para Perros Rambala Clásico",
+    "brand": "Rambala",
+    "linkText": "alimento-barf-natural-para-perros-rambala-clasico",
+    "link": "/alimento-barf-natural-para-perros-rambala-clasico/p",
+    "productReference": "733106",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Natural para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "45546",
+      "name": "Alimento BARF Natural para Perros Rambala Clásico",
+      "measurementUnit": "un",
+      "ean": "2050043273402",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/713200/Alimento-BARF-Natural-para-Perros-Rambala-Cl-sico-1-17190676.jpg?v=638554737879070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.1,
+         "ListPrice": 19.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974102",
+    "productName": "Alimento Congelado Pollo Origo Pet 800g",
+    "brand": "Origo",
+    "linkText": "alimento-congelado-pollo-origo-pet-800g",
+    "link": "/alimento-congelado-pollo-origo-pet-800g/p",
+    "productReference": "962021",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39210998",
+      "name": "Alimento Congelado Pollo Origo Pet 800g",
+      "measurementUnit": "un",
+      "ean": "736952218087",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/572112/ALIMENTO-CONGELADO-POLLO-X-800G-ORIGO-1-299196598.jpg?v=637956851514400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974103",
+    "productName": "Alimento Congelado Pavo Pato Origo Pet 800g",
+    "brand": "Origo",
+    "linkText": "alimento-congelado-pavo-pato-origo-pet-800g",
+    "link": "/alimento-congelado-pavo-pato-origo-pet-800g/p",
+    "productReference": "962022",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39210999",
+      "name": "Alimento Congelado Pavo Pato Origo Pet 800g",
+      "measurementUnit": "un",
+      "ean": "637962331318",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/842011/962022-1.jpg?v=639203538193630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.49,
+         "ListPrice": 19.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "953909",
+    "productName": "Alimento para Perros Medianos y Grandes Purina One Pollo y Carne 6kg",
+    "brand": "Purina One",
+    "linkText": "alimento-para-perros-medianos-y-grandes-purina-one-pollo-y-carne-6kg",
+    "link": "/alimento-para-perros-medianos-y-grandes-purina-one-pollo-y-carne-6kg/p",
+    "productReference": "950905",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39194495",
+      "name": "Alimento para Perros Medianos y Grandes Purina One Pollo y Carne 6kg",
+      "measurementUnit": "un",
+      "ean": "7613287225535",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827303/Alimento-para-Perros-Medianos-y-Grandes-Purina-One-Pollo-y-Carne-6kg-1-249468049.jpg?v=639119579062200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 125.5,
+         "ListPrice": 149.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558369",
+    "productName": "Ricocan Paté para Perros Adultos Cordero Lata 330 gr",
+    "brand": "Ricocan",
+    "linkText": "ricocan-pate-para-perros-adultos-cordero-lata-330-gr-2-2",
+    "link": "/ricocan-pate-para-perros-adultos-cordero-lata-330-gr-2-2/p",
+    "productReference": "773505",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39156175",
+      "name": "Ricocan Paté para Perros Adultos Cordero Lata 330 gr",
+      "measurementUnit": "un",
+      "ean": "7753176005104",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/380914/Ricocan-Pat-para-Perros-Adultos-Cordero-Lata-330-gr-1-102342347.jpg?v=637359884377630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 8.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6184",
+    "productName": "Ricocan Adulto Multi Todas las Razas 15kg",
+    "brand": "Ricocan",
+    "linkText": "ricocan-adulto-multi-todas-las-razas-15kg",
+    "link": "/ricocan-adulto-multi-todas-las-razas-15kg/p",
+    "productReference": "387014",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "6186",
+      "name": "Ricocan Adulto Multi Todas las Razas 15kg",
+      "measurementUnit": "un",
+      "ean": "7753176001465",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/371220/387014-01-1421.jpg?v=637312320471600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 105.9,
+         "ListPrice": 149.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1085219",
+    "productName": "Alimento Seco Pawner Dog Pollo Cordero 15Kg",
+    "brand": "Pawner",
+    "linkText": "alimento-seco-pawner-dog-pollo-cordero-15kg-1042978",
+    "link": "/alimento-seco-pawner-dog-pollo-cordero-15kg-1042978/p",
+    "productReference": "1042978",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39320768",
+      "name": "Alimento Seco Pawner Dog Pollo Cordero 15Kg",
+      "measurementUnit": "un",
+      "ean": "7753176007948",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/785618/Alimento-Seco-Pawner-Dog-Pollo-Cordero-15Kg-1-351699888.jpg?v=638908765536300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 169.9,
+         "ListPrice": 185.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558368",
+    "productName": "Ricocan Paté para Perros Adultos Carne Lata 330 gr",
+    "brand": "Ricocan",
+    "linkText": "ricocan-pate-para-perros-adultos-carne-lata-330-gr-2-2",
+    "link": "/ricocan-pate-para-perros-adultos-carne-lata-330-gr-2-2/p",
+    "productReference": "773504",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39156174",
+      "name": "Ricocan Paté para Perros Adultos Carne Lata 330 gr",
+      "measurementUnit": "un",
+      "ean": "7753176005098",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/380913/Ricocan-Pat-para-Perros-Adultos-Carne-Lata-330-gr-1-102342346.jpg?v=637359884374530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 7.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1085229",
+    "productName": "Alimento Pawner Dog Pollo Cordero 15Kg",
+    "brand": "Pawner",
+    "linkText": "alimento-pawner-dog-pollo-cordero-15kg-1042981",
+    "link": "/alimento-pawner-dog-pollo-cordero-15kg-1042981/p",
+    "productReference": "1042981",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39320778",
+      "name": "Alimento Pawner Dog Pollo Cordero 15Kg",
+      "measurementUnit": "un",
+      "ean": "7753176007979",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/787036/Alimento-Pawner-Dog-Pollo-Cordero-15Kg-1-351699898.jpg?v=638914829366570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 169.9,
+         "ListPrice": 185.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1022088",
+    "productName": "Alimento para Perros Dog Chow Control de Peso 8kg",
+    "brand": "Dog Chow",
+    "linkText": "alimento-para-perros-dog-chow-control-de-peso-8kg-2",
+    "link": "/alimento-para-perros-dog-chow-control-de-peso-8kg-2/p",
+    "productReference": "971500",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39257886",
+      "name": "Alimento para Perros Dog Chow Control de Peso 8kg",
+      "measurementUnit": "un",
+      "ean": "7702521105037",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/609768/Alimento-para-Perros-Dog-Chow-Control-de-Peso-8kg-1-331862734.jpg?v=638091640008070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 99.2,
+         "ListPrice": 116.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095159",
+    "productName": "Alimento Origo Fresh Cerdo Verduras",
+    "brand": "Origo",
+    "linkText": "alimento-origo-fresh-cerdo-verduras-1053457",
+    "link": "/alimento-origo-fresh-cerdo-verduras-1053457/p",
+    "productReference": "1053457",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Húmedo para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39330679",
+      "name": "Alimento Origo Fresh Cerdo Verduras",
+      "measurementUnit": "un",
+      "ean": "637962331240",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800911/Alimento-Origo-Fresh-Cerdo-Verduras-1-351709656.jpg?v=638987388400630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "953907",
+    "productName": "Alimento para Perros Minis y Pequeños Purina One Pollo y Cordero 6kg",
+    "brand": "Purina One",
+    "linkText": "alimento-para-perros-minis-y-pequenos-purina-one-pollo-y-cordero-6kg",
+    "link": "/alimento-para-perros-minis-y-pequenos-purina-one-pollo-y-cordero-6kg/p",
+    "productReference": "950903",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39194493",
+      "name": "Alimento para Perros Minis y Pequeños Purina One Pollo y Cordero 6kg",
+      "measurementUnit": "un",
+      "ean": "7613287225375",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827301/Alimento-para-Perros-Minis-y-Peque-os-Purina-One-Pollo-y-Cordero-6kg-1-249468047.jpg?v=639119579038130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 125.5,
+         "ListPrice": 149.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023302",
+    "productName": "Twopack Alimento para Perros Dog Chow Longevidad 8kg",
+    "brand": "Dog Chow",
+    "linkText": "twopack-alimento-para-perros-dog-chow-longevidad-8kg-984434",
+    "link": "/twopack-alimento-para-perros-dog-chow-longevidad-8kg-984434/p",
+    "productReference": "984434",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "39259103",
+      "name": "Twopack Alimento para Perros Dog Chow Longevidad 8kg",
+      "measurementUnit": "un",
+      "ean": "2050044202319",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/665994/Pack-Dog-Chow-Alimento-para-Perros-7-a-os-Longevidad-16kg-1-351642937.jpg?v=638331718153500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 170.5,
+         "ListPrice": 203.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50802",
+    "productName": "Ricocan Alimento para Perros Adultos Raza Pequeña Cordero y Cereales Bolsa 3 Kg",
+    "brand": "Ricocan",
+    "linkText": "ricocan-alimento-para-perros-adultos-raza-pequena-cordero-y-cereales-bolsa-3-kg-2",
+    "link": "/ricocan-alimento-para-perros-adultos-raza-pequena-cordero-y-cereales-bolsa-3-kg-2/p",
+    "productReference": "752324",
+    "categories": [
+     "/Mascotas/Para Perros/Alimento Seco para Perros/"
+    ],
+    "items": [
+     {
+      "itemId": "50153",
+      "name": "Ricocan Alimento para Perros Adultos Raza Pequeña Cordero y Cereales Bolsa 3 Kg",
+      "measurementUnit": "un",
+      "ean": "7753176003872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/371262/Ricocan-Alimento-para-Perros-Adultos-Raza-Peque-a-Cordero-y-Cereales-Bolsa-3-Kg-1-34829202.jpg?v=637312320609370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.5,
+         "ListPrice": 43.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

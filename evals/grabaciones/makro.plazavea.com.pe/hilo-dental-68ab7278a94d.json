@@ -1,0 +1,9 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=hilo%20dental&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:38.363Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:/297/300/321&ft=hilo%20dental",
+  "products": []
+ }
+}
