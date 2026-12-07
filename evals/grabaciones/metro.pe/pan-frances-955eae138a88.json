@@ -1,0 +1,215 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20frances&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T01:46:37.779Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "8592",
+    "productName": "Pan Frances Pre-Cocido Don Mamino Contenido 5 Unidades",
+    "brand": "Don Mamino",
+    "linkText": "pan-frances-pre-cocido-don-mamino-contenido-5-unidades",
+    "link": "/pan-frances-pre-cocido-don-mamino-contenido-5-unidades/p",
+    "productReference": "547191",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "8680",
+      "name": "Pan Frances Pre-Cocido Don Mamino Contenido 5 Unidades",
+      "measurementUnit": "un",
+      "ean": "7752093000834",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248818/547191-01-6712.jpg?v=638173948796670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4073",
+    "productName": "Pan Francés Especial 5un",
+    "brand": "Metro",
+    "linkText": "pan-franc-s-especial-5un-532596",
+    "link": "/pan-franc-s-especial-5un-532596/p",
+    "productReference": "532596",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "4075",
+      "name": "Pan Francés Especial 5un",
+      "measurementUnit": "un",
+      "ean": "29785728",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/496398/532596-01-62507.jpg?v=638345434087700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.12,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950687",
+    "productName": "Pan Francés Precocido Cuisine & Co 6un",
+    "brand": "Cuisine & Co",
+    "linkText": "pan-frances-precocido-cuisine-co-6un-948577",
+    "link": "/pan-frances-precocido-cuisine-co-6un-948577/p",
+    "productReference": "948577",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39190861",
+      "name": "Pan Francés Precocido Cuisine & Co 6un",
+      "measurementUnit": "un",
+      "ean": "2050044067697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/353451/Pan-Franc-s-Precocido-Cuisine-Co-6un-1-243487499.jpg?v=638180579917400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "560558",
+    "productName": "Pan Francés Precocido 10un",
+    "brand": "Genérico",
+    "linkText": "pan-franc-s-precocido-10un-791753",
+    "link": "/pan-franc-s-precocido-10un-791753/p",
+    "productReference": "791753",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39158361",
+      "name": "Pan Francés Precocido 10un",
+      "measurementUnit": "un",
+      "ean": "2050043756905",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/496468/791753-1-67185.jpg?v=638345434343930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1101227",
+    "productName": "Pan Francés Mini Precocido Metro 25un",
+    "brand": "Metro",
+    "linkText": "pan-franc-s-mini-precocido-metro-25un-1068239",
+    "link": "/pan-franc-s-mini-precocido-metro-25un-1068239/p",
+    "productReference": "1068239",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39339633",
+      "name": "Pan Francés Mini Precocido Metro 25un",
+      "measurementUnit": "un",
+      "ean": "2050044489307",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/647292/MINI-FRANCES-PREC-AMB-X-25-UN-METRO-1-367960.jpg?v=639154245871300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

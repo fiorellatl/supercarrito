@@ -1,0 +1,693 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20congelado&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T01:46:38.322Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "949746",
+    "productName": "Pan Ciabatta Precocido Cuisine & Co 6un",
+    "brand": "Cuisine & Co",
+    "linkText": "pan-ciabatta-precocido-cuisine-co-6un-948578",
+    "link": "/pan-ciabatta-precocido-cuisine-co-6un-948578/p",
+    "productReference": "948578",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39189925",
+      "name": "Pan Ciabatta Precocido Cuisine & Co 6un",
+      "measurementUnit": "un",
+      "ean": "2050044067710",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/378616/Pan-Ciabatta-Precocido-Cuisine-Co-6un-1-243487500.jpg?v=638180591616700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950687",
+    "productName": "Pan Francés Precocido Cuisine & Co 6un",
+    "brand": "Cuisine & Co",
+    "linkText": "pan-frances-precocido-cuisine-co-6un-948577",
+    "link": "/pan-frances-precocido-cuisine-co-6un-948577/p",
+    "productReference": "948577",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39190861",
+      "name": "Pan Francés Precocido Cuisine & Co 6un",
+      "measurementUnit": "un",
+      "ean": "2050044067697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/353451/Pan-Franc-s-Precocido-Cuisine-Co-6un-1-243487499.jpg?v=638180579917400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11787",
+    "productName": "Pan de Queso Tradicional Forno de Minas 400g",
+    "brand": "Forno de Minas",
+    "linkText": "pan-de-queso-tradicional-forno-de-minas-400g-509126",
+    "link": "/pan-de-queso-tradicional-forno-de-minas-400g-509126/p",
+    "productReference": "509126",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11799",
+      "name": "Pan de Queso Tradicional Forno de Minas 400g",
+      "measurementUnit": "un",
+      "ean": "7896074607459",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/249271/509126-01-40784.jpg?v=638173950030130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "60702",
+    "productName": "Pan de Queso Asado Forno de Minas 500g",
+    "brand": "Forno de Minas",
+    "linkText": "pan-de-queso-asado-forno-de-minas-500g-765205",
+    "link": "/pan-de-queso-asado-forno-de-minas-500g-765205/p",
+    "productReference": "765205",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39141336",
+      "name": "Pan de Queso Asado Forno de Minas 500g",
+      "measurementUnit": "un",
+      "ean": "7896074603161",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/417735/Pan-de-Queso-Asado-Forno-de-Minas-Bolsa-500-g-1-65293660.jpg?v=638732713885600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.5,
+         "ListPrice": 34.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1022181",
+    "productName": "Pan de Carretera con Jamón y Queso 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-con-jamon-y-queso-6un-985460",
+    "link": "/pan-de-carretera-con-jamon-y-queso-6un-985460/p",
+    "productReference": "985460",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39261129",
+      "name": "Pan de Carretera con Jamón y Queso 6un",
+      "measurementUnit": "un",
+      "ean": "2050044205358",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/559634/Pan-de-Carretera-con-Jam-n-y-Queso-6un-1-242934.jpg?v=638690386370630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950688",
+    "productName": "Pan Baguette Mini Precocido Cuisine & Co 3un",
+    "brand": "Cuisine & Co",
+    "linkText": "pan-baguette-mini-precocido-cuisine-co-3un-948579",
+    "link": "/pan-baguette-mini-precocido-cuisine-co-3un-948579/p",
+    "productReference": "948579",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39190862",
+      "name": "Pan Baguette Mini Precocido Cuisine & Co 3un.",
+      "measurementUnit": "un",
+      "ean": "2050044067734",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/353489/Pan-Baguette-Mini-Precocido-Cuisine-Co-3un-1-243487501.jpg?v=638180579930870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "993433",
+    "productName": "Pan de Carretera con Queso Pancitos del Sur 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-con-queso-pancitos-del-sur-6un-971419",
+    "link": "/pan-de-carretera-con-queso-pancitos-del-sur-6un-971419/p",
+    "productReference": "971419",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39232061",
+      "name": "Pan de Carretera con Queso Pancitos del Sur 6un",
+      "measurementUnit": "un",
+      "ean": "2200202457727",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/452297/Pan-de-Carretera-con-Queso-Pancitos-del-Sur-6un-1-331412864.jpg?v=638732720458770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1022180",
+    "productName": "Pan de Carretera con Cabanossi y Queso 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-con-cabanossi-y-queso-6un-985459",
+    "link": "/pan-de-carretera-con-cabanossi-y-queso-6un-985459/p",
+    "productReference": "985459",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39261128",
+      "name": "Pan de Carretera con Cabanossi y Queso 6un",
+      "measurementUnit": "un",
+      "ean": "2050044205341",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/539582/Pan-de-Carretera-con-Cabanossi-y-Queso-6un-1-242933.jpg?v=638586706576130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1025725",
+    "productName": "Pan de Carretera Pancitos del Sur Hawaiano 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-pancitos-del-sur-hawaiano-6un-1004711",
+    "link": "/pan-de-carretera-pancitos-del-sur-hawaiano-6un-1004711/p",
+    "productReference": "1004711",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39264652",
+      "name": "Pan de Carretera Pancitos del Sur Hawaiano 6un",
+      "measurementUnit": "un",
+      "ean": "745853861971",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/529472/Pan-de-Carretera-Pancitos-del-Sur-Hawaiano-6un-1-246865.jpg?v=638518342019500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939584",
+    "productName": "Pan de Queso Tradicional 1kg",
+    "brand": "Forno de Minas",
+    "linkText": "pan-de-queso-tradicional-1kg-785355",
+    "link": "/pan-de-queso-tradicional-1kg-785355/p",
+    "productReference": "785355",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39180223",
+      "name": "Pan de Queso Tradicional Bolsa 1 Kg",
+      "measurementUnit": "un",
+      "ean": "7896074602935",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/335234/Pan-de-Queso-Congelado-Tradicional-Forno-de-Minas-Bolsa-1-Kg-1-206457217.jpg?v=638180572922800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45.5,
+         "ListPrice": 45.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1025724",
+    "productName": "Pan de Carretera Pancitos del Sur Manjar 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-pancitos-del-sur-manjar-6un-1004710",
+    "link": "/pan-de-carretera-pancitos-del-sur-manjar-6un-1004710/p",
+    "productReference": "1004710",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39264651",
+      "name": "Pan de Carretera Pancitos del Sur Manjar 6un",
+      "measurementUnit": "un",
+      "ean": "745853862374",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/529471/Pan-de-Carretera-Pancitos-del-Sur-Manjar-6un-1-246864.jpg?v=638518342017470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "993434",
+    "productName": "Pan de Carretera con Aceitunas Pancitos del Sur 6un",
+    "brand": "Pancitos del Sur",
+    "linkText": "pan-de-carretera-con-aceitunas-pancitos-del-sur-6un-971420",
+    "link": "/pan-de-carretera-con-aceitunas-pancitos-del-sur-6un-971420/p",
+    "productReference": "971420",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39232062",
+      "name": "Pan de Carretera con Aceitunas Pancitos del Sur 6un",
+      "measurementUnit": "un",
+      "ean": "2200202457703",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/452298/Pan-de-Carretera-con-Aceitunas-Pancitos-del-Sur-6un-1-331412865.jpg?v=638732721001430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37890",
+    "productName": "Waffle Tradicional Forno de Minas 6un",
+    "brand": "Forno de Minas",
+    "linkText": "waffle-tradicional-forno-de-minas-6un-717734",
+    "link": "/waffle-tradicional-forno-de-minas-6un-717734/p",
+    "productReference": "717734",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "37829",
+      "name": "Waffle Tradicional Congelado Forno de Minas 6un",
+      "measurementUnit": "un",
+      "ean": "7896074603833",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/568490/717734-1.jpg?v=638732712770970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "962085",
+    "productName": "Mini Croissant Cuisine & Co Tradicional 12un",
+    "brand": "Cuisine & Co",
+    "linkText": "mini-croissant-cuisine-co-tradicional-12un-968636",
+    "link": "/mini-croissant-cuisine-co-tradicional-12un-968636/p",
+    "productReference": "968636",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39200520",
+      "name": "Mini Croissant Cuisine & Co Tradicional 12un",
+      "measurementUnit": "un",
+      "ean": "2050044151365",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/377702/Mini-Croissant-Cuisine-Co-Tradicional-12un-1-322302176.jpg?v=638180591065270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1033576",
+    "productName": "Mini Churros Tradicionales Q'Churros 24un",
+    "brand": "Q'Churros",
+    "linkText": "mini-churros-tradicionales-qchurros-24un-1013413",
+    "link": "/mini-churros-tradicionales-qchurros-24un-1013413/p",
+    "productReference": "1013413",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39272509",
+      "name": "Mini Churros Tradicionales Q'Churros 24un",
+      "measurementUnit": "un",
+      "ean": "798190209067",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/529534/Mini-Churros-Q-Churros-Tradicional-24un-1-260938.jpg?v=638518342167670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 18.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "968245",
+    "productName": "Piadinas Lift 8un",
+    "brand": "Lift",
+    "linkText": "piadinas-lift-8un-964930",
+    "link": "/piadinas-lift-8un-964930/p",
+    "productReference": "964930",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39207027",
+      "name": "Piadinas Lift 8un",
+      "measurementUnit": "un",
+      "ean": "2050044135730",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/462109/Piadinas-Lift-8un-1-310028513.jpg?v=638732718469300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "999932",
+    "productName": "Mini Churros con Manjar Blanco Q'Churros 12un",
+    "brand": "Q'Churros",
+    "linkText": "mini-churros-con-manjar-blanco-qchurros-12un-956200",
+    "link": "/mini-churros-con-manjar-blanco-qchurros-12un-956200/p",
+    "productReference": "956200",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39238542",
+      "name": "Mini Churros con Manjar Blanco Q'Churros 12un",
+      "measurementUnit": "un",
+      "ean": "798190209050",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/529460/956200-01-91673.jpg?v=638518341980500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1063000",
+    "productName": "Waffle Sabor Chocolate Forno de Minas 8un",
+    "brand": "Forno de Minas",
+    "linkText": "waffle-sabor-chocolate-forno-de-minas-8un-1019447",
+    "link": "/waffle-sabor-chocolate-forno-de-minas-8un-1019447/p",
+    "productReference": "1019447",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39301334",
+      "name": "Waffle Sabor Chocolate Forno de Minas 8un",
+      "measurementUnit": "un",
+      "ean": "7896074607114",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/582708/Waffle-Sabor-Chocolate-Forno-de-Minas-8un-1-283176.jpg?v=638799142894470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1074174",
+    "productName": "Mini Churros Q'Churros Manjar de Chocolate 12un",
+    "brand": "Q'Churros",
+    "linkText": "mini-churros-q-churros-manjar-de-chocolate-12un-1038187",
+    "link": "/mini-churros-q-churros-manjar-de-chocolate-12un-1038187/p",
+    "productReference": "1038187",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39312477",
+      "name": "Mini Churros Q'Churros Manjar de Chocolate 12un",
+      "measurementUnit": "un",
+      "ean": "798190256795",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/579735/MINICHURRO-RELL-MANJ-CHOC-X12UN-QCHURROS-1-292578.jpg?v=638793309712900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

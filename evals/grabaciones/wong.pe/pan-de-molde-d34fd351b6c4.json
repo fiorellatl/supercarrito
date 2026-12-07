@@ -1,7 +1,7 @@
 {
  "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-12-05T12:06:44.781Z",
+ "grabado": "2026-12-07T01:46:37.030Z",
  "cuerpo": {
   "products": [
    {
@@ -725,78 +725,6 @@
     ]
    },
    {
-    "productId": "8706",
-    "productName": "Pan de Molde Integral Don Mamino Bolsa 560 g",
-    "brand": "Don Mamino",
-    "linkText": "pan-de-molde-integral-don-mamino-bolsa-560-g",
-    "link": "/pan-de-molde-integral-don-mamino-bolsa-560-g/p",
-    "productReference": "286018",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "8716",
-      "name": "Pan de Molde Integral Don Mamino Bolsa 560 g",
-      "measurementUnit": "un",
-      "ean": "7752093000391",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480217/286018-01-9777.jpg?v=637695743023300000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 10.13,
-         "ListPrice": 13.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "8707",
-    "productName": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
-    "brand": "Don Mamino",
-    "linkText": "pan-de-molde-don-mamino-marmoleado-bolsa-560-g",
-    "link": "/pan-de-molde-don-mamino-marmoleado-bolsa-560-g/p",
-    "productReference": "286019",
-    "categories": [
-     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
-    ],
-    "items": [
-     {
-      "itemId": "8717",
-      "name": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
-      "measurementUnit": "un",
-      "ean": "7752093000407",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480218/286019-01-9778.jpg?v=637695743025800000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 10.13,
-         "ListPrice": 13.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "14394",
     "productName": "Pan De Molde Blanco Don Mamino 250 g",
     "brand": "Don Mamino",
@@ -833,25 +761,61 @@
     ]
    },
    {
-    "productId": "8705",
-    "productName": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+    "productId": "984862",
+    "productName": "Pan de Molde Wong Campesino 390g",
+    "brand": "Wong",
+    "linkText": "pan-de-molde-wong-campesino-390g-932910",
+    "link": "/pan-de-molde-wong-campesino-390g-932910/p",
+    "productReference": "932910",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39221714",
+      "name": "Pan de Molde Wong Campesino 390g",
+      "measurementUnit": "un",
+      "ean": "2050043983875",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672469/Pan-de-Molde-Wong-Campesino-390g-1-235531711.jpg?v=638345434351430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8706",
+    "productName": "Pan de Molde Integral Don Mamino Bolsa 560 g",
     "brand": "Don Mamino",
-    "linkText": "pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g",
-    "link": "/pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g/p",
-    "productReference": "439684",
+    "linkText": "pan-de-molde-integral-don-mamino-bolsa-560-g",
+    "link": "/pan-de-molde-integral-don-mamino-bolsa-560-g/p",
+    "productReference": "286018",
     "categories": [
      "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
     ],
     "items": [
      {
-      "itemId": "8715",
-      "name": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+      "itemId": "8716",
+      "name": "Pan de Molde Integral Don Mamino Bolsa 560 g",
       "measurementUnit": "un",
-      "ean": "7752093000414",
+      "ean": "7752093000391",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480236/439684-01-9776.jpg?v=637695744935270000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480217/286018-01-9777.jpg?v=637695743023300000"
        }
       ],
       "sellers": [
@@ -859,6 +823,42 @@
         "commertialOffer": {
          "Price": 10.13,
          "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14396",
+    "productName": "Pan de Molde Integral Unión Mediano Bolsa 360 g",
+    "brand": "Unión",
+    "linkText": "pan-de-molde-integral-union-mediano-bolsa-360-g",
+    "link": "/pan-de-molde-integral-union-mediano-bolsa-360-g/p",
+    "productReference": "5426",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "14408",
+      "name": "Pan de Molde Integral Unión Mediano Bolsa 360 g",
+      "measurementUnit": "un",
+      "ean": "7752056000086",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/423560/5426-01-85886.jpg?v=637526802167330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.7,
+         "ListPrice": 9.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": []

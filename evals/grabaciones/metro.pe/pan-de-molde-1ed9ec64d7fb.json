@@ -1,0 +1,1497 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T01:46:38.007Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1096549",
+    "productName": "Pan de Molde Blanco Bimbo Extra Grande 770g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-extra-grande-770g-1061519",
+    "link": "/pan-de-molde-blanco-bimbo-extra-grande-770g-1061519/p",
+    "productReference": "1061519",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39334776",
+      "name": "Pan de Molde Blanco Bimbo Extra Grande 770g",
+      "measurementUnit": "un",
+      "ean": "7750727015056",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633952/PAN-BLANCO-X770GR-XL-EXTRA-GRANDE-BIMBO-1-363375.jpg?v=639068601849500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1090800",
+    "productName": "Pan de Molde Blanco Bimbo Sin Corteza 590g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-sin-corteza-590g-1057124",
+    "link": "/pan-de-molde-blanco-bimbo-sin-corteza-590g-1057124/p",
+    "productReference": "1057124",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39329044",
+      "name": "Pan de Molde Blanco Bimbo Sin Corteza 590g",
+      "measurementUnit": "un",
+      "ean": "7750727015001",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/647949/Pan-de-Molde-Blanco-Bimbo-Sin-Corteza-590g-1-357722.jpg?v=639155867291800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 14.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096550",
+    "productName": "Pan de Molde Integral Bimbo Extra Grande 810g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-extra-grande-810g-1061520",
+    "link": "/pan-de-molde-integral-bimbo-extra-grande-810g-1061520/p",
+    "productReference": "1061520",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39334777",
+      "name": "Pan de Molde Integral Bimbo Extra Grande 810g",
+      "measurementUnit": "un",
+      "ean": "7750727015063",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633953/PAN-INTEGRAL-X810GR-EXTRA-GRANDE-BIMBO-1-363376.jpg?v=639068601853500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11700",
+    "productName": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-multicereal-bimbo-vital-bolsa-600-g",
+    "link": "/pan-de-molde-multicereal-bimbo-vital-bolsa-600-g/p",
+    "productReference": "467491",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "11712",
+      "name": "Pan de Molde Multicereal Bimbo Vital Bolsa 600 g",
+      "measurementUnit": "un",
+      "ean": "7750727004685",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/537866/467491-01-29375.jpg?v=638576122521800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11699",
+    "productName": "Pan de Molde de Semillas Bimbo Vital Bolsa 600 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-de-semillas-bimbo-vital-bolsa-600-g",
+    "link": "/pan-de-molde-de-semillas-bimbo-vital-bolsa-600-g/p",
+    "productReference": "467490",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "11711",
+      "name": "Pan de Molde de Semillas Bimbo Vital Bolsa 600 g",
+      "measurementUnit": "un",
+      "ean": "7750727004692",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/647873/467490-01-29379.jpg?v=639155866809730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9314",
+    "productName": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-tipo-artesanal-bimbo-artesano-original-560g-2",
+    "link": "/pan-de-molde-tipo-artesanal-bimbo-artesano-original-560g-2/p",
+    "productReference": "535466",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "9326",
+      "name": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "measurementUnit": "un",
+      "ean": "7750727012635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/250109/535466-01-25003.jpg?v=638173952526000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.6,
+         "ListPrice": 13.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50667",
+    "productName": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-tipo-artesanal-bimbo-artesano-integral-560g",
+    "link": "/pan-de-molde-tipo-artesanal-bimbo-artesano-integral-560g/p",
+    "productReference": "741018",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "50022",
+      "name": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+      "measurementUnit": "un",
+      "ean": "7750727006030",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/309882/Pan-de-Molde-Tipo-Artesanal-Bimbo-Artesano-Integral-560g-1-22926280.jpg?v=638179491084770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14,
+         "ListPrice": 14,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067816",
+    "productName": "Pan de Molde Integral Bimbo Cero Cero 650g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-cero-cero-650g-1033019",
+    "link": "/pan-de-molde-integral-bimbo-cero-cero-650g-1033019/p",
+    "productReference": "1033019",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39306142",
+      "name": "Pan de Molde Integral Bimbo Cero Cero 650g",
+      "measurementUnit": "un",
+      "ean": "7750727014226",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/611543/Pan-de-Molde-Integral-Bimbo-Cero-Cero-650g-1-287127.jpg?v=638966325867130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067817",
+    "productName": "Pan de Molde Blanco Bimbo 590g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-590g-1033020",
+    "link": "/pan-de-molde-blanco-bimbo-590g-1033020/p",
+    "productReference": "1033020",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39306143",
+      "name": "Pan de Molde Blanco Bimbo 590g",
+      "measurementUnit": "un",
+      "ean": "7750727014189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/611544/Pan-de-Molde-Blanco-Bimbo-590g-1-287128.jpg?v=638966325871370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.1,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1090799",
+    "productName": "Pan de Molde Integral Sin Corteza 610g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-sin-corteza-610g-1057125",
+    "link": "/pan-de-molde-integral-sin-corteza-610g-1057125/p",
+    "productReference": "1057125",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39329043",
+      "name": "Pan de Molde Integral Sin Corteza 610g",
+      "measurementUnit": "un",
+      "ean": "7750727015018",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/647950/Pan-de-Molde-Integral-Sin-Corteza-610g-1-357721.jpg?v=639155867296970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 14,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067818",
+    "productName": "Pan de Molde Integral Bimbo 620g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-integral-bimbo-620g-1033021",
+    "link": "/pan-de-molde-integral-bimbo-620g-1033021/p",
+    "productReference": "1033021",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39306144",
+      "name": "Pan de Molde Integral Bimbo 620g",
+      "measurementUnit": "un",
+      "ean": "7750727014196",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/611545/Pan-de-Molde-Integral-Bimbo-620g-1-287129.jpg?v=638966325877070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.1,
+         "ListPrice": 10.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1036655",
+    "productName": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357",
+    "link": "/pan-de-molde-bimbo-vital-mix-de-quinuas-600g-1016357/p",
+    "productReference": "1016357",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39275605",
+      "name": "Pan de Molde Bimbo Vital Mix de Quinuas 600g",
+      "measurementUnit": "un",
+      "ean": "7750727013779",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/537972/Pan-de-Molde-Bimbo-Vital-Mix-de-Quinuas-600g-1-263372.jpg?v=638576122907300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 14.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575263",
+    "productName": "Pan de Molde Multicereal Vital Bimbo Bolsa 360 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-multicereal-vital-bimbo-bolsa-360-g",
+    "link": "/pan-de-molde-multicereal-vital-bimbo-bolsa-360-g/p",
+    "productReference": "930950",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39173042",
+      "name": "Pan de Molde Multicereal Vital Bimbo Bolsa 360 g",
+      "measurementUnit": "un",
+      "ean": "7750727010969",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/537879/930950-01-69623.jpg?v=638576122573530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.8,
+         "ListPrice": 10.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "575264",
+    "productName": "Pan de Molde de Semillas Bimbo Vital Bolsa 360 g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-de-semillas-bimbo-vital-bolsa-360-g",
+    "link": "/pan-de-molde-de-semillas-bimbo-vital-bolsa-360-g/p",
+    "productReference": "930951",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39173043",
+      "name": "Pan de Molde de Semillas Bimbo Vital Bolsa 360 g",
+      "measurementUnit": "un",
+      "ean": "7750727010952",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/537880/930951-01-69624.jpg?v=638576122578070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "997933",
+    "productName": "Pan de Molde Bimbo Doble Fibra 510g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-doble-fibra-510g",
+    "link": "/pan-de-molde-bimbo-doble-fibra-510g/p",
+    "productReference": "976613",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39236558",
+      "name": "Pan de Molde Bimbo Doble Fibra 510g",
+      "measurementUnit": "un",
+      "ean": "7750727012703",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/399243/Pan-de-Molde-Bimbo-Doble-Fibra-510g-1-351634388.jpg?v=638181123404870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1002129",
+    "productName": "Pan de Molde Blanco Bimbo Cero Cero 530g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-blanco-bimbo-cero-cero-530g",
+    "link": "/pan-de-molde-blanco-bimbo-cero-cero-530g/p",
+    "productReference": "979213",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39240875",
+      "name": "Pan de Molde Blanco Bimbo Cero Cero 530g",
+      "measurementUnit": "un",
+      "ean": "7750727012864",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/403037/Pan-de-Molde-Blanco-Bimbo-Cero-Cero-530g-1-351636809.jpg?v=638181131804530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.3,
+         "ListPrice": 12.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1032061",
+    "productName": "Pan de Molde Bimbo Súper Sandwich 800g",
+    "brand": "Bimbo",
+    "linkText": "pan-de-molde-bimbo-s-per-sandwich-800g-1013129",
+    "link": "/pan-de-molde-bimbo-s-per-sandwich-800g-1013129/p",
+    "productReference": "1013129",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39271028",
+      "name": "Pan de Molde Bimbo Súper Sandwich 800g",
+      "measurementUnit": "un",
+      "ean": "7750727013373",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/514803/PAN-BLANCO-SANDWICH-BIMBO-800GR-1-259104.jpg?v=638448465909970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8704",
+    "productName": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-blanco-sin-corteza-bolsa-560-g/p",
+    "productReference": "286017",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8714",
+      "name": "Pan de Molde Don Mamino Blanco Sin Corteza Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000384",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248879/PAN-DE-MOLDE-BLANCO-X560GR-DON-MAMINO-PAN-D-MOLDE-BLANC-1-9775.jpg?v=638173948969300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.13,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8706",
+    "productName": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-integral-don-mamino-bolsa-560-g",
+    "link": "/pan-de-molde-integral-don-mamino-bolsa-560-g/p",
+    "productReference": "286018",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8716",
+      "name": "Pan de Molde Integral Don Mamino Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000391",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248883/286018-01-9777.jpg?v=638173948979600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.13,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8707",
+    "productName": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-marmoleado-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-marmoleado-bolsa-560-g/p",
+    "productReference": "286019",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8717",
+      "name": "Pan de Molde Don Mamino Marmoleado Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000407",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248885/286019-01-9778.jpg?v=638173948984300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.13,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8705",
+    "productName": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g",
+    "link": "/pan-de-molde-don-mamino-pullman-corte-horizontal-bolsa-560-g/p",
+    "productReference": "439684",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "8715",
+      "name": "Pan de Molde Don Mamino Pullman Corte Horizontal Bolsa 560 g",
+      "measurementUnit": "un",
+      "ean": "7752093000414",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/248881/439684-01-9776.jpg?v=638173948973200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.13,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14394",
+    "productName": "Pan De Molde Blanco Don Mamino 250 g",
+    "brand": "Don Mamino",
+    "linkText": "pan-de-molde-blanco-don-mamino-250-g",
+    "link": "/pan-de-molde-blanco-don-mamino-250-g/p",
+    "productReference": "473329",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "14406",
+      "name": "Pan De Molde Blanco Don Mamino 250 g",
+      "measurementUnit": "un",
+      "ean": "7752093000827",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/252756/473329-01-85884.jpg?v=638173967808730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13017",
+    "productName": "Pan de Molde Unión Multisemillas con Avena 540g",
+    "brand": "Unión",
+    "linkText": "pan-de-molde-union-multisemillas-con-avena-540g",
+    "link": "/pan-de-molde-union-multisemillas-con-avena-540g/p",
+    "productReference": "521882",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "13029",
+      "name": "Pan de Molde Unión Multisemillas con Avena 540g",
+      "measurementUnit": "un",
+      "ean": "7752056001922",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/251411/521882-01-71038.jpg?v=638173958651430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14398",
+    "productName": "Pan de Molde Unión Granos Integrales Bolsa 540 g",
+    "brand": "Unión",
+    "linkText": "pan-de-molde-union-granos-integrales-bolsa-540-g",
+    "link": "/pan-de-molde-union-granos-integrales-bolsa-540-g/p",
+    "productReference": "462295",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "14410",
+      "name": "Pan de Moldeunión Granos Integrales Bolsa 540g",
+      "measurementUnit": "un",
+      "ean": "7752056001939",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/252761/462295-01-85888.jpg?v=638173967830970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

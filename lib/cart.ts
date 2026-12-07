@@ -492,6 +492,53 @@ function anotar(
   };
 }
 
+// --- Palabras de la casa -----------------------------------------------------
+//
+// Hay palabras que en Lima quieren decir algo que la tienda no sabe. «Pan» es
+// pan francés; Wong contestaba con un brioche de hamburguesa y Plaza Vea y
+// Makro con panetones. Para esas, y solo para esas, se le pregunta a la tienda
+// por lo que la gente quiere decir, en el orden que dijo la PO (2026-12-06):
+// primero el pan francés, luego el de molde, luego el congelado. Es
+// configuración, no IA: una palabra nueva se agrega aquí, con su porqué.
+const PALABRAS_DE_LA_CASA: Record<string, string[]> = {
+  pan: ["pan frances", "pan de molde", "pan congelado"],
+};
+const POR_GRUPO = 8;
+
+async function buscarPalabraDeLaCasa(q: string, cadena: Cadena, pedido?: Pedido): Promise<ProductoWong | null> {
+  const clave = limpiar(sinEnvase(q)).replace(/\s+/g, " ").trim();
+  const grupos = PALABRAS_DE_LA_CASA[clave] ?? PALABRAS_DE_LA_CASA[raiz(clave)];
+  if (!grupos) return null;
+  const respuestas = await Promise.all(grupos.map((g) => buscarEnWong(g, cadena).catch(() => null)));
+  const vistos = new Set<string>();
+  const juntos: ProductoWong[] = [];
+  respuestas.forEach((r, i) => {
+    if (!r?.encontrado) return;
+    const comoLoEscribio = (c: ProductoWong) => ({ ...c, ingrediente: q });
+    const orden = reordenarPorClase(grupos[i], { ...comoLoEscribio(r), alternativas: r.alternativas?.map(comoLoEscribio) }, pedido);
+    // Solo lo que de verdad es de ese grupo: el nombre o la sección de la
+    // tienda dicen todas sus palabras («Pan Ciabatta Precocido» vive en
+    // «Panes Congelados»). Flora y Fauna contesta «pan francés» con panes sin gluten.
+    const palabras = clavesDe(grupos[i]);
+    const delGrupo = [orden, ...(orden.alternativas ?? [])].filter((c) => {
+      if (!c.encontrado) return false;
+      const texto = limpiar(`${c.nombre ?? ""} ${c.categoriaRuta ?? c.categoria ?? ""}`);
+      // Y que sea pan: «Croissant Francés» dice «francés», pero no es pan.
+      return palabras.every((w) => texto.includes(w)) && esElProducto(palabras[0], c.nombre ?? "") === true;
+    });
+    for (const c of delGrupo.slice(0, POR_GRUPO)) {
+      const id = limpiar(c.nombre ?? "");
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      juntos.push({ ...c, alternativas: undefined });
+    }
+  });
+  // Si la tienda no tiene ninguno de esos, se busca la palabra tal cual.
+  if (juntos.length === 0) return null;
+  const [mejor, ...resto] = juntos;
+  return { ...mejor, alternativas: resto.slice(0, 23) };
+}
+
 // Busca con y sin sufijo cuando lo hay, y devuelve el mejor de los dos.
 async function buscarMejor(
   termino: string,
@@ -508,6 +555,8 @@ async function buscarMejor(
   // punta, 2026-12-05). La línea sigue llamándose como la escribió la familia,
   // y el orden sabe que pidió un pack porque mira lo escrito.
   const buscar = async (q: string) => {
+    const casa = await buscarPalabraDeLaCasa(q, cadena, pedido);
+    if (casa) return casa;
     const r = await buscarEnWong(sinEnvase(q), cadena);
     const comoLoEscribio = (c: ProductoWong) => ({ ...c, ingrediente: q });
     return reordenarPorClase(q, { ...comoLoEscribio(r), alternativas: r.alternativas?.map(comoLoEscribio) }, pedido);
