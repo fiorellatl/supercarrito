@@ -101,12 +101,17 @@ async function seguirRedireccion(destino: string, cadena: Cadena): Promise<VtexP
     const u = new URL(destino, cadena.base);
     let url: string;
     if (u.pathname.startsWith("/busca")) {
-      const fq = u.searchParams.get("fq") ?? "";
+      // Puede traer varios fq: la categoría y la MARCA («detergente bolívar» en
+      // Makro → fq=C:/399/400/&fq=B:57925). Sin la marca salía Sapolio
+      // (2026-12-06): se pasan todos.
       const ft = u.searchParams.get("ft") ?? "";
-      const cat = fq.match(/^C:([\d/]+)$/)?.[1];
-      const filtros = [cat ? `fq=${encodeURIComponent(`C:/${cat.replace(/^\/|\/$/g, "")}/`)}` : "", ft ? `ft=${encodeURIComponent(ft)}` : ""]
-        .filter(Boolean)
-        .join("&");
+      const fqs = u.searchParams.getAll("fq").flatMap((fq) => {
+        const cat = fq.match(/^C:([\d/]+)$/)?.[1];
+        if (cat) return [`fq=${encodeURIComponent(`C:/${cat.replace(/^\/|\/$/g, "")}/`)}`];
+        if (/^B:\d+$/.test(fq)) return [`fq=${encodeURIComponent(fq)}`];
+        return [];
+      });
+      const filtros = [...fqs, ft ? `ft=${encodeURIComponent(ft)}` : ""].filter(Boolean).join("&");
       if (!filtros) return undefined;
       url = `${cadena.base}/api/catalog_system/pub/products/search?${filtros}&_from=0&_to=9`;
       const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
