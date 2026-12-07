@@ -40,9 +40,10 @@ type Super = {
   escala?: number;
 };
 const SUPERS: Super[] = [
-  { nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
+  { nombre: "Wong", logo: "/supers/wong.svg", escala: 1.5 },
   { nombre: "Metro", logo: "/supers/metro.svg", escala: 1.5 },
-  { nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
+  // Sobre blanco va la versión con letras rojas (la original es blanca, para fondo rojo).
+  { nombre: "Plaza Vea", logo: "/supers/plazavea-color.svg" },
   { nombre: "Makro", logo: "/supers/makro.svg" },
   { nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
   { nombre: "Tottus", logo: "/supers/tottus.svg", soloComparar: true },
@@ -529,9 +530,8 @@ export default function Bienvenida({
 
       <section className="sc-k-hero">
         <div className="sc-k-hero-texto">
-          {/* El logo vive solo en el toldo (PO, 2026-12-04: dos veces sobraba);
-              aquí queda el lema. */}
-          <span className="sc-k-lema">Tu lista, del carrito a tu casa.</span>
+          {/* Sin frase chica sobre el título (revisión «de plantilla», 2026-12-07):
+              el lema ya vive en el pie. */}
           <h1>
             Pásame
             <br />
@@ -625,7 +625,7 @@ export default function Bienvenida({
 
       <section
         ref={refs[0]}
-        className="sc-k-escena"
+        className="sc-k-escena sc-k-escena-1"
         style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
@@ -639,7 +639,7 @@ export default function Bienvenida({
       </section>
       <section
         ref={refs[1]}
-        className="sc-k-escena"
+        className="sc-k-escena sc-k-escena-2"
         style={{ height: "160vh" }}
       >
         <div className="sc-k-fija">
@@ -653,7 +653,7 @@ export default function Bienvenida({
       </section>
       <section
         ref={refs[2]}
-        className="sc-k-escena sc-k-escena-final"
+        className="sc-k-escena sc-k-escena-3 sc-k-escena-final"
         style={{ height: "150vh" }}
       >
         <div className="sc-k-fija">
@@ -749,7 +749,10 @@ export default function Bienvenida({
       </section>
 
       <section className="sc-k-cierre">
-        {/* Sin «Así de fácil»: las tres escenas ya cuentan los pasos (PO, 2026-12-04). */}
+        {/* Sin «Así de fácil»: las tres escenas ya cuentan los pasos (PO, 2026-12-04).
+            Cierre con una frase grande y el mismo botón del inicio, con el mismo
+            nombre (revisión «de plantilla», 2026-12-07). */}
+        <h2 className="sc-k-cierre-frase">¿Qué falta en casa?</h2>
         <div>
           <button
             type="button"
@@ -780,7 +783,7 @@ export default function Bienvenida({
               if (!llego()) window.addEventListener("scroll", alSubir, { passive: true });
             }}
           >
-            Empezar mi lista
+            Armar mi carrito
           </button>
         </div>
       </section>
