@@ -547,10 +547,10 @@ nav,
 .sc-k-supers h2 { font-size: var(--t-h2); margin-bottom: 16px; }
 .sc-k-supers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 /* Todas las tarjetas iguales: blanco, borde fino, el logo a la misma altura.
-   Wong y Plaza Vea conservan su fondo porque su logo es blanco. */
-.sc-k-tienda { border-radius: 8px; height: 80px; display: grid; place-items: center; align-content: center; gap: 4px; padding: 12px; box-sizing: border-box; border: 1px solid var(--linea); min-width: 0; }
+   Chicas, como una fila de datos y no como trofeos (revisión «de plantilla», 2026-12-07). */
+.sc-k-tienda { --logo: 26px; border-radius: 8px; min-height: 56px; display: grid; place-items: center; align-content: center; gap: 4px; padding: 12px; box-sizing: border-box; border: 1px solid var(--linea); min-width: 0; }
 .sc-k-solo small { font-size: var(--t-meta); font-weight: 500; color: var(--gris); text-align: center; line-height: 1.2; }
-.sc-k-solo { --logo: 20px; }
+.sc-k-solo { --logo: 16px; }
 
 /* Las escenas: fijas mientras bajas, con el contenido visible desde el primer cuadro. */
 /* Ancladas arriba (2026-12-05): el título no se mueve y lo de abajo se imprime
@@ -625,6 +625,7 @@ nav,
 }
 
 .sc-k-cierre { padding: 48px 0 8px; display: grid; gap: 16px; }
+.sc-k-cierre-frase { font-size: var(--t-h2); margin: 0; text-wrap: balance; }
 /* «Hasta la lista, baby.»: una sola boleta con cuatro renglones; en el escritorio, dos por dos. */
 .sc-k-ventajas { padding: 64px 0 8px; display: grid; gap: 24px; }
 .sc-k-ventajas h2 { font-size: var(--t-h2); margin: 0 0 8px; }
@@ -678,13 +679,23 @@ nav,
   .sc-k-toldo-in { max-width: 1200px; padding: 0 40px; }
   .sc-k-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding: 64px 0; }
   .sc-k-supers ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-  .sc-k-tienda { height: 96px; }
-  .sc-k-solo { --logo: 24px; }
+  .sc-k-tienda { min-height: 64px; --logo: 30px; }
+  .sc-k-solo { --logo: 18px; }
   .sc-k-fija { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 64px; align-content: start; align-items: start; padding-top: max(48px, 10vh); }
   .sc-k-visual { max-width: 600px; width: 100%; justify-self: end; }
+  /* Tres escenas, tres composiciones (revisión «de plantilla», 2026-12-07):
+     1 la libreta a lo ancho bajo el título; 2 la boleta grande al centro;
+     3 al revés: el carrito a la izquierda y el título a la derecha. */
+  .sc-k-escena-1 .sc-k-fija, .sc-k-escena-2 .sc-k-fija { display: flex; flex-direction: column; }
+  .sc-k-escena-1 .sc-k-visual { max-width: 880px; justify-self: auto; }
+  .sc-k-escena-2 .sc-k-titulo { text-align: center; align-self: center; }
+  .sc-k-escena-2 .sc-k-visual { max-width: 680px; align-self: center; }
+  .sc-k-escena-3 .sc-k-fija { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .sc-k-escena-3 .sc-k-titulo { order: 2; }
+  .sc-k-escena-3 .sc-k-visual { order: 1; justify-self: start; }
   .sc-k-renglon, .sc-k-cmp { font-size: var(--t-cuerpo); }
   .sc-k-cmp { grid-template-columns: minmax(0, 1fr) 72px 72px; }
-  .sc-kiosko > section.sc-k-cierre { width: 100%; max-width: 520px; margin: 0 auto; padding-top: 64px; }
+  .sc-kiosko > section.sc-k-cierre { width: 100%; max-width: 520px; margin: 0 auto; padding-top: 64px; text-align: center; }
 }
 @media (min-width: 900px) and (max-width: 1100px) {
   .sc-kiosko { --t-h1: 80px; }
@@ -735,8 +746,10 @@ nav,
   .sc-semana-cabeza > div:first-child { padding-top: 64px !important; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
   /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */
-  :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); transition: transform .15s ease-in; }
-  :root:has(.sc-k-toldo-chico) .sc-nav { transform: translate(-50%, -12px); transition: transform .2s ease-out; }
+  /* En el inicio la barra va a la derecha, junto a la cuenta (revisión «de plantilla»,
+     2026-12-07: la píldora flotando al centro es de plantilla). */
+  :root:has(.sc-k-toldo) .sc-nav { top: calc(27px + env(safe-area-inset-top, 0px)); left: auto; right: calc(max(0px, 50vw - 600px) + 40px + 52px); transform: none; transition: transform .15s ease-in; }
+  :root:has(.sc-k-toldo-chico) .sc-nav { transform: translateY(-12px); transition: transform .2s ease-out; }
 }
 
 /* El micrófono escuchando (voz, 2026-12-03): un anillo rojo que se abre y se
