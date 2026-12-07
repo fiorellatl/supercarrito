@@ -1,0 +1,71 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=algodon%20hidrofilo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:25.065Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101190264",
+    "productName": "Algodón Hidrófilo CKF Bolsa 1Kg",
+    "brand": "CKF",
+    "linkText": "algodon-hidrofilo-ckf-bolsa-1kg",
+    "link": "/algodon-hidrofilo-ckf-bolsa-1kg/p",
+    "productReference": "20212670",
+    "categories": [
+     "/Cuidado Personal y Salud/Salud/Artículos de Botiquín/"
+    ],
+    "items": [
+     {
+      "itemId": "11566819",
+      "name": "Algodón Hidrófilo CKF Bolsa 1Kg",
+      "measurementUnit": "un",
+      "ean": "7752650109215",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30216095/20212670.jpg?v=638679078777130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 50.4,
+         "ListPrice": 50.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11566819"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.040"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

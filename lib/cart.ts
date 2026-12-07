@@ -1,6 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { buscarEnWong, type ProductoWong } from "@/lib/wong";
+import { buscarEnWong, buscarPorTexto, type ProductoWong } from "@/lib/wong";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
 import { alCentimo, cantidadSegunVenta } from "@/lib/cantidades";
@@ -491,6 +491,21 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   return claves.every((k) => aparece(k, todo, palabrasDe(todo)));
 }
 
+// La misma frase dicha de otra forma, para cuando la tienda no contesta nada:
+// «de» por «para» («jabón de ropa» → «jabón para ropa») y las palabras con su
+// sinónimo de la tienda («comida» → «alimento»). Hasta dos; solo se usan si la
+// primera búsqueda no trajo nada parecido, así que no cuestan en lo demás.
+// Solo las que nombran lo mismo («curitas» → «apósitos» traía un pañal multiuso).
+const OTRA_PALABRA: Record<string, string> = { comida: "alimento", chancho: "cerdo", manteca: "mantequilla" };
+function reescrituras(texto: string): string[] {
+  const base = terminoDeBusqueda(texto).toLowerCase().trim();
+  const conPara = base.replace(/\bde\b/g, "para");
+  const palabras = (t: string) =>
+    t.split(/\s+/).map((w) => OTRA_PALABRA[limpiar(w)] ?? w).join(" ");
+  const salen = [conPara, palabras(conPara), palabras(base)];
+  return [...new Set(salen)].filter((t) => t !== base).slice(0, 2);
+}
+
 // Reordena el Top-N devuelto por el proveedor. Es agnóstico del proveedor a
 // propósito: FakeWong y WongVTEX pasan por aquí igual, y ninguno se nombra.
 function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): ProductoWong {
@@ -578,6 +593,10 @@ const PALABRAS_DE_LA_CASA: Record<string, string[]> = {
   bistec: ["bisteck", "bistec"],
   champu: ["shampoo", "champu"],
   "panitos humedos": ["toallitas humedas", "panitos humedos"],
+  // Makro no contesta «algodón» a secas, pero sí «algodón hidrófilo» y «algodón en
+  // discos»; Wong contestaba «papel de baño» con pañuelos (2026-12-07).
+  algodon: ["algodon", "algodon hidrofilo", "algodon en discos"],
+  "papel de bano": ["papel higienico"],
 };
 const POR_GRUPO = 8;
 
@@ -717,6 +736,59 @@ async function buscarConAlternativa(
   if (exacto.degradado) {
     if (traza) traza.motivo += " · la tienda no contestó: sin alternativa genérica";
     return { ...exacto, terminoUsado: ingrediente, alternativa: false, cantidadPedida: pedido.cantidad, unidadPedida: pedido.unidad, envasePedido: pedido.envase };
+  }
+
+  // Antes de aflojar, la misma frase dicha de otra forma: la tienda a veces no
+  // tiene nada para «jabón de ropa» y sí para «jabón para ropa» (Plaza Vea,
+  // Makro), ni para «comida de perro» y sí para «alimento para perro» (Makro).
+  // Es lo mismo que pidió la familia, así que vale como encontrado (2026-12-07).
+  if (!exacto.encontrado) {
+    for (const otra of reescrituras(ingrediente)) {
+      const r = await buscarEnWong(sinEnvase(otra), cadena);
+      const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
+      const res = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+      if (traza) traza.intentos.push(anotar("dicho de otra forma", otra, res));
+      if (res.degradado) break;
+      if (res.encontrado) {
+        if (traza) {
+          traza.elegido = res.nombre;
+          traza.motivo += ` · encontrado diciéndolo de otra forma: "${otra}"`;
+        }
+        return {
+          ...res,
+          terminoUsado: ingrediente,
+          alternativa: false,
+          cantidad: cantidadAplicable(res, pedido),
+          cantidadPedida: pedido.cantidad,
+          unidadPedida: pedido.unidad,
+          envasePedido: pedido.envase,
+        };
+      }
+    }
+  }
+
+  // Y el otro buscador de la tienda, el de texto, con lo escrito tal cual:
+  // Metro contestaba «uva» con arándanos, aunque vende Uva Red Globe.
+  if (!exacto.encontrado) {
+    const r = await buscarPorTexto(sinEnvase(terminoDeBusqueda(ingrediente)), cadena);
+    const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
+    const res = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+    if (traza) traza.intentos.push(anotar("buscador de texto", ingrediente, res));
+    if (res.encontrado) {
+      if (traza) {
+        traza.elegido = res.nombre;
+        traza.motivo += " · encontrado con el buscador de texto de la tienda";
+      }
+      return {
+        ...res,
+        terminoUsado: ingrediente,
+        alternativa: false,
+        cantidad: cantidadAplicable(res, pedido),
+        cantidadPedida: pedido.cantidad,
+        unidadPedida: pedido.unidad,
+        envasePedido: pedido.envase,
+      };
+    }
   }
 
   // Sin resultado: se afloja de a poco, quitando palabras del final

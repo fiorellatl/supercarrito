@@ -1,0 +1,985 @@
+{
+ "url": "https://www.metro.pe/api/catalog_system/pub/products/search?ft=uva&_from=0&_to=23",
+ "status": 206,
+ "grabado": "2026-12-07T16:27:22.818Z",
+ "cuerpo": [
+  {
+   "productId": "1092022",
+   "productName": "Uva Shine Muscat 800g",
+   "brand": "Genérico",
+   "linkText": "uva-shine-muscat-800g-1058238",
+   "link": "https://www.metro.pe/uva-shine-muscat-800g-1058238/p",
+   "productReference": "1058238",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Uvas/"
+   ],
+   "items": [
+    {
+     "itemId": "39330268",
+     "name": "Uva Shine Muscat 800g",
+     "measurementUnit": "un",
+     "ean": "852475004072",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/626600/Uva-Shine-Muscat-800g-1-358944.jpg?v=639027237713200000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 31.99,
+        "ListPrice": 31.99,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "8311",
+   "productName": "Gelatina Universal de Uva Sobre 130g",
+   "brand": "Universal",
+   "linkText": "gelatina-universal-de-uva-sobre-130g-2",
+   "link": "https://www.metro.pe/gelatina-universal-de-uva-sobre-130g-2/p",
+   "productReference": "396035006",
+   "categories": [
+    "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+   ],
+   "items": [
+    {
+     "itemId": "8313",
+     "name": "Gelatina Universal de Uva Sobre 130g",
+     "measurementUnit": "un",
+     "ean": "7752230001717",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/531833/396035006-01-47961.jpg?v=638538105979870000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 3.9,
+        "ListPrice": 3.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 99999,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "562862",
+   "productName": "Uva Verde Sin Pepa Sweet Globe Caja 2 LB",
+   "brand": "Genérico",
+   "linkText": "uva-verde-sin-pepa-sweet-globe-caja-2-lb-709595",
+   "link": "https://www.metro.pe/uva-verde-sin-pepa-sweet-globe-caja-2-lb-709595/p",
+   "productReference": "709595",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Uvas/"
+   ],
+   "items": [
+    {
+     "itemId": "39160681",
+     "name": "Uva Verde Sin Pepa Sweet Globe Caja 2 LB",
+     "measurementUnit": "un",
+     "ean": "7754078000877",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/409925/Uva-Verde-Sin-Pepa-Sweet-Globe-Caja-2-LB-1-155395.jpg?v=638181178258400000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 19.9,
+        "ListPrice": 19.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1109855",
+   "productName": "Uva Verde Sin Pepa Metro x kg",
+   "brand": "Metro",
+   "linkText": "uva-verde-sin-pepa-metro-x-kg-1077694",
+   "link": "https://www.metro.pe/uva-verde-sin-pepa-metro-x-kg-1077694/p",
+   "productReference": "1077694",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Uvas/"
+   ],
+   "items": [
+    {
+     "itemId": "39348154",
+     "name": "Uva Verde Sin Pepa Metro x kg",
+     "measurementUnit": "kg",
+     "ean": "54775",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/669470/Uva-Verde-Sin-Pepa-Metro-x-kg-1-376492.jpg?v=639276177690800000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 19.49,
+        "ListPrice": 19.49,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "33610",
+   "productName": "Uva Red Globe Metro x kg",
+   "brand": "Metro",
+   "linkText": "uva-red-globe-metro-x-kg-73246",
+   "link": "https://www.metro.pe/uva-red-globe-metro-x-kg-73246/p",
+   "productReference": "73246",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Uvas/"
+   ],
+   "items": [
+    {
+     "itemId": "33642",
+     "name": "Uva Red Globe Metro x kg",
+     "measurementUnit": "kg",
+     "ean": "2545350000006",
+     "unitMultiplier": 0.9,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/276651/73246-1.jpg?v=638179303500430000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 17.99,
+        "ListPrice": 17.99,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "33566",
+   "productName": "Uva Sultana Nacional Metro x kg",
+   "brand": "Metro",
+   "linkText": "uva-sultana-nacional-metro-x-kg-71763",
+   "link": "https://www.metro.pe/uva-sultana-nacional-metro-x-kg-71763/p",
+   "productReference": "71763",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Uvas/"
+   ],
+   "items": [
+    {
+     "itemId": "33478",
+     "name": "Uva Sultana Nacional Metro x kg",
+     "measurementUnit": "kg",
+     "ean": "2543930000002",
+     "unitMultiplier": 0.9,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/275793/71763-1.jpg?v=638179302547330000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 15.99,
+        "ListPrice": 19.49,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 99999,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1021885",
+   "productName": "Gelatina Umsha Sabor Uva 120g",
+   "brand": "Umsha",
+   "linkText": "gelatina-umsha-sabor-uva-120g-950122003",
+   "link": "https://www.metro.pe/gelatina-umsha-sabor-uva-120g-950122003/p",
+   "productReference": "950122003",
+   "categories": [
+    "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+   ],
+   "items": [
+    {
+     "itemId": "39260827",
+     "name": "Gelatina Umsha Sabor Uva 120g",
+     "measurementUnit": "un",
+     "ean": "7750243073554",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/496916/Gelatina-Umsha-Sabor-Uva-120g-1-242627.jpg?v=638349002827600000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 3.8,
+        "ListPrice": 3.8,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 99999,
+        "PromotionTeasers": [
+         {
+          "Name": "Tag-p3x2|Tag - Metro Gelatinas Y Mazamorras Umsha del 07al13 Diciembre",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 3,
+           "Parameters": []
+          },
+          "Effects": {
+           "Parameters": []
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "548982",
+   "productName": "Gaseosa Fanta Uva Lata 355ml",
+   "brand": "Fanta",
+   "linkText": "gaseosa-fanta-uva-lata-355ml-765689-2",
+   "link": "https://www.metro.pe/gaseosa-fanta-uva-lata-355ml-765689-2/p",
+   "productReference": "765689",
+   "categories": [
+    "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+   ],
+   "items": [
+    {
+     "itemId": "39146959",
+     "name": "Gaseosa Fanta Uva Lata 355ml",
+     "measurementUnit": "un",
+     "ean": "49000014242",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/553696/Gaseosa-Fanta-Uva-Lata-355ml-GASEOSA-FANTA-UVA-X355ML-1-283180.jpg?v=638660145676270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6.9,
+        "ListPrice": 6.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Supermercado - 3er Con 5% Dscto Con TC Metro del 01al31 Diciembre",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "5"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1090312",
+   "productName": "Bebida Rehidratante Suerox Uva Botella 630ml",
+   "brand": "Suerox",
+   "linkText": "bebida-rehidratante-suerox-uva-botella-630ml-986726007",
+   "link": "https://www.metro.pe/bebida-rehidratante-suerox-uva-botella-630ml-986726007/p",
+   "productReference": "986726007",
+   "categories": [
+    "/Aguas y Bebidas/Bebidas Regeneradoras/Rehidratantes/"
+   ],
+   "items": [
+    {
+     "itemId": "39328556",
+     "name": "Bebida Rehidratante Suerox Uva Botella 630ml",
+     "measurementUnit": "un",
+     "ean": "650240061325",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/622925/Bebida-Rehidratante-Suerox-Uva-Botella-630ml-1-357235.jpg?v=639011686051070000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6.5,
+        "ListPrice": 6.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1016825",
+   "productName": "Jugo Mogu Mogu Uva Botella 1L",
+   "brand": "Mogu Mogu",
+   "linkText": "jugo-mogu-mogu-uva-botella-1l-2",
+   "link": "https://www.metro.pe/jugo-mogu-mogu-uva-botella-1l-2/p",
+   "productReference": "977451002",
+   "categories": [
+    "/Aguas y Bebidas/Jugos y otras bebidas/Jugos Naturales/"
+   ],
+   "items": [
+    {
+     "itemId": "39256410",
+     "name": "Jugo Mogu Mogu Uva Botella 1L",
+     "measurementUnit": "un",
+     "ean": "8850389105474",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/461699/MOGU-MOGU-1L-UVA-1-351635243.jpg?v=638285971159170000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 17.5,
+        "ListPrice": 17.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1109340",
+   "productName": "Yogurt Botella Bebible Yoleicito Uva 150g",
+   "brand": "Yoleit",
+   "linkText": "yogurt-botella-bebible-yoleicito-uva-150g-1077182",
+   "link": "https://www.metro.pe/yogurt-botella-bebible-yoleicito-uva-150g-1077182/p",
+   "productReference": "1077182",
+   "categories": [
+    "/Lácteos/Yogures/Yogurt Bebible/"
+   ],
+   "items": [
+    {
+     "itemId": "39347644",
+     "name": "Yogurt Botella Bebible Yoleicito Uva 150g",
+     "measurementUnit": "un",
+     "ean": "7750632008655",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/667101/Yogurt-Botella-Bebible-Yoleicito-Uva-150g-1-375987.jpg?v=639270129768330000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 2.2,
+        "ListPrice": 2.2,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 1,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1063115",
+   "productName": "Bebida Rehidratante Flashlyte Uva Botella 625ml",
+   "brand": "Flashlyte",
+   "linkText": "bebida-rehidratante-flashlyte-uva-botella-625ml-1028257001",
+   "link": "https://www.metro.pe/bebida-rehidratante-flashlyte-uva-botella-625ml-1028257001/p",
+   "productReference": "1028257001",
+   "categories": [
+    "/Aguas y Bebidas/Bebidas Regeneradoras/Rehidratantes/"
+   ],
+   "items": [
+    {
+     "itemId": "39301449",
+     "name": "Bebida Rehidratante Flashlyte Uva Botella 625ml",
+     "measurementUnit": "un",
+     "ean": "7750182008952",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/554875/Bebida-Rehidratante-Flashlyte-Uva-Botella-625ml-Bebida-Rehidratante-Flashlyte-Uva-Botella-625ml-1-283243.jpg?v=638664681747630000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6,
+        "ListPrice": 6,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1027757",
+   "productName": "Jugo de Uva Tinto Aurora Botella 1L",
+   "brand": "Aurora",
+   "linkText": "jugo-de-uva-tinto-aurora-botella-1l-1005645",
+   "link": "https://www.metro.pe/jugo-de-uva-tinto-aurora-botella-1l-1005645/p",
+   "productReference": "1005645",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Procesados de Frutas/"
+   ],
+   "items": [
+    {
+     "itemId": "39266789",
+     "name": "Jugo de Uva Tinto Aurora Botella 1L",
+     "measurementUnit": "un",
+     "ean": "7891141034138",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/502124/Jugo-de-Uva-Tinto-Aurora-Botella-1L-1-248540.jpg?v=638374486558270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 20.99,
+        "ListPrice": 20.99,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1027758",
+   "productName": "Jugo de Uva Tinto Aurora Botella 300ml",
+   "brand": "Aurora",
+   "linkText": "jugo-de-uva-tinto-aurora-botella-300ml-1005646",
+   "link": "https://www.metro.pe/jugo-de-uva-tinto-aurora-botella-300ml-1005646/p",
+   "productReference": "1005646",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Procesados de Frutas/"
+   ],
+   "items": [
+    {
+     "itemId": "39266790",
+     "name": "Jugo de Uva Tinto Aurora Botella 300ml",
+     "measurementUnit": "un",
+     "ean": "7891141038013",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/502125/Jugo-de-Uva-Tinto-Aurora-Botella-300ml-1-248541.jpg?v=638374486562500000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 8.2,
+        "ListPrice": 8.2,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1083613",
+   "productName": "Twopack Gelatina Umsha Sabor Uva 120g",
+   "brand": "Umsha",
+   "linkText": "twopack-gelatina-umsha-sabor-uva-120g-1049292",
+   "link": "https://www.metro.pe/twopack-gelatina-umsha-sabor-uva-120g-1049292/p",
+   "productReference": "1049292",
+   "categories": [
+    "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+   ],
+   "items": [
+    {
+     "itemId": "39321917",
+     "name": "Twopack Gelatina Umsha Sabor Uva 120g",
+     "measurementUnit": "un",
+     "ean": "2050044430774",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/606615/Twopack-Gelatina-Umsha-Sabor-Uva-120g-1-301732.jpg?v=638932521782630000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 7.4,
+        "ListPrice": 7.4,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1103399",
+   "productName": "Gaseosa Frescolita Sabor Uva Lata 330ml",
+   "brand": "Frescolita",
+   "linkText": "gaseosa-frescolita-sabor-uva-lata-330ml-1070485",
+   "link": "https://www.metro.pe/gaseosa-frescolita-sabor-uva-lata-330ml-1070485/p",
+   "productReference": "1070485",
+   "categories": [
+    "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+   ],
+   "items": [
+    {
+     "itemId": "39341783",
+     "name": "Gaseosa Frescolita Sabor Uva Lata 330ml",
+     "measurementUnit": "un",
+     "ean": "745314559379",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/655553/FRESCOLITA-UVA-330ML-LATA-1-370102.jpg?v=639197230005970000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 5.9,
+        "ListPrice": 5.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Supermercado - 3er Con 5% Dscto Con TC Metro del 01al31 Diciembre",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "5"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1027760",
+   "productName": "Jugo de Uva Blanco Aurora Botella 300ml",
+   "brand": "Aurora",
+   "linkText": "jugo-de-uva-blanco-aurora-botella-300ml-1005648",
+   "link": "https://www.metro.pe/jugo-de-uva-blanco-aurora-botella-300ml-1005648/p",
+   "productReference": "1005648",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Procesados de Frutas/"
+   ],
+   "items": [
+    {
+     "itemId": "39266792",
+     "name": "Jugo de Uva Blanco Aurora Botella 300ml",
+     "measurementUnit": "un",
+     "ean": "7891141031212",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/502127/Jugo-de-Uva-Blanco-Aurora-Botella-300ml-1-248543.jpg?v=638374486568570000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 8.2,
+        "ListPrice": 8.2,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 10,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1027759",
+   "productName": "Jugo de Uva Blanco Aurora Botella 1L",
+   "brand": "Aurora",
+   "linkText": "jugo-de-uva-blanco-aurora-botella-1l-1005647",
+   "link": "https://www.metro.pe/jugo-de-uva-blanco-aurora-botella-1l-1005647/p",
+   "productReference": "1005647",
+   "categories": [
+    "/Frutas y Verduras/Frutas/Procesados de Frutas/"
+   ],
+   "items": [
+    {
+     "itemId": "39266791",
+     "name": "Jugo de Uva Blanco Aurora Botella 1L",
+     "measurementUnit": "un",
+     "ean": "7891141031175",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/502126/Jugo-de-Uva-Blanco-Aurora-Botella-1L-1-248542.jpg?v=638374486566400000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 22.5,
+        "ListPrice": 22.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 10,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1099760",
+   "productName": "Bebida Rehidratante Dilyte Uva Botella 650ml",
+   "brand": "Dilyte",
+   "linkText": "bebida-rehidratante-dilyte-uva-botella-650ml-1066100003",
+   "link": "https://www.metro.pe/bebida-rehidratante-dilyte-uva-botella-650ml-1066100003/p",
+   "productReference": "1066100003",
+   "categories": [
+    "/Aguas y Bebidas/Bebidas Regeneradoras/Rehidratantes/"
+   ],
+   "items": [
+    {
+     "itemId": "39337974",
+     "name": "Bebida Rehidratante Dilyte Uva Botella 650ml",
+     "measurementUnit": "un",
+     "ean": "7750670021012",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/640962/DILYTE-REHIDRAT-X-650-ML-UVA-1-366540.jpg?v=639113745721700000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 3.5,
+        "ListPrice": 4.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1099116",
+   "productName": "Gaseosa Fanta Sabor Uva Botella 500ml",
+   "brand": "Hey Fit",
+   "linkText": "gaseosa-fanta-sabor-uva-botella-500ml-1065648",
+   "link": "https://www.metro.pe/gaseosa-fanta-sabor-uva-botella-500ml-1065648/p",
+   "productReference": "1065648",
+   "categories": [
+    "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+   ],
+   "items": [
+    {
+     "itemId": "39337326",
+     "name": "Gaseosa Fanta Sabor Uva Botella 500ml",
+     "measurementUnit": "un",
+     "ean": "2050044476260",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/638630/FANTA-UVA-X-500ML-PET-1-365908.jpg?v=639101001741200000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 2.7,
+        "ListPrice": 2.7,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Supermercado - 3er Con 5% Dscto Con TC Metro del 01al31 Diciembre",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "5"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "27577",
+   "productName": "Bebida Bio Aloe Uva Botella 500ml",
+   "brand": "Bio Aloe",
+   "linkText": "bebida-bio-aloe-uva-botella-500ml-700642001",
+   "link": "https://www.metro.pe/bebida-bio-aloe-uva-botella-500ml-700642001/p",
+   "productReference": "700642001",
+   "categories": [
+    "/Aguas y Bebidas/Jugos y otras bebidas/Jugos Naturales/"
+   ],
+   "items": [
+    {
+     "itemId": "26571",
+     "name": "Bebida Bio Aloe Uva Botella 500ml",
+     "measurementUnit": "un",
+     "ean": "7750670017107",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/544477/7006420011-71598.jpg?v=638621166850670000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 3.9,
+        "ListPrice": 3.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1084942",
+   "productName": "Bebida Rehidratante Gatorade Uva Botella 500ml",
+   "brand": "Gatorade",
+   "linkText": "bebida-rehidratante-gatorade-uva-botella-500ml-1050537",
+   "link": "https://www.metro.pe/bebida-rehidratante-gatorade-uva-botella-500ml-1050537/p",
+   "productReference": "1050537",
+   "categories": [
+    "/Aguas y Bebidas/Bebidas Regeneradoras/Rehidratantes/"
+   ],
+   "items": [
+    {
+     "itemId": "39323240",
+     "name": "Bebida Rehidratante Gatorade Uva Botella 500ml",
+     "measurementUnit": "un",
+     "ean": "7401005916908",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/610327/Bebida-Rehidratante-Gatorade-Uva-Botella-500ml-1-351994.jpg?v=638959846043870000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 2.5,
+        "ListPrice": 2.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1025746",
+   "productName": "Jugo de Uva Concord Kedem Botella 1.89L",
+   "brand": "Kedem",
+   "linkText": "jugo-de-uva-concord-kedem-botella-1-89l-1003682",
+   "link": "https://www.metro.pe/jugo-de-uva-concord-kedem-botella-1-89l-1003682/p",
+   "productReference": "1003682",
+   "categories": [
+    "/Aguas y Bebidas/Jugos y otras bebidas/Jugos Naturales/"
+   ],
+   "items": [
+    {
+     "itemId": "39264672",
+     "name": "Jugo de Uva Concord Kedem Botella 1.89L",
+     "measurementUnit": "un",
+     "ean": "73490128271",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/522184/Jugo-de-Uva-Concord-Kedem-Botella-1-89L-1-246885.jpg?v=638491557681270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 32.9,
+        "ListPrice": 32.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1035093",
+   "productName": "Jugo de Uva Blush Kedem Botella 1.89L",
+   "brand": "Kedem",
+   "linkText": "jugo-de-uva-blush-kedem-botella-1-89l-1003683",
+   "link": "https://www.metro.pe/jugo-de-uva-blush-kedem-botella-1-89l-1003683/p",
+   "productReference": "1003683",
+   "categories": [
+    "/Aguas y Bebidas/Jugos y otras bebidas/Jugos Naturales/"
+   ],
+   "items": [
+    {
+     "itemId": "39273995",
+     "name": "Jugo de Uva Blush Kedem Botella 1.89L",
+     "measurementUnit": "un",
+     "ean": "73490131653",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://metroio.vteximg.com.br/arquivos/ids/522829/Jugo-de-Uva-Blush-Kedem-Botella-1-89L-1-252926.jpg?v=638495878968070000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 32.9,
+        "ListPrice": 32.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

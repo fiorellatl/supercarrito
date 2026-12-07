@@ -1,0 +1,1419 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=alimento%20para%20perro&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:24.552Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101497263",
+    "productName": "Alimento para Perro ZEUS Adulto Sabor Carne Bolsa 25Kg",
+    "brand": "ZEUS",
+    "linkText": "alimento-para-perro-zeus-adulto-sabor-carne-bolsa-25kg-20505800",
+    "link": "/alimento-para-perro-zeus-adulto-sabor-carne-bolsa-25kg-20505800/p",
+    "productReference": "20505800",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11872533",
+      "name": "Alimento para Perro ZEUS Adulto Sabor Carne Bolsa 25Kg",
+      "measurementUnit": "un",
+      "ean": "7750885025645",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859432/20505800.jpg?v=639304385560000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 84,
+         "ListPrice": 96.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11872533"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101440215",
+    "productName": "Alimento para Perro NUTRICAN Adulto Todas las Razas Sabor Carne Bolsa 25Kg",
+    "brand": "NUTRICAN",
+    "linkText": "alimento-para-perro-nutrican-adulto-todas-las-razas-sabor-carne-bolsa-25kg-20503489",
+    "link": "/alimento-para-perro-nutrican-adulto-todas-las-razas-sabor-carne-bolsa-25kg-20503489/p",
+    "productReference": "20503489",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11816436",
+      "name": "Alimento para Perro NUTRICAN Adulto Todas las Razas Sabor Carne Bolsa 25Kg",
+      "measurementUnit": "un",
+      "ean": "7750885025454",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859392/20503489.jpg?v=639304385420800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 98.9,
+         "ListPrice": 105.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11816436"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.970"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101155455",
+    "productName": "Alimento para Perro DENTITOY Snacks Deshidratados Paquete 250g",
+    "brand": "DENTITOY",
+    "linkText": "alimento-para-perro-dentitoy-snacks-deshidratados-paquete-250g-20237661",
+    "link": "/alimento-para-perro-dentitoy-snacks-deshidratados-paquete-250g-20237661/p",
+    "productReference": "20237661",
+    "categories": [
+     "/Mascotas/Comida para perros/Galletas y snacks para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11531687",
+      "name": "Alimento para Perro DENTITOY Snacks Deshidratados Paquete 250g",
+      "measurementUnit": "un",
+      "ean": "7750402003996",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36858880/20237661.jpg?v=639304383991330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11531687"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100703699",
+    "productName": "Alimento para Perro DOG CHOW Adulto Medianos y Grandes Carne y Pollo Bolsa 21Kg",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-para-perro-dog-chow-adulto-medianos-y-grandes-carne-y-pollo-bolsa-21kg-20355377",
+    "link": "/alimento-para-perro-dog-chow-adulto-medianos-y-grandes-carne-y-pollo-bolsa-21kg-20355377/p",
+    "productReference": "20355377",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "10958411",
+      "name": "Alimento para Perro DOG CHOW Adulto Medianos y Grandes Carne y Pollo Bolsa 21Kg",
+      "measurementUnit": "un",
+      "ean": "8445290595393",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36858954/20355377.jpg?v=639304384193570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 164,
+         "ListPrice": 170,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10958411"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.010"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12378",
+    "productName": "Alimento para Perro DENTITOY Snack Sabor Ganado Vacuno Paquete 500g",
+    "brand": "DENTITOY",
+    "linkText": "alimento-para-perro-dentitoy-snack-sabor-ganado-vacuno-paquete-500g-915613",
+    "link": "/alimento-para-perro-dentitoy-snack-sabor-ganado-vacuno-paquete-500g-915613/p",
+    "productReference": "915613",
+    "categories": [
+     "/Mascotas/Comida para perros/Galletas y snacks para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12643",
+      "name": "Alimento para Perro DENTITOY Snack Sabor Ganado Vacuno Paquete 500g",
+      "measurementUnit": "un",
+      "ean": "7750402003125",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859501/915613.jpg?v=639304385796270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.5,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12643"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.50"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101033097",
+    "productName": "Alimento para Perro DOG CHOW Cachorros Grandes y Pequeños Bolsa 21Kg",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-para-perro-dog-chow-cachorros-grandes-y-pequenos-bolsa-21kg-20422264",
+    "link": "/alimento-para-perro-dog-chow-cachorros-grandes-y-pequenos-bolsa-21kg-20422264/p",
+    "productReference": "20422264",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11401518",
+      "name": "Alimento para Perro DOG CHOW Cachorros Grandes y Pequeños Bolsa 21Kg",
+      "measurementUnit": "un",
+      "ean": "8445290944658",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859223/20422264.jpg?v=639304384902530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 168,
+         "ListPrice": 179,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11401518"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101033100",
+    "productName": "Alimento para Perro DOG CHOW Cachorros Minis y Pequeños Bolsa 21Kg",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-para-perro-dog-chow-cachorros-minis-y-pequenos-bolsa-21kg-20422263",
+    "link": "/alimento-para-perro-dog-chow-cachorros-minis-y-pequenos-bolsa-21kg-20422263/p",
+    "productReference": "20422263",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11401521",
+      "name": "Alimento para Perro DOG CHOW Cachorros Minis y Pequeños Bolsa 21Kg",
+      "measurementUnit": "un",
+      "ean": "8445290945020",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859207/20422263.jpg?v=639304384861800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 168,
+         "ListPrice": 179,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11401521"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100164732",
+    "productName": "Alimento para Perro RAMBALA Snack Patas de Pollo Doypack 20un",
+    "brand": "RAMBALA",
+    "linkText": "alimento-para-perro-rambala-snack-patas-de-pollo-doypack-20un-20253459",
+    "link": "/alimento-para-perro-rambala-snack-patas-de-pollo-doypack-20un-20253459/p",
+    "productReference": "20253459",
+    "categories": [
+     "/Mascotas/Comida para perros/Galletas y snacks para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "10272248",
+      "name": "Alimento para Perro RAMBALA Snack Patas de Pollo Doypack 20un",
+      "measurementUnit": "un",
+      "ean": "737186377410",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36858639/20253459.jpg?v=639304383394330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101840298",
+    "productName": "Alimento para Perro MIMASKOT Mix de Sabores Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-mix-de-sabores-bolsa-15kg-20568650",
+    "link": "/alimento-para-perro-mimaskot-mix-de-sabores-bolsa-15kg-20568650/p",
+    "productReference": "20568650",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12200338",
+      "name": "Alimento para Perro MIMASKOT Mix de Sabores Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026451",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859377/20568650.jpg?v=639304385389830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12200338"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100164735",
+    "productName": "Alimento para Perro RAMBALA Snack Aritos de Res Doypack 10un",
+    "brand": "RAMBALA",
+    "linkText": "alimento-para-perro-rambala-snack-aritos-de-res-doypack-10un-20253454",
+    "link": "/alimento-para-perro-rambala-snack-aritos-de-res-doypack-10un-20253454/p",
+    "productReference": "20253454",
+    "categories": [
+     "/Mascotas/Comida para perros/Galletas y snacks para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "10272251",
+      "name": "Alimento para Perro RAMBALA Snack Aritos de Res Doypack 10un",
+      "measurementUnit": "un",
+      "ean": "737186377427",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36858643/20253454.jpg?v=639304383405400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101710187",
+    "productName": "Alimento para Perro MIMASKOT Adulto Medianos y Grandes Sabor Cordero Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-medianos-y-grandes-sabor-cordero-bolsa-15kg-20566586",
+    "link": "/alimento-para-perro-mimaskot-adulto-medianos-y-grandes-sabor-cordero-bolsa-15kg-20566586/p",
+    "productReference": "20566586",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12092055",
+      "name": "Alimento para Perro MIMASKOT Adulto Medianos y Grandes Sabor Cordero Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026277",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859328/20566586.jpg?v=639304385223070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12092055"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "46263",
+    "productName": "Alimento Húmedo para Perro DOG CHOW Cachorro Todos los tamaños Sabor Carne Pouch 100g",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-humedo-para-perro-dog-chow-cachorro-todos-los-tamanos-sabor-carne-pouch-100g-20168405",
+    "link": "/alimento-humedo-para-perro-dog-chow-cachorro-todos-los-tamanos-sabor-carne-pouch-100g-20168405/p",
+    "productReference": "20168405",
+    "categories": [
+     "/Mascotas/Comida para perros/Paté y comida húmeda para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "46443",
+      "name": "Alimento Húmedo para Perro DOG CHOW Cachorro Todos los tamaños Sabor Carne Pouch 100g",
+      "measurementUnit": "un",
+      "ean": "7891000244746",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859702/20168405.jpg?v=639304386360930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.3,
+         "ListPrice": 3.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "46443"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101770739",
+    "productName": "Alimento para Perro MIMASKOT Cachorro Medianos y Grandes Sabor Carne Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-cachorro-medianos-y-grandes-sabor-carne-bolsa-15kg-20568339",
+    "link": "/alimento-para-perro-mimaskot-cachorro-medianos-y-grandes-sabor-carne-bolsa-15kg-20568339/p",
+    "productReference": "20568339",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12144169",
+      "name": "Alimento para Perro MIMASKOT Cachorro Medianos y Grandes Sabor Carne Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026499",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859369/20568339.jpg?v=639304385362170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12144169"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101755156",
+    "productName": "Alimento para Perro MIMASKOT Adulto Medianos y Grandes Sabor Carne Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-medianos-y-grandes-sabor-carne-bolsa-15kg-20567096",
+    "link": "/alimento-para-perro-mimaskot-adulto-medianos-y-grandes-sabor-carne-bolsa-15kg-20567096/p",
+    "productReference": "20567096",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12132274",
+      "name": "Alimento para Perro MIMASKOT Adulto Medianos y Grandes Sabor Carne Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026352",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859322/20567096.jpg?v=639304385200970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12132274"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101770732",
+    "productName": "Alimento para Perro MIMASKOT Adulto Pequeño Sabor Cordero Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-pequeno-sabor-cordero-bolsa-15kg-20567246",
+    "link": "/alimento-para-perro-mimaskot-adulto-pequeno-sabor-cordero-bolsa-15kg-20567246/p",
+    "productReference": "20567246",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12144162",
+      "name": "Alimento para Perro MIMASKOT Adulto Pequeño Sabor Cordero Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026314",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859348/20567246.jpg?v=639304385291570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12144162"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101710183",
+    "productName": "Alimento para Perro MIMASKOT Adulto Pequeños Sabor Carne Bolsa 15Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-pequenos-sabor-carne-bolsa-15kg-20566578",
+    "link": "/alimento-para-perro-mimaskot-adulto-pequenos-sabor-carne-bolsa-15kg-20566578/p",
+    "productReference": "20566578",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12092051",
+      "name": "Alimento para Perro MIMASKOT Adulto Pequeños Sabor Carne Bolsa 15Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026390",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859321/20566578.jpg?v=639304385197430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 92.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12092051"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.90"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100736761",
+    "productName": "Alimento para Perro DOG CHOW Adulto Minis y Pequeños Carne y Pollo Bolsa 21Kg",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-para-perro-dog-chow-adulto-minis-y-pequenos-carne-y-pollo-bolsa-21kg-20354890",
+    "link": "/alimento-para-perro-dog-chow-adulto-minis-y-pequenos-carne-y-pollo-bolsa-21kg-20354890/p",
+    "productReference": "20354890",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11002027",
+      "name": "Alimento para Perro DOG CHOW Adulto Minis y Pequeños Carne y Pollo Bolsa 21Kg",
+      "measurementUnit": "un",
+      "ean": "8445290596215",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36858937/20354890.jpg?v=639304384150600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 164,
+         "ListPrice": 169,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11002027"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "47352",
+    "productName": "Alimento Húmedo para Perro DOG CHOW Adulto Todos los tamaños Sabor Carne Pouch 100g",
+    "brand": "DOG CHOW",
+    "linkText": "alimento-humedo-para-perro-dog-chow-adulto-todos-los-tamanos-sabor-carne-pouch-100g-20139478",
+    "link": "/alimento-humedo-para-perro-dog-chow-adulto-todos-los-tamanos-sabor-carne-pouch-100g-20139478/p",
+    "productReference": "20139478",
+    "categories": [
+     "/Mascotas/Comida para perros/Paté y comida húmeda para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "47450",
+      "name": "Alimento Húmedo para Perro DOG CHOW Adulto Todos los tamaños Sabor Carne Pouch 100g",
+      "measurementUnit": "un",
+      "ean": "7891000115633",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859549/20139478.jpg?v=639304385933800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.3,
+         "ListPrice": 3.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "47450"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101442451",
+    "productName": "Alimento para Perro NUTRICAN Cachorro Todas las Razas Sabor Carne Bolsa 25Kg",
+    "brand": "NUTRICAN",
+    "linkText": "alimento-para-perro-nutrican-cachorro-todas-las-razas-sabor-carne-bolsa-25kg-20503492",
+    "link": "/alimento-para-perro-nutrican-cachorro-todas-las-razas-sabor-carne-bolsa-25kg-20503492/p",
+    "productReference": "20503492",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "11818528",
+      "name": "Alimento para Perro NUTRICAN Cachorro Todas las Razas Sabor Carne Bolsa 25Kg",
+      "measurementUnit": "un",
+      "ean": "7750885025423",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859401/20503492.jpg?v=639304385453700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 109.9,
+         "ListPrice": 113,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11818528"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23214",
+    "productName": "Alimento para Perro DENTITOY Snack Sabor Ganado Vacuno Pote 1Kg",
+    "brand": "DENTITOY",
+    "linkText": "alimento-para-perro-dentitoy-snack-sabor-ganado-vacuno-pote-1kg-20126048",
+    "link": "/alimento-para-perro-dentitoy-snack-sabor-ganado-vacuno-pote-1kg-20126048/p",
+    "productReference": "20126048",
+    "categories": [
+     "/Mascotas/Comida para perros/Galletas y snacks para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "23179",
+      "name": "Alimento para Perro DENTITOY Snack Sabor Ganado Vacuno Pote 1Kg",
+      "measurementUnit": "un",
+      "ean": "7750402003927",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859607/20126048.jpg?v=639304386083470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38,
+         "ListPrice": 38.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101840300",
+    "productName": "Alimento para Perro MIMASKOT Nuevo Mix de Sabores Bolsa 22Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-nuevo-mix-de-sabores-bolsa-22kg-20568653",
+    "link": "/alimento-para-perro-mimaskot-nuevo-mix-de-sabores-bolsa-22kg-20568653/p",
+    "productReference": "20568653",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12200340",
+      "name": "Alimento para Perro MIMASKOT Nuevo Mix de Sabores Bolsa 22Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026468",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859399/20568653.jpg?v=639304385443970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 128,
+         "ListPrice": 130.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12200340"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101770734",
+    "productName": "Alimento para Perro MIMASKOT Adulto Raza Mediana/Grande Sabor Cordero Bolsa 22Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-raza-medianagrande-sabor-cordero-bolsa-22kg-20567243",
+    "link": "/alimento-para-perro-mimaskot-adulto-raza-medianagrande-sabor-cordero-bolsa-22kg-20567243/p",
+    "productReference": "20567243",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12144164",
+      "name": "Alimento para Perro MIMASKOT Adulto Raza Mediana/Grande Sabor Cordero Bolsa 22Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026284",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859340/20567243.jpg?v=639304385265370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 128,
+         "ListPrice": 130.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12144164"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101755155",
+    "productName": "Alimento para Perro MIMASKOT Cachorros Raza Pequeña Bolsa 22Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-cachorros-raza-pequena-bolsa-22kg-20567061",
+    "link": "/alimento-para-perro-mimaskot-cachorros-raza-pequena-bolsa-22kg-20567061/p",
+    "productReference": "20567061",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12132273",
+      "name": "Alimento para Perro MIMASKOT Cachorros Raza Pequeña Bolsa 22Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026543",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859333/20567061.jpg?v=639304385240030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 128,
+         "ListPrice": 130.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12132273"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101710184",
+    "productName": "Alimento para Perro MIMASKOT Adulto Razas pequeñas Sabor Carne Bolsa 22Kg",
+    "brand": "MIMASKOT",
+    "linkText": "alimento-para-perro-mimaskot-adulto-razas-pequenas-sabor-carne-bolsa-22kg-20566582",
+    "link": "/alimento-para-perro-mimaskot-adulto-razas-pequenas-sabor-carne-bolsa-22kg-20566582/p",
+    "productReference": "20566582",
+    "categories": [
+     "/Mascotas/Comida para perros/Croquetas y comida seca para perros/"
+    ],
+    "items": [
+     {
+      "itemId": "12092052",
+      "name": "Alimento para Perro MIMASKOT Adulto Razas pequeñas Sabor Carne Bolsa 22Kg",
+      "measurementUnit": "un",
+      "ean": "7750885026369",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36859292/20566582.jpg?v=639304385098370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 128,
+         "ListPrice": 130.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12092052"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
