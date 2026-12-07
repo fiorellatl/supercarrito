@@ -89,6 +89,17 @@ export async function buscarEnWongVtex(
   return { ...mejor, alternativas: resto };
 }
 
+// El otro buscador de la tienda, el de texto: último intento antes de decir
+// «no lo encontré». Metro contesta «uva» con arándanos en Intelligent Search,
+// pero aquí trae Uva Red Globe y Uva Sultana (2026-12-07).
+export async function buscarPorTextoEnVtex(ingrediente: string, cadena: Cadena = CADENA_POR_DEFECTO): Promise<ProductoWong> {
+  const data = await porTexto(ingrediente, cadena);
+  const candidatos = (data ?? []).map((p) => mapear(ingrediente, p, cadena)).filter((c) => c.encontrado);
+  if (candidatos.length === 0) return { ingrediente, encontrado: false, motivo: "sin resultados", proveedor: cadena.id };
+  const [mejor, ...resto] = candidatos;
+  return { ...mejor, alternativas: resto };
+}
+
 // Plaza Vea contesta las palabras más buscadas («arroz», «azúcar», «huevos»)
 // sin productos y con una redirección a su categoría, que es lo que haría su web.
 // Medido el 2026-11-27. Dos formas:

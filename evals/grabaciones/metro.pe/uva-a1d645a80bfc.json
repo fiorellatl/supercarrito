@@ -1,7 +1,7 @@
 {
  "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=uva&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-12-07T15:46:40.770Z",
+ "grabado": "2026-12-07T16:27:22.276Z",
  "cuerpo": {
   "products": [
    {

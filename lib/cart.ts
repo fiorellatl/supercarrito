@@ -1,6 +1,6 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { buscarEnWong, type ProductoWong } from "@/lib/wong";
+import { buscarEnWong, buscarPorTexto, type ProductoWong } from "@/lib/wong";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
 import { alCentimo, cantidadSegunVenta } from "@/lib/cantidades";
@@ -764,6 +764,30 @@ async function buscarConAlternativa(
           envasePedido: pedido.envase,
         };
       }
+    }
+  }
+
+  // Y el otro buscador de la tienda, el de texto, con lo escrito tal cual:
+  // Metro contestaba «uva» con arándanos, aunque vende Uva Red Globe.
+  if (!exacto.encontrado) {
+    const r = await buscarPorTexto(sinEnvase(terminoDeBusqueda(ingrediente)), cadena);
+    const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
+    const res = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+    if (traza) traza.intentos.push(anotar("buscador de texto", ingrediente, res));
+    if (res.encontrado) {
+      if (traza) {
+        traza.elegido = res.nombre;
+        traza.motivo += " · encontrado con el buscador de texto de la tienda";
+      }
+      return {
+        ...res,
+        terminoUsado: ingrediente,
+        alternativa: false,
+        cantidad: cantidadAplicable(res, pedido),
+        cantidadPedida: pedido.cantidad,
+        unidadPedida: pedido.unidad,
+        envasePedido: pedido.envase,
+      };
     }
   }
 

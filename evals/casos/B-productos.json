@@ -710,7 +710,7 @@
  },
  {
   "id": "B-092",
-  "titulo": "«uva» en Metro: no lo encontré, no un arándano",
+  "titulo": "«uva» en Metro trae uva (buscador de texto), no un arándano",
   "capa": "tienda",
   "alcance": "hoy",
   "dimensiones": [
@@ -723,7 +723,8 @@
   "esperado": {
    "items": [
     {
-     "noNombre": "."
+     "nombre": "uva",
+     "noNombre": "ar[aá]ndano|gelatina"
     }
    ]
   },

@@ -20,7 +20,7 @@
 // cuando se pide a propósito: CATALOG_PROVIDER=fake.
 
 import { buscarEnFakeWong } from "@/lib/fakewong";
-import { buscarEnWongVtex } from "@/lib/wongvtex";
+import { buscarEnWongVtex, buscarPorTextoEnVtex } from "@/lib/wongvtex";
 import type { ProductoWong } from "@/lib/catalog";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 
@@ -56,6 +56,17 @@ export async function buscarEnWong(
       proveedor: cadena.id,
       degradado: true,
     };
+  }
+}
+
+// Último intento, con el buscador de texto de la tienda. Si falla, no hay nada
+// más que decir que lo que ya se dijo: vuelve «sin resultados».
+export async function buscarPorTexto(ingrediente: string, cadena: Cadena = CADENA_POR_DEFECTO): Promise<ProductoWong> {
+  if (PROVIDER !== "wong") return { ingrediente, encontrado: false, motivo: "sin resultados" };
+  try {
+    return await buscarPorTextoEnVtex(ingrediente, cadena);
+  } catch {
+    return { ingrediente, encontrado: false, motivo: "sin resultados", proveedor: cadena.id };
   }
 }
 

@@ -1,7 +1,7 @@
 {
  "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=curitas&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-12-07T16:24:26.549Z",
+ "grabado": "2026-12-07T16:27:22.962Z",
  "cuerpo": {
   "products": [
    {
