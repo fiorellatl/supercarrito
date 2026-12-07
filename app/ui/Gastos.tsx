@@ -133,7 +133,8 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           {mes.categorias.map((c, k) => {
             const abiertaAqui = abierta === c.id;
-            const tono = c.id === SIN_CLASIFICAR.id ? color.apagado : k === 0 ? color.papaya : color.tinta;
+            // Todas en tinta: en rojo, la más grande parecía un gasto de más (crítica, 2026-12-07).
+            const tono = c.id === SIN_CLASIFICAR.id ? color.apagado : color.tinta;
             return (
               <div key={c.id}>
                 <button

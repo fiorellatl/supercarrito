@@ -15,7 +15,7 @@
 // `fija`: sobre pantallas que no la reservan en su maqueta (el inicio y la
 // Semana), se pega al borde de abajo de la ventana.
 
-import { color, fuente } from "@/app/ui/sistema";
+import { fuente } from "@/app/ui/sistema";
 
 export type { Lugar } from "@/lib/navegacion";
 import type { Lugar } from "@/lib/navegacion";
@@ -105,7 +105,7 @@ export default function Navegacion({
             )}
             <span>{l.nombre}</span>
             {l.k === "lista" && cuantos ? (
-              <b aria-label={`${cuantos} en tu lista`} style={{ background: color.papaya }}>
+              <b aria-label={`${cuantos} en tu lista`}>
                 {cuantos}
               </b>
             ) : null}

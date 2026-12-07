@@ -677,7 +677,8 @@ nav,
   .sc-k-pie-datos { border-top: 0; padding: 0; text-align: right; }
   .sc-kiosko > section { max-width: 1200px; }
   .sc-k-toldo-in { max-width: 1200px; padding: 0 40px; }
-  .sc-k-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding: 64px 0; }
+  /* La caja de la lista empieza a la altura del titular (crítica, 2026-12-07). */
+  .sc-k-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; padding: 64px 0; }
   .sc-k-supers ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .sc-k-tienda { min-height: 64px; --logo: 30px; }
   .sc-k-solo { --logo: 18px; }
@@ -718,7 +719,9 @@ nav,
 .sc-nav-lugar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; color: #A8A6A0; font-size: 12px; font-weight: 500; padding: 6px 2px; min-height: 52px; cursor: pointer; }
 .sc-nav-on { color: #FFFDF6; }
 .sc-nav-check { position: absolute; top: 0; right: calc(50% + 10px); width: 14px; height: 11px; fill: none; stroke: #E8412C; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sc-nav-lugar b { position: absolute; top: 0; left: calc(50% + 6px); font: 700 10px/15px 'Space Mono', ui-monospace, Menlo, monospace; color: #fff; border-radius: 999px; padding: 0 5px; min-width: 15px; box-sizing: border-box; }
+/* El número de la lista en papel y tinta, no en rojo: el rojo se leía como
+   aviso o error (crítica de diseño, 2026-12-07). */
+.sc-nav-lugar b { position: absolute; top: 0; left: calc(50% + 6px); font: 700 10px/15px 'Space Mono', ui-monospace, Menlo, monospace; color: #141414; background: #FFFDF6; border-radius: 999px; padding: 0 5px; min-width: 15px; box-sizing: border-box; }
 .sc-nav-lugar:focus-visible { outline: 2px solid #E8412C; outline-offset: -2px; border-radius: 10px; }
 @media (max-width: 899px) {
   /* Una pantalla que entra deslizándose no debe ensanchar la página: el
@@ -734,7 +737,9 @@ nav,
   /* .sc-p-nav es sticky: arma su propio apilamiento, y la cabecera (z 2) lo tapaba. */
   .sc-p-nav:has(> nav.sc-nav) { z-index: 41; }
   .sc-nav, .sc-p-nav nav.sc-nav {
-    position: fixed !important; top: 12px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
+    /* A la derecha en todas las pantallas, como en el inicio: logo a la izquierda,
+       menú a la derecha y «Tú» al final (crítica de diseño, 2026-12-07). */
+    position: fixed !important; top: 12px; bottom: auto; left: auto; right: calc(max(24px, 50vw - 500px) + 48px); transform: none;
     display: flex; gap: 2px; background: #141414 !important; border-radius: 999px; padding: 4px !important; margin: 0 !important; z-index: 40;
     box-shadow: 0 2px 0 rgba(0,0,0,.25);
   }
@@ -745,6 +750,7 @@ nav,
   /* Semana y Recetas: el menú fijo va arriba, sobre el toldo; el título baja (2026-12-05). */
   .sc-semana-cabeza > div:first-child { padding-top: 64px !important; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
+  .sc-nav-on b { background: #141414; color: #FFFDF6; }
   /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */
   /* En el inicio la barra va a la derecha, junto a la cuenta (revisión «de plantilla»,
      2026-12-07: la píldora flotando al centro es de plantilla). */
@@ -781,17 +787,18 @@ nav,
 
 /* Semana como pizarra del menú del día (revisión «Listaza por dentro», 2026-12-05). */
 .sc-pizarra { background: var(--tinta, #141414); color: #fff; border-radius: 18px; padding: 18px 16px 10px; box-shadow: inset 0 0 0 6px #2a2824; }
-.sc-pizarra-titulo { font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); padding: 0 4px 10px; border-bottom: 1px dashed rgba(255,255,255,.22); }
+/* Sin mayúsculas espaciadas, como el resto de la app desde la marca v2 (crítica, 2026-12-07). */
+.sc-pizarra-titulo { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: #fff; padding: 0 4px 10px; border-bottom: 1px dashed rgba(255,255,255,.22); }
 .sc-pizarra ol { list-style: none; margin: 0; padding: 0; }
 .sc-pizarra-dia { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 8px; padding: 6px 4px; border-bottom: 1px dashed rgba(255,255,255,.14); }
 .sc-pizarra-dia:last-child { border-bottom: 0; }
-.sc-pizarra-nombre { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 44px; text-transform: capitalize; color: rgba(255,255,255,.5); }
+.sc-pizarra-nombre { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 44px; text-transform: capitalize; color: rgba(255,255,255,.78); }
 .sc-pizarra-dia.con .sc-pizarra-nombre { color: #fff; }
 .sc-pizarra-platos { display: grid; gap: 2px; }
 .sc-pizarra-plato { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 4px 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: 17px; line-height: 1.2; color: #fff; text-align: left; cursor: pointer; }
 .sc-pizarra-plato img { flex: 0 0 auto; border-radius: 99px !important; }
-.sc-pizarra-mas { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: rgba(255,255,255,.55); cursor: pointer; }
-.sc-pizarra-dia.con .sc-pizarra-mas { min-height: 32px; font-size: 13.5px; color: rgba(255,255,255,.4); }
+.sc-pizarra-mas { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: rgba(255,255,255,.72); cursor: pointer; }
+.sc-pizarra-dia.con .sc-pizarra-mas { min-height: 32px; font-size: 13.5px; color: rgba(255,255,255,.62); }
 .sc-pizarra-mas:hover, .sc-pizarra-mas:focus-visible { color: #fff; }
 .sc-sugeridos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .sc-sugerido { width: 100%; display: grid; gap: 6px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
