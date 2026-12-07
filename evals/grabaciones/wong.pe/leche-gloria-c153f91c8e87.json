@@ -1,7 +1,7 @@
 {
  "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=leche%20gloria&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-11-30T02:22:00.979Z",
+ "grabado": "2026-12-07T03:54:02.357Z",
  "cuerpo": {
   "products": [
    {
@@ -29,11 +29,37 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 21.5,
-         "ListPrice": 21.5,
+         "Price": 21.2,
+         "ListPrice": 24.6,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -65,11 +91,37 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 22.2,
+         "Price": 22.9,
          "ListPrice": 25.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -101,11 +153,37 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 15.5,
+         "Price": 16.2,
          "ListPrice": 18.2,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -137,47 +215,37 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 14.6,
+         "Price": 15.4,
          "ListPrice": 19,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "977437",
-    "productName": "Leche Reconstituida Gloria Lata 390g",
-    "brand": "Gloria",
-    "linkText": "leche-reconstituida-gloria-lata-390g-975288",
-    "link": "/leche-reconstituida-gloria-lata-390g-975288/p",
-    "productReference": "975288",
-    "categories": [
-     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
-    ],
-    "items": [
-     {
-      "itemId": "39214339",
-      "name": "Leche Reconstituida Gloria Lata 390g",
-      "measurementUnit": "un",
-      "ean": "7751271034081",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812176/Leche-Reconstituida-Gloria-Lata-390g-1-349080305.jpg?v=639040953744970000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 4.5,
-         "ListPrice": 4.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -213,7 +281,33 @@
          "ListPrice": 4.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -249,43 +343,33 @@
          "ListPrice": 7.6,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "8488",
-    "productName": "Leche Entera UHT Gloria Caja 946ml",
-    "brand": "Gloria",
-    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
-    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
-    "productReference": "3230",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "8490",
-      "name": "Leche Entera UHT Gloria Caja 946ml",
-      "measurementUnit": "un",
-      "ean": "7751271036290",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790983/frontal-37.jpg?v=638938245794070000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 6.6,
-         "ListPrice": 6.6,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -321,7 +405,95 @@
          "ListPrice": 6.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8488",
+    "productName": "Leche Entera UHT Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
+    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
+    "productReference": "3230",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8490",
+      "name": "Leche Entera UHT Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036290",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790983/frontal-37.jpg?v=638938245794070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.6,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -357,7 +529,33 @@
          "ListPrice": 6.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -393,7 +591,33 @@
          "ListPrice": 4.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -429,7 +653,33 @@
          "ListPrice": 6.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -465,7 +715,33 @@
          "ListPrice": 5.6,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -501,7 +777,33 @@
          "ListPrice": 15.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -537,7 +839,33 @@
          "ListPrice": 5.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -573,7 +901,33 @@
          "ListPrice": 4.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -609,7 +963,33 @@
          "ListPrice": 45.2,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -645,7 +1025,33 @@
          "ListPrice": 6.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -681,7 +1087,33 @@
          "ListPrice": 7.1,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -717,7 +1149,33 @@
          "ListPrice": 5.6,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -753,7 +1211,33 @@
          "ListPrice": 4.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -789,7 +1273,33 @@
          "ListPrice": 4.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -825,7 +1335,33 @@
          "ListPrice": 4.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -861,7 +1397,95 @@
          "ListPrice": 5.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8415",
+    "productName": "Leche Reconstituida Gloria Niños Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-ni-os-lata-390g-77783",
+    "link": "/leche-reconstituida-gloria-ni-os-lata-390g-77783/p",
+    "productReference": "77783",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8417",
+      "name": "Leche Reconstituida Gloria Niños Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271022361",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/710462/77783-1.jpg?v=638530274033200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]

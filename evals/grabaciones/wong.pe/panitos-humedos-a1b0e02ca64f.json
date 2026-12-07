@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=panitos%20humedos&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:03.697Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "61256",
+    "productName": "Fourpack Toallitas Húmedas Huggies Limpieza Efectiva 48un",
+    "brand": "Huggies",
+    "linkText": "fourpack-toallitas-h-medas-huggies-limpieza-efectiva-48un-770758",
+    "link": "/fourpack-toallitas-h-medas-huggies-limpieza-efectiva-48un-770758/p",
+    "productReference": "770758",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39141871",
+      "name": "Fourpack Toallitas Húmedas Huggies Limpieza Efectiva 48un",
+      "measurementUnit": "un",
+      "ean": "7702425809147",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781040/Fourpack-Toallitas-H-medas-Huggies-Limpieza-Efectiva-48un-1-84321185.jpg?v=638895909793970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.7,
+         "ListPrice": 25.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974767",
+    "productName": "Tripack Toallitas Húmedas Huggies Cuidado 4 en 1 80un",
+    "brand": "Huggies",
+    "linkText": "tripack-toallitas-h-medas-huggies-cuidado-4-en-1-80un-971387",
+    "link": "/tripack-toallitas-h-medas-huggies-cuidado-4-en-1-80un-971387/p",
+    "productReference": "971387",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39211662",
+      "name": "Tripack Toallitas Húmedas Huggies Cuidado 4 en 1 80un",
+      "measurementUnit": "un",
+      "ean": "7702425804548",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780613/Tripack-Toallitas-H-medas-Huggies-Cuidado-4-en-1-80un-1-330371308.jpg?v=638890187200500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 34.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1054850",
+    "productName": "Tripack Toallitas Húmedas Babysec Super Premium 80un",
+    "brand": "Babysec",
+    "linkText": "tripack-toallitas-humedas-babysec-super-premium-80un-1019203",
+    "link": "/tripack-toallitas-humedas-babysec-super-premium-80un-1019203/p",
+    "productReference": "1019203",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39291041",
+      "name": "Tripack Toallitas Húmedas Babysec Super Premium 80un",
+      "measurementUnit": "un",
+      "ean": "7759185011242",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/749338/Tripack-Toallitas-H-medas-Babysec-Super-Premium-80un-1-351676689.jpg?v=638730994243070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 32.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558133",
+    "productName": "Toallitas Húmedas para Bebés WaterWipes 720un",
+    "brand": "WaterWipes",
+    "linkText": "toallitas-humedas-para-bebes-waterwipes-720un-887936-2",
+    "link": "/toallitas-humedas-para-bebes-waterwipes-720un-887936-2/p",
+    "productReference": "887936",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39155984",
+      "name": "Toallitas Húmedas para Bebés WaterWipes 720un",
+      "measurementUnit": "un",
+      "ean": "5099514001462",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828074/Toallitas-H-medas-para-Beb-s-WaterWipes-720un-1-162405249.jpg?v=639129297740400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 196,
+         "ListPrice": 196,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060869",
+    "productName": "Tripack Toallitas Húmedas Huggies Puro & Natural 80un",
+    "brand": "Huggies",
+    "linkText": "tripack-toallitas-h-medas-huggies-puro-natural-80un-1024568",
+    "link": "/tripack-toallitas-h-medas-huggies-puro-natural-80un-1024568/p",
+    "productReference": "1024568",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39297362",
+      "name": "Tripack Toallitas Húmedas Huggies Puro & Natural 80un",
+      "measurementUnit": "un",
+      "ean": "7702425025042",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780630/Tripack-Toallitas-H-medas-Huggies-Puro-Natural-80un-1-351681318.jpg?v=638890187264030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.5,
+         "ListPrice": 36.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "558134",
+    "productName": "Toallitas Húmedas para Bebés WaterWipes 180un",
+    "brand": "WaterWipes",
+    "linkText": "toallitas-humedas-para-bebes-waterwipes-180un-887937-2",
+    "link": "/toallitas-humedas-para-bebes-waterwipes-180un-887937-2/p",
+    "productReference": "887937",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39155985",
+      "name": "Toallitas Húmedas para Bebés WaterWipes 180un",
+      "measurementUnit": "un",
+      "ean": "5099514001660",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828075/Toallitas-H-medas-para-Beb-s-WaterWipes-180un-1-162405250.jpg?v=639129297745070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 55,
+         "ListPrice": 55,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13446",
+    "productName": "Tripack Toallitas Húmedas con Aloe Vera Babysec Ultra 50un",
+    "brand": "Babysec",
+    "linkText": "tripack-toallitas-humedas-con-aloe-vera-babysec-ultra-50un-532618",
+    "link": "/tripack-toallitas-humedas-con-aloe-vera-babysec-ultra-50un-532618/p",
+    "productReference": "532618",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "13458",
+      "name": "Tripack Toallitas Húmedas con Aloe Vera Babysec Ultra 50un",
+      "measurementUnit": "un",
+      "ean": "7806500730972",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/673226/532618-01-76021.jpg?v=638349755001170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047141",
+    "productName": "Tripack Toallitas Húmedas Babysec Super Premium 40un",
+    "brand": "Babysec",
+    "linkText": "tripack-toallitas-h-medas-babysec-super-premium-40un-1014108",
+    "link": "/tripack-toallitas-h-medas-babysec-super-premium-40un-1014108/p",
+    "productReference": "1014108",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39282772",
+      "name": "Tripack Toallitas Húmedas Babysec Super Premium 40un",
+      "measurementUnit": "un",
+      "ean": "7759185010931",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/749336/Tripack-Toallitas-H-medas-Babysec-Super-Premium-40un-1-351672237.jpg?v=638730994236030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9934",
+    "productName": "Toallitas Húmedas Huggies Cuidado 4 en 1 80un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-cuidado-4-en-1-80un-531728",
+    "link": "/toallitas-h-medas-huggies-cuidado-4-en-1-80un-531728/p",
+    "productReference": "531728",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "9946",
+      "name": "Toallitas Húmedas Huggies Cuidado 4 en 1 80un",
+      "measurementUnit": "un",
+      "ean": "7702425800717",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781032/531728-01-27687.jpg?v=638895909769170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6531",
+    "productName": "Toallitas Húmedas Huggies Cuidado 4 en 1 184un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-cuidado-4-en-1-184un-442776",
+    "link": "/toallitas-h-medas-huggies-cuidado-4-en-1-184un-442776/p",
+    "productReference": "442776",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "6533",
+      "name": "Toallitas Húmedas Huggies Cuidado 4 en 1 184un",
+      "measurementUnit": "un",
+      "ean": "36000167924",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781028/442776-01-1189.jpg?v=638895909755300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.5,
+         "ListPrice": 33.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "561787",
+    "productName": "Toallitas Húmedas Babysec Super Premium 184un",
+    "brand": "Babysec",
+    "linkText": "toallitas-humedas-babysec-super-premium-184un-890774-2",
+    "link": "/toallitas-humedas-babysec-super-premium-184un-890774-2/p",
+    "productReference": "890774",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39159602",
+      "name": "Toallitas Húmedas Babysec Super Premium 184un",
+      "measurementUnit": "un",
+      "ean": "7759185007207",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/749335/Toallitas-H-medas-Babysec-Super-Premium-184un-1-168026808.jpg?v=638730994231370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6514",
+    "productName": "Toallitas Húmedas Huggies Puro & Natural 80un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-puro-natural-80un-403106",
+    "link": "/toallitas-h-medas-huggies-puro-natural-80un-403106/p",
+    "productReference": "403106",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "6516",
+      "name": "Toallitas Húmedas Huggies Puro & Natural 80un",
+      "measurementUnit": "un",
+      "ean": "7702425540897",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780596/403106-01-1202.jpg?v=638890187127970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 18.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11290",
+    "productName": "Tripack Toallitas Húmedas Babysec Premium 45un",
+    "brand": "Babysec",
+    "linkText": "tripack-toallitas-humedas-babysec-premium-45un-532619",
+    "link": "/tripack-toallitas-humedas-babysec-premium-45un-532619/p",
+    "productReference": "532619",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "11302",
+      "name": "Tripack Toallitas Húmedas Babysec Premium 45un",
+      "measurementUnit": "un",
+      "ean": "7806500731191",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/749299/532619-01-37782.jpg?v=638730994116970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1080791",
+    "productName": "Tripack Toallitas Húmedas Water Wipes Piel Sensible 60un",
+    "brand": "WaterWipes",
+    "linkText": "tripack-toallitas-h-medas-water-wipes-piel-sensible-60un-1040411",
+    "link": "/tripack-toallitas-h-medas-water-wipes-piel-sensible-60un-1040411/p",
+    "productReference": "1040411",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39316334",
+      "name": "Tripack Toallitas Húmedas Water Wipes Piel Sensible 60un",
+      "measurementUnit": "un",
+      "ean": "5099514003305",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828867/Tripack-Toallitas-H-medas-Water-Wipes-Textured-Clean-60un-1-351696659.jpg?v=639130164882200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 55,
+         "ListPrice": 55,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1076174",
+    "productName": "Toallitas Húmedas Biodegradables Zeukid 80un",
+    "brand": "Zeukid",
+    "linkText": "toallitas-h-medas-biodegradables-zeukid-80un-1035181",
+    "link": "/toallitas-h-medas-biodegradables-zeukid-80un-1035181/p",
+    "productReference": "1035181",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39311716",
+      "name": "Toallitas Húmedas Biodegradables Zeukid 80un",
+      "measurementUnit": "un",
+      "ean": "2050044386842",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833404/Toallitas-H-medas-Biodegradables-Zeukid-80un-1-351692319.jpg?v=639156729708600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1076173",
+    "productName": "Twopack Toallitas Húmedas Biodegradables Zeukid 80un",
+    "brand": "Zeukid",
+    "linkText": "twopack-toallitas-h-medas-biodegradables-zeukid-80un-1035180",
+    "link": "/twopack-toallitas-h-medas-biodegradables-zeukid-80un-1035180/p",
+    "productReference": "1035180",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39311715",
+      "name": "Twopack Toallitas Húmedas Biodegradables Zeukid 80un",
+      "measurementUnit": "un",
+      "ean": "2050044386835",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833403/Twopack-Toallitas-H-medas-Biodegradables-Zeukid-80un-1-351692318.jpg?v=639156729704630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047140",
+    "productName": "Toallitas Húmedas Babysec Premium 3un",
+    "brand": "Babysec",
+    "linkText": "toallitas-h-medas-babysec-premium-3un-1014109",
+    "link": "/toallitas-h-medas-babysec-premium-3un-1014109/p",
+    "productReference": "1014109",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39282771",
+      "name": "Toallitas Húmedas Babysec Premium 3un",
+      "measurementUnit": "un",
+      "ean": "7759185010948",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/749337/Toallitas-H-medas-Babysec-Premium-3un-1-351672236.jpg?v=638730994239800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23,
+         "ListPrice": 23,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562524",
+    "productName": "Toallitas Húmedas Stitch Family Care Tripack 80 unid",
+    "brand": "Family Care",
+    "linkText": "toallitas-humedas-stitch-family-care-tripack-80-unid-2-2",
+    "link": "/toallitas-humedas-stitch-family-care-tripack-80-unid-2-2/p",
+    "productReference": "817104001",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39160343",
+      "name": "Toallitas Húmedas Stitch Family Care Tripack 80 unid",
+      "measurementUnit": "un",
+      "ean": "2050043768618",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/770362/Toallitas-H-medas-Stitch-Family-Care-Tripack-80-unid-1-155470386.jpg?v=638835429694900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1098702",
+    "productName": "Tripack Toallitas Húmedas Huggies Puro y Natural 48un",
+    "brand": "Huggies",
+    "linkText": "tripack-toallitas-h-medas-huggies-puro-y-natural-48un-1057116",
+    "link": "/tripack-toallitas-h-medas-huggies-puro-y-natural-48un-1057116/p",
+    "productReference": "1057116",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39334263",
+      "name": "Tripack Toallitas Húmedas Huggies Puro y Natural 48un",
+      "measurementUnit": "un",
+      "ean": "7702425474833",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/810911/Tripack-Toallitas-H-medas-Huggies-Puro-y-Natural-48un-1-351712953.jpg?v=639026482959100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 26.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060868",
+    "productName": "Toallitas Húmedas Huggies Limpieza Diaria 112un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-limpieza-diaria-112un-1024567",
+    "link": "/toallitas-h-medas-huggies-limpieza-diaria-112un-1024567/p",
+    "productReference": "1024567",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39297361",
+      "name": "Toallitas Húmedas Huggies Limpieza Diaria 112un",
+      "measurementUnit": "un",
+      "ean": "7702425632189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780629/Toallitas-H-medas-Huggies-Limpieza-Diaria-112un-1-351681317.jpg?v=638890187259900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10,
+         "ListPrice": 10,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109310",
+    "productName": "Fourpack Toallitas Húmedas Huggies Toy Story 48un",
+    "brand": "Huggies",
+    "linkText": "fourpack-toallitas-h-medas-huggies-toy-story-48un-1067825",
+    "link": "/fourpack-toallitas-h-medas-huggies-toy-story-48un-1067825/p",
+    "productReference": "1067825",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39344864",
+      "name": "Fourpack Toallitas Húmedas Huggies Toy Story 48un",
+      "measurementUnit": "un",
+      "ean": "7702425733527",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831254/Fourpack-Toallitas-H-medas-Huggies-Toy-Story-48un-1-351723348.jpg?v=639142151213300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "552070",
+    "productName": "Toallitas Húmedas Huggies Manitos y Carita 80un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-manitos-y-carita-80un-763179",
+    "link": "/toallitas-h-medas-huggies-manitos-y-carita-80un-763179/p",
+    "productReference": "763179",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39150036",
+      "name": "Toallitas Húmedas Huggies Manitos y Carita 80un",
+      "measurementUnit": "un",
+      "ean": "7702425804821",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781037/Toallitas-H-medas-Huggies-Manitos-y-Carita-80un-1-64060600.jpg?v=638895909785400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1076699",
+    "productName": "Toallitas Húmeadas Dr Zaidman Baby Water Wipes 80un",
+    "brand": "Dr Zaidman",
+    "linkText": "toallitas-humeadas-dr-zaidman-baby-water-wipes-80un-1036060",
+    "link": "/toallitas-humeadas-dr-zaidman-baby-water-wipes-80un-1036060/p",
+    "productReference": "1036060",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "39312241",
+      "name": "Toallitas Húmeadas Dr Zaidman Baby Water Wipes 80un",
+      "measurementUnit": "un",
+      "ean": "7759307001403",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/760080/1036060-1.jpg?v=638786004666400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6519",
+    "productName": "Toallitas Húmedas Huggies Cuidado 4 en 1 48un",
+    "brand": "Huggies",
+    "linkText": "toallitas-h-medas-huggies-cuidado-4-en-1-48un-414937",
+    "link": "/toallitas-h-medas-huggies-cuidado-4-en-1-48un-414937/p",
+    "productReference": "414937",
+    "categories": [
+     "/Niños y Bebés/Pañales y Toallitas Húmedas/Toallitas Húmedas/"
+    ],
+    "items": [
+     {
+      "itemId": "6521",
+      "name": "Toallitas Húmedas Huggies Cuidado 4 en 1 48un",
+      "measurementUnit": "un",
+      "ean": "7702425543881",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/781029/414937-01-1199.jpg?v=638895909758400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.2,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

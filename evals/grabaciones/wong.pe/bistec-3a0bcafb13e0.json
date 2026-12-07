@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=bistec&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:02.075Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "3847",
+    "productName": "Filete de Pechuga de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-de-pollo-x-kg-227882-2",
+    "link": "/filete-de-pechuga-de-pollo-x-kg-227882-2/p",
+    "productReference": "227882",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3849",
+      "name": "Filete de Pechuga de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504380000004",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535986/227882-01-2619.jpg?v=637847130423530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4152",
+    "productName": "Filete de Salmón Fresco x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-salmon-fresco-x-kg",
+    "link": "/filete-de-salmon-fresco-x-kg/p",
+    "productReference": "5874",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "4154",
+      "name": "Filete de Salmón Fresco x kg",
+      "measurementUnit": "kg",
+      "ean": "2570460000004",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/279222/frontal-5567.jpg?v=636870708303870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 74.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563121",
+    "productName": "Filete de Pechuga Artisan x Kg.  Libre de Antibióticos",
+    "brand": "Artisan",
+    "linkText": "filete-de-pechuga-artisan-x-kg-libre-de-antibioticos-2",
+    "link": "/filete-de-pechuga-artisan-x-kg-libre-de-antibioticos-2/p",
+    "productReference": "903180",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39160939",
+      "name": "Filete de Pechuga Artisan x Kg.  Libre de Antibióticos",
+      "measurementUnit": "kg",
+      "ean": "2050043845746",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/405070/Filete-de-Pechuga-Artisan-x-Kg-Libre-de-Antibi-ticos-1-184429618.jpg?v=637467816093500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.6,
+         "ListPrice": 46.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3855",
+    "productName": "Filete de Pierna de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pierna-de-pollo-x-kg-227917",
+    "link": "/filete-de-pierna-de-pollo-x-kg-227917/p",
+    "productReference": "227917",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3857",
+      "name": "Filete de Pierna de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504460000009",
+      "unitMultiplier": 0.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535981/227917-01-2613.jpg?v=637847128599270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.7,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3849",
+    "productName": "Filete de Pejerrey de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pejerrey-de-pollo-x-kg-227886",
+    "link": "/filete-de-pejerrey-de-pollo-x-kg-227886/p",
+    "productReference": "227886",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3851",
+      "name": "Filete de Pejerrey de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504400000007",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535990/227886-01-7127.jpg?v=637847130438700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.4,
+         "ListPrice": 25.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4160",
+    "productName": "Filete de Tilapia Extra x kg",
+    "brand": "Wong",
+    "linkText": "filete-de-tilapia-extra-x-kg-121482-2",
+    "link": "/filete-de-tilapia-extra-x-kg-121482-2/p",
+    "productReference": "121482",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "4162",
+      "name": "Filete de Tilapia Extra x kg",
+      "measurementUnit": "kg",
+      "ean": "2573030000008",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/279216/121482-2.jpg?v=636870650811130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 73.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029264",
+    "productName": "Filete de Pechuga de Pollo San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "filete-de-pechuga-de-pollo-san-fernando-x-kg-987004",
+    "link": "/filete-de-pechuga-de-pollo-san-fernando-x-kg-987004/p",
+    "productReference": "987004",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265022",
+      "name": "Filete de Pechuga de Pollo San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2578970000002",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623911/Filete-de-Pechuga-de-Pollo-Congelada-San-Fernando-x-kg-1-351645422.jpg?v=638151252140700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.7,
+         "ListPrice": 26.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3856",
+    "productName": "Filete Parrillero de Pierna de Pollo con Piel x kg",
+    "brand": "Genérico",
+    "linkText": "filete-parrillero-de-pierna-de-pollo-con-piel-x-kg-227918",
+    "link": "/filete-parrillero-de-pierna-de-pollo-con-piel-x-kg-227918/p",
+    "productReference": "227918",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3858",
+      "name": "Filete Parrillero de Pierna de Pollo con Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "2504470000006",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535987/227918-01-7129.jpg?v=637847130427270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564236",
+    "productName": "Filete de Pejerrey Artisan x Kg.  Libre de Antibióticos",
+    "brand": "Artisan",
+    "linkText": "filete-de-pejerrey-artisan-x-kg-libre-de-antibioticos-2-2",
+    "link": "/filete-de-pejerrey-artisan-x-kg-libre-de-antibioticos-2-2/p",
+    "productReference": "903181",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39162049",
+      "name": "Filete de Pejerrey Artisan x Kg.  Libre de Antibióticos",
+      "measurementUnit": "kg",
+      "ean": "2050043845753",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/405071/Filete-de-Pejerrey-Artisan-x-Kg-Libre-de-Antibi-ticos-1-184429619.jpg?v=637467816114330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 47.7,
+         "ListPrice": 47.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13070",
+    "productName": "Filete de Pechuga de Pavita San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "filete-de-pechuga-de-pavita-san-fernando-x-kg-2",
+    "link": "/filete-de-pechuga-de-pavita-san-fernando-x-kg-2/p",
+    "productReference": "548441",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pavo y Pavita/"
+    ],
+    "items": [
+     {
+      "itemId": "13082",
+      "name": "Filete de Pechuga de Pavita San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2506310000009",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/533862/548441-01-71950.jpg?v=637837835482900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "968586",
+    "productName": "Filete de Salmón Atlántico Aqua 500g",
+    "brand": "Aqua",
+    "linkText": "filete-de-salmon-atlantico-aqua-500g-2-2",
+    "link": "/filete-de-salmon-atlantico-aqua-500g-2-2/p",
+    "productReference": "965494",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Pescados Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39206444",
+      "name": "Filete de Salmón Atlántico Aqua 500g",
+      "measurementUnit": "un",
+      "ean": "7809611719188",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/542303/Filete-de-Salm-n-Atl-ntico-Aqua-500g-1-312828457.jpg?v=637874024760670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 52.5,
+         "ListPrice": 52.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4168",
+    "productName": "Filete de Trucha Arco Iris Bolsa 500 g",
+    "brand": "Piscis",
+    "linkText": "filete-de-trucha-arco-iris-bolsa-500-g",
+    "link": "/filete-de-trucha-arco-iris-bolsa-500-g/p",
+    "productReference": "313547",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "4170",
+      "name": "Filete de Trucha Arco Iris Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "7754418000291",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/375286/313547-02-5558.jpg?v=637335654073330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.9,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1006569",
+    "productName": "Filete de Trucha Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "filete-de-trucha-cuisine-co-500g-2-2",
+    "link": "/filete-de-trucha-cuisine-co-500g-2-2/p",
+    "productReference": "969794",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "39243611",
+      "name": "Filete de Trucha Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7754418000734",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/597335/FILETE-DE-TRUCHA-500G-CUISINE-CO-1-351634643.jpg?v=638042386877870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.5,
+         "ListPrice": 32.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33631",
+    "productName": "Filete de Pechuga Importado x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-importado-x-kg-542955",
+    "link": "/filete-de-pechuga-importado-x-kg-542955/p",
+    "productReference": "542955",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "33667",
+      "name": "Filete de Pechuga Importado x kg",
+      "measurementUnit": "kg",
+      "ean": "2506230000004",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537809/Filete-de-Pechuga-Importado-x-kg-2-182113.jpg?v=637853935649200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.79,
+         "ListPrice": 18.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564239",
+    "productName": "Filete de Pierna Artisan x Kg.  Libre de Antibióticos",
+    "brand": "Artisan",
+    "linkText": "filete-de-pierna-artisan-x-kg-libre-de-antibioticos-2-2",
+    "link": "/filete-de-pierna-artisan-x-kg-libre-de-antibioticos-2-2/p",
+    "productReference": "903186",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39162052",
+      "name": "Filete de Pierna Artisan x Kg.  Libre de Antibióticos",
+      "measurementUnit": "kg",
+      "ean": "2050043845807",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739936/Filete-de-Pierna-Artisan-x-Kg-Libre-de-Antibi-ticos-1-184429624.jpg?v=638690386143600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.4,
+         "ListPrice": 43.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4156",
+    "productName": "Filete de Trucha Extra x kg",
+    "brand": "Wong",
+    "linkText": "filete-de-trucha-extra-x-kg",
+    "link": "/filete-de-trucha-extra-x-kg/p",
+    "productReference": "47059",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "4158",
+      "name": "Filete de Trucha Extra x kg",
+      "measurementUnit": "kg",
+      "ean": "2571950000009",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/279217/47059-2.jpg?v=636870651494200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 76.5,
+         "ListPrice": 76.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "962474",
+    "productName": "Filete de Pierna de Pollo con Piel Avinka Artisan x kg",
+    "brand": "Avinka",
+    "linkText": "filete-de-pierna-de-pollo-con-piel-avinka-artisan-x-kg",
+    "link": "/filete-de-pierna-de-pollo-con-piel-avinka-artisan-x-kg/p",
+    "productReference": "954822",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39199939",
+      "name": "Filete de Pierna de Pollo con Piel Avinka Artisan x kg",
+      "measurementUnit": "kg",
+      "ean": "2050044097472",
+      "unitMultiplier": 0.6,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/522398/Filete-de-Pierna-de-Pollo-con-Piel-Avinka-Artisan-x-kg-1-265681718.jpg?v=637806302503030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.8,
+         "ListPrice": 40.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1059729",
+    "productName": "Bife Ancho La Hacienda x kg",
+    "brand": "Cuisine & Co",
+    "linkText": "bife-ancho-la-hacienda-x-kg-1024056",
+    "link": "/bife-ancho-la-hacienda-x-kg-1024056/p",
+    "productReference": "1024056",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bifes y Lomo Fino/"
+    ],
+    "items": [
+     {
+      "itemId": "39296251",
+      "name": "Bife Ancho La Hacienda x kg",
+      "measurementUnit": "kg",
+      "ean": "2586150000001",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/725418/Bife-Ancho-La-Hacienda-x-kg-1-351678664.jpg?v=638623641706600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 109.9,
+         "ListPrice": 109.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977086",
+    "productName": "Filete de Tilapia Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "filete-de-tilapia-cuisine-co-500g-2-2",
+    "link": "/filete-de-tilapia-cuisine-co-500g-2-2/p",
+    "productReference": "969048",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "39213988",
+      "name": "Filete de Tilapia Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7709152562680",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/579394/Filete-de-Tilapia-Cuisine-Co-500g-1-325243422.jpg?v=637992395260170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13071",
+    "productName": "Filete de Pierna de Pavita San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "filete-de-pierna-de-pavita-san-fernando-x-kg-2",
+    "link": "/filete-de-pierna-de-pavita-san-fernando-x-kg-2/p",
+    "productReference": "548442",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pavo y Pavita/"
+    ],
+    "items": [
+     {
+      "itemId": "13083",
+      "name": "Filete de Pierna de Pavita San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2506320000006",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739913/548442-01-71951.jpg?v=638690386060400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.8,
+         "ListPrice": 26.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1674",
+    "productName": "Bife Ancho Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "bife-ancho-wong-premium-x-kg-487182-2",
+    "link": "/bife-ancho-wong-premium-x-kg-487182-2/p",
+    "productReference": "487182",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bifes y Lomo Fino/"
+    ],
+    "items": [
+     {
+      "itemId": "1674",
+      "name": "Bife Ancho Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2512580000007",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/504521/487182-01-8157.jpg?v=637746902047700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 82.4,
+         "ListPrice": 96.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046778",
+    "productName": "Filete de Salmón Salvaje Congelado Seafrost x kg",
+    "brand": "Seafrost",
+    "linkText": "filete-de-salmon-salvaje-congelado-seafrost-x-kg-1013678",
+    "link": "/filete-de-salmon-salvaje-congelado-seafrost-x-kg-1013678/p",
+    "productReference": "1013678",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Filetes de Pescado/"
+    ],
+    "items": [
+     {
+      "itemId": "39282409",
+      "name": "Filete de Salmón Salvaje Congelado Seafrost x kg",
+      "measurementUnit": "kg",
+      "ean": "256011000000360000",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/726049/Filete-de-Salm-n-Salvaje-Congelado-Seafrost-x-kg-1-351672099.jpg?v=638628825960370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.5,
+         "ListPrice": 43.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1059730",
+    "productName": "Bife Angosto La Hacienda x kg",
+    "brand": "Cuisine & Co",
+    "linkText": "bife-angosto-la-hacienda-x-kg-1024057",
+    "link": "/bife-angosto-la-hacienda-x-kg-1024057/p",
+    "productReference": "1024057",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bifes y Lomo Fino/"
+    ],
+    "items": [
+     {
+      "itemId": "39296252",
+      "name": "Bife Angosto La Hacienda x kg",
+      "measurementUnit": "kg",
+      "ean": "2543120000003",
+      "unitMultiplier": 1.3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/725419/Bife-Angosto-La-Hacienda-x-kg-1-351678665.jpg?v=638623641711270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 79.9,
+         "ListPrice": 99.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1042800",
+    "productName": "Bistec Apanado de Res Oregon Foods 3un",
+    "brand": "Oregon Foods",
+    "linkText": "bistec-apanado-de-res-oregon-foods-3un-1000758",
+    "link": "/bistec-apanado-de-res-oregon-foods-3un-1000758/p",
+    "productReference": "1000758",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Preparados de Res/"
+    ],
+    "items": [
+     {
+      "itemId": "39278456",
+      "name": "Bistec Apanado de Res Oregon Foods 3un",
+      "measurementUnit": "un",
+      "ean": "7752460001600",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/753553/Bistec-Apanado-de-Res-Oregon-Foods-3un-1-351661443.jpg?v=638745147761530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.9,
+         "ListPrice": 38.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

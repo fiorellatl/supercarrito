@@ -479,6 +479,154 @@
    "por_que": "PO 2026-12-06: en Lima «pan» es pan francés; después el de molde y luego el congelado. Antes salía un brioche de hamburguesa."
   },
   {
+   "id": "B-081",
+   "titulo": "«camote» es camote, no Inka Chips",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "camote"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^camote",
+      "noNombre": "chips|hojuela"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-082",
+   "titulo": "«yuca» en Metro es yuca, no Inka Chips",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "yuca",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^yuca",
+      "noNombre": "chips|hojuela"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-083",
+   "titulo": "«frejol» es la menestra («Frijol» en la tienda), no frejoles con tocino",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "frejol"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^frijol",
+      "noNombre": "tocino|aderezad|conserva|verde"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-084",
+   "titulo": "«bistec» es carne («Bisteck» en Wong), no un bistec apanado",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "bistec"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^bisteck?",
+      "noNombre": "apanad"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-085",
+   "titulo": "«leche gloria» no es la de chocolate",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche gloria"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "leche",
+      "noNombre": "chocolate"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-086",
+   "titulo": "«ajinomoto» en Plaza Vea no es «no lo encontré» (redirige a la página de la marca)",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "ajinomoto",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "ajinomoto"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
+   "id": "B-087",
+   "titulo": "«pañitos húmedos» son las toallitas húmedas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pañitos húmedos"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "toallitas h[uú]medas|pa[ñn]itos",
+      "noNombre": "jam[oó]n"
+     }
+    ]
+   },
+   "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
+  },
+  {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",
    "capa": "tienda",
