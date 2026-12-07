@@ -1,0 +1,1341 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=yuca&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:01.238Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "13349",
+    "productName": "Yuca x kg",
+    "brand": "Genérico",
+    "linkText": "yuca-x-kg-2",
+    "link": "/yuca-x-kg-2/p",
+    "productReference": "4046",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "13361",
+      "name": "Yuca x kg",
+      "measurementUnit": "kg",
+      "ean": "2540990000003",
+      "unitMultiplier": 0.8,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/251720/4046-1.jpg?v=638173961112330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.99,
+         "ListPrice": 4.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096817",
+    "productName": "Yuca en Trozos Precocida Practifood 400g",
+    "brand": "Practifood",
+    "linkText": "yuca-en-trozos-precocida-practifood-400g-1063166",
+    "link": "/yuca-en-trozos-precocida-practifood-400g-1063166/p",
+    "productReference": "1063166",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39335046",
+      "name": "Yuca en Trozos Precocida Practifood 400g",
+      "measurementUnit": "un",
+      "ean": "7757904001161",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/634319/YUCA-PRECOCIDA-X-400-GR-PRACTIFOOD-1-363639.jpg?v=639071301968470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.6,
+         "ListPrice": 7.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "62255",
+    "productName": "Yuca en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "yuca-en-hojuelas-inka-chips-130g-2",
+    "link": "/yuca-en-hojuelas-inka-chips-130g-2/p",
+    "productReference": "351425",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39142185",
+      "name": "Yuca en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633157/Yuca-en-Hojuelas-Inka-Chips-130g-1-47189.jpg?v=639059313761700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2921",
+    "productName": "Yuca Parafinada x kg",
+    "brand": "Genérico",
+    "linkText": "yuca-parafinada-x-kg-124655",
+    "link": "/yuca-parafinada-x-kg-124655/p",
+    "productReference": "124655",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "2923",
+      "name": "Yuca Parafinada x kg",
+      "measurementUnit": "kg",
+      "ean": "2543110000006",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/240243/Yuca-Parafinada-Wong-1-7323.jpg?v=638173827114670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096816",
+    "productName": "Yuca en Trozos Precocida Practifood 1kg",
+    "brand": "Practifood",
+    "linkText": "yuca-en-trozos-precocida-practifood-1kg-1063165",
+    "link": "/yuca-en-trozos-precocida-practifood-1kg-1063165/p",
+    "productReference": "1063165",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39335045",
+      "name": "Yuca en Trozos Precocida Practifood 1kg",
+      "measurementUnit": "un",
+      "ean": "7757904001338",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/634318/YUCA-PRECOCIDA-X-1-KG-PRACTIFOOD-1-363638.jpg?v=639071301959400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 18.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034431",
+    "productName": "Yuca en Trozos Cuisine & Co 400g",
+    "brand": "Cuisine & Co",
+    "linkText": "yuca-en-trozos-cuisine-co-400g-996457",
+    "link": "/yuca-en-trozos-cuisine-co-400g-996457/p",
+    "productReference": "996457",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39273348",
+      "name": "Yuca en Trozos Cuisine & Co 400g",
+      "measurementUnit": "un",
+      "ean": "7757904000836",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/521275/Yuca-en-Trozos-Cuisine-Co-400g-1-261875.jpg?v=638488102058630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.2,
+         "ListPrice": 8.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6898",
+    "productName": "Chifles Salados Crickets 250g",
+    "brand": "Crickets",
+    "linkText": "chifles-salados-crickets-250g-407675001",
+    "link": "/chifles-salados-crickets-250g-407675001/p",
+    "productReference": "407675001",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "6900",
+      "name": "Chifles Salados Crickets 250g",
+      "measurementUnit": "un",
+      "ean": "7753466000963",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/245087/frontal-915.jpg?v=638173938836700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.2,
+         "ListPrice": 11.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1009006",
+    "productName": "Chifles Crickets Leche de Tigre 250g",
+    "brand": "Crickets",
+    "linkText": "chifles-crickets-leche-de-tigre-250g",
+    "link": "/chifles-crickets-leche-de-tigre-250g/p",
+    "productReference": "984588",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39248289",
+      "name": "Chifles Crickets Leche de Tigre 250g",
+      "measurementUnit": "un",
+      "ean": "7753466000635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/454866/Chifles-Crickets-Leche-de-Tigre-250g-1-351642862.jpg?v=638285324256400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1076842",
+    "productName": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162",
+    "link": "/chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162/p",
+    "productReference": "1042162",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39315113",
+      "name": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003094",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/590532/Chifles-a-lo-Carretillero-Inka-Chips-Salado-Tradicional-135g-1-294986.jpg?v=638845259222970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1089318",
+    "productName": "Twopack Camote Frito Natuchips Dulce 135g",
+    "brand": "Frito Lay",
+    "linkText": "twopack-camote-frito-natuchips-dulce-135g-1055627",
+    "link": "/twopack-camote-frito-natuchips-dulce-135g-1055627/p",
+    "productReference": "1055627",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39327546",
+      "name": "Twopack Camote Frito Natuchips Dulce 135g",
+      "measurementUnit": "un",
+      "ean": "2050044453834",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/627609/Twopack-Camote-Frito-Natuchips-Dulce-135g-1-356236.jpg?v=639040953916200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 16,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15413",
+    "productName": "Chifles Norteños Milys 250g",
+    "brand": "Milys",
+    "linkText": "chifles-norte-os-milys-250g-536694",
+    "link": "/chifles-norte-os-milys-250g-536694/p",
+    "productReference": "536694",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "27730",
+      "name": "Chifles Norteños Milys 250g",
+      "measurementUnit": "un",
+      "ean": "7752992002083",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/269331/536694-01-87773.jpg?v=638176586944070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.3,
+         "ListPrice": 11.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "944733",
+    "productName": "Chifles Salados Crickets 500g",
+    "brand": "Crickets",
+    "linkText": "chifles-salados-crickets-500g-2",
+    "link": "/chifles-salados-crickets-500g-2/p",
+    "productReference": "899264",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39184973",
+      "name": "Chifles Salados Crickets 500g",
+      "measurementUnit": "un",
+      "ean": "7753466000956",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/354910/Chifles-Salados-con-Cancha-y-Cecina-Bolsa-500-g-1-176807903.jpg?v=638180580467430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39894",
+    "productName": "Chifles Salados Villa Natura 500g",
+    "brand": "Villa Natura",
+    "linkText": "chifles-salados-villa-natura-500g",
+    "link": "/chifles-salados-villa-natura-500g/p",
+    "productReference": "721789",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39806",
+      "name": "Chifles Salados Villa Natura 500g",
+      "measurementUnit": "un",
+      "ean": "7752992003271",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/277381/Chifles-Salados-Villa-Natura-Bolsa-500-g-1-9023453.jpg?v=638179304273200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15716",
+    "productName": "Camote en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "camote-en-hojuelas-inka-chips-130g",
+    "link": "/camote-en-hojuelas-inka-chips-130g/p",
+    "productReference": "351428",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "30819",
+      "name": "Camote en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000147",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/633156/351428-01-61360.jpg?v=639059313732600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574319",
+    "productName": "Chifles Norteños Cuisine & Co Pote 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "chifles-nortenos-cuisine-co-pote-100-g",
+    "link": "/chifles-nortenos-cuisine-co-pote-100-g/p",
+    "productReference": "928747",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39172100",
+      "name": "Chifles Norteños Cuisine & Co Pote 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043953656",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/356567/Chifles-Norte-os-Cuisine-Co-Pote-100-g-1-205063730.jpg?v=638180581089570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.6,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1009134",
+    "productName": "Tostones con Sal Inka Chips 240g",
+    "brand": "Inka Chips",
+    "linkText": "tostones-con-sal-inka-chips-240g-2",
+    "link": "/tostones-con-sal-inka-chips-240g-2/p",
+    "productReference": "949178",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39248418",
+      "name": "Tostones con Sal Inka Chips 240g",
+      "measurementUnit": "un",
+      "ean": "7750526002202",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/474890/Tostones-con-Sal-Inka-Chips-240g-1-91550.jpg?v=638315670174470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.3,
+         "ListPrice": 14.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "39958",
+    "productName": "Palitos de Yuca con Ajonjolí 100g",
+    "brand": "Metro",
+    "linkText": "palitos-de-yuca-con-ajonjoli-100g-534759",
+    "link": "/palitos-de-yuca-con-ajonjoli-100g-534759/p",
+    "productReference": "534759",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Bocaditos Salados/"
+    ],
+    "items": [
+     {
+      "itemId": "40265",
+      "name": "Palitos de Yuca con Ajonjolí 100g",
+      "measurementUnit": "un",
+      "ean": "7755211000228",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/502796/534759-01-27262.jpg?v=638375889859600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.2,
+         "ListPrice": 7.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1087874",
+    "productName": "Chifles a lo Carretillero Inka Chips Sabor Leche de Tigre 130g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-sabor-leche-de-tigre-130g-1053614",
+    "link": "/chifles-a-lo-carretillero-inka-chips-sabor-leche-de-tigre-130g-1053614/p",
+    "productReference": "1053614",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39326133",
+      "name": "Chifles a lo Carretillero Inka Chips Sabor Leche de Tigre 130g",
+      "measurementUnit": "un",
+      "ean": "7750526003360",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/616563/Chifles-a-lo-Carretillero-Inka-Chips-Sabor-Leche-de-Tigre-130g-1-354815.jpg?v=638986846281070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1041199",
+    "productName": "Chifle Acevichado Cuisine & Co 150g",
+    "brand": "Cuisine & Co",
+    "linkText": "chifle-acevichado-cuisine-co-150g-1017621",
+    "link": "/chifle-acevichado-cuisine-co-150g-1017621/p",
+    "productReference": "1017621",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39281482",
+      "name": "Chifle Acevichado Cuisine & Co 150g",
+      "measurementUnit": "un",
+      "ean": "2050044336298",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/545024/Chifle-Acevichado-Cuisine-Co-150g-1-265615.jpg?v=638622027384300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.6,
+         "ListPrice": 7.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549043",
+    "productName": "Camote Frito Cuisine & Co Bolsa 130 gr",
+    "brand": "Cuisine & Co",
+    "linkText": "camote-frito-cuisine-co-bolsa-130-gr",
+    "link": "/camote-frito-cuisine-co-bolsa-130-gr/p",
+    "productReference": "767249",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39147040",
+      "name": "Camote Frito Cuisine & Co Bolsa 130 gr",
+      "measurementUnit": "un",
+      "ean": "2050044477861",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/417787/Camote-Frito-Cuisine---Co-Bolsa-130-g-1-66416532.jpg?v=638279358766970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15414",
+    "productName": "Chifles Norteños Milys 500g",
+    "brand": "Milys",
+    "linkText": "chifles-nortenos-milys-500g",
+    "link": "/chifles-nortenos-milys-500g/p",
+    "productReference": "536695",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "27731",
+      "name": "Chifles Norteños Milys 500g",
+      "measurementUnit": "un",
+      "ean": "7752992002106",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/269333/536695-01-87774.jpg?v=638176586950330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6875",
+    "productName": "Camote Frito Dulce NatuChips 135g",
+    "brand": "Frito Lay",
+    "linkText": "camote-frito-dulce-natuchips-135g-346645",
+    "link": "/camote-frito-dulce-natuchips-135g-346645/p",
+    "productReference": "346645",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "6877",
+      "name": "Camote Frito Dulce NatuChips 135g",
+      "measurementUnit": "un",
+      "ean": "7758574003936",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/664915/346645-01-35791.jpg?v=639262354353130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091999",
+    "productName": "Mix de Chifles Dulce y Salado Cuisine & Co 140g",
+    "brand": "Cuisine & Co",
+    "linkText": "mix-de-chifles-dulce-y-salado-cuisine-co-140g-1056447",
+    "link": "/mix-de-chifles-dulce-y-salado-cuisine-co-140g-1056447/p",
+    "productReference": "1056447",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39330245",
+      "name": "Mix de Chifles Dulce y Salado Cuisine & Co 140g",
+      "measurementUnit": "un",
+      "ean": "2050044434666",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/640831/CHIFLE-MIX-SALADO-DULCE-CUISINE-CO-140G-1-358921.jpg?v=639112774132200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1000594",
+    "productName": "Chifles Estilo Piurano Máxima 750g",
+    "brand": "Maxima",
+    "linkText": "chifles-estilo-piurano-maxima-750g",
+    "link": "/chifles-estilo-piurano-maxima-750g/p",
+    "productReference": "977913",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39239255",
+      "name": "Chifles Estilo Piurano Máxima 750g",
+      "measurementUnit": "un",
+      "ean": "2050044185698",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/399466/Chifles-Estilo-Piurano-M-xima-750g-CHIFLES-CROCANTES-BOLSA-750G-MAXIMA-1-351636221.jpg?v=638181124098900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Supermercado - 2do Con 10% Dscto Con TC Metro del 01al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/brand/ajinomoto?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:03.306Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1648",
+    "productName": "Sazonador AJI-NO-MOTO Umami Glutamato de Sodio Bolsa 500Gr",
+    "brand": "AJINOMOTO",
+    "linkText": "sazonador-aji-no-moto-umami-glutamato-de-sodio-bolsa-500gr",
+    "link": "/sazonador-aji-no-moto-umami-glutamato-de-sodio-bolsa-500gr/p",
+    "productReference": "163941",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Aderezos, Sazonadores y Otros/"
+    ],
+    "items": [
+     {
+      "itemId": "1062",
+      "name": "Sazonador AJI-NO-MOTO Umami Glutamato de Sodio Bolsa 500Gr",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/563507/163941.jpg?v=637429759025400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.99,
+         "ListPrice": 11.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095",
+    "productName": "Sazonador AJI-NO-MOTO Umami Glutamato de Sodio Bolsa 250Gr",
+    "brand": "AJINOMOTO",
+    "linkText": "sazonador-aji-no-moto-umami-glutamato-de-sodio-bolsa-250gr",
+    "link": "/sazonador-aji-no-moto-umami-glutamato-de-sodio-bolsa-250gr/p",
+    "productReference": "177450",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Aderezos, Sazonadores y Otros/"
+    ],
+    "items": [
+     {
+      "itemId": "1074",
+      "name": "Sazonador AJI-NO-MOTO Umami Glutamato de Sodio Bolsa 250Gr",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/553775/177450.jpg?v=637426563562470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 6.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101553499",
+    "productName": "Sazonador AJINOMOTO Sobre 90g",
+    "brand": "AJINOMOTO",
+    "linkText": "sazonador-ajinomoto-sobre-90g",
+    "link": "/sazonador-ajinomoto-sobre-90g/p",
+    "productReference": "20506014",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Aderezos, Sazonadores y Otros/"
+    ],
+    "items": [
+     {
+      "itemId": "11929154",
+      "name": "Sazonador AJINOMOTO Sobre 90g",
+      "measurementUnit": "un",
+      "ean": "7754487002929",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34369052/20506014.jpg?v=639125099789070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.89,
+         "ListPrice": 3.19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1727",
+    "productName": "Mezcla para apanar AJI-NO-MIX Apanado Bolsa 96Gr",
+    "brand": "AJINOMOTO",
+    "linkText": "mezcla-para-apanar-aji-no-mix-apanado-bolsa-96gr",
+    "link": "/mezcla-para-apanar-aji-no-mix-apanado-bolsa-96gr/p",
+    "productReference": "20057914",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Mezclas para Apanar/"
+    ],
+    "items": [
+     {
+      "itemId": "1665",
+      "name": "Mezcla para apanar AJI-NO-MIX Apanado Bolsa 96Gr",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/553898/20057914.jpg?v=637426568151000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

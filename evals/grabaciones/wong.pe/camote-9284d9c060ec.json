@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=camote&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:00.835Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2924",
+    "productName": "Camote Amarillo Procesado Wong x kg",
+    "brand": "Wong",
+    "linkText": "camote-amarillo-procesado-wong-x-kg-136346",
+    "link": "/camote-amarillo-procesado-wong-x-kg-136346/p",
+    "productReference": "136346",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "2926",
+      "name": "Camote Amarillo Procesado Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2546800000003",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179609/Camote-Amarillo-Procesado-Viña-Sol-1-7324.jpg?v=636447385680030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.79,
+         "ListPrice": 3.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2815",
+    "productName": "Camote Amarillo x kg",
+    "brand": "Genérico",
+    "linkText": "camote-amarillo-x-kg-4008",
+    "link": "/camote-amarillo-x-kg-4008/p",
+    "productReference": "4008",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "2817",
+      "name": "Camote Amarillo x kg",
+      "measurementUnit": "kg",
+      "ean": "2540790000005",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/165229/4008-01-3111.jpg?v=636415350893130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.59,
+         "ListPrice": 3.59,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564642",
+    "productName": "Camote Amarillo Agro Selecto 1Kg",
+    "brand": "Agro Selecto",
+    "linkText": "camote-amarillo-agro-selecto-1kg-2",
+    "link": "/camote-amarillo-agro-selecto-1kg-2/p",
+    "productReference": "887151",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "39162394",
+      "name": "Camote Amarillo Agro Selecto 1Kg",
+      "measurementUnit": "un",
+      "ean": "7757666000136",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/406090/Camote-Amarillo-Agro-Selecto-Bolsa-1-Kg-1-160773179.jpg?v=637473690750600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564643",
+    "productName": "Camote Morado Agro Selecto 1Kg",
+    "brand": "Agro Selecto",
+    "linkText": "camote-morado-agro-selecto-1kg-2",
+    "link": "/camote-morado-agro-selecto-1kg-2/p",
+    "productReference": "887152",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "39162396",
+      "name": "Camote Morado Agro Selecto 1Kg",
+      "measurementUnit": "un",
+      "ean": "7757666000167",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/406091/Camote-Morado-Agro-Selecto-Bolsa-1-Kg-1-160773180.jpg?v=637473690752600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.3,
+         "ListPrice": 5.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37993",
+    "productName": "Camote Morado Procesado x kg",
+    "brand": "Genérico",
+    "linkText": "camote-morado-procesado-x-kg-146074-2",
+    "link": "/camote-morado-procesado-x-kg-146074-2/p",
+    "productReference": "146074",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "37897",
+      "name": "Camote Morado Procesado x kg",
+      "measurementUnit": "kg",
+      "ean": "2542480000005",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/230703/Camote-Morado-Procesado-x-kg-1-55791.jpg?v=636665455360200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.19,
+         "ListPrice": 4.19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2856",
+    "productName": "Camote Morado x kg",
+    "brand": "Genérico",
+    "linkText": "camote-morado-x-kg-4171",
+    "link": "/camote-morado-x-kg-4171/p",
+    "productReference": "4171",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "2858",
+      "name": "Camote Morado x kg",
+      "measurementUnit": "kg",
+      "ean": "2541380000009",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/165315/Camote-Morado-Wong-1-7319.jpg?v=636415351598530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.99,
+         "ListPrice": 3.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15716",
+    "productName": "Camote en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "camote-en-hojuelas-inka-chips-130g-351428",
+    "link": "/camote-en-hojuelas-inka-chips-130g-351428/p",
+    "productReference": "351428",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "30819",
+      "name": "Camote en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000147",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/817981/Camote-en-Hojuelas-Inka-Chips-130g-1-111944.jpg?v=639059313723400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "564387",
+    "productName": "Camote Amarillo Procesado Agro Selecto 2Kg",
+    "brand": "Agro Selecto",
+    "linkText": "camote-amarillo-procesado-agro-selecto-2kg",
+    "link": "/camote-amarillo-procesado-agro-selecto-2kg/p",
+    "productReference": "731751",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "39162140",
+      "name": "Camote Amarillo Procesado Agro Selecto 2Kg",
+      "measurementUnit": "un",
+      "ean": "2050043264165",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/406085/Camote-Amarillo-Procesado-Agro-Selecto-Bolsa-2-Kg-1-17190992.jpg?v=637473690738700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 9.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1097614",
+    "productName": "Camote en Bastones Prefrito Congelado Napcali 1kg",
+    "brand": "Genérico",
+    "linkText": "camote-en-bastones-prefrito-congelado-napcali-1kg-1056206",
+    "link": "/camote-en-bastones-prefrito-congelado-napcali-1kg-1056206/p",
+    "productReference": "1056206",
+    "categories": [
+     "/Congelados/Frutas y Verduras/Verduras Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "39333238",
+      "name": "Camote en Bastones Prefrito Congelado Napcali 1kg",
+      "measurementUnit": "un",
+      "ean": "7750540290005",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/818160/Camote-en-Bastones-Prefrito-Congelado-Napcali-1kg-1-351711809.jpg?v=639059962452300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.99,
+         "ListPrice": 15.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549043",
+    "productName": "Camote Frito Cuisine & Co Bolsa 130 gr",
+    "brand": "Cuisine & Co",
+    "linkText": "camote-frito-cuisine-co-bolsa-130-gr-2",
+    "link": "/camote-frito-cuisine-co-bolsa-130-gr-2/p",
+    "productReference": "767249",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39147040",
+      "name": "Camote Frito Cuisine & Co Bolsa 130 gr",
+      "measurementUnit": "un",
+      "ean": "2050044477861",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/357648/Camote-Frito-Cuisine---Co-Bolsa-130-g-1-66416532.jpg?v=637256160183570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574314",
+    "productName": "Camote Frito en Hojuelas Cuisine & Co Pote 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "camote-frito-en-hojuelas-cuisine-co-pote-100-g-2",
+    "link": "/camote-frito-en-hojuelas-cuisine-co-pote-100-g-2/p",
+    "productReference": "928751",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39172104",
+      "name": "Camote Frito en Hojuelas Cuisine & Co Pote 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043953694",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/439387/Camote-Frito-En-Hojuelas-Cuisine-Co-Pote-100-g-1-205063734.jpg?v=637571692731930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.6,
+         "ListPrice": 5.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24887",
+    "productName": "Camote Amarillo Procesado Meza x kg",
+    "brand": "Genérico",
+    "linkText": "camote-amarillo-procesado-meza-x-kg-129755",
+    "link": "/camote-amarillo-procesado-meza-x-kg-129755/p",
+    "productReference": "129755",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "23813",
+      "name": "Camote Amarillo Procesado Meza x kg",
+      "measurementUnit": "kg",
+      "ean": "2544580000008",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/179205/Camote-Amarillo-Procesado-Wong-x-kg-1-82915.jpg?v=636445656994870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.79,
+         "ListPrice": 3.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "958631",
+    "productName": "Camote Amarillo Agro Selecto Ready 800g",
+    "brand": "Agro Selecto",
+    "linkText": "camote-am-ready-agro-x-800-gr-2",
+    "link": "/camote-am-ready-agro-x-800-gr-2/p",
+    "productReference": "887161",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tubérculos y Raíces/"
+    ],
+    "items": [
+     {
+      "itemId": "39198944",
+      "name": "Camote Amarillo Agro Selecto Ready 800g",
+      "measurementUnit": "un",
+      "ean": "7757666000075",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/513696/Camote-Amarillo-Agro-Selecto-Ready-800g-1-160773189.jpg?v=637783421249230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.5,
+         "ListPrice": 3.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "6898",
+    "productName": "Chifles Salados Crickets 250g",
+    "brand": "Crickets",
+    "linkText": "chifles-salados-crickets-250g-407675001",
+    "link": "/chifles-salados-crickets-250g-407675001/p",
+    "productReference": "407675001",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "6900",
+      "name": "Chifles Salados Crickets 250g",
+      "measurementUnit": "un",
+      "ean": "7753466000963",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/571539/frontal-915.jpg?v=637953286866500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.2,
+         "ListPrice": 11.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1023207",
+    "productName": "Chifles Crickets Leche de Tigre 250g",
+    "brand": "Crickets",
+    "linkText": "chifles-crickets-leche-de-tigre-250g",
+    "link": "/chifles-crickets-leche-de-tigre-250g/p",
+    "productReference": "984588",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39259013",
+      "name": "Chifles Crickets Leche de Tigre 250g",
+      "measurementUnit": "un",
+      "ean": "7753466000635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/613847/Chifles-Crickets-Leche-de-Tigre-250g-1-351642862.jpg?v=638108049954030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "944341",
+    "productName": "Chifles Salados Crickets 500g",
+    "brand": "Crickets",
+    "linkText": "chifles-salados-crickets-500g-2",
+    "link": "/chifles-salados-crickets-500g-2/p",
+    "productReference": "899264",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39184806",
+      "name": "Chifles Salados Crickets 500g",
+      "measurementUnit": "un",
+      "ean": "7753466000529",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/549503/Chifles-Salados-con-Cancha-y-Cecina-Bolsa-500-g-1-176807903.jpg?v=637897241096500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083600",
+    "productName": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162",
+    "link": "/chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162/p",
+    "productReference": "1042162",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39319144",
+      "name": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003094",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/772970/Chifles-a-lo-Carretillero-Inka-Chips-Salado-Tradicional-135g-1-351698330.jpg?v=638845259458270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "945078",
+    "productName": "Tostones con Sal Inka Chips 240g",
+    "brand": "Inka Chips",
+    "linkText": "tostones-con-sal-inka-chips-240g",
+    "link": "/tostones-con-sal-inka-chips-240g/p",
+    "productReference": "949178",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39185572",
+      "name": "Tostones con Sal Inka Chips 240g",
+      "measurementUnit": "un",
+      "ean": "7750526002202",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650844/Tostones-con-Sal-Inka-Chips-240g-1-245546026.jpg?v=638278041866900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.3,
+         "ListPrice": 14.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "62255",
+    "productName": "Yuca en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "yuca-en-hojuelas-inka-chips-130g-351425-2",
+    "link": "/yuca-en-hojuelas-inka-chips-130g-351425-2/p",
+    "productReference": "351425",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39142185",
+      "name": "Yuca en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/817980/Yuca-en-Hojuelas-Inka-Chips-130g-1-128579.jpg?v=639059313694270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1069760",
+    "productName": "Chifles Crickets Leche de Tigre 500g",
+    "brand": "Crickets",
+    "linkText": "chifles-crickets-leche-de-tigre-500g-1029514",
+    "link": "/chifles-crickets-leche-de-tigre-500g-1029514/p",
+    "productReference": "1029514",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39305299",
+      "name": "Chifles Crickets Leche de Tigre 500g",
+      "measurementUnit": "un",
+      "ean": "7753466000000",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/736495/Chifles-Crickets-Leche-de-Tigre-500g-1-351686823.jpg?v=638675697946270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1097122",
+    "productName": "Twopack Camote Frito Natuchips Dulce 135g",
+    "brand": "Frito Lay",
+    "linkText": "twopack-camote-frito-natuchips-dulce-135g-1055627",
+    "link": "/twopack-camote-frito-natuchips-dulce-135g-1055627/p",
+    "productReference": "1055627",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39332681",
+      "name": "Twopack Camote Frito Natuchips Dulce 135g",
+      "measurementUnit": "un",
+      "ean": "2050044453834",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812203/Twopack-Camote-Frito-Natuchips-Dulce-135g-1-351711376.jpg?v=639040953889330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 16,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "966973",
+    "productName": "Chifles del Vraem Tiyapuy 142g",
+    "brand": "Tiyapuy",
+    "linkText": "chifles-del-vraem-tiyapuy-142g-961553",
+    "link": "/chifles-del-vraem-tiyapuy-142g-961553/p",
+    "productReference": "961553",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39204947",
+      "name": "Chifles del Vraem Tiyapuy 142g",
+      "measurementUnit": "un",
+      "ean": "731199055068",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/736567/961553-1.jpg?v=638677173431070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.4,
+         "ListPrice": 9.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15413",
+    "productName": "Chifles Norteños Milys 250g",
+    "brand": "Milys",
+    "linkText": "chifles-norte-os-milys-250g-536694",
+    "link": "/chifles-norte-os-milys-250g-536694/p",
+    "productReference": "536694",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "27730",
+      "name": "Chifles Norteños Milys 250g",
+      "measurementUnit": "un",
+      "ean": "7752992002083",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473764/536694-01-87773.jpg?v=637680480170670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.3,
+         "ListPrice": 11.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "574319",
+    "productName": "Chifles Norteños Cuisine & Co Pote 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "chifles-nortenos-cuisine-co-pote-100-g-2",
+    "link": "/chifles-nortenos-cuisine-co-pote-100-g-2/p",
+    "productReference": "928747",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39172100",
+      "name": "Chifles Norteños Cuisine & Co Pote 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043953656",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/439383/Chifles-Norte-os-Cuisine-Co-Pote-100-g-1-205063730.jpg?v=637571690905900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.8,
+         "ListPrice": 6.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

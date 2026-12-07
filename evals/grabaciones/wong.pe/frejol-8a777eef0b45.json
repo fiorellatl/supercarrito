@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=frejol&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:01.603Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "573",
+    "productName": "Frijol Canario Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "frijol-canario-coste-o-500g-30036",
+    "link": "/frijol-canario-coste-o-500g-30036/p",
+    "productReference": "30036",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "573",
+      "name": "Frijol Canario Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7755139542183",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660918/frontal-4417.jpg?v=638312817715200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53741",
+    "productName": "Frijol Canario Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-canario-cuisine-co-500g-2",
+    "link": "/frijol-canario-cuisine-co-500g-2/p",
+    "productReference": "753568",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39135971",
+      "name": "Frijol Canario Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7751130000615",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377023/Frijol-Canario-Cuisine-Co-Bolsa-500-gr-1-37777167.jpg?v=637342020756570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2819",
+    "productName": "Frijol Chino x kg",
+    "brand": "Genérico",
+    "linkText": "frijol-chino-x-kg-4021",
+    "link": "/frijol-chino-x-kg-4021/p",
+    "productReference": "4021",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Orientales/"
+    ],
+    "items": [
+     {
+      "itemId": "2821",
+      "name": "Frijol Chino x kg",
+      "measurementUnit": "kg",
+      "ean": "2540840000009",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/353539/4021-01-7374.jpg?v=637224192904530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.79,
+         "ListPrice": 4.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "583",
+    "productName": "Frijol Negro Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "frijol-negro-coste-o-500g-37213",
+    "link": "/frijol-negro-coste-o-500g-37213/p",
+    "productReference": "37213",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "583",
+      "name": "Frijol Negro Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7755139548703",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660909/frontal-4408.jpg?v=638312817680670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "56070",
+    "productName": "Frijol Panamito Cuisine & Co Bolsa 500 gr",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-panamito-cuisine-co-bolsa-500-gr-2",
+    "link": "/frijol-panamito-cuisine-co-bolsa-500-gr-2/p",
+    "productReference": "753566",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39137911",
+      "name": "Frijol Panamito Cuisine & Co Bolsa 500 gr",
+      "measurementUnit": "un",
+      "ean": "7751130000677",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377019/Frijol-Panamito-Cuisine-Co-Bolsa-500-gr-1-37777165.jpg?v=637342020748430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562",
+    "productName": "Frijol Canario Tesoro Del Campo Bolsa 500 g",
+    "brand": "Tesoro del Campo",
+    "linkText": "frijol-canario-tesoro-del-campo-bolsa-500-g",
+    "link": "/frijol-canario-tesoro-del-campo-bolsa-500-g/p",
+    "productReference": "17445",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "562",
+      "name": "Frijol Canario Tesoro Del Campo Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "7751130140120",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/280928/frontal-4422.jpg?v=636879456371700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "58424",
+    "productName": "Frijol Red Kidney Cuisine & Co Bolsa 500 gr",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-red-kidney-cuisine-co-bolsa-500-gr-2",
+    "link": "/frijol-red-kidney-cuisine-co-bolsa-500-gr-2/p",
+    "productReference": "753567",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39139719",
+      "name": "Frijol Red Kidney Cuisine & Co Bolsa 500 gr",
+      "measurementUnit": "un",
+      "ean": "7751130000721",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/377024/Frijol-Red-Kidney-Cuisine-Co-Bolsa-500-gr-1-37777166.jpg?v=637342020759230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "579",
+    "productName": "Frijol Panamito Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "frijol-panamito-coste-o-500g-33534",
+    "link": "/frijol-panamito-coste-o-500g-33534/p",
+    "productReference": "33534",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "579",
+      "name": "Frijol Panamito Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003054560",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660912/frontal-4411.jpg?v=638312817691370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "570",
+    "productName": "Frijol Red Kidney Tesoro Del Campo Bolsa 500 g",
+    "brand": "Tesoro del Campo",
+    "linkText": "frijol-red-kidney-tesoro-del-campo-bolsa-500-g",
+    "link": "/frijol-red-kidney-tesoro-del-campo-bolsa-500-g/p",
+    "productReference": "17454",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "570",
+      "name": "Frijol Red Kidney Tesoro Del Campo Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "2901077700214",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/281333/17454-01-7503.jpg?v=636880968320730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "45166",
+    "productName": "Frijol Canario Valle Norte Bolsa 500 g",
+    "brand": "Valle Norte",
+    "linkText": "frijol-canario-valle-norte-bolsa-500-g-2",
+    "link": "/frijol-canario-valle-norte-bolsa-500-g-2/p",
+    "productReference": "724129",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "44964",
+      "name": "Frijol Canario Valle Norte Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "7754725000595",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/265452/724129-1.jpg?v=636814363552130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109217",
+    "productName": "Frijol Negro Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-negro-cuisine-co-500g-1067491",
+    "link": "/frijol-negro-cuisine-co-500g-1067491/p",
+    "productReference": "1067491",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39344772",
+      "name": "Frijol Negro Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7751130000882",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839542/FRIJOL-NEGRO-X-500GR-CUISINE-CO-1-351723239.jpg?v=639185349650470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "53629",
+    "productName": "Frijoles con Tocino Cuisine & Co 425g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijoles-con-tocino-cuisine-co-425g-473472",
+    "link": "/frijoles-con-tocino-cuisine-co-425g-473472/p",
+    "productReference": "473472",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39135943",
+      "name": "Frijoles con Tocino Cuisine & Co 425g",
+      "measurementUnit": "un",
+      "ean": "2050044015827",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711401/Frijoles-con-Tocino-Cuisine-Co-425g-1-242172.jpg?v=638538537673230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.8,
+         "ListPrice": 8.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1079653",
+    "productName": "Frejoles Negros Aderezados Casa Verde 330g",
+    "brand": "Casa Verde",
+    "linkText": "frejoles-negros-aderezados-casa-verde-330g-1039076",
+    "link": "/frejoles-negros-aderezados-casa-verde-330g-1039076/p",
+    "productReference": "1039076",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39315196",
+      "name": "Frejoles Negros Aderezados Casa Verde 330g",
+      "measurementUnit": "un",
+      "ean": "7750765006245",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/764945/FREJOLES-NEGROS-ADERAZDS-CASA-VERDE-360G-1-351695627.jpg?v=638803461620230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067494",
+    "productName": "Frejoles Aderezados Casa Verde 360g",
+    "brand": "Casa Verde",
+    "linkText": "frejoles-aderezados-casa-verde-360g-1027557",
+    "link": "/frejoles-aderezados-casa-verde-360g-1027557/p",
+    "productReference": "1027557",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39303032",
+      "name": "Frejoles Aderezados Casa Verde 360g",
+      "measurementUnit": "un",
+      "ean": "7750765006115",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/731791/Frejoles-Aderezados-Casa-Verde-360g-1-351684838.jpg?v=638653150744630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.7,
+         "ListPrice": 8.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "582",
+    "productName": "Frijol Castilla Costeño 500g",
+    "brand": "Costeño",
+    "linkText": "frijol-castilla-coste-o-500g-37212",
+    "link": "/frijol-castilla-coste-o-500g-37212/p",
+    "productReference": "37212",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "582",
+      "name": "Frijol Castilla Costeño 500g",
+      "measurementUnit": "un",
+      "ean": "7758003548694",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/660910/frontal-4409.jpg?v=638312817684270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2993",
+    "productName": "Frejol Verde Wong Bandeja 200g",
+    "brand": "Wong",
+    "linkText": "frejol-verde-wong-bandeja-200g-444024-2-2",
+    "link": "/frejol-verde-wong-bandeja-200g-444024-2-2/p",
+    "productReference": "444024",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "2995",
+      "name": "Frejol Verde Wong Bandeja 200g",
+      "measurementUnit": "un",
+      "ean": "7753210000546",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/463682/444024-01-8134.jpg?v=637650011622200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "952139",
+    "productName": "Frijoles con Tocino Valle Fértil Salsa de Tomate VF 454 g",
+    "brand": "Valle Fértil",
+    "linkText": "frijoles-con-tocino-valle-fertil-salsa-de-tomate-vf-454-g-2",
+    "link": "/frijoles-con-tocino-valle-fertil-salsa-de-tomate-vf-454-g-2/p",
+    "productReference": "947963",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39192725",
+      "name": "Frijoles con Tocino Valle Fértil Salsa de Tomate VF 454 g",
+      "measurementUnit": "un",
+      "ean": "7751033001412",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/516919/FRIJOLES-C-TOCINO-SALSA-TOMATE-VF-454G-1-240363388.jpg?v=637789950015500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "567",
+    "productName": "Frijol Panamito Tesoro Del Campo Bolsa 500 g",
+    "brand": "Tesoro del Campo",
+    "linkText": "frijol-panamito-tesoro-del-campo-bolsa-500-g",
+    "link": "/frijol-panamito-tesoro-del-campo-bolsa-500-g/p",
+    "productReference": "17451",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "567",
+      "name": "Frijol Panamito Tesoro Del Campo Bolsa 500 g",
+      "measurementUnit": "un",
+      "ean": "2901077400213",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/283572/17451-1.jpg?v=636893039255200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "952141",
+    "productName": "Frijoles Negros en Conserva Valle Fértil 439g",
+    "brand": "Valle Fértil",
+    "linkText": "frijoles-negros-en-conserva-valle-fertil-439g-947965",
+    "link": "/frijoles-negros-en-conserva-valle-fertil-439g-947965/p",
+    "productReference": "947965",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39192727",
+      "name": "Frijoles Negros en Conserva Valle Fértil 439g",
+      "measurementUnit": "un",
+      "ean": "7751033001405",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/695861/Frijoles-Negros-en-Conserva-Valle-F-rtil-439g-1-240363390.jpg?v=638466828333270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1867",
+    "productName": "Frejoles con Tocino Bolsa 800 g",
+    "brand": "Wong",
+    "linkText": "frejoles-con-tocino-bolsa-800-g-2",
+    "link": "/frejoles-con-tocino-bolsa-800-g-2/p",
+    "productReference": "445851",
+    "categories": [
+     "/Comidas y Rostizados/Comidas/Comidas Empacadas/"
+    ],
+    "items": [
+     {
+      "itemId": "1867",
+      "name": "Frejoles con Tocino Bolsa 800 g",
+      "measurementUnit": "un",
+      "ean": "7751760000429",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/492107/Frejoles-con-Tocino-Wong-Ready-Bolsa-800-g-1-8677.jpg?v=637715691202130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.1,
+         "ListPrice": 18.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109444",
+    "productName": "Frijol Castilla Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijol-castilla-cuisine-co-500g-1067494",
+    "link": "/frijol-castilla-cuisine-co-500g-1067494/p",
+    "productReference": "1067494",
+    "categories": [
+     "/Abarrotes/Menestras/Frijoles/"
+    ],
+    "items": [
+     {
+      "itemId": "39344998",
+      "name": "Frijol Castilla Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "2050044484814",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839543/FRIJOL-CASTILLA-X-500-GR-CUISINE-CO-1-351723444.jpg?v=639185349673070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "973347",
+    "productName": "Frejoles Negros en Conserva Essential Everyday 425g",
+    "brand": "Essential Everyday",
+    "linkText": "frejoles-negros-en-conserva-essential-everyday-425g-2",
+    "link": "/frejoles-negros-en-conserva-essential-everyday-425g-2/p",
+    "productReference": "968953",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39210280",
+      "name": "Frejoles Negros en Conserva Essential Everyday 425g",
+      "measurementUnit": "un",
+      "ean": "41303004241",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/561482/Frejoles-Negros-en-Conserva-Essential-Everyday-425g-1-323309057.jpg?v=637929029903370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1099389",
+    "productName": "Frijoles Negros en Salmuera Cuisine & Co 425g",
+    "brand": "Cuisine & Co",
+    "linkText": "frijoles-negros-en-salmuera-cuisine-co-425g-1057715",
+    "link": "/frijoles-negros-en-salmuera-cuisine-co-425g-1057715/p",
+    "productReference": "1057715",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39334945",
+      "name": "Frijoles Negros en Salmuera Cuisine & Co 425g",
+      "measurementUnit": "un",
+      "ean": "2050044456453",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/820793/1057715-1.jpg?v=639082319820600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.7,
+         "ListPrice": 8.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1050417",
+    "productName": "Frejoles Negros Goya Lata 439g",
+    "brand": "Goya",
+    "linkText": "frejoles-negros-goya-lata-439g-1016135",
+    "link": "/frejoles-negros-goya-lata-439g-1016135/p",
+    "productReference": "1016135",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Menestras en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39286029",
+      "name": "Frejoles Negros Goya Lata 439g",
+      "measurementUnit": "un",
+      "ean": "41331124669",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/706900/FREJOLES-NEGROS-GOYA-439G-1-351674430.jpg?v=638507873335670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

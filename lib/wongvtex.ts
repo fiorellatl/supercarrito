@@ -72,7 +72,7 @@ export async function buscarEnWongVtex(
   const json = (await res.json()) as { products?: VtexProduct[]; redirect?: string };
   let data = json?.products;
   if ((!Array.isArray(data) || data.length === 0) && json?.redirect) {
-    data = await seguirRedireccion(json.redirect, cadena);
+    data = await seguirRedireccion(json.redirect, cadena, ingrediente);
   }
   if (!Array.isArray(data) || data.length === 0) {
     return { ingrediente, encontrado: false, motivo: "sin resultados", proveedor: cadena.id };
@@ -95,7 +95,7 @@ export async function buscarEnWongVtex(
 //   /abarrotes/arroz                → la misma categoría en Intelligent Search
 //   /busca/?fq=C:431/434&ft=azucar  → el catálogo con esa categoría y ese texto
 // Solo se siguen rutas de la propia tienda; si falla, es «sin resultados».
-async function seguirRedireccion(destino: string, cadena: Cadena): Promise<VtexProduct[] | undefined> {
+async function seguirRedireccion(destino: string, cadena: Cadena, texto: string): Promise<VtexProduct[] | undefined> {
   if (!destino.startsWith("/") || destino.startsWith("//")) return undefined;
   try {
     const u = new URL(destino, cadena.base);
@@ -120,6 +120,10 @@ async function seguirRedireccion(destino: string, cadena: Cadena): Promise<VtexP
     const comoCategorias = (ps: string[]) => ps.map((p, i) => `category-${i + 1}/${p}`).join("/");
     const intentos = [comoCategorias(partes)];
     if (partes.length > 1) intentos.push(`${comoCategorias(partes.slice(0, -1))}/brand/${partes[partes.length - 1]}`);
+    // Plaza Vea y Makro mandan las marcas a su página: «ajinomoto» → /ajinomoto,
+    // «inca kola» → /inca-kola, «milo» → /milo. Era «no lo encontré» (prueba
+    // con 119 productos, 2026-12-06). Un solo tramo también se prueba como marca.
+    if (partes.length === 1) intentos.push(`brand/${partes[0]}`);
     for (const facetas of intentos) {
       url = `${cadena.base}/api/io/_v/api/intelligent-search/product_search/${facetas}?count=24&page=1&locale=es-PE`;
       const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -127,10 +131,22 @@ async function seguirRedireccion(destino: string, cadena: Cadena): Promise<VtexP
       const productos = ((await res.json()) as { products?: VtexProduct[] })?.products;
       if (productos?.length) return productos;
     }
-    return undefined;
+    return await porTexto(texto, cadena);
   } catch {
     return undefined;
   }
+}
+
+// Último recurso cuando la redirección lleva a una página que no se puede
+// leer («vino» → /master-brindis, una campaña): el catálogo buscando el texto
+// tal cual. Ordena peor que Intelligent Search, pero la reordenación por clase
+// (lib/cart.ts) pone delante lo que calza, y es mejor que «no lo encontré».
+async function porTexto(texto: string, cadena: Cadena): Promise<VtexProduct[] | undefined> {
+  const url = `${cadena.base}/api/catalog_system/pub/products/search?ft=${encodeURIComponent(texto)}&_from=0&_to=23`;
+  const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (!res.ok) return undefined;
+  const productos = (await res.json()) as VtexProduct[];
+  return Array.isArray(productos) && productos.length ? productos : undefined;
 }
 
 export function mapear(ingrediente: string, p: VtexProduct, cadena: Cadena): ProductoWong {

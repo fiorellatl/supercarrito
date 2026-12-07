@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=bisteck&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T03:54:01.934Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "36147",
+    "productName": "Bisteck Bola de Lomo Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-bola-de-lomo-nacional-x-kg-2",
+    "link": "/bisteck-bola-de-lomo-nacional-x-kg-2/p",
+    "productReference": "390617",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "36080",
+      "name": "Bisteck Bola de Lomo Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2524930000001",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/519419/Bisteck-Bola-de-Lomo-Nacional-x-kg-1-55285.jpg?v=637799506720930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36146",
+    "productName": "Bisteck de Tapa Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-de-tapa-nacional-x-kg-2",
+    "link": "/bisteck-de-tapa-nacional-x-kg-2/p",
+    "productReference": "390616",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "36079",
+      "name": "Bisteck de Tapa Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2524920000004",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/519415/Bisteck-de-Tapa-Nacional-x-kg-1-55284.jpg?v=637799506709500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37055",
+    "productName": "Bisteck de Paleta Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-de-paleta-nacional-x-kg-3-2",
+    "link": "/bisteck-de-paleta-nacional-x-kg-3-2/p",
+    "productReference": "390618",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "36997",
+      "name": "Bisteck de Paleta Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2524940000008",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/519424/Bisteck-de-Paleta-Nacional-x-kg-1-55286.jpg?v=637799508758170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1615",
+    "productName": "Bisteck Cabeza de Lomo Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-cabeza-de-lomo-nacional-x-kg-109118-2",
+    "link": "/bisteck-cabeza-de-lomo-nacional-x-kg-109118-2/p",
+    "productReference": "109118",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1615",
+      "name": "Bisteck Cabeza de Lomo Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2513570000007",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/532280/109118-01-7268.jpg?v=637834492946530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33578",
+    "productName": "Bisteck de Paleta Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-de-paleta-nacional-x-kg",
+    "link": "/bisteck-de-paleta-nacional-x-kg/p",
+    "productReference": "109121",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "33490",
+      "name": "Bisteck de Paleta Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2510770000004",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/532283/109121-01-55051.jpg?v=637834492953270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1614",
+    "productName": "Bisteck de Tapa Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "bisteck-de-tapa-nacional-x-kg-109113-2",
+    "link": "/bisteck-de-tapa-nacional-x-kg-109113-2/p",
+    "productReference": "109113",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1614",
+      "name": "Bisteck de Tapa Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2510240000008",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/532279/109113-01-7267.jpg?v=637834492943870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.9,
+         "ListPrice": 44.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1669",
+    "productName": "Bisteck de Bola de Lomo Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-bola-de-lomo-wong-premium-x-kg-487177",
+    "link": "/bisteck-de-bola-de-lomo-wong-premium-x-kg-487177/p",
+    "productReference": "487177",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1669",
+      "name": "Bisteck de Bola de Lomo Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2512470000001",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/755306/frontal-3580.jpg?v=638755293700500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 71.9,
+         "ListPrice": 71.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1673",
+    "productName": "Bisteck de Tapa Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-tapa-wong-premium-x-kg-487181",
+    "link": "/bisteck-de-tapa-wong-premium-x-kg-487181/p",
+    "productReference": "487181",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1673",
+      "name": "Bisteck de Tapa Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2512540000009",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/755307/frontal-5274.jpg?v=638755293704930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 61.2,
+         "ListPrice": 71.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034543",
+    "productName": "Bisteck Feteado Wong Pasturas de Oxapampa x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-feteado-wong-pasturas-de-oxapampa-x-kg",
+    "link": "/bisteck-feteado-wong-pasturas-de-oxapampa-x-kg/p",
+    "productReference": "952337",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "39270290",
+      "name": "Bisteck Feteado Wong Pasturas de Oxapampa x kg",
+      "measurementUnit": "kg",
+      "ean": "2582440000003",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/658542/Bisteck-Feteado-Wong-Pasturas-de-Oxapampa-x-kg-1-253660964.jpg?v=638307526224970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.2,
+         "ListPrice": 46.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1035035",
+    "productName": "Bisteck Cuadril Wong Pasturas de Oxapampa x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-cuadril-wong-pasturas-de-oxapampa-x-kg",
+    "link": "/bisteck-cuadril-wong-pasturas-de-oxapampa-x-kg/p",
+    "productReference": "952336",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Cortes Premium/"
+    ],
+    "items": [
+     {
+      "itemId": "39270752",
+      "name": "Bisteck Cuadril Wong Pasturas de Oxapampa x kg",
+      "measurementUnit": "kg",
+      "ean": "2582480000001",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/658541/Bisteck-Cuadril-Wong-Pasturas-de-Oxapampa-x-kg-1-253660963.jpg?v=638307526220130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 60.9,
+         "ListPrice": 60.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37979",
+    "productName": "Bisteck de Cabeza de Lomo de Ternero Wong x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-cabeza-de-lomo-de-ternero-wong-x-kg-2-2",
+    "link": "/bisteck-de-cabeza-de-lomo-de-ternero-wong-x-kg-2-2/p",
+    "productReference": "719953",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Cortes de Ternero/"
+    ],
+    "items": [
+     {
+      "itemId": "37924",
+      "name": "Bisteck de Cabeza de Lomo de Ternero Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2566280000003",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/543797/Bisteck-de-Cabeza-de-Lomo-de-Ternero-Wong-x-kg-1-3267620.jpg?v=637879981251270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 72.9,
+         "ListPrice": 72.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37978",
+    "productName": "Bisteck de Tapa de Ternero Wong x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-tapa-de-ternero-wong-x-kg-2-2",
+    "link": "/bisteck-de-tapa-de-ternero-wong-x-kg-2-2/p",
+    "productReference": "719952",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Cortes de Ternero/"
+    ],
+    "items": [
+     {
+      "itemId": "37923",
+      "name": "Bisteck de Tapa de Ternero Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2566270000006",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/538088/Bisteck-de-Tapa-de-Ternero-Wong-x-kg-1-3267619.jpg?v=637854791655770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 72.9,
+         "ListPrice": 72.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11813",
+    "productName": "Bisteck de Paleta Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-paleta-wong-premium-x-kg-487140",
+    "link": "/bisteck-de-paleta-wong-premium-x-kg-487140/p",
+    "productReference": "487140",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "11825",
+      "name": "Bisteck de Paleta Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2512370000002",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/755308/487140-01-40933.jpg?v=638755293708830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 71.9,
+         "ListPrice": 71.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37980",
+    "productName": "Bisteck de Paleta de Ternero Wong x kg",
+    "brand": "Wong",
+    "linkText": "bisteck-de-paleta-de-ternero-wong-x-kg-2-2",
+    "link": "/bisteck-de-paleta-de-ternero-wong-x-kg-2-2/p",
+    "productReference": "719954",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Cortes de Ternero/"
+    ],
+    "items": [
+     {
+      "itemId": "37925",
+      "name": "Bisteck de Paleta de Ternero Wong x kg",
+      "measurementUnit": "kg",
+      "ean": "2566300000006",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/543798/Bisteck-de-Paleta-de-Ternero-Wong-x-kg-1-3267621.jpg?v=637879981253300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 66.5,
+         "ListPrice": 66.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064037",
+    "productName": "Carne de Res Molida Bisteck Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "carne-de-res-molida-bisteck-wong-premium-x-kg-1024830",
+    "link": "/carne-de-res-molida-bisteck-wong-premium-x-kg-1024830/p",
+    "productReference": "1024830",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "39299538",
+      "name": "Carne de Res Molida Bisteck Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2502420000007",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/751102/Carne-de-Res-Molida-Bisteck-Wong-Premium-x-kg-1-351682174.jpg?v=638737153463970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 48.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36148",
+    "productName": "Churrasco Largo Nacional Porcionado x kg",
+    "brand": "Genérico",
+    "linkText": "churrasco-largo-nacional-porcionado-x-kg-390647",
+    "link": "/churrasco-largo-nacional-porcionado-x-kg-390647/p",
+    "productReference": "390647",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "36081",
+      "name": "Churrasco Largo Nacional Porcionado x kg",
+      "measurementUnit": "kg",
+      "ean": "2526520000002",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692956/Churrasco-Largo-Nacional-Porcionado-x-kg-1-66377.jpg?v=638448465787500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1672",
+    "productName": "Cuadril Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "cuadril-wong-premium-x-kg-487180",
+    "link": "/cuadril-wong-premium-x-kg-487180/p",
+    "productReference": "487180",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1672",
+      "name": "Cuadril Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2512500000001",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/755310/487180-01-8156.jpg?v=638755293717170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 84.9,
+         "ListPrice": 84.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064036",
+    "productName": "Carne de Res para Saltado Wong Premium x kg",
+    "brand": "Wong",
+    "linkText": "carne-de-res-para-saltado-wong-premium-x-kg-1024829",
+    "link": "/carne-de-res-para-saltado-wong-premium-x-kg-1024829/p",
+    "productReference": "1024829",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "39299537",
+      "name": "Carne de Res para Saltado Wong Premium x kg",
+      "measurementUnit": "kg",
+      "ean": "2502040000005",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/751101/Carne-de-Res-para-Saltado-Wong-Premium-x-kg-1-351682173.jpg?v=638737151659900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 71.9,
+         "ListPrice": 71.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "36144",
+    "productName": "Churrasco Redondo Nacional Porcionado x kg",
+    "brand": "Genérico",
+    "linkText": "churrasco-redondo-nacional-porcionado-x-kg-2",
+    "link": "/churrasco-redondo-nacional-porcionado-x-kg-2/p",
+    "productReference": "390648",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "36076",
+      "name": "Churrasco Redondo Nacional Porcionado x kg",
+      "measurementUnit": "kg",
+      "ean": "2526530000009",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692957/Churrasco-Redondo-Nacional-Porcionado-x-kg-1-41942.jpg?v=638448465791100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1613",
+    "productName": "Churrasco Largo Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "churrasco-largo-nacional-x-kg-109111",
+    "link": "/churrasco-largo-nacional-x-kg-109111/p",
+    "productReference": "109111",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "1613",
+      "name": "Churrasco Largo Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2510310000006",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/597270/109111-01-3595.jpg?v=638042278053770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11636",
+    "productName": "Churrasco Redondo Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "churrasco-redondo-nacional-x-kg-2",
+    "link": "/churrasco-redondo-nacional-x-kg-2/p",
+    "productReference": "109112",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "11648",
+      "name": "Churrasco Redondo Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2510320000003",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/532244/Churrasco-Redondo-Nacional-x-kg-2-40036.jpg?v=637834489250200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "27607",
+    "productName": "Churrasco Largo Certified Angus Beef x kg",
+    "brand": "Certified Angus Beef",
+    "linkText": "churrasco-largo-certified-angus-beef-x-kg-465917",
+    "link": "/churrasco-largo-certified-angus-beef-x-kg-465917/p",
+    "productReference": "465917",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "26605",
+      "name": "Churrasco Largo Certified Angus Beef x kg",
+      "measurementUnit": "kg",
+      "ean": "2519700000008",
+      "unitMultiplier": 0.58,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/234491/465917-01-71128.jpg?v=636680412487800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 155.9,
+         "ListPrice": 155.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12380",
+    "productName": "Entrecote de Res Nacional x kg",
+    "brand": "Genérico",
+    "linkText": "entrecote-de-res-nacional-x-kg-2",
+    "link": "/entrecote-de-res-nacional-x-kg-2/p",
+    "productReference": "295134",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "12392",
+      "name": "Entrecote de Res Nacional x kg",
+      "measurementUnit": "kg",
+      "ean": "2515030000008",
+      "unitMultiplier": 0.6,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/539402/295134-01-52471.jpg?v=637862686765530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 66.9,
+         "ListPrice": 66.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "27610",
+    "productName": "Churrasco Redondo Certified Angus Beef x kg",
+    "brand": "Certified Angus Beef",
+    "linkText": "churrasco-redondo-certified-angus-beef-x-kg-465919",
+    "link": "/churrasco-redondo-certified-angus-beef-x-kg-465919/p",
+    "productReference": "465919",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Bistecks y Churrascos/"
+    ],
+    "items": [
+     {
+      "itemId": "26608",
+      "name": "Churrasco Redondo Certified Angus Beef x kg",
+      "measurementUnit": "kg",
+      "ean": "2519720000002",
+      "unitMultiplier": 0.53,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/234493/465919-01-71130.jpg?v=636680412500570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 199,
+         "ListPrice": 199,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

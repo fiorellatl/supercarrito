@@ -277,7 +277,7 @@ function puntuarResultado(
 // Nada se esconde ni se descarta: los candidatos siguen todos ahí como
 // alternativas, que es de donde sale el aprendizaje. Solo cambia el orden.
 const UTENSILIO =
-  /\b(cortador(?:a|es)?|rallador(?:a|es)?|molde(?:s)?|exprimidor(?:a|es)?|batidor(?:a|es)?|licuadora(?:s)?|pelador(?:a|es)?|mandolina(?:s)?|colador(?:es)?|escurridor(?:es)?|cocedor(?:a|es)?|hervidor(?:a|es)?|separador(?:a|es)?|sartenes?|sarten|olla(?:s)?|cuchillo(?:s)?|espatula(?:s)?|cucharon(?:es)?|batidora(?:s)?|tostadora(?:s)?|waflera(?:s)?|freidora(?:s)?|distribuidor(?:a|es)?|dispensador(?:a|es)?|dosificador(?:a|es)?)\b/i;
+  /\b(cortador(?:a|es)?|rallador(?:a|es)?|molde(?:s)?|exprimidor(?:a|es)?|batidor(?:a|es)?|licuadora(?:s)?|pelador(?:a|es)?|mandolina(?:s)?|colador(?:es)?|escurridor(?:es)?|cocedor(?:a|es)?|hervidor(?:a|es)?|separador(?:a|es)?|sartenes?|sarten|olla(?:s)?|cuchillo(?:s)?|espatula(?:s)?|cucharon(?:es)?|batidora(?:s)?|tostadora(?:s)?|waflera(?:s)?|freidora(?:s)?|distribuidor(?:a|es)?|dispensador(?:a|es)?|dosificador(?:a|es)?|comederos?|bebederos?|palas?)\b/i;
 
 const MASCOTA = /\b(?:mascotas?|perros?|perritos?|gatos?|gatitos?|cachorros?|ricocan|ricocat)\b/;
 // «Paquete 6un» es como Plaza Vea y Makro escriben un pack («Leche Gloria Lata
@@ -302,7 +302,7 @@ const esPack = (nombre: string) => /\b(?:twopack|tripack|sixpack|pack)\b/.test(n
 const PRESENTACION = new Set([
   "filete", "filetes", "trozo", "trozos", "lomo", "lomos", "grated", "porcion", "porciones",
   "twopack", "tripack", "sixpack", "pack", "paquete", "lata", "latas", "bolsa", "caja", "botella",
-  "frasco", "tarro", "doypack", "x",
+  "frasco", "tarro", "doypack", "fourpack", "x",
 ]);
 const palabrasDe = (s: string) => limpiar(s).split(/[^a-z0-9]+/).filter(Boolean);
 
@@ -320,8 +320,10 @@ function esElProducto(clave: string, nombre: string): boolean | undefined {
 // «Yogurt Griego» para «yogurt» y «Leche Light» para «leche». Quien las necesita
 // lo dice en Mis preferencias (y ahí «lo necesito» deja solo esas).
 // La leche condensada o chocolatada es leche, pero no la que se pide al decir «leche».
+// Lo ya preparado tampoco: «bistec» traía un bistec apanado y «frejol», unos
+// frejoles aderezados en lata (prueba con 119 productos, 2026-12-06).
 // «Parcialmente descremado» es como se llama el yogurt Gloria de siempre: no cuenta.
-const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal)\b/;
+const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sabor (?:a )?chocolate|apanad[ao]s?|empanizad[ao]s?|aderezad[ao]s?|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal)\b/;
 
 // ¿Qué tan buen candidato es, más allá del orden que trajo el proveedor?
 type Contexto = { hayBase: boolean; haySuelto: boolean };
@@ -379,6 +381,12 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ct
   //    el utensilio: al fondo, nunca fuera.
   //    Makro no la llama «Mascotas» sino «Comida para gatos»: vale la palabra.
   if ((/^mascotas\b/.test(ruta) || MASCOTA.test(ruta)) && !MASCOTA.test(limpiar(consulta))) punto -= 1.5;
+  //    Y el snack de lo fresco: «camote» y «yuca» traían Inka Chips en Wong,
+  //    Metro y Plaza Vea, porque su sección se llama «Chifles, Camotes, Yucas».
+  //    Lo mismo la comida lista: «frejol» traía «Frejoles con Tocino».
+  //    Solo la última sección: en Wong las galletas viven en «Galletas, Snacks y Golosinas».
+  const seccion = ruta.split("/").filter(Boolean).pop() ?? "";
+  if (/\b(?:snacks?|piqueos?|chifles|comidas (?:empacadas|preparadas|listas))\b/.test(seccion) && !/\b(?:snacks?|chips|hojuelas?|chifles?|piqueos?|fritas?)\b/.test(limpiar(consulta))) punto -= 1;
   //    Igual lo del auto: «champú» traía en Plaza Vea un champú para el carro.
   if (/\bauto(?:s|motriz)?\b/.test(ruta) && !/\b(?:auto|autos|carro|carros)\b/.test(limpiar(consulta))) punto -= 1.5;
 
@@ -502,6 +510,13 @@ function anotar(
 // configuración, no IA: una palabra nueva se agrega aquí, con su porqué.
 const PALABRAS_DE_LA_CASA: Record<string, string[]> = {
   pan: ["pan frances", "pan de molde", "pan congelado"],
+  // Lo mismo con otro nombre en la tienda (prueba con 119 productos, 2026-12-06):
+  // la menestra es «Frijol Canario» y «frejol» traía vainitas y frejoles con tocino;
+  // Wong escribe «Bisteck» y «bistec» traía solo un bistec apanado.
+  frejol: ["frijol", "frejol"],
+  bistec: ["bisteck", "bistec"],
+  champu: ["shampoo", "champu"],
+  "panitos humedos": ["toallitas humedas", "panitos humedos"],
 };
 const POR_GRUPO = 8;
 
