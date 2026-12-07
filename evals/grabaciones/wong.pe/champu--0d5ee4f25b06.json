@@ -1,0 +1,895 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=champ%C3%BA&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-06T22:45:43.759Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1111945",
+    "productName": "Distribuidor de Champú Tendance Plastico con Soporte Mural a Fixar o 3M Blanco 380ml",
+    "brand": "Krea",
+    "linkText": "distribuidor-de-champu-tendance-plastico-con-soporte-mural-a-fixar-o-3m-blanco-380ml-1068475",
+    "link": "/distribuidor-de-champu-tendance-plastico-con-soporte-mural-a-fixar-o-3m-blanco-380ml-1068475/p",
+    "productReference": "1068475",
+    "categories": [
+     "/Dormitorio/Baño/Accesorios de baño/"
+    ],
+    "items": [
+     {
+      "itemId": "39347487",
+      "name": "Distribuidor de Champú Tendance Plastico con Soporte Mural a Fixar o 3M Blanco 380ml",
+      "measurementUnit": "un",
+      "ean": "3664323196382",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/849587/DISPENSADOR-SHAMPOO-PLAST-380ML-BLANCO-1-351725008.jpg?v=639245722340030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1111937",
+    "productName": "Distribuidor de Champú Tendance Plastico con Soporte Mural a Fixar o 3M Negro 380ml",
+    "brand": "Krea",
+    "linkText": "distribuidor-de-champu-tendance-plastico-con-soporte-mural-a-fixar-o-3m-negro-380ml-1068472",
+    "link": "/distribuidor-de-champu-tendance-plastico-con-soporte-mural-a-fixar-o-3m-negro-380ml-1068472/p",
+    "productReference": "1068472",
+    "categories": [
+     "/Dormitorio/Baño/Accesorios de baño/"
+    ],
+    "items": [
+     {
+      "itemId": "39347481",
+      "name": "Distribuidor de Champú Tendance Plastico con Soporte Mural a Fixar o 3M Negro 380ml",
+      "measurementUnit": "un",
+      "ean": "3664323196405",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/849584/DISPENSADOR-SHAMPOO-PLAST-380ML-NEGRO-1-351725005.jpg?v=639245722329170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105752",
+    "productName": "Pack Pantene Molecular Repair: Shampoo + Acondicinador",
+    "brand": "Pantene",
+    "linkText": "pack-pantene-molecular-repair-shampoo-acondicinador-1064063",
+    "link": "/pack-pantene-molecular-repair-shampoo-acondicinador-1064063/p",
+    "productReference": "1064063",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39341312",
+      "name": "Pack Pantene Molecular Repair: Shampoo + Acondicinador",
+      "measurementUnit": "un",
+      "ean": "2050044472682",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/826119/Pack-Pantene-Molecular-Repair-Shampoo-Acondicinador-1-351719898.jpg?v=639112774194230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 83.9,
+         "ListPrice": 87.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "55075",
+    "productName": "Shampoo para Bebé Johnson's Baby Original 1L",
+    "brand": "Johnson's",
+    "linkText": "shampoo-para-beb-johnson-s-baby-original-1l-753913001",
+    "link": "/shampoo-para-beb-johnson-s-baby-original-1l-753913001/p",
+    "productReference": "753913001",
+    "categories": [
+     "/Niños y Bebés/Aseo y Cuidado del Bebé/Shampoo y Acondicionador para Bebé/"
+    ],
+    "items": [
+     {
+      "itemId": "39137074",
+      "name": "Shampoo para Bebé Johnson's Baby Original 1L",
+      "measurementUnit": "un",
+      "ean": "7702031293514",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/723459/Shampoo-para-Beb-Johnson-s-Baby-Original-1L-1-40477649.jpg?v=638611763178100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 50.8,
+         "ListPrice": 50.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1106319",
+    "productName": "Pack Herbal Essences Lavanda: Shampoo + Acondicionador + Crema de Peinar",
+    "brand": "Herbal Essences",
+    "linkText": "pack-herbal-essences-lavanda-shampoo-acondicionador-crema-de-peinar-1064615",
+    "link": "/pack-herbal-essences-lavanda-shampoo-acondicionador-crema-de-peinar-1064615/p",
+    "productReference": "1064615",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39341876",
+      "name": "Pack Herbal Essences Lavanda: Shampoo + Acondicionador + Crema de Peinar",
+      "measurementUnit": "un",
+      "ean": "2050044474440",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/826135/Pack-Herbal-Essences-Lavanda-Shampoo-Acondicionador-Crema-de-Peinar-1-351720451.jpg?v=639137069672270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 84.9,
+         "ListPrice": 105.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969604",
+    "productName": "Shampoo para Bebé Johnson's Baby Gotas de Brillo 1L",
+    "brand": "Johnson's",
+    "linkText": "shampoo-para-beb-johnson-s-baby-gotas-de-brillo-1l-753913003",
+    "link": "/shampoo-para-beb-johnson-s-baby-gotas-de-brillo-1l-753913003/p",
+    "productReference": "753913003",
+    "categories": [
+     "/Niños y Bebés/Aseo y Cuidado del Bebé/Shampoo y Acondicionador para Bebé/"
+    ],
+    "items": [
+     {
+      "itemId": "39207439",
+      "name": "Shampoo para Bebé Johnson's Baby Gotas de Brillo 1L",
+      "measurementUnit": "un",
+      "ean": "7702031293644",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/723489/Shampoo-para-Beb-Johnson-s-Baby-Gotas-de-Brillo-1L-1-105450282.jpg?v=638611763284100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 50.8,
+         "ListPrice": 50.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1103677",
+    "productName": "Tratamiento Pantene Pro-V Regeneración Molecular 150ml",
+    "brand": "Pantene",
+    "linkText": "tratamiento-pantene-pro-v-regeneraci-n-molecular-150ml-1061911",
+    "link": "/tratamiento-pantene-pro-v-regeneraci-n-molecular-150ml-1061911/p",
+    "productReference": "1061911",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39339238",
+      "name": "Tratamiento Pantene Pro-V Regeneración Molecular 150ml",
+      "measurementUnit": "un",
+      "ean": "7500435259118",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845714/1061911-1.jpg?v=639223267775930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.7,
+         "ListPrice": 34.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049797",
+    "productName": "Pack Pantene Pro-V Bambú: Shampoo 400ml + Acondicionador 400ml",
+    "brand": "Pantene",
+    "linkText": "pack-pantene-pro-v-bambu-shampoo-400ml-acondicionador-400ml-1016291",
+    "link": "/pack-pantene-pro-v-bambu-shampoo-400ml-acondicionador-400ml-1016291/p",
+    "productReference": "1016291",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39285398",
+      "name": "Pack Pantene Pro-V Bambú: Shampoo 400ml + Acondicionador 400ml",
+      "measurementUnit": "un",
+      "ean": "2050044327630",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/708717/Pack-Pantene-Pro-V-Bamb-Nutre-Crece-Shampoo-400ml-Acondicionador-400ml-1-351674154.jpg?v=638518237859130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.9,
+         "ListPrice": 40.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "970176",
+    "productName": "Pack Herbal Essences Chamomile 400ml: Shampoo + Acondicionador",
+    "brand": "Herbal Essences",
+    "linkText": "pack-herbal-essences-chamomile-400ml-shampoo-acondicionador-968318",
+    "link": "/pack-herbal-essences-chamomile-400ml-shampoo-acondicionador-968318/p",
+    "productReference": "968318",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39208012",
+      "name": "Pack Herbal Essences Chamomile 400ml: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "2050044149768",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696328/Pack-Herbal-Essences-Chamomile-400ml-Shampoo-Acondicionador-1-318287888.jpg?v=638469962696800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 61.9,
+         "ListPrice": 68.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1089880",
+    "productName": "Baño & Shampoo Eucerin Baby 400ml",
+    "brand": "Eucerin",
+    "linkText": "ba-o-shampoo-eucerin-baby-400ml-1048439",
+    "link": "/ba-o-shampoo-eucerin-baby-400ml-1048439/p",
+    "productReference": "1048439",
+    "categories": [
+     "/Higiene, Salud y Belleza/Packs/Cuidado Personal/"
+    ],
+    "items": [
+     {
+      "itemId": "39325420",
+      "name": "Baño & Shampoo Eucerin Baby 400ml",
+      "measurementUnit": "un",
+      "ean": "4005900259646",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/789033/EUCERIN-BBWASH-SH400ML-1-351704521.jpg?v=638923666095470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 141,
+         "ListPrice": 141,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1106025",
+    "productName": "Pack Pantene Molecular: Mascarilla + Óleo + Leave-In + Spray",
+    "brand": "Pantene",
+    "linkText": "pack-pantene-molecular-mascarilla-leo-leave-in-spray-1064436",
+    "link": "/pack-pantene-molecular-mascarilla-leo-leave-in-spray-1064436/p",
+    "productReference": "1064436",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Acondicionador/"
+    ],
+    "items": [
+     {
+      "itemId": "39341581",
+      "name": "Pack Pantene Molecular: Mascarilla + Óleo + Leave-In + Spray",
+      "measurementUnit": "un",
+      "ean": "2050044474044",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/836941/Pack-Pantene-Molecular-Mascarilla-leo-Tratamiento-Spray-1-351720171.jpg?v=639173074653930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 89.9,
+         "ListPrice": 121.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "946040",
+    "productName": "Pack Herbal Essences Coconut 400ml: Shampoo + Acondicionador",
+    "brand": "Herbal Essences",
+    "linkText": "pack-herbal-essences-coconut-400ml-shampoo-acondicionador-951576",
+    "link": "/pack-herbal-essences-coconut-400ml-shampoo-acondicionador-951576/p",
+    "productReference": "951576",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39186557",
+      "name": "Pack Herbal Essences Coconut 400ml: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "2050044084533",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696320/Pack-Herbal-Essences-Coconut-Milk-400ml-Shampoo-Acondicionador-1-251022910.jpg?v=638469960869030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 61.9,
+         "ListPrice": 68.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "549070",
+    "productName": "Shampoo Herbal Essences Manzanilla 400ml",
+    "brand": "Herbal Essences",
+    "linkText": "shampoo-herbal-essences-manzanilla-400ml-774705",
+    "link": "/shampoo-herbal-essences-manzanilla-400ml-774705/p",
+    "productReference": "774705",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39147070",
+      "name": "Shampoo Herbal Essences Manzanilla 400ml",
+      "measurementUnit": "un",
+      "ean": "7500435145404",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/834851/774705-1.jpg?v=639165310055270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1036584",
+    "productName": "Pack Elvive Hialurónico Pure 370ml: Shampoo + Acondicionador",
+    "brand": "Elvive",
+    "linkText": "pack-elvive-hialur-nico-pure-370ml-shampoo-acondicionador-998121",
+    "link": "/pack-elvive-hialur-nico-pure-370ml-shampoo-acondicionador-998121/p",
+    "productReference": "998121",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39272280",
+      "name": "Pack Elvive Hialurónico Pure 370ml: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "2050044257883",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/669235/Pack-Elvive-Hialur-nico-Pure-Shampoo-370ml-Acondicionador-370ml-1-351659602.jpg?v=638336794361630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.5,
+         "ListPrice": 49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "560541",
+    "productName": "Shampoo Pantene Pro-V Bambú Nutre & Crece 400ml",
+    "brand": "Pantene",
+    "linkText": "shampoo-pantene-pro-v-bamb-nutre-crece-400ml-898025",
+    "link": "/shampoo-pantene-pro-v-bamb-nutre-crece-400ml-898025/p",
+    "productReference": "898025",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39158467",
+      "name": "Shampoo Pantene Pro-V Bambú Nutre & Crece 400ml",
+      "measurementUnit": "un",
+      "ean": "7500435155847",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/854262/Shampoo-Pantene-Pro-V-Bamb-Nutre-Crece-400ml-1-174085137.jpg?v=639271750065100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029309",
+    "productName": "Shampoo Elvive Hialurónico Pure 680ml",
+    "brand": "Elvive",
+    "linkText": "shampoo-elvive-hialur-nico-pure-680ml-987078",
+    "link": "/shampoo-elvive-hialur-nico-pure-680ml-987078/p",
+    "productReference": "987078",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265056",
+      "name": "Shampoo Elvive Hialurónico Pure 680ml",
+      "measurementUnit": "un",
+      "ean": "7509552874983",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/633483/Shampoo-Elvive-Pure-Shampoo-680ml-1-351645456.jpg?v=638200390366470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.9,
+         "ListPrice": 37.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110013",
+    "productName": "Pack Dove Reconstrucción Completa 370ml: Shampoo + Acondicionador",
+    "brand": "Dove",
+    "linkText": "pack-dove-reconstrucci-n-completa-370ml-shampoo-acondicionador-1068565",
+    "link": "/pack-dove-reconstrucci-n-completa-370ml-shampoo-acondicionador-1068565/p",
+    "productReference": "1068565",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39345566",
+      "name": "Pack Dove Reconstrucción Completa 370ml: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "2050044491065",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839340/Pack-Dove-Reconstrucci-n-Completa-370ml-Shampoo-Acondicionador-1-351723995.jpg?v=639181029713800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.01,
+         "ListPrice": 38.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "936232",
+    "productName": "Shampoo Herbal Essences Aceite de Argán 865ml",
+    "brand": "Herbal Essences",
+    "linkText": "shampoo-herbal-essences-aceite-de-arg-n-865ml-930896",
+    "link": "/shampoo-herbal-essences-aceite-de-arg-n-865ml-930896/p",
+    "productReference": "930896",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39176930",
+      "name": "Shampoo Herbal Essences Aceite de Argán 865ml",
+      "measurementUnit": "un",
+      "ean": "190679001153",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828807/Shampoo-Herbal-Essences-Argan-Oil-of-Morocco-865ml-1-207216709.jpg?v=639130164623600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 62.9,
+         "ListPrice": 62.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1097711",
+    "productName": "Pack Herbal Essences Rosa Mosqueta: Shampoo + Acondicionador",
+    "brand": "Herbal Essences",
+    "linkText": "pack-herbal-essences-rosa-mosqueta-shampoo-acondicionador-1056225",
+    "link": "/pack-herbal-essences-rosa-mosqueta-shampoo-acondicionador-1056225/p",
+    "productReference": "1056225",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39333272",
+      "name": "Pack Herbal Essences Rosa Mosqueta: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "2050044454770",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/815478/Pack-Herbal-Essences-Rosa-Mosqueta-Shampoo-Acondicionador-1-351711967.jpg?v=639213732641300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 61.9,
+         "ListPrice": 70.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029308",
+    "productName": "Shampoo Elvive Hialurónico Pure 370ml",
+    "brand": "Elvive",
+    "linkText": "shampoo-elvive-hialur-nico-pure-370ml-987077",
+    "link": "/shampoo-elvive-hialur-nico-pure-370ml-987077/p",
+    "productReference": "987077",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265055",
+      "name": "Shampoo Elvive Hialurónico Pure 370ml",
+      "measurementUnit": "un",
+      "ean": "7509552874952",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/834772/Shampoo-Elvive-Hialur-nico-Pure-370ml-1-351645455.jpg?v=639162885865800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Tag-p2con50|Tag - Wong Cuidado Cabello Elvive del 01al04 Enero - 24.5",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList",
+              "value": "5809,39279469,39177484,39287050,39287051,39265057,5720,6036,5798,39279465,39177482,39177483,39287044,6025,39279467,39265058,39177485,5768,5774,39265055,39329271,39329273,39329268,39279470,39287048,39343652,39343647,39343646,39343649"
+             }
+            ],
+            "minimumQuantity": 2
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "50"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1106056",
+    "productName": "Shampoo Herbal Essences Lavanda 400ml",
+    "brand": "Herbal Essences",
+    "linkText": "shampoo-herbal-essences-lavanda-400ml-1064460",
+    "link": "/shampoo-herbal-essences-lavanda-400ml-1064460/p",
+    "productReference": "1064460",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39341607",
+      "name": "Shampoo Herbal Essences Lavanda 400ml",
+      "measurementUnit": "un",
+      "ean": "7500435193733",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/842115/Shampoo-Herbal-Essences-Lavanda-400ml-1-351720195.jpg?v=639203602213830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "55862",
+    "productName": "Shampoo para Bebé Johnson's Hidratación Intensa 1L",
+    "brand": "Johnson's",
+    "linkText": "shampoo-para-bebe-johnson-s-hidratacion-intensa-1l-2",
+    "link": "/shampoo-para-bebe-johnson-s-hidratacion-intensa-1l-2/p",
+    "productReference": "753914002",
+    "categories": [
+     "/Niños y Bebés/Aseo y Cuidado del Bebé/Shampoo y Acondicionador para Bebé/"
+    ],
+    "items": [
+     {
+      "itemId": "39137747",
+      "name": "Shampoo para Bebé Johnson's Hidratación Intensa 1L",
+      "measurementUnit": "un",
+      "ean": "7702031293576",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/737192/Shampoo-para-Beb-Johnson-s-Hidrataci-n-Intensa-1L-1-40477652.jpg?v=638681645023600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 50.8,
+         "ListPrice": 50.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61434",
+    "productName": "Pack Herbal Essences Argan Oil 400ml: Shampoo + Acondicionador",
+    "brand": "Herbal Essences",
+    "linkText": "pack-herbal-essences-argan-oil-400ml-shampoo-acondicionador-768886",
+    "link": "/pack-herbal-essences-argan-oil-400ml-shampoo-acondicionador-768886/p",
+    "productReference": "768886",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39142044",
+      "name": "Pack Herbal Essences Argan Oil 400ml: Shampoo + Acondicionador",
+      "measurementUnit": "un",
+      "ean": "7500435143776",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828790/Pack-Herbal-Essences-Argan-Oil-400ml-Shampoo-Acondicionador-1-77340488.jpg?v=639130164549300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 52.9,
+         "ListPrice": 52.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109992",
+    "productName": "Pack Elvive Colágeno Lifter: Shampoo 370ml + Acondicionador 370ml",
+    "brand": "Elvive",
+    "linkText": "pack-elvive-col-geno-lifter-shampoo-370ml-acondicionador-370ml-1068538",
+    "link": "/pack-elvive-col-geno-lifter-shampoo-370ml-acondicionador-370ml-1068538/p",
+    "productReference": "1068538",
+    "categories": [
+     "/Higiene, Salud y Belleza/Cuidado del Cabello/Shampoo/"
+    ],
+    "items": [
+     {
+      "itemId": "39345545",
+      "name": "Pack Elvive Colágeno Lifter: Shampoo 370ml + Acondicionador 370ml",
+      "measurementUnit": "un",
+      "ean": "2050044490907",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/836005/PK-ELVIVE-COL-SH-370ML-ACO-370-ML-1-351723972.jpg?v=639166449655100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.5,
+         "ListPrice": 49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

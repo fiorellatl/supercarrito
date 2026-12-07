@@ -1,7 +1,7 @@
 {
  "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=leche&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-11-30T02:21:29.635Z",
+ "grabado": "2026-12-06T22:45:43.957Z",
  "cuerpo": {
   "products": [
    {
@@ -33,7 +33,33 @@
          "ListPrice": 8.1,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -69,7 +95,33 @@
          "ListPrice": 9,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -105,7 +157,33 @@
          "ListPrice": 4.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -141,43 +219,33 @@
          "ListPrice": 6.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "977437",
-    "productName": "Leche Reconstituida Gloria Lata 390g",
-    "brand": "Gloria",
-    "linkText": "leche-reconstituida-gloria-lata-390g-975288",
-    "link": "/leche-reconstituida-gloria-lata-390g-975288/p",
-    "productReference": "975288",
-    "categories": [
-     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
-    ],
-    "items": [
-     {
-      "itemId": "39214339",
-      "name": "Leche Reconstituida Gloria Lata 390g",
-      "measurementUnit": "un",
-      "ean": "7751271034081",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812176/Leche-Reconstituida-Gloria-Lata-390g-1-349080305.jpg?v=639040953744970000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 4.5,
-         "ListPrice": 4.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -209,33 +277,11 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 5.9,
-         "ListPrice": 7,
+         "Price": 6.5,
+         "ListPrice": 6.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": [
-          {
-           "name": "Tag-p2x10.40|Tag - Wong Leches Nestle del 23al30 Noviembre",
-           "conditions": {
-            "parameters": [
-             {
-              "name": "SkuIdsList",
-              "value": "8978"
-             }
-            ],
-            "minimumQuantity": 2
-           },
-           "effects": {
-            "parameters": [
-             {
-              "name": "MaximumUnitPriceDiscount",
-              "value": "520"
-             }
-            ]
-           },
-           "generalValues": []
-          }
-         ]
+         "teasers": []
         }
        }
       ]
@@ -271,43 +317,33 @@
          "ListPrice": 6.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "9910",
-    "productName": "Leche Fresca Piamonte Bolsa 950 ml",
-    "brand": "Piamonte",
-    "linkText": "leche-fresca-piamonte-bolsa-950-ml-2",
-    "link": "/leche-fresca-piamonte-bolsa-950-ml-2/p",
-    "productReference": "543365",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "9922",
-      "name": "Leche Fresca Piamonte Bolsa 950 ml",
-      "measurementUnit": "un",
-      "ean": "7750289000415",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473101/543365-01-26367.jpg?v=637677782087830000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 8.7,
-         "ListPrice": 8.7,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -343,7 +379,33 @@
          "ListPrice": 4.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -351,35 +413,61 @@
     ]
    },
    {
-    "productId": "8495",
-    "productName": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
-    "brand": "Laive",
-    "linkText": "leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478",
-    "link": "/leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478/p",
-    "productReference": "18478",
+    "productId": "9910",
+    "productName": "Leche Fresca Piamonte Bolsa 950 ml",
+    "brand": "Piamonte",
+    "linkText": "leche-fresca-piamonte-bolsa-950-ml-2",
+    "link": "/leche-fresca-piamonte-bolsa-950-ml-2/p",
+    "productReference": "543365",
     "categories": [
      "/Lácteos/Leches/Leches Frescas y UHT/"
     ],
     "items": [
      {
-      "itemId": "8497",
-      "name": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
+      "itemId": "9922",
+      "name": "Leche Fresca Piamonte Bolsa 950 ml",
       "measurementUnit": "un",
-      "ean": "17750151008669",
+      "ean": "7750289000415",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/684206/18478-01-32.jpg?v=638398245647470000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473101/543365-01-26367.jpg?v=637677782087830000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 6.5,
-         "ListPrice": 6.5,
+         "Price": 8.7,
+         "ListPrice": 8.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -415,7 +503,95 @@
          "ListPrice": 4.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8495",
+    "productName": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478",
+    "link": "/leche-semidescremada-uht-laive-sin-lactosa-caja-946ml-18478/p",
+    "productReference": "18478",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8497",
+      "name": "Leche Semidescremada UHT Laive Sin Lactosa Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "17750151008669",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/684206/18478-01-32.jpg?v=638398245647470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -451,7 +627,157 @@
          "ListPrice": 7.6,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1048995",
+    "productName": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117",
+    "link": "/leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117/p",
+    "productReference": "1013117",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39284625",
+      "name": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036313",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793344/Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Caja-946ml-1-351672082.jpg?v=638953799830670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8488",
+    "productName": "Leche Entera UHT Gloria Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
+    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
+    "productReference": "3230",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8490",
+      "name": "Leche Entera UHT Gloria Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271036290",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790983/frontal-37.jpg?v=638938245794070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.6,
+         "ListPrice": 6.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -487,7 +813,95 @@
          "ListPrice": 9.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8514",
+    "productName": "Leche UHT Gloria Light Caja 946ml",
+    "brand": "Gloria",
+    "linkText": "leche-uht-gloria-light-caja-946ml-59533001",
+    "link": "/leche-uht-gloria-light-caja-946ml-59533001/p",
+    "productReference": "59533001",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "8516",
+      "name": "Leche UHT Gloria Light Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271019552",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790978/frontal-17.jpg?v=638938245769600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -531,114 +945,6 @@
     ]
    },
    {
-    "productId": "8488",
-    "productName": "Leche Entera UHT Gloria Caja 946ml",
-    "brand": "Gloria",
-    "linkText": "leche-entera-uht-gloria-caja-946ml-3230",
-    "link": "/leche-entera-uht-gloria-caja-946ml-3230/p",
-    "productReference": "3230",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "8490",
-      "name": "Leche Entera UHT Gloria Caja 946ml",
-      "measurementUnit": "un",
-      "ean": "7751271036290",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790983/frontal-37.jpg?v=638938245794070000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 6.6,
-         "ListPrice": 6.6,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "1048995",
-    "productName": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
-    "brand": "Gloria",
-    "linkText": "leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117",
-    "link": "/leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013117/p",
-    "productReference": "1013117",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "39284625",
-      "name": "Leche UHT Sin Lactosa Gloria Zero Lacto Caja 946ml",
-      "measurementUnit": "un",
-      "ean": "7751271036313",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793344/Leche-UHT-Sin-Lactosa-Gloria-Zero-Lacto-Caja-946ml-1-351672082.jpg?v=638953799830670000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 6.7,
-         "ListPrice": 6.7,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "8514",
-    "productName": "Leche UHT Gloria Light Caja 946ml",
-    "brand": "Gloria",
-    "linkText": "leche-uht-gloria-light-caja-946ml-59533001",
-    "link": "/leche-uht-gloria-light-caja-946ml-59533001/p",
-    "productReference": "59533001",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "8516",
-      "name": "Leche UHT Gloria Light Caja 946ml",
-      "measurementUnit": "un",
-      "ean": "7751271019552",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790978/frontal-17.jpg?v=638938245769600000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 6.7,
-         "ListPrice": 6.7,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "986683",
     "productName": "Leche Uht Vigor Bolsa 800ml",
     "brand": "Vigor",
@@ -667,151 +973,33 @@
          "ListPrice": 5.3,
          "Tax": 0,
          "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "11622",
-    "productName": "Leche Fresca de Chocolate Piamonte Botella 950 ml",
-    "brand": "Piamonte",
-    "linkText": "leche-fresca-de-chocolate-piamonte-botella-950-ml",
-    "link": "/leche-fresca-de-chocolate-piamonte-botella-950-ml/p",
-    "productReference": "554514",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "11634",
-      "name": "Leche Fresca de Chocolate Piamonte Botella 950 ml",
-      "measurementUnit": "un",
-      "ean": "7750289000965",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473107/554514-01-39954.jpg?v=637677783919600000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 14,
-         "ListPrice": 14,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "1109391",
-    "productName": "Leche con Proteínas Danlac Sabor Vainilla Botella 250ml",
-    "brand": "Danlac",
-    "linkText": "leche-con-prote-nas-danlac-sabor-vainilla-botella-250ml-1067871",
-    "link": "/leche-con-prote-nas-danlac-sabor-vainilla-botella-250ml-1067871/p",
-    "productReference": "1067871",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "39344942",
-      "name": "Leche con Proteínas Danlac Sabor Vainilla Botella 250ml",
-      "measurementUnit": "un",
-      "ean": "7750632008402",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832958/Leche-con-Prote-nas-Danlac-Sabor-Vainilla-Botella-250ml-1-351723393.jpg?v=639154355567800000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 7.5,
-         "ListPrice": 7.5,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "1046254",
-    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
-    "brand": "Gloria",
-    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113",
-    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113/p",
-    "productReference": "1013113",
-    "categories": [
-     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
-    ],
-    "items": [
-     {
-      "itemId": "39281894",
-      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
-      "measurementUnit": "un",
-      "ean": "7751271034180",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812179/Leche-Ultrafiltrada-Sin-Lactosa-Gloria-Zero-Lacto-Lata-390g-1-351671514.jpg?v=639040953762670000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 4.9,
-         "ListPrice": 4.9,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "957052",
-    "productName": "Leche Sabor Chocolate Laive Caja 946ml",
-    "brand": "Laive",
-    "linkText": "leche-sabor-chocolate-laive-caja-946ml",
-    "link": "/leche-sabor-chocolate-laive-caja-946ml/p",
-    "productReference": "954245",
-    "categories": [
-     "/Lácteos/Leches/Leches Frescas y UHT/"
-    ],
-    "items": [
-     {
-      "itemId": "39197457",
-      "name": "Leche Sabor Chocolate Laive Caja 946ml",
-      "measurementUnit": "un",
-      "ean": "7750151007412",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/684213/Leche-Sabor-Chocolate-Laive-Caja-946ml-1-259497212.jpg?v=638398245676230000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 7.2,
-         "ListPrice": 7.2,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": []
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
         }
        }
       ]
@@ -855,6 +1043,254 @@
     ]
    },
    {
+    "productId": "11622",
+    "productName": "Leche Fresca de Chocolate Piamonte Botella 950 ml",
+    "brand": "Piamonte",
+    "linkText": "leche-fresca-de-chocolate-piamonte-botella-950-ml",
+    "link": "/leche-fresca-de-chocolate-piamonte-botella-950-ml/p",
+    "productReference": "554514",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "11634",
+      "name": "Leche Fresca de Chocolate Piamonte Botella 950 ml",
+      "measurementUnit": "un",
+      "ean": "7750289000965",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/473107/554514-01-39954.jpg?v=637677783919600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14,
+         "ListPrice": 14,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109391",
+    "productName": "Leche con Proteínas Danlac Sabor Vainilla Botella 250ml",
+    "brand": "Danlac",
+    "linkText": "leche-con-prote-nas-danlac-sabor-vainilla-botella-250ml-1067871",
+    "link": "/leche-con-prote-nas-danlac-sabor-vainilla-botella-250ml-1067871/p",
+    "productReference": "1067871",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39344942",
+      "name": "Leche con Proteínas Danlac Sabor Vainilla Botella 250ml",
+      "measurementUnit": "un",
+      "ean": "7750632008402",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/832958/Leche-con-Prote-nas-Danlac-Sabor-Vainilla-Botella-250ml-1-351723393.jpg?v=639154355567800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046254",
+    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113",
+    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113/p",
+    "productReference": "1013113",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281894",
+      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034180",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812179/Leche-Ultrafiltrada-Sin-Lactosa-Gloria-Zero-Lacto-Lata-390g-1-351671514.jpg?v=639040953762670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "957052",
+    "productName": "Leche Sabor Chocolate Laive Caja 946ml",
+    "brand": "Laive",
+    "linkText": "leche-sabor-chocolate-laive-caja-946ml",
+    "link": "/leche-sabor-chocolate-laive-caja-946ml/p",
+    "productReference": "954245",
+    "categories": [
+     "/Lácteos/Leches/Leches Frescas y UHT/"
+    ],
+    "items": [
+     {
+      "itemId": "39197457",
+      "name": "Leche Sabor Chocolate Laive Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7750151007412",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/684213/Leche-Sabor-Chocolate-Laive-Caja-946ml-1-259497212.jpg?v=638398245676230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.2,
+         "ListPrice": 7.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "productId": "977442",
     "productName": "Leche para Diluir Laive Botella 390g",
     "brand": "Laive",
@@ -881,6 +1317,68 @@
         "commertialOffer": {
          "Price": 4.9,
          "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1505",
+    "productName": "Bebida Nutricional Ensure Advance Vainilla 220ml",
+    "brand": "Ensure",
+    "linkText": "bebida-nutricional-ensure-advance-vainilla-220ml-471473",
+    "link": "/bebida-nutricional-ensure-advance-vainilla-220ml-471473/p",
+    "productReference": "471473",
+    "categories": [
+     "/Desayuno/Suplementos Nutricionales para Adultos/"
+    ],
+    "items": [
+     {
+      "itemId": "1505",
+      "name": "Bebida Nutricional Ensure Advance Vainilla 220ml",
+      "measurementUnit": "un",
+      "ean": "8710428018755",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/841923/471473-01-3665.jpg?v=639201874032770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.7,
+         "ListPrice": 11.7,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": []
