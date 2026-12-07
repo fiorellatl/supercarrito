@@ -1,0 +1,547 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/category-1/limpieza/category-2/cuidado-de-la-ropa/category-3/jabones-de-ropa?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:23.874Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101066682",
+    "productName": "Jabón de Lavar BOLÍVAR Cuidado Total Bolsa 380g",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-de-lavar-bolivar-cuidado-total-bolsa-380g-20425170",
+    "link": "/jabon-de-lavar-bolivar-cuidado-total-bolsa-380g-20425170/p",
+    "productReference": "20425170",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11434522",
+      "name": "Jabón de Lavar BOLÍVAR Cuidado Total Bolsa 380g",
+      "measurementUnit": "un",
+      "ean": "7750243080460",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301406/20425170.jpg?v=639264148500500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.7,
+         "ListPrice": 5.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101066681",
+    "productName": "Jabón BOLIVAR Cuidado Bebés Bolsa 380g PV",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-bolivar-cuidado-bebes-bolsa-380g-pv-20425169",
+    "link": "/jabon-bolivar-cuidado-bebes-bolsa-380g-pv-20425169/p",
+    "productReference": "20425169",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11434521",
+      "name": "Jabón BOLIVAR Cuidado Bebés Bolsa 380g PV",
+      "measurementUnit": "un",
+      "ean": "7750243080484",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301452/20425169.jpg?v=639264148676000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101129098",
+    "productName": "Jabón de Lavar BOLÍVAR Cuidado Total Limón Bolsa 380g",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-de-lavar-bolivar-cuidado-total-limon-bolsa-380g-20462963",
+    "link": "/jabon-de-lavar-bolivar-cuidado-total-limon-bolsa-380g-20462963/p",
+    "productReference": "20462963",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11501410",
+      "name": "Jabón de Lavar BOLÍVAR Cuidado Total Limón Bolsa 380g",
+      "measurementUnit": "un",
+      "ean": "7750243080736",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301468/20462963.jpg?v=639264148726830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.7,
+         "ListPrice": 5.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101066680",
+    "productName": "Jabón de Lavar BOLÍVAR Cuidado Total Bolsa 190g",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-de-lavar-bolivar-cuidado-total-bolsa-190g-20425167",
+    "link": "/jabon-de-lavar-bolivar-cuidado-total-bolsa-190g-20425167/p",
+    "productReference": "20425167",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11434520",
+      "name": "Jabón de Lavar BOLÍVAR Cuidado Total Bolsa 190g",
+      "measurementUnit": "un",
+      "ean": "7750243080002",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301393/20425167.jpg?v=639264148461970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.2,
+         "ListPrice": 3.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101553482",
+    "productName": "Jabón de Ropa MARSELLA Floral Paquete 350g",
+    "brand": "MARSELLA",
+    "linkText": "jabon-de-ropa-marsella-floral-paquete-350g",
+    "link": "/jabon-de-ropa-marsella-floral-paquete-350g/p",
+    "productReference": "20505019",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11929137",
+      "name": "Jabón de Ropa MARSELLA Floral Paquete 350g",
+      "measurementUnit": "un",
+      "ean": "7750243083027",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34367824/20505019.jpg?v=639125094032100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101066683",
+    "productName": "Jabón de Lavar BOLÍVAR Cuidado Total Bebés y Niños Bolsa 190g",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-de-lavar-bolivar-cuidado-total-bebes-y-ninos-bolsa-190g-20425168",
+    "link": "/jabon-de-lavar-bolivar-cuidado-total-bebes-y-ninos-bolsa-190g-20425168/p",
+    "productReference": "20425168",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11434523",
+      "name": "Jabón de Lavar BOLÍVAR Cuidado Total Bebés y Niños Bolsa 190g",
+      "measurementUnit": "un",
+      "ean": "7750243080477",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301400/20425168.jpg?v=639264148482970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.4,
+         "ListPrice": 3.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100549267",
+    "productName": "Jabón de Lavar CARICIA Bebé 180g Bolsa 2un",
+    "brand": "CARICIA",
+    "linkText": "jabon-de-lavar-caricia-bebe-180g-bolsa-2un",
+    "link": "/jabon-de-lavar-caricia-bebe-180g-bolsa-2un/p",
+    "productReference": "20328077",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "10787059",
+      "name": "Jabón de Lavar CARICIA Bebé 180g Bolsa 2un",
+      "measurementUnit": "un",
+      "ean": "7708669890439",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/25691163/20328077.jpg?v=638109853281470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.3,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101531904",
+    "productName": "Jabón de Lavar MARSELLA Lavanda y Rosas Bolsa 175g",
+    "brand": "MARSELLA",
+    "linkText": "jabon-de-lavar-marsella-lavanda-y-rosas-bolsa-175g-20505012",
+    "link": "/jabon-de-lavar-marsella-lavanda-y-rosas-bolsa-175g-20505012/p",
+    "productReference": "20505012",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11907447",
+      "name": "Jabón de Lavar MARSELLA Lavanda y Rosas Bolsa 175g",
+      "measurementUnit": "un",
+      "ean": "7750243083010",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301552/20505012.jpg?v=639264148973200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101129099",
+    "productName": "Jabón de Lavar BOLÍVAR Cuidado Total Limón Bolsa190g",
+    "brand": "BOLIVAR",
+    "linkText": "jabon-de-lavar-bolivar-cuidado-total-limon-bolsa190g-20462961",
+    "link": "/jabon-de-lavar-bolivar-cuidado-total-limon-bolsa190g-20462961/p",
+    "productReference": "20462961",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11501411",
+      "name": "Jabón de Lavar BOLÍVAR Cuidado Total Limón Bolsa190g",
+      "measurementUnit": "un",
+      "ean": "7750243080729",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301422/20462961.jpg?v=639264148567830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.2,
+         "ListPrice": 3.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11275",
+    "productName": "Jabón para ropa DIAMANTE Escamas matic Bolsa 900Gr",
+    "brand": "DIAMANTE",
+    "linkText": "jabon-para-ropa-diamante-escamas-matic-bolsa-900gr-20080880",
+    "link": "/jabon-para-ropa-diamante-escamas-matic-bolsa-900gr-20080880/p",
+    "productReference": "20080880",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "13191",
+      "name": "Jabón para ropa DIAMANTE Escamas matic Bolsa 900Gr",
+      "measurementUnit": "un",
+      "ean": "7750889000235",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36301266/20080880.jpg?v=639264148004870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.9,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101280192",
+    "productName": "Jabón Mágico DR. BECKMANN Caja 100g",
+    "brand": "DR. BECKMANN",
+    "linkText": "jabon-magico-dr--beckmann-caja-100g",
+    "link": "/jabon-magico-dr--beckmann-caja-100g/p",
+    "productReference": "20469147",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "11663357",
+      "name": "Jabón Mágico DR. BECKMANN Caja 100g",
+      "measurementUnit": "un",
+      "ean": "4008455476711",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/33234373/20469147.jpg?v=639010021972800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7880",
+    "productName": "Jabón para Ropa DIAMANTE Escamas Bebé Bolsa 1Kg",
+    "brand": "DIAMANTE",
+    "linkText": "jabon-para-ropa-diamante-escamas-bebe-bolsa-1kg",
+    "link": "/jabon-para-ropa-diamante-escamas-bebe-bolsa-1kg/p",
+    "productReference": "969393",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "8171",
+      "name": "Jabón para Ropa DIAMANTE Escamas Bebé Bolsa 1Kg",
+      "measurementUnit": "un",
+      "ean": "7750889000167",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/19675627/969393.jpg?v=638013312545670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.9,
+         "ListPrice": 36.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102419217",
+    "productName": "Jabón Espumoso Peach Bellini Bath & Body Works",
+    "brand": "GENÉRICO",
+    "linkText": "jabon-espumoso-peach-bellini-bath---body-works-102419217",
+    "link": "/jabon-espumoso-peach-bellini-bath---body-works-102419217/p",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "12663414",
+      "name": "Jabón Espumoso Peach Bellini Bath & Body Works",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36597382/imageUrl_1.jpg?v=639287456035300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102419208",
+    "productName": "Jabón en Gel Cinnamon Spiced Bath & Body Works",
+    "brand": "GENÉRICO",
+    "linkText": "jabon-en-gel-cinnamon-spiced-bath---body-works-102419208",
+    "link": "/jabon-en-gel-cinnamon-spiced-bath---body-works-102419208/p",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "12663405",
+      "name": "Jabón en Gel Cinnamon Spiced Bath & Body Works",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36597310/imageUrl_1.jpg?v=639287455980100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100549266",
+    "productName": "Jabón de Lavar ÑA PANCHA Floral 180g Bolsa 2un",
+    "brand": "ÑAPANCHA",
+    "linkText": "jabon-de-lavar-na-pancha-floral-180g-bolsa-2un",
+    "link": "/jabon-de-lavar-na-pancha-floral-180g-bolsa-2un/p",
+    "productReference": "20328076",
+    "categories": [
+     "/Limpieza/Cuidado de la Ropa/Jabones de Ropa/"
+    ],
+    "items": [
+     {
+      "itemId": "10787058",
+      "name": "Jabón de Lavar ÑA PANCHA Floral 180g Bolsa 2un",
+      "measurementUnit": "un",
+      "ean": "7708669890750",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/25691162/20328076.jpg?v=638109853009200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=papel%20higienico&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:25.743Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "550659",
+    "productName": "Papel Higiénico Triple Hoja Suave Premium 24un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-triple-hoja-suave-premium-24un-782647",
+    "link": "/papel-higi-nico-triple-hoja-suave-premium-24un-782647/p",
+    "productReference": "782647",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39148637",
+      "name": "Papel Higiénico Triple Hoja Suave Premium 24un",
+      "measurementUnit": "un",
+      "ean": "7751493010573",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/798943/Papel-Higi-nico-Triple-Hoja-Suave-Premium-24un-1-122001621.jpg?v=638984146371670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.5,
+         "ListPrice": 36.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40245",
+    "productName": "Papel Higiénico Doble Hoja Suave Esencias Elegance 32un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-doble-hoja-suave-esencias-elegance-32un-722725",
+    "link": "/papel-higi-nico-doble-hoja-suave-esencias-elegance-32un-722725/p",
+    "productReference": "722725",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "40069",
+      "name": "Papel Higiénico Doble Hoja Suave Esencias Elegance 32un",
+      "measurementUnit": "un",
+      "ean": "7751493008631",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784895/Papel-Higi-nico-Doble-Hoja-Suave-Esencias-Elegance-32un-1-8723100.jpg?v=638907252801530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 35.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "30001",
+    "productName": "Papel Higiénico Doble Hoja Elite Ultra 8un.",
+    "brand": "Elite",
+    "linkText": "papel-higienico-doble-hoja-elite-ultra-8un-570623-2",
+    "link": "/papel-higienico-doble-hoja-elite-ultra-8un-570623-2/p",
+    "productReference": "570623",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "29420",
+      "name": "Papel Higiénico Doble Hoja Elite Ultra 8un.",
+      "measurementUnit": "un",
+      "ean": "7759185005234",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845329/570623-01-154040.jpg?v=639221529824730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 27,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50692",
+    "productName": "Papel Higiénico Suave Cuidado Completo 40un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-suave-cuidado-completo-40un-748860",
+    "link": "/papel-higi-nico-suave-cuidado-completo-40un-748860/p",
+    "productReference": "748860",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "50050",
+      "name": "Papel Higiénico Suave Cuidado Completo 40un",
+      "measurementUnit": "un",
+      "ean": "7751493009102",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784414/Papel-Higi-nico-Doble-Hoja-Suave-Cuidado-Completo-40un-1-29613472.jpg?v=638906453789630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.3,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "64269",
+    "productName": "Papel Higiénico Suave Resistemax 40un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-suave-resistemax-40un-768396",
+    "link": "/papel-higi-nico-suave-resistemax-40un-768396/p",
+    "productReference": "768396",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39144877",
+      "name": "Papel Higiénico Suave Resistemax 40un",
+      "measurementUnit": "un",
+      "ean": "7751493010290",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784293/Papel-Higi-nico-Doble-Hoja-Suave-Resistemax-40un-1-72943322.jpg?v=638906449594870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "34888",
+    "productName": "Papel Higiénico Doble Hoja Elite Soft Max 40un.",
+    "brand": "Elite",
+    "linkText": "papel-higienico-doble-hoja-elite-soft-max-40un-712341-2",
+    "link": "/papel-higienico-doble-hoja-elite-soft-max-40un-712341-2/p",
+    "productReference": "712341",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "34798",
+      "name": "Papel Higiénico Doble Hoja Elite Soft Max 40un.",
+      "measurementUnit": "un",
+      "ean": "7759185013208",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831435/712341-01-177960.jpg?v=639143877764370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974753",
+    "productName": "Papel Higiénico Triple Hoja Suave Premium 12un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-triple-hoja-suave-premium-12un-969145",
+    "link": "/papel-higi-nico-triple-hoja-suave-premium-12un-969145/p",
+    "productReference": "969145",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39211648",
+      "name": "Papel Higiénico Triple Hoja Suave Premium 12un",
+      "measurementUnit": "un",
+      "ean": "7751493010399",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784900/Papel-Higi-nico-Triple-Hoja-Suave-Premium-12un-1-325259944.jpg?v=638907252818830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "34889",
+    "productName": "Papel Higiénico Doble Hoja Elite Cuidado Clásico 40un",
+    "brand": "Elite",
+    "linkText": "papel-higienico-doble-hoja-elite-cuidado-clasico-40un-717655-2",
+    "link": "/papel-higienico-doble-hoja-elite-cuidado-clasico-40un-717655-2/p",
+    "productReference": "717655",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "34799",
+      "name": "Papel Higiénico Doble Hoja Elite Cuidado Clásico 40un",
+      "measurementUnit": "un",
+      "ean": "7759185013833",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/619494/Papel-Higi-nico-Doble-Hoja-Elite-Cuidado-Cl-sico-40un-1-238818.jpg?v=638127930200600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029298",
+    "productName": "Papel Higiénico Doble Hoja Suave Esencias 24un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-doble-hoja-suave-esencias-24un-987068",
+    "link": "/papel-higi-nico-doble-hoja-suave-esencias-24un-987068/p",
+    "productReference": "987068",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39265045",
+      "name": "Papel Higiénico Doble Hoja Suave Esencias 24un",
+      "measurementUnit": "un",
+      "ean": "7751493010368",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780617/Papel-Higi-nico-Doble-Hoja-Suave-Esencias-24un-1-351645445.jpg?v=638890187215900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 42.9,
+         "ListPrice": 42.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1067956",
+    "productName": "Papel Higiénico Suave Esencias 8un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-suave-esencias-8un-1028231",
+    "link": "/papel-higi-nico-suave-esencias-8un-1028231/p",
+    "productReference": "1028231",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39303496",
+      "name": "Papel Higiénico Suave Esencias 8un",
+      "measurementUnit": "un",
+      "ean": "7751493009676",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784687/Papel-Higi-nico-Suave-Esencias-8un-1-351685305.jpg?v=638906460175100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "58521",
+    "productName": "Papel Higiénico Doble Hoja Higienol 24un",
+    "brand": "Higienol",
+    "linkText": "papel-higienico-doble-hoja-higienol-24un-756659-2",
+    "link": "/papel-higienico-doble-hoja-higienol-24un-756659-2/p",
+    "productReference": "756659",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39139797",
+      "name": "Papel Higiénico Doble Hoja Higienol 24un",
+      "measurementUnit": "un",
+      "ean": "7759185006651",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/717711/Papel-Higi-nico-Doble-Hoja-Higienol-24un-1-47119920.jpg?v=638576446383970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 35.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110661",
+    "productName": "Papel Higiénico Elite Premium Soft 20m 24un",
+    "brand": "Elite",
+    "linkText": "papel-higi-nico-elite-premium-soft-20m-24un-1069253",
+    "link": "/papel-higi-nico-elite-premium-soft-20m-24un-1069253/p",
+    "productReference": "1069253",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39346211",
+      "name": "Papel Higiénico Elite Premium Soft 20m 24un",
+      "measurementUnit": "un",
+      "ean": "7759185013598",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845566/Papel-Higi-nico-Elite-Premium-Soft-20m-24un-1-351724616.jpg?v=639221638524730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.9,
+         "ListPrice": 34.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110674",
+    "productName": "Papel Higiénico Elite Ultra Suave 65m 12un",
+    "brand": "Elite",
+    "linkText": "papel-higi-nico-elite-ultra-suave-65m-12un-1069275",
+    "link": "/papel-higi-nico-elite-ultra-suave-65m-12un-1069275/p",
+    "productReference": "1069275",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39346224",
+      "name": "Papel Higiénico Elite Ultra Suave 65m 12un",
+      "measurementUnit": "un",
+      "ean": "7759185013604",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845569/Papel-Higi-nico-Elite-Ultra-Suave-65m-12un-1-351724637.jpg?v=639221638536270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.5,
+         "ListPrice": 38.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1090034",
+    "productName": "Papel Higiénico Elite Resistente XL 12un",
+    "brand": "Elite",
+    "linkText": "papel-higienico-elite-resistente-xl-12un-1047871",
+    "link": "/papel-higienico-elite-resistente-xl-12un-1047871/p",
+    "productReference": "1047871",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39325577",
+      "name": "Papel Higiénico Elite Resistente XL 12un",
+      "measurementUnit": "un",
+      "ean": "7759185012362",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831440/Papel-Higi-nico-Elite-Resistente-XL-12un-1-351704651.jpg?v=639143877789800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.5,
+         "ListPrice": 23.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "945218",
+    "productName": "Papel Higiénico Doble Hoja Higienol 12un.",
+    "brand": "Higienol",
+    "linkText": "papel-higienico-doble-hoja-higienol-12un",
+    "link": "/papel-higienico-doble-hoja-higienol-12un/p",
+    "productReference": "946377",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39185809",
+      "name": "Papel Higiénico Doble Hoja Higienol 12un.",
+      "measurementUnit": "un",
+      "ean": "7759185009348",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/709912/Papel-Higi-nico-Doble-Hoja-Higienol-12un-1-234433563.jpg?v=638526874325630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.5,
+         "ListPrice": 20.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105798",
+    "productName": "Papel Higiénico Suave Rindemax 24un",
+    "brand": "Suave",
+    "linkText": "papel-higienico-suave-rindemax-24un-1063336",
+    "link": "/papel-higienico-suave-rindemax-24un-1063336/p",
+    "productReference": "1063336",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39343577",
+      "name": "Papel Higiénico Suave Rindemax 24un",
+      "measurementUnit": "un",
+      "ean": "7702425799059",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/827602/Papel-Higi-nico-Suave-Rindemax-24un-1-351722112.jpg?v=639123898224000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.3,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060287",
+    "productName": "Papel Higiénico Suave Premium Comfort 8un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-suave-premium-comfort-8un-1022978",
+    "link": "/papel-higi-nico-suave-premium-comfort-8un-1022978/p",
+    "productReference": "1022978",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39296811",
+      "name": "Papel Higiénico Suave Premium Comfort 8un",
+      "measurementUnit": "un",
+      "ean": "7751493011167",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/784684/Papel-Higi-nico-Suave-Premium-Confort-8un-1-351679231.jpg?v=638906460156230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9670",
+    "productName": "Papel Higiénico Doble Hoja Suave Cuidado Completo 24un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-doble-hoja-suave-cuidado-completo-24un-127485",
+    "link": "/papel-higi-nico-doble-hoja-suave-cuidado-completo-24un-127485/p",
+    "productReference": "127485",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "9682",
+      "name": "Papel Higiénico Doble Hoja Suave Cuidado Completo 24un",
+      "measurementUnit": "un",
+      "ean": "7751493001561",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/786236/frontal-25776.jpg?v=638913297653030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.5,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1071146",
+    "productName": "Papel Higiénico Doble Hoja Family Care 24un",
+    "brand": "Family Care",
+    "linkText": "papel-higi-nico-doble-hoja-family-care-24un-1030637",
+    "link": "/papel-higi-nico-doble-hoja-family-care-24un-1030637/p",
+    "productReference": "1030637",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39306685",
+      "name": "Papel Higiénico Doble Hoja Family Care 24un",
+      "measurementUnit": "un",
+      "ean": "2050044376348",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761934/PAPEL-HIG-F-C-DH-40M-X24-1-351687934.jpg?v=638793202856500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.9,
+         "ListPrice": 37.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110664",
+    "productName": "Papel Higiénico Elite Premium Soft 20m 18un",
+    "brand": "Elite",
+    "linkText": "papel-higi-nico-elite-premium-soft-20m-18un-1069256",
+    "link": "/papel-higi-nico-elite-premium-soft-20m-18un-1069256/p",
+    "productReference": "1069256",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39346214",
+      "name": "Papel Higiénico Elite Premium Soft 20m 18un",
+      "measurementUnit": "un",
+      "ean": "7759185013581",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845567/Papel-Higi-nico-Elite-Premium-Soft-20m-18un-1-351724619.jpg?v=639221638529070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.5,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1110667",
+    "productName": "Papel Higiénico Elite Premium Soft 20m 12un",
+    "brand": "Elite",
+    "linkText": "papel-higi-nico-elite-premium-soft-20m-12un-1069259",
+    "link": "/papel-higi-nico-elite-premium-soft-20m-12un-1069259/p",
+    "productReference": "1069259",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39346217",
+      "name": "Papel Higiénico Elite Premium Soft 20m 12un",
+      "measurementUnit": "un",
+      "ean": "7759185013574",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/845568/Papel-Higi-nico-Elite-Premium-Soft-20m-12un-1-351724622.jpg?v=639221638532500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1084083",
+    "productName": "Papel Higiénico Suave Cuidado Completo 12un",
+    "brand": "Suave",
+    "linkText": "papel-higi-nico-suave-cuidado-completo-12un-1042511",
+    "link": "/papel-higi-nico-suave-cuidado-completo-12un-1042511/p",
+    "productReference": "1042511",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39319627",
+      "name": "Papel Higiénico Suave Cuidado Completo 12un",
+      "measurementUnit": "un",
+      "ean": "7751493011235",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/780641/Papel-Higi-nico-Doble-Hoja-Suave-Cuidado-Completo-12un-1-351698770.jpg?v=638890187326630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28,
+         "ListPrice": 28,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075693",
+    "productName": "Papel Higiénico Doble Hoja Family Care 12un",
+    "brand": "Family Care",
+    "linkText": "papel-higienico-doble-hoja-family-care-12un-1027101",
+    "link": "/papel-higienico-doble-hoja-family-care-12un-1027101/p",
+    "productReference": "1027101",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39311231",
+      "name": "Papel Higiénico Doble Hoja Family Care 12un",
+      "measurementUnit": "un",
+      "ean": "2050044365236",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/755756/PAPEL-HIG-FAMILY-CARE-DOBLE-HOJA-40MTX12-1-351691837.jpg?v=638761883135000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075694",
+    "productName": "Papel Higiénico Triple Hoja Family Care 24un",
+    "brand": "Family Care",
+    "linkText": "papel-higi-nico-triple-hoja-family-care-24un-1031876",
+    "link": "/papel-higi-nico-triple-hoja-family-care-24un-1031876/p",
+    "productReference": "1031876",
+    "categories": [
+     "/Limpieza/Papel para el Hogar/Papel Higiénico/"
+    ],
+    "items": [
+     {
+      "itemId": "39311232",
+      "name": "Papel Higiénico Triple Hoja Family Care 24un",
+      "measurementUnit": "un",
+      "ean": "2050044378397",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761935/PAPEL-HIG-F-C-PREMIUM-TH-19MX24-1-351691838.jpg?v=638793202859600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

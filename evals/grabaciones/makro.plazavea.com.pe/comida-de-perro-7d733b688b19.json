@@ -1,0 +1,1471 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=comida%20de%20perro&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:24.224Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101155588",
+    "productName": "Bandeja Para Comida OLEGO 25x142x203mm",
+    "brand": "OLEGO",
+    "linkText": "bandeja-para-comida-olego",
+    "link": "/bandeja-para-comida-olego/p",
+    "productReference": "20425364",
+    "categories": [
+     "/Limpieza/Limpieza de Cocina/Envases y empaques descartables/"
+    ],
+    "items": [
+     {
+      "itemId": "11531820",
+      "name": "Bandeja Para Comida OLEGO 25x142x203mm",
+      "measurementUnit": "un",
+      "ean": "6692242803866",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30041436/20425364.jpg?v=638664219327130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.9,
+         "ListPrice": 2.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11531820"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14629",
+    "productName": "Comidas Instantánea KRAFT Macaroni & Cheese original Caja 206g",
+    "brand": "KRAFT",
+    "linkText": "macaroni---cheese-kraft-original-caja-206g",
+    "link": "/macaroni---cheese-kraft-original-caja-206g/p",
+    "productReference": "20103872",
+    "categories": [
+     "/Abarrotes/Comidas Instantáneas/Comidas Listas/"
+    ],
+    "items": [
+     {
+      "itemId": "14678",
+      "name": "Comidas Instantánea KRAFT Macaroni & Cheese original Caja 206Gr",
+      "measurementUnit": "un",
+      "ean": "21000067060",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/561095/20103872.jpg?v=639294286730600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.3,
+         "ListPrice": 6.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "14678"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.090"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100891681",
+    "productName": "Vino Tinto NIETO SENETINER Camila Malbec Botella 750ml",
+    "brand": "NIETO SENETINER",
+    "linkText": "vino-tinto-nieto-senetiner-camila-malbec-botella-750ml",
+    "link": "/vino-tinto-nieto-senetiner-camila-malbec-botella-750ml/p",
+    "productReference": "20392580",
+    "categories": [
+     "/Vinos, licores y cervezas/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "11243581",
+      "name": "Vino Tinto NIETO SENETINER Camila Malbec Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7790070840271",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34711573/20392580.jpg?v=639149968895230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.9,
+         "ListPrice": 42.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11243581"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "5.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100891677",
+    "productName": "Vino Rosé NIETO SENETINER Camila Rose Dulce Botella 750ml",
+    "brand": "NIETO SENETINER",
+    "linkText": "vino-rose-nieto-senetiner-camila-rose-dulce-botella-750ml",
+    "link": "/vino-rose-nieto-senetiner-camila-rose-dulce-botella-750ml/p",
+    "productReference": "20392591",
+    "categories": [
+     "/Vinos, licores y cervezas/Vinos/Vino Rosé/"
+    ],
+    "items": [
+     {
+      "itemId": "11243577",
+      "name": "Vino Rosé NIETO SENETINER Camila Rose Dulce Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7790070840295",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34711569/20392591.jpg?v=639149968870170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.9,
+         "ListPrice": 42.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11243577"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "5.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "42550",
+    "productName": "Gomitas AMBROSOLI Frugelé Paquete 301g",
+    "brand": "AMBROSOLI",
+    "linkText": "gomitas-frugele-ambrosoli-paquete-301g",
+    "link": "/gomitas-frugele-ambrosoli-paquete-301g/p",
+    "productReference": "20161463",
+    "categories": [
+     "/Abarrotes/Galletas y Golosinas/Gomitas y Gomas de Mascar/"
+    ],
+    "items": [
+     {
+      "itemId": "42968",
+      "name": "Gomitas AMBROSOLI Frugelé Paquete 301g",
+      "measurementUnit": "un",
+      "ean": "7750885017114",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/33045894/20161463.jpg?v=638993299217200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "42968"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99968821",
+    "productName": "Ready To Drink (RTD) CARTAVIO HIT Piña Colada Botella 355ml",
+    "brand": "CARTAVIO",
+    "linkText": "ready-to-drink-rtd-cartavio-hit-pina-colada-botella-355ml",
+    "link": "/ready-to-drink-rtd-cartavio-hit-pina-colada-botella-355ml/p",
+    "productReference": "20150954",
+    "categories": [
+     "/Vinos, licores y cervezas/Licores/Licores Preparados/"
+    ],
+    "items": [
+     {
+      "itemId": "10060387",
+      "name": "Ready To Drink (RTD) CARTAVIO HIT Piña Colada Botella 355ml",
+      "measurementUnit": "un",
+      "ean": "7751738002868",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34710957/20150954.jpg?v=639149964524570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10060387"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.10"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29995",
+    "productName": "Cuchillo de Cocina TRAMONTINA 6'' Mango Marrón 410x70x70mm",
+    "brand": "TRAMONTINA",
+    "linkText": "cuchillo-de-cocina-tramontina-6-mango-marron-410x70x70mm-9883",
+    "link": "/cuchillo-de-cocina-tramontina-6-mango-marron-410x70x70mm-9883/p",
+    "productReference": "9883",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Cubiertos/"
+    ],
+    "items": [
+     {
+      "itemId": "29819",
+      "name": "Cuchillo de Cocina TRAMONTINA 6'' Mango Marrón 410x70x70mm",
+      "measurementUnit": "un",
+      "ean": "7891112003019",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36027756/9883.jpg?v=639239649715430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "29819"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29919",
+    "productName": "Cuchillo de Cocina TRAMONTINA 6'' Mango Negro",
+    "brand": "TRAMONTINA",
+    "linkText": "cuchillo-de-cocina-tramontina-6-mango-negro-923517",
+    "link": "/cuchillo-de-cocina-tramontina-6-mango-negro-923517/p",
+    "productReference": "923517",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Cubiertos/"
+    ],
+    "items": [
+     {
+      "itemId": "29742",
+      "name": "Cuchillo de Cocina TRAMONTINA 6'' Mango Negro",
+      "measurementUnit": "un",
+      "ean": "7891112003057",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36027762/923517.jpg?v=639239649734800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "29742"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29897",
+    "productName": "Cuchillo de Cocina TRAMONTINA 8'' Mango Marrón 410x70x70mm",
+    "brand": "TRAMONTINA",
+    "linkText": "cuchillo-de-cocina-tramontina-8-mango-marron-410x70x70mm-9892",
+    "link": "/cuchillo-de-cocina-tramontina-8-mango-marron-410x70x70mm-9892/p",
+    "productReference": "9892",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Cubiertos/"
+    ],
+    "items": [
+     {
+      "itemId": "29796",
+      "name": "Cuchillo de Cocina TRAMONTINA 8'' Mango Marrón 410x70x70mm",
+      "measurementUnit": "un",
+      "ean": "7891112003033",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36027757/9892.jpg?v=639239649719170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "29796"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29845",
+    "productName": "Cuchillo de Cocina TRAMONTINA 8'' Mango Negro 12x380x67mm",
+    "brand": "TRAMONTINA",
+    "linkText": "cuchillo-de-cocina-tramontina-8-mango-negro-12x380x67mm-923516",
+    "link": "/cuchillo-de-cocina-tramontina-8-mango-negro-12x380x67mm-923516/p",
+    "productReference": "923516",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Cubiertos/"
+    ],
+    "items": [
+     {
+      "itemId": "29849",
+      "name": "Cuchillo de Cocina TRAMONTINA 8'' Mango Negro 12x380x67mm",
+      "measurementUnit": "un",
+      "ean": "7891112003071",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36027761/923516.jpg?v=639239649731200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "29849"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99948124",
+    "productName": "Colador FACUSA Conica Bar 8cm 60x90x225mm",
+    "brand": "FACUSA",
+    "linkText": "colador-facusa-conica-bar-8cm",
+    "link": "/colador-facusa-conica-bar-8cm/p",
+    "productReference": "20148577",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Utensilios de cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "10039666",
+      "name": "Colador FACUSA Conica Bar 8cm 60x90x225mm",
+      "measurementUnit": "un",
+      "ean": "7750308011590",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/434429/20148577.jpg?v=637384774971170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10039666"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101190105",
+    "productName": "Cerdeña Chorizo Cocido Un 1Kg",
+    "brand": "CERDEÑA",
+    "linkText": "cerdena-chorizo-cocido-un-1kg",
+    "link": "/cerdena-chorizo-cocido-un-1kg/p",
+    "productReference": "20151109",
+    "categories": [
+     "/Quesos y Fiambres/Embutidos/Chorizos/"
+    ],
+    "items": [
+     {
+      "itemId": "11566660",
+      "name": "Cerdeña Chorizo Cocido Un 1Kg",
+      "measurementUnit": "un",
+      "ean": "2200201511093",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30215762/20151109.jpg?v=638679074175830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 28.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11566660"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.50"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101189982",
+    "productName": "Canela Molida Selección ARO 45g",
+    "brand": "ARO",
+    "linkText": "canela-molida-seleccion-aro-45g",
+    "link": "/canela-molida-seleccion-aro-45g/p",
+    "productReference": "20214214",
+    "categories": [
+     "/Panadería y Pastelería/Repostería/Especias, Esencias y Decoración/"
+    ],
+    "items": [
+     {
+      "itemId": "11566537",
+      "name": "Canela Molida Selección ARO 45g",
+      "measurementUnit": "un",
+      "ean": "7753938014559",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30216015/20214214.jpg?v=639179131629300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11566537"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.220"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101189724",
+    "productName": "Comino Molido ARO 500g",
+    "brand": "ARO",
+    "linkText": "comino-molido-aro-500g",
+    "link": "/comino-molido-aro-500g/p",
+    "productReference": "20212039",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Otros Condimentos/"
+    ],
+    "items": [
+     {
+      "itemId": "11566279",
+      "name": "Comino Molido ARO 500g",
+      "measurementUnit": "un",
+      "ean": "7753938010926",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30215375/20212039.jpg?v=638679060396400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11566279"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.990"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101189386",
+    "productName": "Choros Cocido ARO 200-300 1Kg",
+    "brand": "ARO",
+    "linkText": "choros-cocido-aro-200300-1kg",
+    "link": "/choros-cocido-aro-200300-1kg/p",
+    "productReference": "20219513",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Mariscos Frescos/"
+    ],
+    "items": [
+     {
+      "itemId": "11565941",
+      "name": "Choros Cocido ARO 200-300 1Kg",
+      "measurementUnit": "un",
+      "ean": "7751950000437",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30363031/20219513.jpg?v=638709329845770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.9,
+         "ListPrice": 46.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11565941"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101166628",
+    "productName": "Comino Molido SANTIS Táper 200g",
+    "brand": "SANTIS",
+    "linkText": "comino-molido-santis-taper-200g",
+    "link": "/comino-molido-santis-taper-200g/p",
+    "productReference": "20148016",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Aderezos, Sazonadores y Otros/"
+    ],
+    "items": [
+     {
+      "itemId": "11542927",
+      "name": "Comino Molido SANTIS Táper 200g",
+      "measurementUnit": "un",
+      "ean": "7751087001475",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30213166/20148016.jpg?v=638678729362330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.59,
+         "ListPrice": 7.59,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11542927"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.380"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101033223",
+    "productName": "Carne Molida LOS HIERROS Empaque 500g",
+    "brand": "LOS HIERROS",
+    "linkText": "carne-molida-los-hierros-empaque-500g-20212006",
+    "link": "/carne-molida-los-hierros-empaque-500g-20212006/p",
+    "productReference": "20212006",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res/Carne Molida de Res/"
+    ],
+    "items": [
+     {
+      "itemId": "11401644",
+      "name": "Carne Molida LOS HIERROS Empaque 500g",
+      "measurementUnit": "un",
+      "ean": "7759521000077",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29153951/20212006.jpg?v=638538625895070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11401644"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100213318",
+    "productName": "Cuchillos de Cocina FACUSA MP7 15x35x310mm",
+    "brand": "FACUSA",
+    "linkText": "cuchillos-de-cocina-facusa-mp7",
+    "link": "/cuchillos-de-cocina-facusa-mp7/p",
+    "productReference": "20257762",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Cuchillos de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "10338302",
+      "name": "Cuchillos de Cocina FACUSA MP7 15x35x310mm",
+      "measurementUnit": "un",
+      "ean": "7750308018971",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/7615297/20257762.jpg?v=637823045501630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10338302"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102090714",
+    "productName": "Gomitas Masticables MOGUL Confitado Display 16un Bolsa 30g",
+    "brand": "MOGUL",
+    "linkText": "gomitas-masticables-mogul-confitado-display-16un-bolsa-30g-20633623",
+    "link": "/gomitas-masticables-mogul-confitado-display-16un-bolsa-30g-20633623/p",
+    "productReference": "20633623",
+    "categories": [
+     "/Abarrotes/Galletas y Golosinas/Gomitas y Gomas de Mascar/"
+    ],
+    "items": [
+     {
+      "itemId": "12413445",
+      "name": "Gomitas Masticables MOGUL Confitado Display 16un Bolsa 30g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34826839/20633623.jpg?v=639161894820470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 36.9,
+         "ListPrice": 36.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12413445"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99948090",
+    "productName": "Cuchillo de Cocina FACUSA 6",
+    "brand": "FACUSA",
+    "linkText": "cuchillo-de-cocina-facusa-6",
+    "link": "/cuchillo-de-cocina-facusa-6/p",
+    "productReference": "20148558",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Cuchillos de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "10039632",
+      "name": "Cuchillo de Cocina FACUSA 6",
+      "measurementUnit": "un",
+      "ean": "7750308275572",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/434518/20148558.jpg?v=637384783141300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10039632"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99948017",
+    "productName": "Tijera de Cocina FACUSA M-Gr",
+    "brand": "FACUSA",
+    "linkText": "tijera-de-cocina-facusa-mgr",
+    "link": "/tijera-de-cocina-facusa-mgr/p",
+    "productReference": "20168537",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Utensilios de cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "10039559",
+      "name": "Tijera de Cocina FACUSA M-Gr",
+      "measurementUnit": "un",
+      "ean": "7750308011545",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29781195/20168537.jpg?v=638654010063470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10039559"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.460"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99936163",
+    "productName": "Pimienta Molida SIBARITA Sobre 21.6g Bolsa 6un",
+    "brand": "SIBARITA",
+    "linkText": "pimienta-molida-sibarita-sobre-21-6g-bolsa-6un",
+    "link": "/pimienta-molida-sibarita-sobre-21-6g-bolsa-6un/p",
+    "productReference": "20200227",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Sal y Pimienta/"
+    ],
+    "items": [
+     {
+      "itemId": "10028419",
+      "name": "Pimienta Molida SIBARITA Sobre 21.6g Bolsa 6un",
+      "measurementUnit": "un",
+      "ean": "7753121004022",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/494479/20200227.jpg?v=637401945962070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.1,
+         "ListPrice": 4.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10028419"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.110"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "26696",
+    "productName": "Sal Marina EMSAL Cocina Bolsa 1Kg",
+    "brand": "EMSAL",
+    "linkText": "sal-marina-emsal-cocina-bolsa-1kg",
+    "link": "/sal-marina-emsal-cocina-bolsa-1kg/p",
+    "productReference": "20130447",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Sal y Pimienta/"
+    ],
+    "items": [
+     {
+      "itemId": "26639",
+      "name": "Sal Marina EMSAL Cocina Bolsa 1Kg",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34330763/20130447.jpg?v=639124900626000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2,
+         "ListPrice": 2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "26639"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.090"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "20530",
+    "productName": "Carne Molida de Pavita SAN FERNANDO Empaque 500g",
+    "brand": "SAN FERNANDO",
+    "linkText": "carne-molida-de-pavita-san-fernando-empaque-500g-20121040",
+    "link": "/carne-molida-de-pavita-san-fernando-empaque-500g-20121040/p",
+    "productReference": "20121040",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Elaborados de Pavo y Pavita/"
+    ],
+    "items": [
+     {
+      "itemId": "20488",
+      "name": "Carne Molida de Pavita SAN FERNANDO Empaque 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/16381014/20121040.jpg?v=637970148288030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16,
+         "ListPrice": 16,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

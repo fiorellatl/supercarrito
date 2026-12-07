@@ -1,7 +1,7 @@
 {
  "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=curitas&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-12-07T15:46:37.918Z",
+ "grabado": "2026-12-07T16:24:26.549Z",
  "cuerpo": {
   "products": [
    {
@@ -563,6 +563,68 @@
     ]
    },
    {
+    "productId": "100706829",
+    "productName": "Cubito Sabor a Gallina MAGGI Caja 75un",
+    "brand": "MAGGI",
+    "linkText": "cubito-sabor-a-gallina-maggi-caja-75un",
+    "link": "/cubito-sabor-a-gallina-maggi-caja-75un/p",
+    "productReference": "20355775",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Caldos en Cubitos/"
+    ],
+    "items": [
+     {
+      "itemId": "10961981",
+      "name": "Cubito Sabor a Gallina MAGGI Caja 75un",
+      "measurementUnit": "un",
+      "ean": "8445290788115",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/26534862/20355775.jpg?v=638217035408730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.1,
+         "ListPrice": 14.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10961981"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.70"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "productId": "100653914",
     "productName": "Filete de Bonito DORITA en Aceite Vegetal Lata 170g",
     "brand": "DORITA",
@@ -674,68 +736,6 @@
              {
               "name": "PromotionalPriceTableItemsDiscount",
               "value": "0.40"
-             }
-            ]
-           },
-           "generalValues": []
-          }
-         ]
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "productId": "100706829",
-    "productName": "Cubito Sabor a Gallina MAGGI Caja 75un",
-    "brand": "MAGGI",
-    "linkText": "cubito-sabor-a-gallina-maggi-caja-75un",
-    "link": "/cubito-sabor-a-gallina-maggi-caja-75un/p",
-    "productReference": "20355775",
-    "categories": [
-     "/Abarrotes/Salsas, Cremas y Condimentos/Caldos en Cubitos/"
-    ],
-    "items": [
-     {
-      "itemId": "10961981",
-      "name": "Cubito Sabor a Gallina MAGGI Caja 75un",
-      "measurementUnit": "un",
-      "ean": "8445290788115",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/26534862/20355775.jpg?v=638217035408730000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 14.1,
-         "ListPrice": 14.1,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": [
-          {
-           "name": "MAKRO-Bi-Precio|Vigente Oculto",
-           "conditions": {
-            "parameters": [
-             {
-              "name": "PaymentMethodId",
-              "value": "4"
-             }
-            ],
-            "minimumQuantity": 0
-           },
-           "effects": {
-            "parameters": [
-             {
-              "name": "PromotionalPriceTableItemsIds",
-              "value": "10961981"
-             },
-             {
-              "name": "PromotionalPriceTableItemsDiscount",
-              "value": "0.70"
              }
             ]
            },
@@ -1353,32 +1353,32 @@
     ]
    },
    {
-    "productId": "100665224",
-    "productName": "Papas Fritas LAY'S Ondas Picante Bolsa 130g",
+    "productId": "100665225",
+    "productName": "Papas Fritas LAY'S Ondas Sal Bolsa 130g",
     "brand": "LAY'S",
-    "linkText": "papas-fritas-lays-ondas-picante-bolsa-130g-20352714",
-    "link": "/papas-fritas-lays-ondas-picante-bolsa-130g-20352714/p",
-    "productReference": "20352714",
+    "linkText": "papas-fritas-lays-ondas-sal-bolsa-130g-20352709",
+    "link": "/papas-fritas-lays-ondas-sal-bolsa-130g-20352709/p",
+    "productReference": "20352709",
     "categories": [
      "/Abarrotes/Snacks y Piqueos/Papas/"
     ],
     "items": [
      {
-      "itemId": "10918143",
-      "name": "Papas Fritas LAY'S Ondas Picante Bolsa 130g",
+      "itemId": "10918144",
+      "name": "Papas Fritas LAY'S Ondas Sal Bolsa 130g",
       "measurementUnit": "un",
-      "ean": "7758574005176",
+      "ean": "7758574005169",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36263879/20352714.jpg?v=639259881437900000"
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36263883/20352709.jpg?v=639259881450770000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 6,
-         "ListPrice": 6,
+         "Price": 6.5,
+         "ListPrice": 6.5,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": [
@@ -1397,11 +1397,11 @@
             "parameters": [
              {
               "name": "PromotionalPriceTableItemsIds",
-              "value": "10918143"
+              "value": "10918144"
              },
              {
               "name": "PromotionalPriceTableItemsDiscount",
-              "value": "0.30"
+              "value": "0.70"
              }
             ]
            },

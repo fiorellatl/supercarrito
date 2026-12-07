@@ -793,6 +793,111 @@
   },
   "por_que": "PO 2026-12-06: la marca escrita manda; Makro traía Sapolio."
  },
+ {
+  "id": "B-096",
+  "titulo": "«jabón de ropa» en Plaza Vea se busca también como «jabón para ropa»",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "jabón de ropa",
+   "cadena": "plazavea"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "jab[oó]n"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
+ },
+ {
+  "id": "B-097",
+  "titulo": "«comida de perro» en Makro trae alimento para perro",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "comida de perro",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "perro"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
+ },
+ {
+  "id": "B-098",
+  "titulo": "«algodón» en Makro trae algodón",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "algodón",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "algod[oó]n"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
+ },
+ {
+  "id": "B-099",
+  "titulo": "«papel de baño» en Wong es papel higiénico, no pañuelos",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "papel de baño"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "higi[eé]nico",
+     "noNombre": "pa[ñn]uelos"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
+ },
+ {
+  "id": "B-100",
+  "titulo": "«curitas» en Makro sigue diciendo no lo encontré (no un apósito multiuso)",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "curitas",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "."
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
+ },
   {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",

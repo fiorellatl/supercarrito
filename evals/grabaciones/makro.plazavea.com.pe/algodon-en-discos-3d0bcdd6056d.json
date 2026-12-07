@@ -1,0 +1,231 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=algodon%20en%20discos&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:24.843Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "100172351",
+    "productName": "Discos de algodón Súper Absorbentes Cottonpads CKF Bolsa 70un Paquete 3un",
+    "brand": "CKF",
+    "linkText": "discos-de-algodon-super-absorbentes-cottonpads-ckf-bolsa-70un-paquete-3un-20255332",
+    "link": "/discos-de-algodon-super-absorbentes-cottonpads-ckf-bolsa-70un-paquete-3un-20255332/p",
+    "productReference": "20255332",
+    "categories": [
+     "/Cuidado Personal y Salud/Salud/Artículos de Botiquín/"
+    ],
+    "items": [
+     {
+      "itemId": "10283428",
+      "name": "Discos de algodón Súper Absorbentes Cottonpads CKF Bolsa 70un Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7752650000215",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/16382111/20255332.jpg?v=637970164322830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10283428"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.190"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8110",
+    "productName": "Discos de algodón Súper Absorbentes Cottonpads CKF Bolsa 70un",
+    "brand": "CKF",
+    "linkText": "algodon-ckf-discos-bolsa-70un",
+    "link": "/algodon-ckf-discos-bolsa-70un/p",
+    "productReference": "57854",
+    "categories": [
+     "/Belleza/Cuidado Facial/Discos de algodón/"
+    ],
+    "items": [
+     {
+      "itemId": "7627",
+      "name": "Discos de algodón Súper Absorbentes Cottonpads CKF Bolsa 70un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34332193/57854.jpg?v=639124910883600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101190269",
+    "productName": "Algodón en Discos ARO 120un",
+    "brand": "ARO",
+    "linkText": "algodon-en-discos-aro-120un",
+    "link": "/algodon-en-discos-aro-120un/p",
+    "productReference": "20213920",
+    "categories": [
+     "/Cuidado Personal y Salud/Salud/Artículos de Botiquín/"
+    ],
+    "items": [
+     {
+      "itemId": "11566824",
+      "name": "Algodón en Discos ARO 120un",
+      "measurementUnit": "un",
+      "ean": "7753938012425",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30216102/20213920.jpg?v=638679078857600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11566824"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7901",
+    "productName": "Algodón COPPON Mujer disco Bolsa 70un",
+    "brand": "COPPON",
+    "linkText": "algodon-coppon-mujer-disco-bolsa-70un-20044771",
+    "link": "/algodon-coppon-mujer-disco-bolsa-70un-20044771/p",
+    "productReference": "20044771",
+    "categories": [
+     "/Cuidado Personal y Salud/Salud/Artículos de Botiquín/"
+    ],
+    "items": [
+     {
+      "itemId": "7833",
+      "name": "Algodón COPPON Mujer disco Bolsa 70un",
+      "measurementUnit": "un",
+      "ean": "7751370000406",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/35462582/20044771.jpg?v=639207697182970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "7833"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.50"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

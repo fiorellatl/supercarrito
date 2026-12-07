@@ -1,0 +1,9 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=jab%C3%B3n%20de%20ropa&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:23.083Z",
+ "cuerpo": {
+  "redirect": "limpieza/cuidado-de-la-ropa/jabones-de-ropa",
+  "products": []
+ }
+}

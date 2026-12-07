@@ -1,0 +1,9 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=algodon&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T16:24:24.650Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:/297/1629/1283/&ft=algod�n",
+  "products": []
+ }
+}
