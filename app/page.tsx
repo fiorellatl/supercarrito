@@ -144,6 +144,7 @@ import {
   parecidoMasBarato,
   preferenciasVacias,
   type MisPreferencias,
+  elegirOtraMarca,
 } from "@/lib/mis-preferencias";
 import CarritoListo, { type CarritoEntregado } from "@/app/ui/CarritoListo";
 import Chequeo, { type Pepa } from "@/app/ui/Chequeo";
@@ -808,11 +809,14 @@ export default function App() {
         marca: p.marca,
         unidadVenta: p.unidadVenta,
         cantidadMinima: p.cantidadMinima,
+        precio: p.precio,
       });
     }
     return ls;
   }, [items, perfil]);
   const firmaComparar = aComparar.map((l) => `${l.sku}:${l.unidades}`).join("|");
+  // Lo que elige la otra marca (Mis preferencias): si cambia, se vuelve a comparar.
+  const firmaPrefsComparar = JSON.stringify([misPrefs.otraMarca, misPrefs.marcas, misPrefs.comer, misPrefs.valoras]);
   const hayOtraCadena = cadenasDisponibles().length > 1;
   useEffect(() => {
     if (!comparar || !perfil.tienda || !hayOtraCadena || aComparar.length === 0) {
@@ -840,7 +844,14 @@ export default function App() {
       fetch("/api/comparar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tienda: perfil.tienda, lineas: aComparar, distrito: perfil.envio?.distrito, punto: perfil.envio?.punto, destino: c.id }),
+        body: JSON.stringify({
+          tienda: perfil.tienda,
+          lineas: aComparar,
+          distrito: perfil.envio?.distrito,
+          punto: perfil.envio?.punto,
+          destino: c.id,
+          prefs: misPrefsRef.current,
+        }),
       })
         .then((r) => r.json())
         .then((d) => {
@@ -855,7 +866,7 @@ export default function App() {
       clearTimeout(reloj);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [comparar, firmaComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
+  }, [comparar, firmaComparar, firmaPrefsComparar, idTienda, perfil.envio?.distrito, perfil.envio?.punto?.lat, hayOtraCadena]);
 
   // El envío, preguntado a la tienda solo en «Revisar y pedir» y solo con lo
   // que de verdad va a viajar. Es SU tarifa para el distrito: no se calcula.
@@ -1260,7 +1271,16 @@ export default function App() {
   // MISMOS productos que se compararon (no los vuelve a buscar: lo comparado es
   // lo que se pide). Las líneas con algo que no entró en la comparación se
   // vuelven a buscar enteras en la nueva cadena. Cantidades y lo aprendido, igual.
-  function pedirAlla(destino: Tienda, equivalentes: Record<string, ProductoWong>) {
+  // Otra presentación (PO, 2026-12-06): si allá van 3 bolsas de 2 kg por tus 5 kg,
+  // el carrito lleva esas 3; nunca en silencio, la comparación ya lo dijo.
+  // sinEstos: los de otra marca que la familia prefiere elegir allá ella misma.
+  function pedirAlla(
+    destino: Tienda,
+    todos: Record<string, ProductoWong>,
+    unidadesAlla: Record<string, number> = {},
+    sinEstos: string[] = []
+  ) {
+    const equivalentes = Object.fromEntries(Object.entries(todos).filter(([sku]) => !sinEstos.includes(sku)));
     perfilRef.current = elegirTienda(perfilRef.current, destino);
     actualizarPerfil((p) => elegirTienda(p, destino));
     setItems((xs) => {
@@ -1275,7 +1295,8 @@ export default function App() {
         .map((it) => {
           const eq = equivalentes[it.elegido.sku!];
           const elegido = { ...eq, ingrediente: it.elegido.ingrediente };
-          return { ...it, elegido, candidatos: [elegido] };
+          const n = unidadesAlla[it.elegido.sku!];
+          return { ...it, elegido, candidatos: [elegido], ...(n && eq.unidadVenta !== "kg" ? { cantidadElegida: n } : {}) };
         });
       return quedan.length > 0 ? quedan : null;
     });
@@ -2502,9 +2523,17 @@ export default function App() {
         Dónde te conviene
       </h2>
       {(() => {
-        const ordenadas = [...comparaciones].sort((x, y) => ahorroDe(y.estado) - ahorroDe(x.estado));
+        // Con el envío de los dos lados, como lo muestra la tarjeta (ahorro
+        // realista): Makro salía «Dónde te conviene» con «+S/ 4.67» porque era
+        // más barato en productos y más caro con su envío (2026-12-06).
+        const conEnvioReal = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
+        const ahorro = (e: EstadoComparar) =>
+          e.tipo === "listo" && comparable(e)
+            ? cuentaConOtra(e.origen, e.destino, conEnvioReal, perfil.pago?.tarjetas).diferencia
+            : ahorroDe(e);
+        const ordenadas = [...comparaciones].sort((x, y) => ahorro(y.estado) - ahorro(x.estado));
         const conCuenta = ordenadas.filter((c) => comparable(c.estado));
-        const mejor = conCuenta.find((c) => ahorroDe(c.estado) > 0);
+        const mejor = conCuenta.find((c) => ahorro(c.estado) > 0);
         const filas = conCuenta.filter((c) => c !== mejor);
         const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
         // Tottus va en la misma línea cuando no hay nada que mostrar de él.
@@ -2560,8 +2589,12 @@ export default function App() {
               conDistrito={!!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO}
               nombreCadena={(t) => cadenaDe(t.cadena).nombre}
               tarjetas={perfil.pago?.tarjetas}
-              onPedirAlla={() => {
-                if (estado.tipo === "listo") pedirAlla(estado.destino.tienda, estado.equivalentes);
+              onPedirAlla={(sinEstos) => {
+                if (estado.tipo === "listo") pedirAlla(estado.destino.tienda, estado.equivalentes, estado.unidadesAlla, sinEstos);
+              }}
+              onOtraMarca={(sku, eleccion) => {
+                if (estado.tipo === "listo")
+                  actualizarMisPrefs((p) => elegirOtraMarca(p, cadenaDe(estado.destino.tienda.cadena).id, sku, eleccion));
               }}
           />
         );

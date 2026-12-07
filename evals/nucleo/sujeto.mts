@@ -28,7 +28,7 @@ import { leerIngrediente } from "../../lib/receta-importada.ts";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
 import { mapear } from "../../lib/wongvtex.ts";
-import { parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
+import { envasesParaCubrir, otrasMarcasDelMismoTipo, parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
 import { distritoDe, quienDespacha } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
@@ -215,6 +215,10 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       },
       parentesco: (a, b) => parentesco(a, b),
       otraMarca: (a, b) => semejanzaOtraMarca(a, b) > 0,
+      // Otra marca del mismo tipo (PO, 2026-12-06): cuál propone, o null.
+      otraMarcaDelTipo: (nuestro, candidatos, opciones) =>
+        otrasMarcasDelMismoTipo(nuestro, candidatos, opciones ?? {})[0]?.nombre ?? null,
+      envasesParaCubrir: (a, n, b) => envasesParaCubrir(a, n, b) ?? null,
       cantidadSegunVenta,
       porcionesDe,
       // La barra: lo que la familia ve después de cada toque.

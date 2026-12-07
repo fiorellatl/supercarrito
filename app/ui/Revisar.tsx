@@ -20,6 +20,7 @@
 // producto (lib/comparar.ts) y dice cuántos no entran; la tarjeta no resta.
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import Boton from "@/app/ui/Boton";
 import Hoja from "@/app/ui/Hoja";
 import { color, fuente, lapiz, plata, radio, soles } from "@/app/ui/sistema";
@@ -45,6 +46,7 @@ export type Lado = {
   total?: number;
   iguales?: number;
   parecidos?: number;
+  otraMarca?: number;
   // desde/hasta: la primera franja a ese precio (revisión de tendencias,
   // 2026-12-05: saber cuándo llega ANTES de ir a pagar, en cada supermercado).
   envio?: { hay: boolean; precio?: number; desde?: string; hasta?: string };
@@ -57,12 +59,28 @@ export type EstadoComparar =
   | {
       tipo: "listo";
       comparados: number;
-      parecidos?: { nombre: string; otro: string }[];
+      parecidos?: ({ nombre: string; otro: string } & Partial<Corto>)[];
+      otrasMarcas?: OtraMarca[];
       origen: Lado;
       destino: Lado;
       fuera: { nombre: string; motivo: string }[];
       equivalentes: Record<string, ProductoWong>;
+      unidadesAlla?: Record<string, number>;
     };
+
+// Otra marca del mismo tipo cuando la tuya no está allá (lib/comparar.ts).
+type PorMedida = { precio: number; medida: "kg" | "L" | "un" };
+type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida };
+export type OtraMarca = Partial<Corto> & {
+  sku: string;
+  nombre: string;
+  otro: string;
+  sku_alla: string;
+  aca?: PorMedida;
+  alla?: PorMedida;
+  opciones: { sku: string; nombre: string; corto?: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
+};
+const porMedidaTexto = (m?: PorMedida) => (m ? `${soles(m.precio)} ${m.medida === "un" ? "c/u" : `el ${m.medida}`}` : "");
 
 const redondo = (n: number) => Math.round(n * 100) / 100;
 
@@ -407,7 +425,7 @@ function TuPrime({ prime, conEnvio }: { prime: ConPrime; conEnvio: boolean }) {
 export function comparable(e: EstadoComparar): boolean {
   return (
     e.tipo === "listo" &&
-    e.comparados + (e.parecidos?.length ?? 0) > 0 &&
+    e.comparados + (e.parecidos?.length ?? 0) + (e.otrasMarcas?.length ?? 0) > 0 &&
     e.origen.total != null &&
     e.destino.total != null
   );
@@ -435,6 +453,7 @@ export function OtraTienda({
   nombreCadena,
   tarjetas,
   onPedirAlla,
+  onOtraMarca,
   modo = "fila",
 }: {
   // «destacada»: la que te conviene, arriba y con su botón. «fila»: una línea
@@ -444,10 +463,16 @@ export function OtraTienda({
   conDistrito: boolean;
   tarjetas?: string[]; // las de la familia: Wong Prime cambia el envío de Wong
   nombreCadena: (t: Tienda) => string;
-  onPedirAlla: () => void;
+  // sinEstos: los de otra marca que la familia prefiere elegir allá ella misma.
+  onPedirAlla: (sinEstos?: string[]) => void;
+  // «Cambiar» la otra marca (sku de allá) o «no quiero otra marca» ("no").
+  onOtraMarca?: (skuAca: string, eleccion: string) => void;
 }) {
   const [verFuera, setVerFuera] = useState(false);
   const [abierta, setAbierta] = useState(false);
+  const [cambiando, setCambiando] = useState<OtraMarca | null>(null);
+  const [elegida, setElegida] = useState<string | null>(null);
+  const [confirmar, setConfirmar] = useState(false);
   if (estado.tipo === "nada") return null;
 
   if (estado.tipo !== "listo")
@@ -464,8 +489,9 @@ export function OtraTienda({
 
   const { origen, destino, comparados, fuera } = estado;
   const parecidos = estado.parecidos ?? [];
+  const otrasMarcas = estado.otrasMarcas ?? [];
   const otra = nombreCadena(destino.tienda);
-  if (comparados + parecidos.length === 0 || origen.total == null || destino.total == null)
+  if (comparados + parecidos.length + otrasMarcas.length === 0 || origen.total == null || destino.total == null)
     return (
       // La Piña: lo que no depende de nosotros (app/ui/Elenco.tsx).
       <div style={{ ...tarjeta(false), paddingBottom: 2 }}>
@@ -477,11 +503,11 @@ export function OtraTienda({
   const masBarata = diferencia > 0;
   const envioDe = (l: Lado) =>
     prime(l)?.aplica && l.envio!.precio! > 0 ? "gratis con Prime" : l.envio!.precio! > 0 ? soles(l.envio!.precio!) : "gratis";
-  const todos = comparados + parecidos.length + fuera.length;
+  const todos = comparados + parecidos.length + otrasMarcas.length + fuera.length;
 
   const etiqueta = masBarata
     ? // Con parecidos no es la misma compra: se dice «menos», no «ahorras».
-      parecidos.length ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`
+      parecidos.length || otrasMarcas.length ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`
     : diferencia === 0
       ? "Igual"
       : `+${soles(-diferencia)}`;
@@ -503,13 +529,45 @@ export function OtraTienda({
     </div>
   );
 
+  // Lo que cambia allá, corto (Fiore, 2026-12-06: «está muy cargado»): una
+  // fila por producto, lo que va allá arriba y lo que reemplaza abajo, con la
+  // diferencia por kilo. La de otra marca se toca para cambiarla.
+  const delta = (aca?: PorMedida, alla?: PorMedida) => {
+    if (!aca || !alla || aca.medida !== alla.medida) return undefined;
+    const d = Math.round((alla.precio - aca.precio) * 100) / 100;
+    const por = alla.medida === "un" ? "c/u" : `el ${alla.medida}`;
+    return Math.abs(d) < 0.01 ? `mismo precio ${por}` : `${d < 0 ? "−" : "+"}${soles(Math.abs(d))} ${por}`;
+  };
+  const cambios = [
+    ...otrasMarcas.map((o) => ({
+      clave: `o${o.sku}`,
+      marca: true,
+      cortoAlla: o.cortoAlla ?? o.otro,
+      corto: o.corto ?? o.nombre,
+      tipo: o.tipo,
+      delta: delta(o.aca, o.alla),
+      masBarato: !!o.aca && !!o.alla && o.alla.precio < o.aca.precio,
+      otra: o as OtraMarca | undefined,
+    })),
+    ...parecidos.map((p) => ({
+      clave: `p${p.nombre}`,
+      marca: false,
+      cortoAlla: p.cortoAlla ?? p.otro,
+      corto: p.corto ?? p.nombre,
+      tipo: p.tipo,
+      delta: delta(p.aca, p.alla),
+      masBarato: !!p.aca && !!p.alla && p.alla.precio < p.aca.precio,
+      otra: undefined as OtraMarca | undefined,
+    })),
+  ];
+
   const cuenta = (
     <>
       {/* La cuenta, en dos columnas: los mismos productos en las dos. */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr auto auto",
+          gridTemplateColumns: "minmax(0, 1fr) auto auto",
           columnGap: 12,
           rowGap: 2,
           marginTop: 10,
@@ -519,54 +577,238 @@ export function OtraTienda({
         }}
       >
         <span style={{ whiteSpace: "nowrap" }}>
-          Comparé {comparados + parecidos.length} de {todos}
+          Comparé {comparados + parecidos.length + otrasMarcas.length} de {todos}
         </span>
-        <span style={{ textAlign: "right" }}>{nombreCadena(origen.tienda)}</span>
-        <span style={{ textAlign: "right" }}>{otra}</span>
+        <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{nombreCadena(origen.tienda)}</span>
+        <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{otra}</span>
         {comparados > 0 && (
           <>
             <span>Iguales ({comparados})</span>
-            <span style={{ textAlign: "right" }}>{soles(origen.iguales ?? origen.total)}</span>
-            <span style={{ textAlign: "right", color: color.tinta }}>{soles(destino.iguales ?? destino.total)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.iguales ?? origen.total)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.iguales ?? destino.total)}</span>
           </>
         )}
         {parecidos.length > 0 && (
           <>
-            <span>Parecidos ({parecidos.length})</span>
-            <span style={{ textAlign: "right" }}>{soles(origen.parecidos ?? 0)}</span>
-            <span style={{ textAlign: "right", color: color.tinta }}>{soles(destino.parecidos ?? 0)}</span>
-            {parecidos.map((p) => (
-              <span key={p.nombre} style={{ gridColumn: "1 / -1", fontSize: 12, paddingLeft: 10 }}>
-                └ {p.nombre} → allá: {p.otro}
-              </span>
-            ))}
+            <span>Otro tamaño ({parecidos.length})</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.parecidos ?? 0)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.parecidos ?? 0)}</span>
+          </>
+        )}
+        {otrasMarcas.length > 0 && (
+          <>
+            <span>Otra marca ({otrasMarcas.length})</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.otraMarca ?? 0)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.otraMarca ?? 0)}</span>
           </>
         )}
         {conEnvio && (
           <>
             <span>Envío</span>
-            <span style={{ textAlign: "right" }}>{envioDe(origen)}</span>
-            <span style={{ textAlign: "right", color: color.tinta }}>{envioDe(destino)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{envioDe(origen)}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{envioDe(destino)}</span>
             {(origen.envio?.desde || destino.envio?.desde) && (
               <>
                 <span>Llega</span>
-                <span style={{ textAlign: "right" }}><Llega texto={franja(origen.envio?.desde, origen.envio?.hasta)} /></span>
-                <span style={{ textAlign: "right", color: color.tinta }}><Llega texto={franja(destino.envio?.desde, destino.envio?.hasta)} /></span>
+                <span style={{ textAlign: "right", whiteSpace: "nowrap" }}><Llega texto={franja(origen.envio?.desde, origen.envio?.hasta)} /></span>
+                <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}><Llega texto={franja(destino.envio?.desde, destino.envio?.hasta)} /></span>
               </>
             )}
           </>
         )}
         <span style={{ fontWeight: 700, color: color.tinta }}>Total</span>
-        <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total(origen))}</span>
-        <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total(destino))}</span>
+        <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(total(origen))}</span>
+        <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(total(destino))}</span>
       </div>
+      {cambios.length > 0 && (
+        <div style={{ marginTop: 14 }}>
+          <p style={{ ...lapiz, margin: "0 0 2px", fontSize: 13 }}>
+            {cambios.length === 1 ? "Lo que cambia allá" : `Lo que cambia allá (${cambios.length})`}
+          </p>
+          {cambios.map((c) => {
+            const dentro = (
+              <>
+                <span style={{ minWidth: 0, flex: 1 }}>
+                  <span style={{ ...lapiz, display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12.5 }}>
+                    <span>
+                      {c.tipo ? `${c.tipo} · ` : ""}
+                      {c.marca ? "otra marca" : "otro tamaño"}
+                    </span>
+                    {c.delta && <span style={{ whiteSpace: "nowrap", color: c.masBarato ? color.tinta : color.lapiz }}>{c.delta}</span>}
+                  </span>
+                  <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: color.tinta, margin: "1px 0" }}>{c.cortoAlla}</span>
+                  <span style={{ ...lapiz, display: "block", fontSize: 13 }}>en vez de {c.corto}</span>
+                </span>
+                {c.otra && onOtraMarca && <span aria-hidden style={{ ...lapiz, fontSize: 20, lineHeight: 1 }}>›</span>}
+              </>
+            );
+            const fila: React.CSSProperties = {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              padding: "10px 0",
+              minHeight: 44,
+              borderTop: `1px solid ${color.renglon}`,
+            };
+            return c.otra && onOtraMarca ? (
+              <button
+                key={c.clave}
+                type="button"
+                aria-label={`Cambiar ${c.cortoAlla}`}
+                onClick={() => {
+                  setElegida(c.otra!.sku_alla);
+                  setCambiando(c.otra!);
+                }}
+                className="sc-boton"
+                style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", fontFamily: fuente, ...fila }}
+              >
+                {dentro}
+              </button>
+            ) : (
+              <div key={c.clave} style={fila}>
+                {dentro}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
 
+  // Nada cambia de marca sin que la familia lo vea (PO, 2026-12-06): si va
+  // otra marca, primero se dice cuál.
+  const pedir = () => (otrasMarcas.length ? setConfirmar(true) : onPedirAlla());
+  // En portal: la tarjeta vive dentro de una columna con transición, y una hoja
+  // fija ahí dentro quedaba encerrada en la columna.
+  const enPortal = (n: React.ReactNode) => (typeof document === "undefined" ? null : createPortal(n, document.body));
+  const hojas = enPortal(
+    <>
+      {cambiando && (
+        <Hoja
+          titulo={`Otra marca en ${otra}`}
+          sub={`En vez de ${cambiando.corto ?? cambiando.nombre}${cambiando.aca ? ` · ${porMedidaTexto(cambiando.aca)}` : ""}`}
+          onCerrar={() => setCambiando(null)}
+          pie={
+            <div style={{ display: "grid", gap: 8 }}>
+              <Boton
+                variante="lleno"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  if (elegida) onOtraMarca?.(cambiando.sku, elegida);
+                  setCambiando(null);
+                }}
+              >
+                Usar esta
+              </Boton>
+              <Boton
+                variante="fantasma"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  onOtraMarca?.(cambiando.sku, "no");
+                  setCambiando(null);
+                }}
+              >
+                No quiero otra marca para este
+              </Boton>
+            </div>
+          }
+        >
+          <div role="radiogroup" aria-label="Otra marca">
+            {cambiando.opciones.map((op) => (
+              <button
+                key={op.sku}
+                type="button"
+                role="radio"
+                aria-checked={elegida === op.sku}
+                onClick={() => setElegida(op.sku)}
+                style={{
+                  all: "unset",
+                  boxSizing: "border-box",
+                  width: "100%",
+                  display: "flex",
+                  gap: 10,
+                  alignItems: "flex-start",
+                  padding: "12px 0",
+                  borderBottom: `1px solid ${color.renglon}`,
+                  cursor: "pointer",
+                  fontFamily: fuente,
+                }}
+              >
+                <span
+                  aria-hidden
+                  style={{
+                    flex: "none",
+                    width: 16,
+                    height: 16,
+                    marginTop: 2,
+                    borderRadius: "50%",
+                    border: `2px solid ${color.tinta}`,
+                    background: elegida === op.sku ? color.tinta : "transparent",
+                  }}
+                />
+                <span style={{ fontSize: 15, color: color.tinta }}>
+                  {op.corto ?? op.nombre}
+                  <span style={{ ...lapiz, display: "block", fontSize: 13 }}>
+                    {op.precio != null ? soles(op.precio) : ""}
+                    {op.porMedida ? ` · ${porMedidaTexto(op.porMedida)}` : ""}
+                    {op.favorita ? " · tu marca favorita" : ""}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <p style={{ ...lapiz, margin: "10px 0 0" }}>Me acuerdo de lo que elijas para la próxima.</p>
+        </Hoja>
+      )}
+      {confirmar && (
+        <Hoja
+          titulo={otrasMarcas.length === 1 ? "1 va con otra marca" : `${otrasMarcas.length} van con otra marca`}
+          sub={`Tu marca no está en ${otra}. Esto es lo que llevaría tu carrito:`}
+          onCerrar={() => setConfirmar(false)}
+          pie={
+            <div style={{ display: "grid", gap: 8 }}>
+              <Boton
+                variante="lleno"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  setConfirmar(false);
+                  onPedirAlla();
+                }}
+              >
+                Pedir en {otra} con estas
+              </Boton>
+              <Boton
+                variante="fantasma"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  setConfirmar(false);
+                  onPedirAlla(otrasMarcas.map((o) => o.sku));
+                }}
+              >
+                {otrasMarcas.length === 1 ? "Elegirlo yo" : "Elegirlos yo"} en {otra}
+              </Boton>
+              <Boton variante="fantasma" style={{ width: "100%" }} onClick={() => setConfirmar(false)}>
+                Mejor sigo en {nombreCadena(origen.tienda)}
+              </Boton>
+            </div>
+          }
+        >
+          {otrasMarcas.map((o) => (
+            <div key={o.sku} style={{ padding: "10px 0", borderBottom: `1px solid ${color.renglon}` }}>
+              <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta, display: "block" }}>{o.cortoAlla ?? o.otro}</span>
+              <span style={{ ...lapiz, display: "block", fontSize: 13 }}>en vez de {o.corto ?? o.nombre}</span>
+            </div>
+          ))}
+        </Hoja>
+      )}
     </>
   );
 
   if (modo === "destacada")
     return (
       <div style={tarjeta(true)}>
+        {hojas}
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
           {/* Lo que conviene, encerrado a lápiz como en una boleta (2026-12-05). */}
@@ -581,7 +823,7 @@ export function OtraTienda({
         {cuenta}
         {sinComparar}
         <div style={{ marginTop: 14 }}>
-          <Boton variante="lleno" style={{ width: "100%" }} onClick={onPedirAlla}>
+          <Boton variante="lleno" style={{ width: "100%" }} onClick={pedir}>
             Pedir en {otra}
           </Boton>
         </div>
@@ -591,6 +833,7 @@ export function OtraTienda({
   // Una fila: el nombre, el total con envío y la diferencia. Se abre al tocarla.
   return (
     <div style={{ borderTop: `1px solid ${color.renglon}` }}>
+      {hojas}
       <button
         type="button"
         onClick={() => setAbierta((x) => !x)}
@@ -625,7 +868,7 @@ export function OtraTienda({
           {sinComparar}
           {masBarata && (
             <div style={{ marginTop: 10 }}>
-              <Boton variante="fantasma" chico onClick={onPedirAlla}>
+              <Boton variante="fantasma" chico onClick={pedir}>
                 Pedir en {otra}
               </Boton>
             </div>
@@ -932,16 +1175,16 @@ export function TottusCard({
           }}
         >
           <span>Comparé {comparados} de {comparados + fuera.length}</span>
-          <span style={{ textAlign: "right" }}>{nombreOrigen}</span>
-          <span style={{ textAlign: "right" }}>Tottus</span>
+          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{nombreOrigen}</span>
+          <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>Tottus</span>
           <span style={{ fontWeight: 700, color: color.tinta }}>Productos</span>
-          <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(origen.total)}</span>
-          <span style={{ textAlign: "right", fontWeight: 700, color: color.tinta }}>{soles(total)}</span>
+          <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(origen.total)}</span>
+          <span style={{ textAlign: "right", whiteSpace: "nowrap", fontWeight: 700, color: color.tinta }}>{soles(total)}</span>
           {totalCmr != null && totalCmr < total && (
             <>
               <span>con CMR</span>
               <span />
-              <span style={{ textAlign: "right", color: color.tinta }}>{soles(totalCmr)}</span>
+              <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(totalCmr)}</span>
             </>
           )}
         </div>

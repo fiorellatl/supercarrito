@@ -1476,6 +1476,263 @@
     "valor": false
    },
    "por_que": "«sin gluten» es otro producto."
+  },
+  {
+   "id": "B-058",
+   "titulo": "Equivalentes: la caja de 48 latas de atún de Makro no es «otra marca» de una lata",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarca",
+    "args": [
+     {
+      "nombre": "Trozos de Atún en Aceite Vegetal Florida 140g",
+      "marca": "Florida",
+      "unidadVenta": "un"
+     },
+     {
+      "nombre": "Trozos de Atún en Aceite Vegetal INCA MAR Lata 140g Caja 48un",
+      "marca": "INCA MAR",
+      "unidadVenta": "un"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Comparación entre supermercados (2026-12-06): una lata de S/ 6.70 en Wong se comparaba con la caja de 48 latas de S/ 215 en Makro."
+  },
+  {
+   "id": "B-059",
+   "titulo": "Otra marca: pan de molde Bimbo Artesano → Don Mamino de 560 g, no un pan dulce",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarcaDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 12.19
+      },
+      {
+       "nombre": "Pan Dulce D'ONOFRIO Bolsa 490g",
+       "marca": "D'ONOFRIO",
+       "precio": 16.4
+      },
+      {
+       "nombre": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 12.8
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g"
+   },
+   "por_que": "Fiore (2026-12-06): «si no hay ese pan de molde Bimbo en otro supermercado, debe haber otra marca. Ahí está nuestro valor.» Misma gama por precio por kilo (decisión de la PO)."
+  },
+  {
+   "id": "B-060",
+   "titulo": "Otra marca: si valoras ahorrar, la más barata del mismo tipo",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarcaDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 12.19
+      },
+      {
+       "nombre": "Pan Dulce D'ONOFRIO Bolsa 490g",
+       "marca": "D'ONOFRIO",
+       "precio": 16.4
+      },
+      {
+       "nombre": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 12.8
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ],
+     {
+      "masBarata": true
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g"
+   },
+   "por_que": "Mis preferencias: «ahorrar» pide la más barata; sin respuesta, la de precio parecido."
+  },
+  {
+   "id": "B-061",
+   "titulo": "Otra marca: leche light no se cambia por una entera",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarcaDelTipo",
+    "args": [
+     {
+      "nombre": "Leche Reconstituida Gloria Light Lata 390g",
+      "marca": "Gloria",
+      "precio": 4.5
+     },
+     [
+      {
+       "nombre": "Leche Reconstituida Entera PURA VIDA Lata 390g",
+       "marca": "PURA VIDA",
+       "precio": 3.9
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Lo que cambia el producto (light, integral, sin lactosa) tiene que coincidir; si no hay, se queda sin comparar."
+  },
+  {
+   "id": "B-062",
+   "titulo": "Otra marca: arroz extra no se cambia por arroz superior",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otraMarcaDelTipo",
+    "args": [
+     {
+      "nombre": "Arroz Extra Costeño 5kg",
+      "marca": "Costeño",
+      "precio": 25
+     },
+     [
+      {
+       "nombre": "Arroz Superior BELL'S Bolsa 5Kg",
+       "marca": "BELL'S",
+       "precio": 16.8
+      },
+      {
+       "nombre": "Arroz Extra BELL'S Bolsa 5Kg",
+       "marca": "BELL'S",
+       "precio": 17.5
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": "Arroz Extra BELL'S Bolsa 5Kg"
+   },
+   "por_que": "El grado del arroz cambia el producto."
+  },
+  {
+   "id": "B-063",
+   "titulo": "Otra presentación: quiere 5 kg y allá viene de 2.4 kg → 2 bolsas",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "envasesParaCubrir",
+    "args": [
+     "Detergente en Polvo Bolívar Cuidado Total 4kg",
+     1,
+     "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 2.4kg"
+    ]
+   },
+   "esperado": {
+    "valor": 2
+   },
+   "por_que": "Fiore (2026-12-06): «si el usuario quiere de 5 kg y en otro supermercado solo venden de 2 kg debes añadir 3 para cubrirlo»."
+  },
+  {
+   "id": "B-064",
+   "titulo": "Otra presentación: quiere 3 kg y allá viene de 5 kg → 1 bolsa",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "envasesParaCubrir",
+    "args": [
+     "Arroz Extra Costeño Bolsa 1kg",
+     3,
+     "Arroz Extra COSTEÑO Bolsa 5Kg"
+    ]
+   },
+   "esperado": {
+    "valor": 1
+   },
+   "por_que": "Fiore (2026-12-06): «Makro la vende de 5 kg y el usuario quiere 3 kg: le damos la opción de 5 kg y le ponemos el precio por kilo»."
+  },
+  {
+   "id": "B-065",
+   "titulo": "Otra presentación: una caja de 48 latas no cubre una lata",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "envasesParaCubrir",
+    "args": [
+     "Trozos de Atún en Aceite Primor 140g",
+     1,
+     "Trozos de Atún PRIMOR Lata 140g Caja 48un"
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Cubrir no es llevar más del doble de lo que se pide."
   }
  ]
 }

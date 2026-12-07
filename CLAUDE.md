@@ -137,6 +137,14 @@ Reglas permanentes:
   «cannotBeDelivered»), redirige búsquedas comunes a su categoría (se sigue la
   redirección) y su `price` es de lista: el que se cobra es `sellingPrice`. Buscador: **Intelligent Search**
   (`/api/io/_v/api/intelligent-search/product_search/`), no catalog_system.
+- **Comparar entre supermercados (2026-12-06, PO):** mismo producto → tu marca en
+  otra presentación (se llevan los envases que cubren lo pedido: 5 kg = 2 × 2.4 kg;
+  3 kg = 1 de 5 kg; nunca más del doble) → **otra marca del mismo tipo**
+  (`lib/homologar.ts` otrasMarcasDelMismoTipo: mismas palabras de tipo, mismas
+  variantes —integral, light, sin lactosa, grado, sabor—, tamaño ±15%). Por
+  defecto la de precio por kilo más parecido (misma gama); la más barata si la
+  familia valora «ahorrar». «Lo necesito» y marcas a evitar la excluyen. Va en su
+  grupo «Otra marca», con «Cambiar», y se confirma antes de pedir allá.
 - **Distrito = el límite donde cae el punto** (2026-11-30), no el punto de
   referencia más cercano (Surco salía en Barranco). Límites del IGN de los 50
   distritos de Lima y Callao en `data/distritos-limites.json` (simplificados a

@@ -53,6 +53,9 @@ export type MisPreferencias = {
   saltadas: Seccion[];
   // Marcas que notamos y nos dijo que no: no se vuelven a sugerir.
   descartadas: string[];
+  // Otra marca en la comparación (PO, 2026-12-06): «cadena:sku de acá» → el sku
+  // que eligió con «Cambiar», o "no" si no quiere otra marca para ese.
+  otraMarca?: Record<string, string>;
   actualizado: string; // ISO
 };
 
@@ -142,6 +145,15 @@ export function sanearPreferencias(crudo: unknown): MisPreferencias {
       : {}),
     saltadas: Array.isArray(c.saltadas) ? [...new Set(c.saltadas.filter((s) => secciones.has(s)))] : [],
     descartadas: lista(c.descartadas),
+    ...(c.otraMarca && typeof c.otraMarca === "object"
+      ? {
+          otraMarca: Object.fromEntries(
+            Object.entries(c.otraMarca)
+              .filter(([k, v]) => typeof k === "string" && typeof v === "string" && k.length < 80 && v.length < 40)
+              .slice(-200)
+          ),
+        }
+      : {}),
     actualizado: typeof c.actualizado === "string" ? c.actualizado : v.actualizado,
   };
 }
@@ -495,6 +507,17 @@ export function juntarPreferencias(celular: MisPreferencias, cuenta: MisPreferen
     hogar: { ...viejo.hogar, ...nuevo.hogar },
     donde: { ...viejo.donde, ...nuevo.donde },
     descartadas: unir(nuevo.descartadas, viejo.descartadas),
+    otraMarca: { ...viejo.otraMarca, ...nuevo.otraMarca },
     saltadas: nuevo.saltadas,
+  });
+}
+
+/** «Cambiar» u «No quiero otra marca para este», en la comparación con otra cadena. */
+export function elegirOtraMarca(p: MisPreferencias, cadena: string, sku: string, eleccion: string | null): MisPreferencias {
+  return cambiar(p, (x) => {
+    const otraMarca = { ...x.otraMarca };
+    if (eleccion == null) delete otraMarca[`${cadena}:${sku}`];
+    else otraMarca[`${cadena}:${sku}`] = eleccion;
+    return { ...x, otraMarca };
   });
 }
