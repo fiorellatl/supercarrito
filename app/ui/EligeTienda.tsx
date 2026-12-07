@@ -8,7 +8,7 @@
 // 🚪 Salida abierta: si Wong no devuelve la lista de tiendas, no se bloquea a
 // la familia. Puede reintentar o seguir con precios referenciales, dicho así.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Logo from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
 import distritos from "@/data/distritos.json";
@@ -22,10 +22,12 @@ const NOMBRE_CADENA: Record<string, string> = Object.fromEntries(
 );
 
 // Los cinco con carrito por enlace, con su logo oficial (public/supers/).
+// Todos en caja blanca, como en el inicio: con Wong en negro y Plaza Vea en
+// rojo, parecían ya elegidos antes de tocar nada (crítica de diseño, 2026-12-07).
 const SUPERMERCADOS: { id: CadenaId; nombre: string; logo: string; fondo?: string; escala?: number }[] = [
-  { id: "wong", nombre: "Wong", logo: "/supers/wong.svg", fondo: color.carbon },
+  { id: "wong", nombre: "Wong", logo: "/supers/wong.svg", escala: 1.4 },
   { id: "metro", nombre: "Metro", logo: "/supers/metro.svg", escala: 1.4 },
-  { id: "plazavea", nombre: "Plaza Vea", logo: "/supers/plazavea.svg", fondo: "#E3001B" },
+  { id: "plazavea", nombre: "Plaza Vea", logo: "/supers/plazavea-color.svg" },
   { id: "makro", nombre: "Makro", logo: "/supers/makro.svg" },
   { id: "florayfauna", nombre: "Flora y Fauna", logo: "/supers/florayfauna.svg" },
 ].filter((sp) => CADENAS[sp.id as CadenaId]?.verificada) as { id: CadenaId; nombre: string; logo: string; fondo?: string; escala?: number }[];
@@ -433,6 +435,18 @@ export default function EligeTienda({
     return mejor ? { t: mejor.t, despacha: false } : null;
   }, [cadenaElegida, lugar, tiendas, despachan, preguntando]);
   const como = { punto: !!punto, escrita: !!origen?.etiqueta, precisionM: origen?.precisionM, distrito };
+  // Elegido el supermercado, «Ver mi lista» tiene que verse: en el celular
+  // quedaba debajo del pliegue (crítica de diseño, 2026-12-07).
+  const verMiLista = useRef<HTMLButtonElement>(null);
+  const marcadaId = marcada?.t.id;
+  useEffect(() => {
+    if (!marcadaId) return;
+    const b = verMiLista.current;
+    if (!b) return;
+    const abajo = b.getBoundingClientRect().bottom;
+    // La barra de abajo tapa ~72 px.
+    if (abajo > window.innerHeight - 80) b.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [marcadaId]);
 
 
   return (
@@ -598,9 +612,10 @@ export default function EligeTienda({
                           display: "grid",
                           placeItems: "center",
                           borderRadius: 14,
-                          background: sp.fondo ?? color.blanco,
-                          border: `2px solid ${on ? color.tinta : sp.fondo ?? color.renglon}`,
-                          boxShadow: on ? `0 0 0 2px ${color.tinta}` : "none",
+                          background: color.blanco,
+                          // Sin elegir: borde fino gris. Elegida: borde de tinta y check.
+                          border: on ? `2.5px solid ${color.tinta}` : `1.5px solid ${color.renglon}`,
+                          boxShadow: "none",
                           cursor: "pointer",
                           padding: 8,
                         }}
@@ -649,6 +664,7 @@ export default function EligeTienda({
             })()}
 
             <button
+              ref={verMiLista}
               type="button"
               disabled={!marcada}
               onClick={() => {

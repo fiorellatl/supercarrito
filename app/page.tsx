@@ -2573,9 +2573,9 @@ export default function App() {
               {/* En Android la app de Wong se come el enlace: la copia es el
                   único camino, y tiene que estar ANTES del salto. */}
               <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                El horario y el pago los eliges en {tuCadena}.
-                {perfil.tienda ? ` Para que te cobren lo mismo, elige ${perfil.tienda.nombre}.` : ""}{" "}
-                {/* En Android la app se come el enlace: la copia tiene que estar ANTES del salto. */}
+                {/* El horario, el pago y la tienda a elegir van en «Ver el detalle»
+                    (crítica 2026-12-07). En Android la app se come el enlace: la
+                    copia tiene que estar ANTES del salto. */}
                 <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
                   {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
                 </button>
@@ -2672,7 +2672,8 @@ export default function App() {
         <Desplegable
           titulo="Va a tu carrito"
           resumen={[
-            `${entrega.viajan.length}`,
+            // «4 van · 4 se quedan», no «4 · 4 se quedan» (crítica 2026-12-07).
+            `${entrega.viajan.length} ${entrega.viajan.length === 1 ? "va" : "van"}`,
             ajustes.length > 0 && `${ajustes.length} con otra cantidad`,
             entrega.sequedan.length > 0 && `${entrega.sequedan.length} se ${entrega.sequedan.length === 1 ? "queda" : "quedan"} en tu lista`,
           ]

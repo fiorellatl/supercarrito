@@ -62,7 +62,9 @@ export type LineaAComparar = {
 // kilo de los dos lados y las demás que sirven, para «Cambiar».
 // Lo que la tarjeta muestra de cada cambio, corto (Fiore, 2026-12-06: «está muy
 // cargado»): el tipo una vez, y de cada lado marca + lo que lo distingue + tamaño.
-export type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida };
+// pagaAca / pagaAlla: lo que cuesta ESA línea en cada tienda (paquete × cuántos),
+// para decir la diferencia como la piensa la familia: por bolsa, no por kilo.
+export type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida; pagaAca?: number; pagaAlla?: number };
 
 export type OtraMarca = Corto & {
   sku: string; // el de acá
@@ -393,6 +395,8 @@ export async function comparar(
   };
   const precioAlla = new Map(hoyDestino.lineas.map((x) => [x.sku, x.precio]));
   const precioAca = new Map(hoyOrigen.lineas.map((x) => [x.sku, x.precio]));
+  const plata = (n?: number) => (n == null || !Number.isFinite(n) ? undefined : Math.round(n * 100) / 100);
+  const paga = (unit: number | undefined, cuantos: number) => (unit == null ? undefined : plata(unit * cuantos));
 
   return {
     comparados: iguales.length,
@@ -414,6 +418,8 @@ export async function comparar(
           : alla.has(l.sku) && porMedida(eq.nombre, precioAlla.get(eq.sku!))
             ? `${cuantos(l, eq)} · ${aTexto(porMedida(eq.nombre, precioAlla.get(eq.sku!))!)}`
             : eq.nombre ?? "",
+        pagaAca: paga(precioAca.get(l.sku), kilos(l)),
+        pagaAlla: esOtroPaso(l) ? paga(kg, kilos(l)) : paga(precioAlla.get(eq.sku!), n ?? l.unidades),
       };
     }),
     otrasMarcas: deOtraMarca.map((l) => {
@@ -430,6 +436,8 @@ export async function comparar(
         sku_alla: eq.sku!,
         aca: porMedida(l.nombre, precioAca.get(l.sku) ?? l.precio),
         alla: porMedida(eq.nombre, precioAlla.get(eq.sku!) ?? eq.precio),
+        pagaAca: paga(precioAca.get(l.sku) ?? l.precio, kilos(l)),
+        pagaAlla: paga(precioAlla.get(eq.sku!) ?? eq.precio, n ?? l.unidades),
         opciones: (otras.get(l.sku) ?? []).map((o) => ({
           sku: o.sku!,
           nombre: o.nombre ?? "",

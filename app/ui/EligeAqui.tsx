@@ -91,7 +91,7 @@ export default function EligeAqui({
               onClick={() => onElegir(o)}
               aria-pressed={marcadaSku ? marcada : undefined}
               className="sc-boton"
-              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${agotado ? ", hoy no hay" : ""}`}
+              aria-label={`${marcaAparte(o) ? `${marcaAparte(o)}, ` : ""}${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -117,10 +117,15 @@ export default function EligeAqui({
                     ★ Más barato {comparable.u === "unidad" ? "por unidad" : `por ${comparable.u === "kg" ? "kilo" : "litro"}`}
                   </span>
                 )}
+                {/* La marca primero: es lo que la familia reconoce (crítica 2026-12-07).
+                    Si el nombre de la tienda ya la trae, no se repite. */}
+                {marcaAparte(o) && (
+                  <span style={{ fontSize: 14, fontWeight: 700, color: color.tinta, lineHeight: 1.25 }}>{marcaAparte(o)}</span>
+                )}
                 <span
                   style={{
                     fontSize: 14,
-                    fontWeight: 500,
+                    fontWeight: marcaAparte(o) ? 400 : 500,
                     color: color.tinta,
                     lineHeight: 1.3,
                     display: "-webkit-box",
@@ -216,4 +221,12 @@ export function NotaOpcion({ nota }: { nota?: { texto: string; tono: "bien" | "f
       {nota.texto}
     </span>
   );
+}
+
+// La marca va en su renglón solo si el nombre no la dice ya («Leche Gloria…»).
+function marcaAparte(o: { nombre?: string; marca?: string }): string | undefined {
+  const marca = o.marca?.trim();
+  if (!marca) return undefined;
+  const limpio = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return o.nombre && limpio(o.nombre).includes(limpio(marca)) ? undefined : marca;
 }
