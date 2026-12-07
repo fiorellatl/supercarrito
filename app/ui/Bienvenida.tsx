@@ -522,7 +522,7 @@ export default function Bienvenida({
         <div className="sc-k-toldo-in">
           <span className="sc-k-logo">
             {/* Al abrir, el check cae sobre la i: el único momento de marca del inicio. */}
-            <Listaza px={20} claro momento="entra" />
+            <Listaza px={26} claro momento="entra" />
           </span>
           {botonCuenta}
         </div>
