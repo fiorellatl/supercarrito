@@ -28,8 +28,14 @@ export default function Chequeo({ pepas, nadaSuma }: { pepas: Pepa[]; nadaSuma?:
   const [abierta, setAbierta] = useState(false);
   const llenas = pepas.filter((p) => p.ok).length;
   const todo = llenas === pepas.length && !nadaSuma;
-  const titulo = nadaSuma ? "Todavía no se puede pedir" : todo ? "Listo para pedir" : `${llenas} de ${pepas.length} listos`;
-  const primeraFalta = pepas.find((p) => !p.ok)?.falta;
+  // Sin «3 de 4 listos»: al lado de «4 productos» se leía como el mismo número
+  // que no cuadra (crítica de diseño, 2026-12-07). Se dice qué falta.
+  const titulo = nadaSuma ? "Todavía no se puede pedir" : todo ? "Listo para pedir" : "Antes de pedir";
+  const pendientes = pepas.filter((p) => !p.ok);
+  const mayuscula = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const primeraFalta = pendientes[0]?.falta
+    ? `${mayuscula(pendientes[0].falta)}${pendientes.length > 1 ? `, y ${pendientes.length - 1} cosa${pendientes.length > 2 ? "s" : ""} más` : ""}.`
+    : undefined;
 
   return (
     <div style={{ marginBottom: 10 }}>
@@ -52,7 +58,7 @@ export default function Chequeo({ pepas, nadaSuma }: { pepas: Pepa[]; nadaSuma?:
             {titulo}
           </span>
           <span style={{ ...lapiz, display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {nadaSuma && !primeraFalta ? "Todavía nada suma al total." : primeraFalta ? `Falta: ${primeraFalta}` : "Todo listo para pedir."}
+            {nadaSuma && !primeraFalta ? "Todavía nada suma al total." : primeraFalta ? primeraFalta : "Todo listo para pedir."}
           </span>
         </span>
         <span aria-hidden style={{ ...lapiz, fontSize: 18, display: "inline-block", transform: abierta ? "rotate(90deg)" : undefined }}>›</span>

@@ -70,7 +70,7 @@ export type EstadoComparar =
 
 // Otra marca del mismo tipo cuando la tuya no está allá (lib/comparar.ts).
 type PorMedida = { precio: number; medida: "kg" | "L" | "un" };
-type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida };
+type Corto = { tipo: string; corto: string; cortoAlla: string; aca?: PorMedida; alla?: PorMedida; pagaAca?: number; pagaAlla?: number };
 export type OtraMarca = Partial<Corto> & {
   sku: string;
   nombre: string;
@@ -103,9 +103,15 @@ export function franja(desde?: string, hasta?: string): string | null {
       : dia === lima(Date.now() + 864e5)
         ? "mañana"
         : new Date(`${dia}T12:00:00`).toLocaleDateString("es-PE", { weekday: "long", day: "numeric" });
-  // «17:00:59» es el final de la franja de las 4: se lee como «5 pm».
+  // «17:00:59» es el final de la franja de las 4: se lee como «5 pm». Y
+  // «19:59» es el final de la de las 7: «7–8 pm», no «7–7:59 pm» (2026-12-07).
+  const fin = (iso: string) => {
+    if (iso.slice(14, 16) !== "59") return iso;
+    const hora = (Number(iso.slice(11, 13)) + 1) % 24;
+    return `${iso.slice(0, 11)}${String(hora).padStart(2, "0")}:00${iso.slice(16)}`;
+  };
   return hasta
-    ? `${cuando} ${h(desde)}–${h(hasta)} ${pm(hasta)}`
+    ? `${cuando} ${h(desde)}–${h(fin(hasta))} ${pm(fin(hasta))}`
     : `${cuando} ${h(desde)} ${pm(desde)}`;
 }
 
@@ -230,6 +236,7 @@ export function TuTienda({
   envio: EstadoEnvio;
   onCambiarTienda: () => void;
 }) {
+  const [detalle, setDetalle] = useState(false);
   const conEnvio = envio.tipo === "listo" && distrito !== OTRO_DISTRITO;
   const conPrime = conEnvio && envio.tipo === "listo" && envio.precio > 0 && !!prime?.aplica;
   const cobroEnvio = conEnvio && envio.tipo === "listo" && !conPrime ? envio.precio : 0;
@@ -317,11 +324,6 @@ export function TuTienda({
           )
         }
       />
-      {conEnvio && envio.tipo === "listo" && franja(envio.desde, envio.hasta) && (
-        <p style={{ ...lapiz, margin: "0 0 2px" }}>
-          Primer horario: {franja(envio.desde, envio.hasta)}. El horario que prefieras lo eliges en {cadena} al pagar.
-        </p>
-      )}
       {envio.tipo === "no-llega" && distrito !== OTRO_DISTRITO && (
         <p style={{ ...lapiz, margin: "0 0 2px" }}>{cadena} no llega a tu dirección. Puedes recogerlo gratis en la tienda.</p>
       )}
@@ -353,28 +355,54 @@ export function TuTienda({
                     : "El envío lo ves al pagar"}
         {!precioDeTienda && " · lo confirma la tienda"}
       </p>
-      {conTarjeta && (
-        <div
-          style={{
-            marginTop: 10,
-            padding: "10px 12px",
-            borderRadius: 12,
-            background: color.papel2,
-            border: `1.5px dashed ${color.renglon}`,
-          }}
-        >
-          <Fila
-            izquierda={<span style={{ fontWeight: 700 }}>Con tu {conTarjeta.tarjeta}</span>}
-            derecha={<span style={{ ...plata, fontWeight: 700 }}>−{soles(conTarjeta.ahorro)}</span>}
-          />
+      {/* Prime en una línea, la que cambia algo hoy (crítica 2026-12-07). */}
+      {prime && !prime.aplica && conEnvio && envio.tipo === "listo" && envio.precio > 0 && (prime.faltan ?? 0) > 0 && (
+        <p style={{ margin: "6px 0 0", fontSize: 13.5, color: color.tinta }}>
+          Te faltan {soles(prime.faltan ?? 0)} para el envío gratis de Prime.
+        </p>
+      )}
+      {children && <div style={{ marginTop: 14 }}>{children}</div>}
+      {/* Lo demás, a un toque: la tarjeta solo lleva lo que decide la compra. */}
+      <button
+        type="button"
+        onClick={() => setDetalle((x) => !x)}
+        aria-expanded={detalle}
+        style={{ ...enlace, ...lapiz, minHeight: 44, marginTop: 4 }}
+      >
+        {detalle ? "Ocultar el detalle ▴" : "Ver el detalle ▾"}
+      </button>
+      {detalle && (
+        <div style={{ display: "grid", gap: 8, paddingBottom: 4 }}>
           <p style={{ ...lapiz, margin: 0 }}>
-            En {conTarjeta.productos} {conTarjeta.productos === 1 ? "producto" : "productos"} con precio especial.{" "}
-            {cadena} te lo descuenta al pagar con ella.
+            El horario y el pago los eliges en {cadena}.
+            {tienda ? ` Para que te cobren estos precios, elige ${tienda.nombre}.` : ""}
           </p>
+          {conEnvio && envio.tipo === "listo" && franja(envio.desde, envio.hasta) && (
+            <p style={{ ...lapiz, margin: 0 }}>Primer horario: {franja(envio.desde, envio.hasta)}.</p>
+          )}
+          {conTarjeta && (
+            <div
+              style={{
+                padding: "10px 12px",
+                borderRadius: 12,
+                background: color.papel2,
+                border: `1.5px dashed ${color.renglon}`,
+              }}
+            >
+              <Fila
+                izquierda={<span style={{ fontWeight: 700 }}>Con tu {conTarjeta.tarjeta}</span>}
+                derecha={<span style={{ ...plata, fontWeight: 700 }}>−{soles(conTarjeta.ahorro)}</span>}
+              />
+              <p style={{ ...lapiz, margin: 0 }}>
+                En {conTarjeta.productos} {conTarjeta.productos === 1 ? "producto" : "productos"} con precio especial.{" "}
+                {cadena} te lo descuenta al pagar con ella.
+              </p>
+            </div>
+          )}
+          {/* «Te faltan…» ya está arriba: aquí no se repite. */}
+          {prime && <TuPrime prime={prime} conEnvio={conEnvio && envio.tipo === "listo" && envio.precio > 0 && prime.aplica} />}
         </div>
       )}
-      {prime && <TuPrime prime={prime} conEnvio={conEnvio && envio.tipo === "listo" && envio.precio > 0} />}
-      {children && <div style={{ marginTop: 14 }}>{children}</div>}
     </div>
   );
 }
@@ -398,7 +426,6 @@ function TuPrime({ prime, conEnvio }: { prime: ConPrime; conEnvio: boolean }) {
     <section
       aria-label="Tu Wong Prime"
       style={{
-        marginTop: 10,
         padding: "10px 12px",
         borderRadius: 12,
         background: color.papel2,
@@ -532,11 +559,24 @@ export function OtraTienda({
   // Lo que cambia allá, corto (Fiore, 2026-12-06: «está muy cargado»): una
   // fila por producto, lo que va allá arriba y lo que reemplaza abajo, con la
   // diferencia por kilo. La de otra marca se toca para cambiarla.
-  const delta = (aca?: PorMedida, alla?: PorMedida) => {
-    if (!aca || !alla || aca.medida !== alla.medida) return undefined;
+  // La diferencia como la piensa la familia (crítica de diseño, 2026-12-07):
+  // primero por lo que se lleva («S/ 2.00 más»), y debajo por kilo o litro.
+  const diferenciaPorMedida = (aca?: PorMedida, alla?: PorMedida) => {
+    if (!aca || !alla || aca.medida !== alla.medida || alla.medida === "un") return undefined;
     const d = Math.round((alla.precio - aca.precio) * 100) / 100;
-    const por = alla.medida === "un" ? "c/u" : `el ${alla.medida}`;
-    return Math.abs(d) < 0.01 ? `mismo precio ${por}` : `${d < 0 ? "−" : "+"}${soles(Math.abs(d))} ${por}`;
+    return Math.abs(d) < 0.01 ? undefined : `${soles(Math.abs(d))} ${d < 0 ? "menos" : "más"} el ${alla.medida}`;
+  };
+  const delta = (pagaAca?: number, pagaAlla?: number, aca?: PorMedida, alla?: PorMedida) => {
+    if (pagaAca == null || pagaAlla == null) {
+      // Sin lo que cuesta la línea, al menos por medida.
+      return { principal: diferenciaPorMedida(aca, alla), detalle: undefined, masBarato: !!aca && !!alla && alla.precio < aca.precio };
+    }
+    const d = Math.round((pagaAlla - pagaAca) * 100) / 100;
+    return {
+      principal: Math.abs(d) < 0.01 ? "mismo precio" : `${soles(Math.abs(d))} ${d < 0 ? "menos" : "más"}`,
+      detalle: diferenciaPorMedida(aca, alla),
+      masBarato: d < 0,
+    };
   };
   const cambios = [
     ...otrasMarcas.map((o) => ({
@@ -545,8 +585,7 @@ export function OtraTienda({
       cortoAlla: o.cortoAlla ?? o.otro,
       corto: o.corto ?? o.nombre,
       tipo: o.tipo,
-      delta: delta(o.aca, o.alla),
-      masBarato: !!o.aca && !!o.alla && o.alla.precio < o.aca.precio,
+      ...(({ principal, detalle, masBarato }) => ({ delta: principal, detalle, masBarato }))(delta(o.pagaAca, o.pagaAlla, o.aca, o.alla)),
       otra: o as OtraMarca | undefined,
     })),
     ...parecidos.map((p) => ({
@@ -555,11 +594,19 @@ export function OtraTienda({
       cortoAlla: p.cortoAlla ?? p.otro,
       corto: p.corto ?? p.nombre,
       tipo: p.tipo,
-      delta: delta(p.aca, p.alla),
-      masBarato: !!p.aca && !!p.alla && p.alla.precio < p.aca.precio,
+      ...(({ principal, detalle, masBarato }) => ({ delta: principal, detalle, masBarato }))(delta(p.pagaAca, p.pagaAlla, p.aca, p.alla)),
       otra: undefined as OtraMarca | undefined,
     })),
   ];
+  // Cuántos cambios trae el «menos»: se dice al lado del titular.
+  const conCambios =
+    parecidos.length && otrasMarcas.length
+      ? `con ${cambios.length} cambios de marca o tamaño`
+      : otrasMarcas.length
+        ? `con ${otrasMarcas.length} de otra marca`
+        : parecidos.length
+          ? `con ${parecidos.length} de otro tamaño`
+          : "";
 
   const cuenta = (
     <>
@@ -583,23 +630,16 @@ export function OtraTienda({
         <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{otra}</span>
         {comparados > 0 && (
           <>
-            <span>Iguales ({comparados})</span>
+            <span>Igual en los dos ({comparados})</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.iguales ?? origen.total)}</span>
             <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.iguales ?? destino.total)}</span>
           </>
         )}
-        {parecidos.length > 0 && (
+        {cambios.length > 0 && (
           <>
-            <span>Otro tamaño ({parecidos.length})</span>
-            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.parecidos ?? 0)}</span>
-            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.parecidos ?? 0)}</span>
-          </>
-        )}
-        {otrasMarcas.length > 0 && (
-          <>
-            <span>Otra marca ({otrasMarcas.length})</span>
-            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(origen.otraMarca ?? 0)}</span>
-            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(destino.otraMarca ?? 0)}</span>
+            <span>Con cambios ({cambios.length})</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap" }}>{soles(redondo((origen.parecidos ?? 0) + (origen.otraMarca ?? 0)))}</span>
+            <span style={{ textAlign: "right", whiteSpace: "nowrap", color: color.tinta }}>{soles(redondo((destino.parecidos ?? 0) + (destino.otraMarca ?? 0)))}</span>
           </>
         )}
         {conEnvio && (
@@ -634,10 +674,11 @@ export function OtraTienda({
                       {c.tipo ? `${c.tipo} · ` : ""}
                       {c.marca ? "otra marca" : "otro tamaño"}
                     </span>
-                    {c.delta && <span style={{ whiteSpace: "nowrap", color: c.masBarato ? color.tinta : color.lapiz }}>{c.delta}</span>}
+                    {c.delta && <span style={{ whiteSpace: "nowrap", fontWeight: 600, color: c.masBarato ? color.tinta : color.lapiz }}>{c.delta}</span>}
                   </span>
                   <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: color.tinta, margin: "1px 0" }}>{c.cortoAlla}</span>
                   <span style={{ ...lapiz, display: "block", fontSize: 13 }}>en vez de {c.corto}</span>
+                  {c.detalle && <span style={{ ...lapiz, display: "block", fontSize: 12.5 }}>({c.detalle})</span>}
                 </span>
                 {c.otra && onOtraMarca && <span aria-hidden style={{ ...lapiz, fontSize: 20, lineHeight: 1 }}>›</span>}
               </>
@@ -810,7 +851,11 @@ export function OtraTienda({
       <div style={tarjeta(true)}>
         {hojas}
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ flex: 1, minWidth: 0, fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
+            {/* El «menos» dice de dónde sale: si trae cambios, cuántos (crítica 2026-12-07). */}
+            {masBarata && conCambios && <span style={{ ...lapiz, display: "block", fontSize: 13 }}>{conCambios}</span>}
+          </span>
           {/* Lo que conviene, encerrado a lápiz como en una boleta (2026-12-05). */}
           {masBarata ? (
             <Circulo>
