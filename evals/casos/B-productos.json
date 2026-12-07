@@ -434,6 +434,51 @@
    "por_que": "PO 2026-12-06: quien busca atún busca latas de atún. Regla general: base antes que derivado, versión de siempre antes que la especial."
   },
   {
+   "id": "B-079",
+   "titulo": "«pan» es pan francés, no un brioche",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "pan"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^pan franc",
+      "noNombre": "brioche|hamburguesa|panet[oó]n|dulce|croissant"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: en Lima «pan» es pan francés; después el de molde y luego el congelado. Antes salía un brioche de hamburguesa."
+  },
+  {
+   "id": "B-080",
+   "titulo": "«pan» en Metro también es pan francés",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "pan",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "^pan franc",
+      "noNombre": "brioche|hamburguesa|panet[oó]n|dulce|croissant"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: en Lima «pan» es pan francés; después el de molde y luego el congelado. Antes salía un brioche de hamburguesa."
+  },
+  {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",
    "capa": "tienda",

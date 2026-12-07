@@ -1,0 +1,189 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20frances&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T01:46:36.929Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "8592",
+    "productName": "Pan Frances Pre-Cocido Don Mamino Contenido 5 Unidades",
+    "brand": "Don Mamino",
+    "linkText": "pan-frances-pre-cocido-don-mamino-contenido-5-unidades",
+    "link": "/pan-frances-pre-cocido-don-mamino-contenido-5-unidades/p",
+    "productReference": "547191",
+    "categories": [
+     "/Desayuno/Panes y Tortillas Empacadas/Panes Embolsados Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "8680",
+      "name": "Pan Frances Pre-Cocido Don Mamino Contenido 5 Unidades",
+      "measurementUnit": "un",
+      "ean": "7752093000834",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480288/547191-01-6712.jpg?v=637695748804270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037735",
+    "productName": "Pan Francés Especial 5un",
+    "brand": "Wong",
+    "linkText": "pan-franc-s-especial-5un-1003196",
+    "link": "/pan-franc-s-especial-5un-1003196/p",
+    "productReference": "1003196",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Tradicionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39273401",
+      "name": "Pan Francés Especial 5un",
+      "measurementUnit": "un",
+      "ean": "2050044276938",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672482/Pan-Franc-s-Especial-5un-1-351660495.jpg?v=638345434400470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.24,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "958762",
+    "productName": "Pan Francés Precocido Cuisine & Co 6un",
+    "brand": "Cuisine & Co",
+    "linkText": "pan-frances-precocido-cuisine-co-6un-948577",
+    "link": "/pan-frances-precocido-cuisine-co-6un-948577/p",
+    "productReference": "948577",
+    "categories": [
+     "/Congelados/Masas y Bocaditos/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39199075",
+      "name": "Pan Francés Precocido Cuisine & Co 6un",
+      "measurementUnit": "un",
+      "ean": "2050044067703",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/603296/Pan-Franc-s-Precocido-Cuisine-Co-6un-1-243487499.jpg?v=638060532538400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "560558",
+    "productName": "Pan Francés Precocido 10un",
+    "brand": "Genérico",
+    "linkText": "pan-franc-s-precocido-10un-791753-2",
+    "link": "/pan-franc-s-precocido-10un-791753-2/p",
+    "productReference": "791753",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39158361",
+      "name": "Pan Francés Precocido 10un",
+      "measurementUnit": "un",
+      "ean": "2050043756905",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/672414/Pan-Franc-s-Precocido-10un-1-147358607.jpg?v=638345434128330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1090458",
+    "productName": "Pan Francés Precocido Wong 10un",
+    "brand": "Wong",
+    "linkText": "pan-franc-s-precocido-wong-10un-1043109",
+    "link": "/pan-franc-s-precocido-wong-10un-1043109/p",
+    "productReference": "1043109",
+    "categories": [
+     "/Panadería y Pastelería/La Panadería/Panes Embolsados/"
+    ],
+    "items": [
+     {
+      "itemId": "39326008",
+      "name": "Pan Francés Precocido Wong 10un",
+      "measurementUnit": "un",
+      "ean": "2050044415863",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/789086/PAN-FRANCES-PRECOCIDO-X10-UN-PRV-WONG-1-351705058.jpg?v=638924313672730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
