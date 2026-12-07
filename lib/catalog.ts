@@ -46,6 +46,11 @@ export type ProductoWong = {
   conTarjeta?: ConTarjeta[];
   url?: string; // enlace al producto
 
+  // Palabras que la familia escribió y este producto no dice, ni en su nombre,
+  // ni en su marca, ni en su sección («leche evaporada gloria» → Laive: «gloria»).
+  // Se le dice en la línea: nunca cambiamos lo pedido en silencio (2026-12-07).
+  noVi?: string[];
+
   motivo?: string; // por qué no se encontró (debug / QA)
   proveedor?: "fake" | CadenaId; // de dónde salió el dato (debug)
   degradado?: boolean; // true si Wong no respondió: no sabemos si existe, no que no exista

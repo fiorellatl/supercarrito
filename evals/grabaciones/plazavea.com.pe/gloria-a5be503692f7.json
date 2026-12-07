@@ -1,0 +1,974 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/category-1/lacteos-y-huevos/category-2/leche/brand/gloria?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:28.277Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "100990618",
+    "productName": "Leche Reconstituida Entera GLORIA Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-reconstituida-entera-gloria-lata-390g-paquete-6un-20402655",
+    "link": "/leche-reconstituida-entera-gloria-lata-390g-paquete-6un-20402655/p",
+    "productReference": "20402655",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11359692",
+      "name": "Leche Reconstituida Entera GLORIA Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271034098",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36336931/20402655.jpg?v=639268160104170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 24.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101021454",
+    "productName": "Leche UHT GLORIA Zero Lacto Caja 946ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-zero-lacto-caja-946ml-paquete-3un-20402671",
+    "link": "/leche-uht-gloria-zero-lacto-caja-946ml-paquete-3un-20402671/p",
+    "productReference": "20402671",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "11390026",
+      "name": "Leche UHT GLORIA Zero Lacto Caja 946ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7751271034654",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081609/20402671.jpg?v=639177613370900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101021448",
+    "productName": "Leche Light GLORIA Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-light-gloria-lata-390g-paquete-6un-20402667",
+    "link": "/leche-light-gloria-lata-390g-paquete-6un-20402667/p",
+    "productReference": "20402667",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11390020",
+      "name": "Leche Light GLORIA Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271034142",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36336932/20402667.jpg?v=639268160108670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100989905",
+    "productName": "Leche GLORIA Zero Lacto Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-gloria-zero-lacto-lata-390g-paquete-6un-20402677",
+    "link": "/leche-gloria-zero-lacto-lata-390g-paquete-6un-20402677/p",
+    "productReference": "20402677",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11358979",
+      "name": "Leche GLORIA Zero Lacto Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271033664",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081604/20402677.jpg?v=639177613288370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11358979"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.40"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Pay-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11358979"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.40"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11358979"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.40"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11358979"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3411",
+    "productName": "Leche Entera UHT GLORIA Caja 946ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-entera-pack-3un-x-1l",
+    "link": "/leche-uht-gloria-entera-pack-3un-x-1l/p",
+    "productReference": "929548",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "3701",
+      "name": "Leche Entera UHT GLORIA Caja 946ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7751271019972",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081441/929548.jpg?v=639177601042600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.2,
+         "ListPrice": 18.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99930528",
+    "productName": "Leche Entera UHT GLORIA Bolsa 800ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-entera-uht-gloria-bolsa-800ml-paquete-3un-20198435",
+    "link": "/leche-entera-uht-gloria-bolsa-800ml-paquete-3un-20198435/p",
+    "productReference": "20198435",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "10020839",
+      "name": "Leche Entera UHT GLORIA Bolsa 800ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7751271028769",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081461/20198435.jpg?v=639177601604100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.4,
+         "ListPrice": 13.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3649",
+    "productName": "Leche Entera UHT GLORIA Caja 946ml",
+    "brand": "GLORIA",
+    "linkText": "leche-gloria-entera-uhtcon-vitamina-a-cy-d-caja-1l",
+    "link": "/leche-gloria-entera-uhtcon-vitamina-a-cy-d-caja-1l/p",
+    "productReference": "358217",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "3533",
+      "name": "Leche Entera UHT GLORIA Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271019545",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081437/358217.jpg?v=639177600896330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 6.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101001962",
+    "productName": "Leche UHT GLORIA Zero Lacto Caja 946ml",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-zero-lacto-caja-946ml-20402656",
+    "link": "/leche-uht-gloria-zero-lacto-caja-946ml-20402656/p",
+    "productReference": "20402656",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11370895",
+      "name": "Leche UHT GLORIA Zero Lacto Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271033626",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081607/20402656.jpg?v=639177613333400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.4,
+         "ListPrice": 6.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3847",
+    "productName": "Leche Light UHT GLORIA Caja 946ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-light-pack-3un-x-1l",
+    "link": "/leche-uht-gloria-light-pack-3un-x-1l/p",
+    "productReference": "919289",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "3112",
+      "name": "Leche Light UHT GLORIA Caja 946ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081436/919289.jpg?v=639177600876530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101021451",
+    "productName": "Leche Evaporada Entera GLORIA Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-evaporada-entera-gloria-lata-390g-paquete-6un-20402648",
+    "link": "/leche-evaporada-entera-gloria-lata-390g-paquete-6un-20402648/p",
+    "productReference": "20402648",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11390023",
+      "name": "Leche Evaporada Entera GLORIA Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271034128",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081598/20402648.jpg?v=639177613207200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 23.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101721996",
+    "productName": "Leche Light GLORIA Zero Lacto Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-light-gloria-zero-lacto-lata-390g-paquete-6un-20566576",
+    "link": "/leche-light-gloria-zero-lacto-lata-390g-paquete-6un-20566576/p",
+    "productReference": "20566576",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "12101168",
+      "name": "Leche Light GLORIA Zero Lacto Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271038461",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36336945/20566576.jpg?v=639268160202030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 27,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100939665",
+    "productName": "Leche sin Lactosa UHT Descremada GLORIA Slim Triple Zero Caja 946ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-sin-lactosa-uht-descremada-gloria-slim-triple-zero-caja-946ml-paquete-3un-20394568",
+    "link": "/leche-sin-lactosa-uht-descremada-gloria-slim-triple-zero-caja-946ml-paquete-3un-20394568/p",
+    "productReference": "20394568",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "11298851",
+      "name": "Leche sin Lactosa UHT Descremada GLORIA Slim Triple Zero Caja 946ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7751271034678",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081585/20394568.jpg?v=639177613025030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102056235",
+    "productName": "Leche con Miel de Abeja GLORIA Niños Lata 390g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-con-miel-de-abeja-gloria-ninos-lata-390g-paquete-6un-20632854",
+    "link": "/leche-con-miel-de-abeja-gloria-ninos-lata-390g-paquete-6un-20632854/p",
+    "productReference": "20632854",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "12390442",
+      "name": "Leche con Miel de Abeja GLORIA Niños Lata 390g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081711/20632854.jpg?v=639177617136330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 25.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101021388",
+    "productName": "Leche Reconstituida Entera GLORIA Lata 390g",
+    "brand": "GLORIA",
+    "linkText": "leche-reconstituida-entera-gloria-lata-390g-20402646",
+    "link": "/leche-reconstituida-entera-gloria-lata-390g-20402646/p",
+    "productReference": "20402646",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11389960",
+      "name": "Leche Reconstituida Entera GLORIA Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034081",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081589/20402646.jpg?v=639177613086130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.1,
+         "ListPrice": 4.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100504813",
+    "productName": "Leche Entera Reconstituida GLORIA Lata 170g Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-entera-reconstituida-gloria-lata-170g-paquete-6un-20289770",
+    "link": "/leche-entera-reconstituida-gloria-lata-170g-paquete-6un-20289770/p",
+    "productReference": "20289770",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "10723768",
+      "name": "Leche Entera Reconstituida GLORIA Lata 170g Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271032674",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081505/20289770.jpg?v=639177602807670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101033601",
+    "productName": "Leche Reconstituida Entera GLORIA Lata 390g Paquete 12un",
+    "brand": "GLORIA",
+    "linkText": "leche-reconstituida-entera-gloria-lata-390g-paquete-12un-20422491",
+    "link": "/leche-reconstituida-entera-gloria-lata-390g-paquete-12un-20422491/p",
+    "productReference": "20422491",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Evaporada y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "11402018",
+      "name": "Leche Reconstituida Entera GLORIA Lata 390g Paquete 12un",
+      "measurementUnit": "un",
+      "ean": "7751271034104",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081620/20422491.jpg?v=639177613517200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45,
+         "ListPrice": 45,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101624847",
+    "productName": "Leche UHT GLORIA Niños Sabor a Chocolate Caja 180ml Paquete 6un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-ninos-sabor-a-chocolate-caja-180ml-paquete-6un-20561336",
+    "link": "/leche-uht-gloria-ninos-sabor-a-chocolate-caja-180ml-paquete-6un-20561336/p",
+    "productReference": "20561336",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Chocolatada/"
+    ],
+    "items": [
+     {
+      "itemId": "12010297",
+      "name": "Leche UHT GLORIA Niños Sabor a Chocolate Caja 180ml Paquete 6un",
+      "measurementUnit": "un",
+      "ean": "7751271035866",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081670/20561336.jpg?v=639177614091730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.4,
+         "ListPrice": 10.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100939666",
+    "productName": "Leche sin Lactosa UHT Descremada GLORIA Slim Triple Zero Caja 946ml",
+    "brand": "GLORIA",
+    "linkText": "leche-sin-lactosa-uht-descremada-gloria-slim-triple-zero-caja-946ml-20394566",
+    "link": "/leche-sin-lactosa-uht-descremada-gloria-slim-triple-zero-caja-946ml-20394566/p",
+    "productReference": "20394566",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "11298852",
+      "name": "Leche sin Lactosa UHT Descremada GLORIA Slim Triple Zero Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "7751271034043",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081586/20394566.jpg?v=639177613032570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.4,
+         "ListPrice": 6.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101560265",
+    "productName": "Leche UHT GLORIA Zero Lacto Bolsa 800ml Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-zero-lacto-bolsa-800ml-paquete-3un-20506325",
+    "link": "/leche-uht-gloria-zero-lacto-bolsa-800ml-paquete-3un-20506325/p",
+    "productReference": "20506325",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "11935898",
+      "name": "Leche UHT GLORIA Zero Lacto Bolsa 800ml Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "7751271037709",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36336935/20506325.jpg?v=639268160121930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3386",
+    "productName": "Leche Ligh UHT GLORIA UHT Caja 946ml",
+    "brand": "GLORIA",
+    "linkText": "leche-gloria-fresca-light-uht-caja-1l",
+    "link": "/leche-gloria-fresca-light-uht-caja-1l/p",
+    "productReference": "665063",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "3109",
+      "name": "Leche Ligh UHT GLORIA UHT Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081438/665063.jpg?v=639177600937400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.4,
+         "ListPrice": 6.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3429",
+    "productName": "Crema de leche GLORIA Repostería Bolsa 946ml",
+    "brand": "GLORIA",
+    "linkText": "crema-de-leche-gloria-reposteria-bolsa-946ml-971923",
+    "link": "/crema-de-leche-gloria-reposteria-bolsa-946ml-971923/p",
+    "productReference": "971923",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Crema de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "3800",
+      "name": "Crema de leche GLORIA Repostería Bolsa 946ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36399592/971923.jpg?v=639274167017900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3385",
+    "productName": "Leche Chocolatada UHT GLORIA Caja 946ml",
+    "brand": "GLORIA",
+    "linkText": "leche-gloria-chocolatada-uht-caja-1l",
+    "link": "/leche-gloria-chocolatada-uht-caja-1l/p",
+    "productReference": "664189",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Chocolatada/"
+    ],
+    "items": [
+     {
+      "itemId": "3108",
+      "name": "Leche Chocolatada UHT GLORIA Caja 946ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081443/664189.jpg?v=639177601097800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99930526",
+    "productName": "Leche Entera UHT GLORIA Bolsa 800ml",
+    "brand": "GLORIA",
+    "linkText": "leche-entera-uht-gloria-bolsa-800ml-20198432",
+    "link": "/leche-entera-uht-gloria-bolsa-800ml-20198432/p",
+    "productReference": "20198432",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "10020837",
+      "name": "Leche Entera UHT GLORIA Bolsa 800ml",
+      "measurementUnit": "un",
+      "ean": "7751271028400",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081458/20198432.jpg?v=639177601541630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4053",
+    "productName": "Leche UHT GLORIA Niños DHA Caja 1L Paquete 3un",
+    "brand": "GLORIA",
+    "linkText": "leche-uht-gloria-ninos-pack-3un-x-1l",
+    "link": "/leche-uht-gloria-ninos-pack-3un-x-1l/p",
+    "productReference": "20083790",
+    "categories": [
+     "/Lácteos y Huevos/Leche/Leche Fresca y UHT Larga Vida/"
+    ],
+    "items": [
+     {
+      "itemId": "4544",
+      "name": "Leche UHT GLORIA Niños DHA Caja 1L Paquete 3un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35081440/20083790.jpg?v=639177601016070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

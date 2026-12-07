@@ -43,7 +43,11 @@ export default function LineaCarrito({
   conTarjeta,
   cadena = "tu supermercado",
   vt,
+  noVi,
 }: {
+  // Palabras que la familia escribió y el producto propuesto no dice («gloria»,
+  // «integral»): se avisan, porque nunca cambiamos lo pedido en silencio.
+  noVi?: string[];
   vt?: string; // nombre de transición de la foto (viaja a la hoja de elegir)
   cadena?: string; // el súper de la familia: «buscando en Metro…», no siempre Wong
   // El precio con la tarjeta de la familia, tal como lo publica la tienda.
@@ -260,6 +264,12 @@ export default function LineaCarrito({
             }}
           >
             para {ingrediente}
+          </div>
+        )}
+
+        {producto && noVi && noVi.length > 0 && (
+          <div style={{ ...lapiz, fontSize: 13, color: color.ladrillo, marginTop: 2 }}>
+            no vi {noVi.map((w) => `«${w}»`).join(" ni ")} en {cadena}
           </div>
         )}
 

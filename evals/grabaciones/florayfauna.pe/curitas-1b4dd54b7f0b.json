@@ -1,0 +1,873 @@
+{
+ "url": "https://www.florayfauna.pe/api/io/_v/api/intelligent-search/product_search/?query=curitas&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:28.841Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "29",
+    "productName": "Rosquitas de Avena y Anís La purita 80 g",
+    "brand": "LA PURITA",
+    "linkText": "rosquitas-de-avena-y-anis-80gr-la-purit",
+    "link": "/rosquitas-de-avena-y-anis-80gr-la-purit/p",
+    "productReference": "49458",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "27",
+      "name": "Rosquitas De Avena Y Anis 80g La Purita Verdad",
+      "measurementUnit": "un",
+      "ean": "0736684997502",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/169602/49458-1.jpg.jpg?v=639232760054470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.56,
+         "ListPrice": 3.56,
+         "Tax": 0.64,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "44",
+    "productName": "Hojuelas de Avena Sin Gluten La Purita 800 g",
+    "brand": "LA PURITA",
+    "linkText": "hojuelas-de-avena-sin-gluten-800gr-la-pu",
+    "link": "/hojuelas-de-avena-sin-gluten-800gr-la-pu/p",
+    "productReference": "50439",
+    "categories": [
+     "/Abarrotes/Cereales, Avenas & Granolas/Hojuelas De Avena/"
+    ],
+    "items": [
+     {
+      "itemId": "42",
+      "name": "Hojuelas de Avena Sin Gluten La Purita 800 g",
+      "measurementUnit": "un",
+      "ean": "736684997632",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165445/Hojuelas-De-Avena-Sin-Gluten-La-Purita-800-G.png?v=638621887237170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.68,
+         "ListPrice": 15.68,
+         "Tax": 2.82,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "25",
+    "productName": "Mantequilla de Maní La Purita Verdad 410 g",
+    "brand": "LA PURITA",
+    "linkText": "mantequilla-de-mani-430gr-la-purita-verd",
+    "link": "/mantequilla-de-mani-430gr-la-purita-verd/p",
+    "productReference": "47652",
+    "categories": [
+     "/Abarrotes/Mantequillas De Frutos/Mantequillas Saladas/"
+    ],
+    "items": [
+     {
+      "itemId": "23",
+      "name": "Mantequilla de Maní La Purita Verdad 410 g",
+      "measurementUnit": "un",
+      "ean": "0736684998035",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167559/Mantequilla-De-Mani-La-Purita-Verdad-410-G.jpg?v=639135300074770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.8,
+         "ListPrice": 22.8,
+         "Tax": 4.1,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "30",
+    "productName": "Rosquitas de Avena y Cacao La Purita Verdad 80 g",
+    "brand": "LA PURITA",
+    "linkText": "rosquitas-de-avena-y-cacao-80gr-la-purit",
+    "link": "/rosquitas-de-avena-y-cacao-80gr-la-purit/p",
+    "productReference": "49459",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "28",
+      "name": "Rosquitas De Avena Y Cacao 80gr La Purit",
+      "measurementUnit": "un",
+      "ean": "0736684997489",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/169603/49459-1.jpg.jpg?v=639232864209500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.56,
+         "ListPrice": 3.56,
+         "Tax": 0.64,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "105",
+    "productName": "Crisinos de Avena y Ajonjolí La Purita 80 g",
+    "brand": "LA PURITA",
+    "linkText": "crisinos-de-avena-y-ajonjoli-80g-la-puri",
+    "link": "/crisinos-de-avena-y-ajonjoli-80g-la-puri/p",
+    "productReference": "49456",
+    "categories": [
+     "/Abarrotes/Snacks/Crisinos/"
+    ],
+    "items": [
+     {
+      "itemId": "103",
+      "name": "Crisinos De Avena Y Ajonjoli 80g La Puri",
+      "measurementUnit": "un",
+      "ean": "736684997496",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/163573/Crisinos-De-Avena-Y-Ajonjoli-La-Purita-80-G.jpg?v=639086623486200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.56,
+         "ListPrice": 3.56,
+         "Tax": 0.64,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9238",
+    "productName": "Extracto de Vainilla La Purita Verdad 30 ml",
+    "brand": "LA PURITA",
+    "linkText": "extracto-de-vainilla-la-purita-verdad-30-ml",
+    "link": "/extracto-de-vainilla-la-purita-verdad-30-ml/p",
+    "productReference": "62003",
+    "categories": [
+     "/Abarrotes/Repostería/Extractos De Vainilla/"
+    ],
+    "items": [
+     {
+      "itemId": "9228",
+      "name": "Extracto de Vainilla La Purita Verdad 30 ml",
+      "measurementUnit": "un",
+      "ean": "736684998349",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165716/Extracto-de-Vainilla-La-Purita-Verdad-30-ml.png?v=639135296137130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.19,
+         "ListPrice": 26.19,
+         "Tax": 4.71,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3299",
+    "productName": "Galleta de Chocolate con Maní La Purita Verdad 35 g",
+    "brand": "LA PURITA",
+    "linkText": "galleta-choco-mani-35gla-purita-verdad",
+    "link": "/galleta-choco-mani-35gla-purita-verdad/p",
+    "productReference": "34473",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "3297",
+      "name": "Galleta de Chocolate con Maní La Purita Verdad 35 g",
+      "measurementUnit": "un",
+      "ean": "736684998165",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/163574/Galleta-De-Chocolate-Con-Mani-La-Purita-Verdad-35-G.jpg?v=639135287797770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.31,
+         "ListPrice": 3.31,
+         "Tax": 0.6,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10372",
+    "productName": "Sandwich de cacao relleno de maní 6 und",
+    "brand": "LA PURITA",
+    "linkText": "sandwich-de-cacao-relleno-de-mani-6-und",
+    "link": "/sandwich-de-cacao-relleno-de-mani-6-und/p",
+    "productReference": "78882",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "10380",
+      "name": "Sandwich de cacao relleno de maní 6 und",
+      "measurementUnit": "un",
+      "ean": "860012320615",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165964/Sandwich-De-Cacao-Relleno-De-Mani-6-Und.jpg?v=639135292697270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.02,
+         "ListPrice": 16.02,
+         "Tax": 2.88,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105",
+    "productName": "Chocomani La Purita Verdad 1 und",
+    "brand": "LA PURITA",
+    "linkText": "chocomani-1ud-la-purita-verdad",
+    "link": "/chocomani-1ud-la-purita-verdad/p",
+    "productReference": "31858",
+    "categories": [
+     "/Abarrotes/Chocolates/Chocolates/"
+    ],
+    "items": [
+     {
+      "itemId": "1103",
+      "name": "Chocomani La Purita Verdad 1 und",
+      "measurementUnit": "un",
+      "ean": "736684997793",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167845/Chocomani-La-Purita-Verdad-1-Und.jpg?v=639135284018700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.53,
+         "ListPrice": 2.53,
+         "Tax": 0.46,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8220",
+    "productName": "Quinua Pop La Purita Verdad 200gr",
+    "brand": "LA PURITA",
+    "linkText": "quinua-pop-la-purita-verdad-200gr",
+    "link": "/quinua-pop-la-purita-verdad-200gr/p",
+    "productReference": "54962",
+    "categories": [
+     "/Abarrotes/Cereales, Avenas & Granolas/Cereales/"
+    ],
+    "items": [
+     {
+      "itemId": "8215",
+      "name": "Quinua Pop 200gr La Purita Verdad",
+      "measurementUnit": "un",
+      "ean": "860010930267",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165754/Quinua-Pop-La-Purita-Verdad-200Gr.jpg?v=639080985075630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.86,
+         "ListPrice": 11.86,
+         "Tax": 2.13,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3295",
+    "productName": "Galletas de Chocolate La Purita Verdad 35 g",
+    "brand": "LA PURITA",
+    "linkText": "galleta-choco-35gla-purita-verdad",
+    "link": "/galleta-choco-35gla-purita-verdad/p",
+    "productReference": "34474",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "3293",
+      "name": "Galletas de Chocolate La Purita Verdad 35 g",
+      "measurementUnit": "un",
+      "ean": "736684998080",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164542/Galletas-De-Chocolate-La-Purita-Verdad-35-G.jpg?v=639135285831700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.31,
+         "ListPrice": 3.31,
+         "Tax": 0.6,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9243",
+    "productName": "Hojuelas de Avena sin Gluten La Purita Verdad 1.5 kg",
+    "brand": "LA PURITA",
+    "linkText": "hojuelas-de-avena-sin-gluten-la-purita-verdad-1-5-kg",
+    "link": "/hojuelas-de-avena-sin-gluten-la-purita-verdad-1-5-kg/p",
+    "productReference": "61998",
+    "categories": [
+     "/Abarrotes/Cereales, Avenas & Granolas/Hojuelas De Avena/"
+    ],
+    "items": [
+     {
+      "itemId": "9233",
+      "name": "Hojuelas de Avena sin Gluten La Purita Verdad 1.5 kg",
+      "measurementUnit": "un",
+      "ean": "736684997625",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164760/Hojuelas-de-Avena-sin-Gluten-La-Purita-Verdad-1-5-kg.jpg?v=639012684486300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.69,
+         "ListPrice": 26.69,
+         "Tax": 4.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10374",
+    "productName": "Harina de avena gluten free La Purita 800g",
+    "brand": "LA PURITA",
+    "linkText": "harina-de-avena-gluten-free-la-purita-800g",
+    "link": "/harina-de-avena-gluten-free-la-purita-800g/p",
+    "productReference": "78879",
+    "categories": [
+     "/Abarrotes/Repostería/Otras Harinas/"
+    ],
+    "items": [
+     {
+      "itemId": "10382",
+      "name": "Harina de avena Gluten Free La Purita 800g",
+      "measurementUnit": "un",
+      "ean": "761862469403",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165962/Harina-De-Avena-Gluten-Free-La-Purita-800g.jpg?v=639126669903630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8927",
+    "productName": "Mantequilla 100% Mani La Purita Verdad 170 g",
+    "brand": "LA PURITA",
+    "linkText": "mantequilla-100-mani-la-purita-verdad-170-g",
+    "link": "/mantequilla-100-mani-la-purita-verdad-170-g/p",
+    "productReference": "59291",
+    "categories": [
+     "/Abarrotes/Mantequillas De Frutos/Mantequillas Saladas/"
+    ],
+    "items": [
+     {
+      "itemId": "8924",
+      "name": "Mantequilla 100% Mani La Purita Verdad 170 g",
+      "measurementUnit": "un",
+      "ean": "736684998264",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167560/Mantequilla-100--Mani-La-Purita-Verdad-170-G.jpg?v=639135273733670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.08,
+         "ListPrice": 10.08,
+         "Tax": 1.81,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11459",
+    "productName": "Concentrado de bebida de Almendras Vainilla La Purita 2.5lt",
+    "brand": "LA PURITA",
+    "linkText": "concentrado-de-bebida-de-almendras-vainilla-la-purita-2-5lt",
+    "link": "/concentrado-de-bebida-de-almendras-vainilla-la-purita-2-5lt/p",
+    "productReference": "91398",
+    "categories": [
+     "/Abarrotes/Bebidas Vegetales/Bebidas De Almendra/"
+    ],
+    "items": [
+     {
+      "itemId": "11466",
+      "name": "Concentrado de bebida de Almendras Vainilla La Purita 2.5lt",
+      "measurementUnit": "un",
+      "ean": "0761862469779",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/169291/91398--1.png?v=639172258455770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11458",
+    "productName": "Concentrado de bebida de Almendras Chocolate La Purita 2.5lt",
+    "brand": "LA PURITA",
+    "linkText": "concentrado-de-bebida-de-almendras-chocolate-la-purita-2-5lt",
+    "link": "/concentrado-de-bebida-de-almendras-chocolate-la-purita-2-5lt/p",
+    "productReference": "91397",
+    "categories": [
+     "/Abarrotes/Bebidas Vegetales/Bebidas De Almendra/"
+    ],
+    "items": [
+     {
+      "itemId": "11465",
+      "name": "Concentrado de bebida de Almendras Chocolate La Purita 2.5lt",
+      "measurementUnit": "un",
+      "ean": "0761862469786",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/169288/91397--1.png?v=639172256904230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9066",
+    "productName": "Concentrado de Leche de Almendras La Purita Verdad 198 g",
+    "brand": "LA PURITA",
+    "linkText": "concentrado-de-leche-de-almendras-la-purita-verdad-198-g",
+    "link": "/concentrado-de-leche-de-almendras-la-purita-verdad-198-g/p",
+    "productReference": "61050",
+    "categories": [
+     "/Abarrotes/Bebidas Vegetales/Bebidas De Almendra/"
+    ],
+    "items": [
+     {
+      "itemId": "9063",
+      "name": "Concentrado de Leche de Almendras La Purita Verdad 198 g",
+      "measurementUnit": "un",
+      "ean": "736684997601",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165737/Concentrado-de-Leche-de-Almendras-La-Purita-Verdad-170-g.webp?v=639135291453730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9245",
+    "productName": "Pan de molde multisemillas sin gluten La Purita 760 g",
+    "brand": "LA PURITA",
+    "linkText": "pan-de-molde-multisemillas-sin-gluten-la-purita-760-g",
+    "link": "/pan-de-molde-multisemillas-sin-gluten-la-purita-760-g/p",
+    "productReference": "61996",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "9235",
+      "name": "Pan de Molde Multisemillas sin Gluten La Purita 760 g",
+      "measurementUnit": "un",
+      "ean": "752541006934",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164795/Pan-de-Molde-Multisemillas-sin-Gluten-La-Purita-760-g.jpg?v=639199063640300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.17,
+         "ListPrice": 15.17,
+         "Tax": 2.73,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "28",
+    "productName": "Crisinos de Avena y Aacao La Purita Verdad 80 g",
+    "brand": "LA PURITA",
+    "linkText": "crisinos-de-avena-y-cacao-80g-la-purita",
+    "link": "/crisinos-de-avena-y-cacao-80g-la-purita/p",
+    "productReference": "49457",
+    "categories": [
+     "/Abarrotes/Snacks/Crisinos/"
+    ],
+    "items": [
+     {
+      "itemId": "26",
+      "name": "Crisinos De Avena Y Cacao 80g La Purita",
+      "measurementUnit": "un",
+      "ean": "0736684997472",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/159765/Crisinos-de-Avena-y-Aacao-La-Purita-Verdad-80-g-CRISINOS-DE-AVENA-Y-CACAO-80G-LA-PURITA-1-6345.jpg?v=639246749221570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.56,
+         "ListPrice": 3.56,
+         "Tax": 0.64,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10371",
+    "productName": "Sandwich de vainilla relleno de maní 6 und",
+    "brand": "LA PURITA",
+    "linkText": "sandwich-de-vainilla-relleno-de-mani-6-und",
+    "link": "/sandwich-de-vainilla-relleno-de-mani-6-und/p",
+    "productReference": "78883",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "10379",
+      "name": "Sandwich de vainilla relleno de maní 6 und",
+      "measurementUnit": "un",
+      "ean": "860010930281",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165966/Sandwich-De-Vainilla-Relleno-De-Mani-6-Und.jpg?v=639135295795400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.02,
+         "ListPrice": 16.02,
+         "Tax": 2.88,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "31",
+    "productName": "Mantequilla de Maní y Cacao La Purita 410 g",
+    "brand": "LA PURITA",
+    "linkText": "mantequilla-mani-cacao-410g-la-purita-ve",
+    "link": "/mantequilla-mani-cacao-410g-la-purita-ve/p",
+    "productReference": "49460",
+    "categories": [
+     "/Abarrotes/Mantequillas De Frutos/Mantequillas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "29",
+      "name": "Mantequilla de Maní y Cacao La Purita 410 g",
+      "measurementUnit": "un",
+      "ean": "0736684997519",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/159297/Mantequilla-Mani-Cacao-La-Purita-410-g-MANTEQUILLA-MANI-CACAO-410G-LA-PURITA-VE-1-6348.jpg?v=637620959549370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1449",
+    "productName": "Galletas de Avena, Cacao y Maní La Purita Verdad 200 g",
+    "brand": "LA PURITA",
+    "linkText": "galleta-avena-cacao-mani-200gr-la-purita",
+    "link": "/galleta-avena-cacao-mani-200gr-la-purita/p",
+    "productReference": "32221",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "1447",
+      "name": "Galletas de Avena, Cacao y Maní La Purita Verdad 200 g",
+      "measurementUnit": "un",
+      "ean": "736684997922",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165576/Galletas-De-Avena-Cacao-Y-Mani-La-Purita-Verdad-200-G.jpg?v=639135240447830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.81,
+         "ListPrice": 18.81,
+         "Tax": 3.39,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3342",
+    "productName": "Galletas de Chocolate, Vainilla y Almendras La Purita Verdad 35 g",
+    "brand": "LA PURITA",
+    "linkText": "galleta-mix-35gla-purita-verdad",
+    "link": "/galleta-mix-35gla-purita-verdad/p",
+    "productReference": "34478",
+    "categories": [
+     "/Abarrotes/Galletas & Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "3340",
+      "name": "Galletas de Chocolate, Vainilla y Almendras La Purita Verdad 35 g",
+      "measurementUnit": "un",
+      "ean": "736684998110",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164546/Galletas-De-Chocolate-Vainilla-Y-Almendras-La-Purita-Verdad-35-G.jpg?v=639135240164200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.31,
+         "ListPrice": 3.31,
+         "Tax": 0.6,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8953",
+    "productName": "Mantequilla de Maní y Cacao La Purita Verdad 170 g",
+    "brand": "LA PURITA",
+    "linkText": "mantequilla-de-mani-y-cacao-la-purita-verdad-170-g",
+    "link": "/mantequilla-de-mani-y-cacao-la-purita-verdad-170-g/p",
+    "productReference": "59288",
+    "categories": [
+     "/Abarrotes/Mantequillas De Frutos/Mantequillas Saladas/"
+    ],
+    "items": [
+     {
+      "itemId": "8950",
+      "name": "Mantequilla de Maní y Cacao La Purita Verdad 170 g",
+      "measurementUnit": "un",
+      "ean": "736684998288",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164758/Mantequilla-De-Mani-Y-Cacao-La-Purita-Verdad-170-G.jpg?v=639135275086830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.78,
+         "ListPrice": 11.78,
+         "Tax": 2.12,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "url": "https://www.florayfauna.pe/api/io/_v/api/intelligent-search/product_search/?query=alcohol&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:29.247Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "10790",
+    "productName": "Sparkling Rosé espumante sin alcohol Sinzero 750ml",
+    "brand": "SINZERO",
+    "linkText": "sparkling-rose-espumante-sin-alcohol-sinzero-750ml",
+    "link": "/sparkling-rose-espumante-sin-alcohol-sinzero-750ml/p",
+    "productReference": "85891",
+    "categories": [
+     "/Abarrotes/Bebidas Alcohólicas/Vinos/"
+    ],
+    "items": [
+     {
+      "itemId": "10798",
+      "name": "Sparkling Rosé Espumante Sinzero 750ml",
+      "measurementUnit": "un",
+      "ean": "7804665830131",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167787/Sparkling-Rose-Espumante-Sin-Alcohol-Sinzero-750ml.png?v=639022118491000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 71.95,
+         "ListPrice": 71.95,
+         "Tax": 12.95,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9454",
+    "productName": "Vino Rosé Shiraz Sin Alcohol St Regis 25.4 oz",
+    "brand": "ST. REGIS",
+    "linkText": "vino-rose-shiraz-sin-alcohol-st-regis-25-4-oz",
+    "link": "/vino-rose-shiraz-sin-alcohol-st-regis-25-4-oz/p",
+    "productReference": "64121",
+    "categories": [
+     "/Abarrotes/Bebidas Alcohólicas/Vinos/"
+    ],
+    "items": [
+     {
+      "itemId": "9450",
+      "name": "Vino Rosé Shiraz 25.4oz St Regis",
+      "measurementUnit": "un",
+      "ean": "745853477875",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/162603/Vino-Ros-Shiraz-Sin-Alcohol-St-Regis-25-4-oz-VINO-ROS-SHIRAZ-25-4OZ-ST-REGIS-1-10007.jpg?v=639266355387070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 76.19,
+         "ListPrice": 76.19,
+         "Tax": 13.71,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

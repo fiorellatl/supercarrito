@@ -323,10 +323,16 @@ function esElProducto(clave: string, nombre: string): boolean | undefined {
 // Lo ya preparado tampoco: «bistec» traía un bistec apanado y «frejol», unos
 // frejoles aderezados en lata (prueba con 119 productos, 2026-12-06).
 // «Parcialmente descremado» es como se llama el yogurt Gloria de siempre: no cuenta.
-const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sabor (?:a )?chocolate|apanad[ao]s?|empanizad[ao]s?|aderezad[ao]s?|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal)\b/;
+const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sabor (?:a )?chocolate|apanad[ao]s?|empanizad[ao]s?|aderezad[ao]s?|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal|con miel|ninos)\b/;
 
 // ¿Qué tan buen candidato es, más allá del orden que trajo el proveedor?
 type Contexto = { hayBase: boolean; haySuelto: boolean };
+// Todas las palabras escritas están en el nombre: con «uva red globe» solo
+// suben las Red Globe; con «uva», cualquiera.
+function cubreLoPedido(loPedido: string, p: ProductoWong): boolean {
+  return puntuarResultado(loPedido, p) >= 0.99;
+}
+
 function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ctx: Contexto = { hayBase: false, haySuelto: true }): number {
   if (!p.encontrado) return -99;
   const nombre = limpiar(p.nombre ?? "");
@@ -404,6 +410,11 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ct
   if (/\s\+\s/.test(p.nombre ?? "") && !/\+/.test(consulta)) punto -= 1;
   if (VARIANTE.test(nombre) && !VARIANTE.test(limpiar(consulta))) punto -= 0.5;
 
+  // 7b. La fruta y la verdura de siempre se compran al peso: «uva» en Metro ponía
+  //     primero una Shine Muscat de 800 g, la más cara por kilo, delante de la
+  //     Red Globe x kg (2026-12-07). Si se pide un envase o una variedad, manda eso.
+  if (/\b(?:frutas|verduras)\b/.test(ruta) && p.unidadVenta === "kg" && cubreLoPedido(loPedido, p)) punto += 0.3;
+
   // 8. Lo agotado no es la apuesta por defecto. Se sigue viendo, con su aviso.
   if (p.disponible === false) punto -= 0.3;
 
@@ -470,7 +481,9 @@ const SINONIMOS: Record<string, string[]> = {
   comida: ["alimento"],
 };
 function unaLetra(a: string, b: string): boolean {
-  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+  // La primera letra no se equivoca: «aseite» es aceite, pero «purita» no es «curita»
+  // (Flora y Fauna daba unas rosquitas La Purita por «curitas», 2026-12-07).
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5 || a[0] !== b[0]) return false;
   let i = 0;
   while (i < a.length && a[i] === b[i]) i++;
   return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
@@ -484,6 +497,18 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   const claves = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
   if (claves.length === 0) return true; // «té»: nada con qué medir, se respeta a la tienda
   const nombre = limpiar(p.nombre ?? "");
+  const ruta = limpiar(p.categoriaRuta ?? p.categoria ?? "");
+  const pedido = limpiar(consulta);
+  // Lo que dice «sin alcohol» es lo contrario de alcohol; lo que lo trae solo
+  // «con» («Queso de Cabra con … pimiento») lo lleva de ingrediente: ninguno es
+  // lo pedido, salvo que la sección de la tienda lo diga (Flora y Fauna, 2026-12-07).
+  const soloAcompana = (k: string) =>
+    (new RegExp(`\\bsin ${k}`).test(nombre) && !pedido.includes(`sin ${k}`)) ||
+    (!ruta.includes(k) &&
+      !/\bcon\b/.test(pedido) &&
+        !nombre.split(" con ")[0].includes(k) &&
+        nombre.split(" con ").slice(1).join(" ").includes(k));
+  if (claves.some(soloAcompana)) return false;
   const palabras = palabrasDe(nombre);
   const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
   if (enNombre / claves.length > 0.5) return true;
@@ -525,8 +550,12 @@ function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): 
   const haySuelto = candidatos.some(
     (c) => c.encontrado && !/\b(?:pack|paquete|twopack|tripack|sixpack)\b/.test(limpiar(c.nombre ?? "")) && (!hayBase || esElProducto(nucleo[0], c.nombre ?? "") === true)
   );
+  // Lo que dice todo lo escrito (en el nombre, la marca o la sección) va antes:
+  // Gloria llama «Reconstituida» a su leche de lata, que vive en «Leche
+  // Evaporada»; sin esto, «leche evaporada gloria» empezaba por una UHT.
   const ordenados = candidatos
-    .map((c, i) => ({ c, i, punto: puntuarCandidato(consulta, c, pedido, { hayBase, haySuelto }) }))
+    .map((c) => conLoQueNoDice(consulta, c))
+    .map((c, i) => ({ c, i, punto: puntuarCandidato(consulta, c, pedido, { hayBase, haySuelto }) - 0.3 * (c.noVi?.length ?? 0) }))
     // En empate manda el orden del proveedor: no cambiamos nada sin razón.
     .sort((a, b) => b.punto - a.punto || a.i - b.i)
     .map((x) => x.c);
@@ -535,6 +564,29 @@ function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): 
   // la familia quiere ver todos los panes de molde). Antes era el Top-6, luego 16.
   const [mejor, ...resto] = ordenados;
   return { ...mejor, alternativas: resto.slice(0, 23) };
+}
+
+// La palabra escrita que no dice NINGUNO de los resultados, si la hay.
+function palabraQueNadieDice(p: ProductoWong): string | undefined {
+  if (!p.encontrado) return undefined;
+  const todos = [p, ...(p.alternativas ?? [])];
+  return (p.noVi ?? []).find((w) => todos.every((c) => (c.noVi ?? []).includes(w)));
+}
+
+// Lo escrito que el producto no dice, con las mismas tolerancias que seParece
+// (sinónimos, una letra). Se escribe como lo escribió la familia.
+function conLoQueNoDice(consulta: string, c: ProductoWong): ProductoWong {
+  if (!c.encontrado) return c;
+  const texto = limpiar(`${c.nombre ?? ""} ${c.marca ?? ""} ${c.categoriaRuta ?? c.categoria ?? ""}`);
+  const palabras = palabrasDe(texto);
+  const escritas = sinEnvase(terminoDeBusqueda(consulta)).split(/\s+/).filter(Boolean);
+  // Lo que va tras «sin» no se busca escrito: «harina sin preparar» no dice «preparar».
+  const noVi = escritas.filter((w, i) => {
+    if (i > 0 && limpiar(escritas[i - 1]) === "sin") return false;
+    const k = clavesDe(w)[0];
+    return !!k && !aparece(k, texto, palabras);
+  });
+  return noVi.length ? { ...c, noVi } : c;
 }
 
 // --- Instrumentación de matching (solo investigación) ------------------------
@@ -698,7 +750,23 @@ async function buscarConAlternativa(
   const ingrediente = pedido.producto;
   // Se prueba con y sin sufijo de venta; el ingrediente que se le muestra al
   // usuario sigue siendo el suyo: no le cambiamos las palabras.
-  const exacto = await buscarMejor(ingrediente, cadena, traza, pedido);
+  let exacto = await buscarMejor(ingrediente, cadena, traza, pedido);
+  // Si ningún resultado dice una de las palabras escritas, se prueba otra vez
+  // con esa palabra al final: Plaza Vea contesta «leche evaporada gloria» con 24
+  // leches Gloria sin una evaporada, y «leche gloria evaporada» con la evaporada
+  // (2026-12-07). Si tampoco, la línea avisa qué palabra no vio.
+  const faltante = palabraQueNadieDice(exacto);
+  if (faltante && !exacto.degradado) {
+    const escritas = sinEnvase(terminoDeBusqueda(ingrediente)).split(/\s+/).filter(Boolean);
+    const otra = [...escritas.filter((w) => w !== faltante), faltante].join(" ");
+    if (otra !== escritas.join(" ")) {
+      const r = await buscarEnWong(otra, cadena);
+      const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
+      const res = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+      if (traza) traza.intentos.push(anotar("palabra al final", otra, res));
+      if (res.encontrado && !(res.noVi ?? []).includes(faltante)) exacto = res;
+    }
+  }
   const encontradoTal = () => {
     if (traza) traza.elegido = exacto.nombre;
     return {
