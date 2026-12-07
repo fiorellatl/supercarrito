@@ -110,8 +110,7 @@ async function seguirRedireccion(destino: string, cadena: Cadena, texto: string)
       if (!filtros) return undefined;
       url = `${cadena.base}/api/catalog_system/pub/products/search?${filtros}&_from=0&_to=9`;
       const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
-      const productos = res.ok ? ((await res.json()) as VtexProduct[]) : undefined;
-      return productos?.length ? productos : await porTexto(texto, cadena);
+      return res.ok ? ((await res.json()) as VtexProduct[]) : undefined;
     }
     // Makro (2026-11-27) redirige casi todo, y el último tramo a veces es la
     // MARCA: «leche gloria» → /lacteos-y-huevos/leche/gloria. Primero todo como
