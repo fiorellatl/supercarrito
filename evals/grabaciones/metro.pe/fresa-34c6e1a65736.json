@@ -1,0 +1,765 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=fresa&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:27.053Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "939153",
+    "productName": "Arándano Blueberry 500 g",
+    "brand": "Intipa Foods",
+    "linkText": "arandano-blueberry-500-g",
+    "link": "/arandano-blueberry-500-g/p",
+    "productReference": "702142",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39179848",
+      "name": "Arándano Blueberry 500 g",
+      "measurementUnit": "un",
+      "ean": "7754110000162",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/328778/BLUEBERRY-X-500-GR-1-242417.jpg?v=638180570194530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.49,
+         "ListPrice": 15.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33561",
+    "productName": "Fresa Americana 600g",
+    "brand": "Genérico",
+    "linkText": "fresa-americana-600g-2",
+    "link": "/fresa-americana-600g-2/p",
+    "productReference": "264272",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "33473",
+      "name": "Fresa Americana 600g",
+      "measurementUnit": "un",
+      "ean": "7754259000016",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/275777/Fresa-Americana-Bandeja-600-gr-1-28749.jpg?v=638179302531530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.49,
+         "ListPrice": 14.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "48595",
+    "productName": "Fresa Americana Metro x kg",
+    "brand": "Metro",
+    "linkText": "fresa-americana-metro-x-kg-2-2",
+    "link": "/fresa-americana-metro-x-kg-2-2/p",
+    "productReference": "4105",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "48117",
+      "name": "Fresa Americana Metro x kg",
+      "measurementUnit": "kg",
+      "ean": "2541250000009",
+      "unitMultiplier": 0.5,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/304494/Fresa-Americana-Metro-x-kg-1-28748.jpg?v=638179480547800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.99,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2795",
+    "productName": "Arándano Intipa Foods Bandeja 150 g",
+    "brand": "Intipa Foods",
+    "linkText": "arandano-intipa-foods-bandeja-150-g-2",
+    "link": "/arandano-intipa-foods-bandeja-150-g-2/p",
+    "productReference": "352599",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "2797",
+      "name": "Arándano Intipa Foods Bandeja 150 g",
+      "measurementUnit": "un",
+      "ean": "7754110000018",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/545500/352599-1.jpg?v=638627187487100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.49,
+         "ListPrice": 6.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "992309",
+    "productName": "Arándano Hortifrut 300g",
+    "brand": "Hortifrut",
+    "linkText": "arandano-hortifrut-300g-2",
+    "link": "/arandano-hortifrut-300g-2/p",
+    "productReference": "972126",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39230942",
+      "name": "Arándano Hortifrut 300g",
+      "measurementUnit": "un",
+      "ean": "7759436000155",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/452469/Ar-ndano-Hortifrut-300g-2-333797856.jpg?v=638285176840370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.99,
+         "ListPrice": 17.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1089236",
+    "productName": "Arándanos Hortifrut 900g",
+    "brand": "Hortifrut",
+    "linkText": "arandanos-hortifrut-900g-1053640",
+    "link": "/arandanos-hortifrut-900g-1053640/p",
+    "productReference": "1053640",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39327465",
+      "name": "Arándanos Hortifrut 900g",
+      "measurementUnit": "un",
+      "ean": "7759436000254",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/623123/Ar-ndanos-Hortifrut-900g-1-356155.jpg?v=639014385722170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.99,
+         "ListPrice": 38.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1102138",
+    "productName": "Arándanos Hortifrut 210g",
+    "brand": "Hortifrut",
+    "linkText": "ar-ndanos-hortifrut-210g-1069326",
+    "link": "/ar-ndanos-hortifrut-210g-1069326/p",
+    "productReference": "1069326",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39340530",
+      "name": "Arándanos Hortifrut 210g",
+      "measurementUnit": "un",
+      "ean": "7759436000285",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/652858/ARANDANO-HORTIFRUT-210GR-1-368840.jpg?v=639177468107730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1079411",
+    "productName": "Arándanos Megablue XXL Hortifrut 125g",
+    "brand": "Hortifrut",
+    "linkText": "ar-ndanos-megablue-xxl-hortifrut-125g-1044693",
+    "link": "/ar-ndanos-megablue-xxl-hortifrut-125g-1044693/p",
+    "productReference": "1044693",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39317709",
+      "name": "Arándanos Megablue XXL Hortifrut 125g",
+      "measurementUnit": "un",
+      "ean": "7759436000223",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/605558/Ar-ndanos-Megablue-XXL-Hortifrut-125g-1-297554.jpg?v=638920210656100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.99,
+         "ListPrice": 8.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1102139",
+    "productName": "Arándanos Hortifrut 450g",
+    "brand": "Hortifrut",
+    "linkText": "ar-ndanos-hortifrut-450g-1069327",
+    "link": "/ar-ndanos-hortifrut-450g-1069327/p",
+    "productReference": "1069327",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39340531",
+      "name": "Arándanos Hortifrut 450g",
+      "measurementUnit": "un",
+      "ean": "7759436000308",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/652859/ARANDANO-HORTIFRUT-450GR-1-368841.jpg?v=639177468113030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.99,
+         "ListPrice": 25.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1030747",
+    "productName": "Zarzamora Hortifrut 100g",
+    "brand": "Hortifrut",
+    "linkText": "zarzamora-hortifrut-100g-1011535",
+    "link": "/zarzamora-hortifrut-100g-1011535/p",
+    "productReference": "1011535",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39269721",
+      "name": "Zarzamora Hortifrut 100g",
+      "measurementUnit": "un",
+      "ean": "7759436000216",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/542262/Zarzamora-Hortifrut-100g-1-257385.jpg?v=638605821939070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1072491",
+    "productName": "BLUEBERRY X 250GR",
+    "brand": "Intipa Foods",
+    "linkText": "blueberry-x-250gr",
+    "link": "/blueberry-x-250gr/p",
+    "productReference": "1038142",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39310810",
+      "name": "BLUEBERRY X 250GR",
+      "measurementUnit": "un",
+      "ean": "7754110000193",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/629241/BLUEBERRY-X-250GR-1-294798.jpg?v=639052293835870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.39,
+         "ListPrice": 10.39,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "949075",
+    "productName": "Néctar Light de Fresa con Naranja Ecofresh Botella 1.8L",
+    "brand": "Genérico",
+    "linkText": "nectar-light-de-fresa-con-naranja-ecofresh-botella-1-8l-2",
+    "link": "/nectar-light-de-fresa-con-naranja-ecofresh-botella-1-8l-2/p",
+    "productReference": "739203",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39189208",
+      "name": "Néctar Light de Fresa con Naranja Ecofresh Botella 1.8L",
+      "measurementUnit": "un",
+      "ean": "7752705001969",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/360411/N-ctar-de-Fresa-con-Naranja-Ecofresh-1-8L-1-30578410.jpg?v=638180582673870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1089260",
+    "productName": "Arándanos Hortifrut 180g",
+    "brand": "Hortifrut",
+    "linkText": "arandanos-hortifrut-180g-1053639",
+    "link": "/arandanos-hortifrut-180g-1053639/p",
+    "productReference": "1053639",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39327489",
+      "name": "Arándanos Hortifrut 180g",
+      "measurementUnit": "un",
+      "ean": "7759436000247",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/623122/Ar-ndanos-Hortifrut-180g-1-356154.jpg?v=639014385717630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.49,
+         "ListPrice": 12.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2797",
+    "productName": "Fresas Emporio 600g",
+    "brand": "Emporio",
+    "linkText": "fresas-emporio-600g-2",
+    "link": "/fresas-emporio-600g-2/p",
+    "productReference": "366247",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "2799",
+      "name": "Fresas Emporio 600g",
+      "measurementUnit": "un",
+      "ean": "7754475000012",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/240106/366247-01-3116.jpg?v=638173826456800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.49,
+         "ListPrice": 16.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1072489",
+    "productName": "Blueberry Extra Wong 250g",
+    "brand": "Wong",
+    "linkText": "blueberry-extra-wong-250g-1038143",
+    "link": "/blueberry-extra-wong-250g-1038143/p",
+    "productReference": "1038143",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39310808",
+      "name": "Blueberry Extra Wong 250g",
+      "measurementUnit": "un",
+      "ean": "7754110000001",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/629492/BLUEBERRY-EXTRA-250-GR-W-1-353673.jpg?v=639056506113830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.99,
+         "ListPrice": 11.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13768",
+    "productName": "Frambuesa Siembra Perú Bandeja 250g",
+    "brand": "Siembra Perú",
+    "linkText": "frambuesa-siembra-peru-bandeja-250g-2",
+    "link": "/frambuesa-siembra-peru-bandeja-250g-2/p",
+    "productReference": "405090",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "13780",
+      "name": "Frambuesa Siembra Perú Bandeja 250g",
+      "measurementUnit": "un",
+      "ean": "7755246000040",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/252121/405090-01-79294.jpg?v=638173964173900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.99,
+         "ListPrice": 31.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "989734",
+    "productName": "Néctar de Fresa con Naranja Bajo en Calorías Ecofresh Botella 1L",
+    "brand": "Genérico",
+    "linkText": "nectar-de-fresa-con-naranja-bajo-en-calorias-ecofresh-botella-1l-2",
+    "link": "/nectar-de-fresa-con-naranja-bajo-en-calorias-ecofresh-botella-1l-2/p",
+    "productReference": "940941",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Jugos Naturales/"
+    ],
+    "items": [
+     {
+      "itemId": "39228293",
+      "name": "Néctar de Fresa con Naranja Bajo en Calorías Ecofresh Botella 1L",
+      "measurementUnit": "un",
+      "ean": "7752705002225",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/445814/N-ctar-de-Fresa-con-Naranja-Ecofresh-1L-1-223734523.jpg?v=638284533283270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.6,
+         "ListPrice": 12.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1102290",
+    "productName": "Arándanos Sekoya Pop North Bay 278g",
+    "brand": "Dr Teals",
+    "linkText": "ar-ndanos-sekoya-pop-north-bay-278g-1069493",
+    "link": "/ar-ndanos-sekoya-pop-north-bay-278g-1069493/p",
+    "productReference": "1069493",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39340682",
+      "name": "Arándanos Sekoya Pop North Bay 278g",
+      "measurementUnit": "un",
+      "ean": "813635014300",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/660286/Ar-ndanos-Sekoya-Pop-North-Bay-278g-1-368993.jpg?v=639226821722700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.49,
+         "ListPrice": 17.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1082447",
+    "productName": "Mix de Berries Hortifrut 340g: Arándanos y Zarzamora",
+    "brand": "Hortifrut",
+    "linkText": "mix-de-berries-hortifrut-340g-arandanos-y-zarzamora-1048017",
+    "link": "/mix-de-berries-hortifrut-340g-arandanos-y-zarzamora-1048017/p",
+    "productReference": "1048017",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Fresas y Otros Berries/"
+    ],
+    "items": [
+     {
+      "itemId": "39320749",
+      "name": "Mix de Berries Hortifrut 340g: Arándanos y Zarzamora",
+      "measurementUnit": "un",
+      "ean": "7759436000230",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/604713/MIX-ARANDANO-ZARZAMORA-HORTIFRUT-340G-1-300607.jpg?v=638917941994200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.99,
+         "ListPrice": 27.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1017701",
+    "productName": "Removedor de Tallos de Fresa Bynd",
+    "brand": "BYND",
+    "linkText": "removedor-de-tallos-de-fresa-bynd-992565",
+    "link": "/removedor-de-tallos-de-fresa-bynd-992565/p",
+    "productReference": "992565",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39257265",
+      "name": "Removedor de Tallos de Fresa Bynd",
+      "measurementUnit": "un",
+      "ean": "7908506101449",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/464083/Removedor-de-Tallos-de-Fresa-Bynd-Removedor-de-Tallos-de-Fresa-Bynd-1-351650329.jpg?v=638300128390200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1017702",
+    "productName": "Cortador de Fresas Bynd",
+    "brand": "BYND",
+    "linkText": "cortador-de-fresas-bynd-992566",
+    "link": "/cortador-de-fresas-bynd-992566/p",
+    "productReference": "992566",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39257266",
+      "name": "Cortador de Fresas Bynd",
+      "measurementUnit": "un",
+      "ean": "7908506101470",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/464085/Cortador-de-Fresas-Bynd-Cortador-de-Fresas-Bynd-1-351650330.jpg?v=638300128451570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 19.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

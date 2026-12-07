@@ -1,0 +1,9 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=leche%20evaporada%20gloria&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:27.428Z",
+ "cuerpo": {
+  "redirect": "/lacteos-y-huevos/leche/gloria",
+  "products": []
+ }
+}

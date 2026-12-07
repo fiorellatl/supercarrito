@@ -1,0 +1,8 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/category-1/lacteos-y-huevos/category-2/leche/category-3/gloria?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:27.638Z",
+ "cuerpo": {
+  "products": []
+ }
+}

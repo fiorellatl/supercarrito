@@ -2178,6 +2178,7 @@ export default function App() {
         mostrarPara={!nombreDice(it.elegido?.nombre, deLaLinea > 1 ? it.ingrediente : l.texto)}
         vt={hoja?.ingrediente === it.ingrediente ? undefined : nombreVt(it.ingrediente)}
         conTarjeta={it.fuera ? undefined : tarjetaDeLaFamilia(it.elegido, perfil)}
+        noVi={it.fuera || it.porElegir ? undefined : it.elegido?.noVi}
         onCantidad={
           estado === "confirmado" && !it.fuera
             ? {

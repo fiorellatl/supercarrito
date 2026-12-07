@@ -1,0 +1,155 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/catalog_system/pub/products/search?fq=C%3A%2F77%2F818%2F834%2F&ft=tomate&_from=0&_to=9",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:29.952Z",
+ "cuerpo": [
+  {
+   "productId": "101199518",
+   "productName": "Tomate Cherry Pote 250g",
+   "brand": "PLAZA VEA",
+   "linkText": "tomate-cherry-pote-250g-mk",
+   "link": "https://www.makro.plazavea.com.pe/tomate-cherry-pote-250g-mk/p",
+   "productReference": "20385584",
+   "categories": [
+    "/Frutas y Verduras/Verduras/Tomate, Pepino y Pimiento/"
+   ],
+   "items": [
+    {
+     "itemId": "11576518",
+     "name": "Tomate Cherry Pote 250g",
+     "measurementUnit": "un",
+     "ean": "2200203855843",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/30267106/20216337.jpg?v=638685137527000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 3.9,
+        "ListPrice": 3.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 102,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "11310",
+   "productName": "Tomate Italiano x kg",
+   "brand": "PLAZA VEA",
+   "linkText": "tomate-italiano-xk-g-1",
+   "link": "https://www.makro.plazavea.com.pe/tomate-italiano-xk-g-1/p",
+   "productReference": "60769",
+   "categories": [
+    "/Frutas y Verduras/Verduras/Tomate, Pepino y Pimiento/"
+   ],
+   "items": [
+    {
+     "itemId": "12726",
+     "name": "Tomate Italiano x kg",
+     "measurementUnit": "kg",
+     "ean": "2714",
+     "unitMultiplier": 0.25,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/518590/60769.jpg?v=637417681802200000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6.5,
+        "ListPrice": 6.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 365,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101199504",
+   "productName": "Tomate Menu Malla 2kg",
+   "brand": "PLAZA VEA",
+   "linkText": "tomate-menu-malla-2kg",
+   "link": "https://www.makro.plazavea.com.pe/tomate-menu-malla-2kg/p",
+   "productReference": "20385534",
+   "categories": [
+    "/Frutas y Verduras/Verduras/Tomate, Pepino y Pimiento/"
+   ],
+   "items": [
+    {
+     "itemId": "11576504",
+     "name": "Tomate Menu Malla 2kg",
+     "measurementUnit": "un",
+     "ean": "2200203855348",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/30267075/20216281.jpg?v=638685136840100000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 9.9,
+        "ListPrice": 9.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 26,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "22871",
+   "productName": "Tomate Cherry LA CHIGUATEÑA Paquete 280g",
+   "brand": "LA CHIGUATENA",
+   "linkText": "tomate-cherry-la-chiguatena-paquete-280g",
+   "link": "https://www.makro.plazavea.com.pe/tomate-cherry-la-chiguatena-paquete-280g/p",
+   "productReference": "20125546",
+   "categories": [
+    "/Frutas y Verduras/Verduras/Tomate, Pepino y Pimiento/"
+   ],
+   "items": [
+    {
+     "itemId": "22819",
+     "name": "Tomate Cherry LA CHIGUATEÑA Paquete 280g",
+     "measurementUnit": "un",
+     "ean": "56625",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/34332134/20125546.jpg?v=639124910552670000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 5.19,
+        "ListPrice": 5.19,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

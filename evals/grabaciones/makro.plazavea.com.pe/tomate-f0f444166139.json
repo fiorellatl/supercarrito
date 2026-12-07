@@ -1,0 +1,9 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=tomate&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T19:02:29.583Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:77/818/834&ft=tomate",
+  "products": []
+ }
+}

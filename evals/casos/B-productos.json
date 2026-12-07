@@ -899,6 +899,113 @@
   },
   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
  },
+ {
+  "id": "B-101",
+  "titulo": "«fresa» en Metro: la de siempre al peso, no la caja premium",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "fresa",
+   "cadena": "metro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "fresa.*kg"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
+ },
+ {
+  "id": "B-102",
+  "titulo": "«leche evaporada gloria» en Plaza Vea trae la de lata, no una UHT",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "leche evaporada gloria",
+   "cadena": "plazavea"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "evaporada|reconstituida",
+     "noNombre": "uht"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
+ },
+ {
+  "id": "B-103",
+  "titulo": "«curitas» en Flora y Fauna: no unas rosquitas La Purita",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "curitas",
+   "cadena": "florayfauna"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "rosquitas"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
+ },
+ {
+  "id": "B-104",
+  "titulo": "«alcohol» en Flora y Fauna: nunca algo «sin alcohol»",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "alcohol",
+   "cadena": "florayfauna"
+  },
+  "esperado": {
+   "items": [
+    {
+     "noNombre": "sin alcohol"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
+ },
+ {
+  "id": "B-105",
+  "titulo": "«tomate» en Makro: el tomate de siempre, no el cherry",
+  "capa": "tienda",
+  "alcance": "hoy",
+  "dimensiones": [
+   "productos"
+  ],
+  "entrada": {
+   "texto": "tomate",
+   "cadena": "makro"
+  },
+  "esperado": {
+   "items": [
+    {
+     "nombre": "tomate",
+     "noNombre": "cherry"
+    }
+   ]
+  },
+  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
+ },
   {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",
