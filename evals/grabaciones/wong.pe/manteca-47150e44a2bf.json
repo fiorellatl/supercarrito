@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=manteca&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:39.647Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "4236",
+    "productName": "Mantequilla con Sal Gloria 350g",
+    "brand": "Gloria",
+    "linkText": "mantequilla-con-sal-gloria-350g-343592",
+    "link": "/mantequilla-con-sal-gloria-350g-343592/p",
+    "productReference": "343592",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4238",
+      "name": "Mantequilla con Sal Gloria 350g",
+      "measurementUnit": "un",
+      "ean": "7751271012652",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/860806/343592-1.jpg?v=639300238800470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4242",
+    "productName": "Mantequilla con Sal Laive 180g",
+    "brand": "Laive",
+    "linkText": "mantequilla-con-sal-laive-180g-48232001",
+    "link": "/mantequilla-con-sal-laive-180g-48232001/p",
+    "productReference": "48232001",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39252727",
+      "name": "Mantequilla con Sal Laive 180g",
+      "measurementUnit": "un",
+      "ean": "7750151003902",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/604195/Mantequilla-con-Sal-Laive-180g-1-351639699.jpg?v=638066362252000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.3,
+         "ListPrice": 13.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1019713",
+    "productName": "Mantequilla con Sal Gloria 180g",
+    "brand": "Gloria",
+    "linkText": "mantequilla-con-sal-gloria-180g-42081-2",
+    "link": "/mantequilla-con-sal-gloria-180g-42081-2/p",
+    "productReference": "42081",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39255521",
+      "name": "Mantequilla con Sal Gloria 180g",
+      "measurementUnit": "un",
+      "ean": "7751271033770",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791006/Mantequilla-con-Sal-Gloria-180g-1-351640700.jpg?v=638938245918400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4241",
+    "productName": "Mantequilla con Sal Laive 180g",
+    "brand": "Laive",
+    "linkText": "mantequilla-con-sal-laive-180g-466522",
+    "link": "/mantequilla-con-sal-laive-180g-466522/p",
+    "productReference": "466522",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4243",
+      "name": "Mantequilla con Sal Laive 180g",
+      "measurementUnit": "un",
+      "ean": "7750151007610",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/562931/466522-01-2515.jpg?v=637933310436230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.3,
+         "ListPrice": 11.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4229",
+    "productName": "Mantequilla Plusa Con Sal Barra 200 g",
+    "brand": "Plusa",
+    "linkText": "mantequilla-plusa-con-sal-barra-200-g-13289",
+    "link": "/mantequilla-plusa-con-sal-barra-200-g-13289/p",
+    "productReference": "13289",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4231",
+      "name": "Mantequilla Plusa Con Sal Barra 200 g",
+      "measurementUnit": "un",
+      "ean": "7755507187053",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/727564/frontal-2525.jpg?v=638635845657900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083163",
+    "productName": "Mantequilla con Sal Laive 350g",
+    "brand": "Laive",
+    "linkText": "mantequilla-con-sal-laive-350g-1041637",
+    "link": "/mantequilla-con-sal-laive-350g-1041637/p",
+    "productReference": "1041637",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39318706",
+      "name": "Mantequilla con Sal Laive 350g",
+      "measurementUnit": "un",
+      "ean": "7750151009751",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/771552/Mantequilla-con-Sal-Laive-350g-1-351697911.jpg?v=638839641662070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.2,
+         "ListPrice": 17.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969469",
+    "productName": "Mantequilla Sin Sal Laive 180g",
+    "brand": "Laive",
+    "linkText": "mantequilla-sin-sal-laive-180g-2-2",
+    "link": "/mantequilla-sin-sal-laive-180g-2-2/p",
+    "productReference": "48232002",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39207301",
+      "name": "Mantequilla Sin Sal Laive 180g",
+      "measurementUnit": "un",
+      "ean": "2050000030420",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/562933/Mantequilla-Sin-Sal-Laive-180g-1-316859919.jpg?v=637933310444200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.3,
+         "ListPrice": 13.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10290",
+    "productName": "Mantequilla Gloria Sin Sal 180g",
+    "brand": "Gloria",
+    "linkText": "mantequilla-gloria-sin-sal-180g-455388",
+    "link": "/mantequilla-gloria-sin-sal-180g-455388/p",
+    "productReference": "455388",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "10303",
+      "name": "Mantequilla Gloria Sin Sal 180g",
+      "measurementUnit": "un",
+      "ean": "7751271033787",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790989/455388-01-31156.jpg?v=638938245825570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1019717",
+    "productName": "Margarina Sello de Oro Barra 200g",
+    "brand": "Sello de Oro",
+    "linkText": "margarina-sello-de-oro-barra-200g-39319",
+    "link": "/margarina-sello-de-oro-barra-200g-39319/p",
+    "productReference": "39319",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "39255525",
+      "name": "Margarina Sello de Oro Barra 200g",
+      "measurementUnit": "un",
+      "ean": "7750243008501",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/712967/Margarina-Sello-de-Oro-200g-1-351640704.jpg?v=638551497737800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1109293",
+    "productName": "Mantequilla con Sal Bazo Velarde 180g",
+    "brand": "Bazo Velarde",
+    "linkText": "mantequilla-con-sal-bazo-velarde-180g-1067702",
+    "link": "/mantequilla-con-sal-bazo-velarde-180g-1067702/p",
+    "productReference": "1067702",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39344847",
+      "name": "Mantequilla con Sal Bazo Velarde 180g",
+      "measurementUnit": "un",
+      "ean": "7750151010047",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/830856/MANTEQUILLA-CON-SAL-BAZO-VELARDE-180G-1-351723331.jpg?v=639141285977770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4237",
+    "productName": "Mantequilla con Sal Gloria 180g",
+    "brand": "Gloria",
+    "linkText": "mantequilla-con-sal-gloria-180g-359806",
+    "link": "/mantequilla-con-sal-gloria-180g-359806/p",
+    "productReference": "359806",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4239",
+      "name": "Mantequilla con Sal Gloria 180g",
+      "measurementUnit": "un",
+      "ean": "7751271011150",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/790986/frontal-2519.jpg?v=638938245808800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "556297",
+    "productName": "Mantequilla con Sal Danlac Frasco 180g",
+    "brand": "Danlac",
+    "linkText": "mantequilla-con-sal-danlac-frasco-180g-2-2",
+    "link": "/mantequilla-con-sal-danlac-frasco-180g-2-2/p",
+    "productReference": "786225",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39154145",
+      "name": "Mantequilla con Sal Danlac Frasco 180g",
+      "measurementUnit": "un",
+      "ean": "7750632005890",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/600908/Mantequilla-con-Sal-Danlac-Frasco-180g-1-133278800.jpg?v=638053294533730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4244",
+    "productName": "Mantequilla con Sal Président Barra 200 gr",
+    "brand": "Président",
+    "linkText": "mantequilla-president-con-sal-barra-200-g-48275001",
+    "link": "/mantequilla-president-con-sal-barra-200-g-48275001/p",
+    "productReference": "48275001",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4246",
+      "name": "Mantequilla con Sal Président Barra 200 gr",
+      "measurementUnit": "un",
+      "ean": "3228020355741",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/216107/48275001-1.jpg?v=636588856028900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969494",
+    "productName": "Mantequilla con Sal Laive 90g",
+    "brand": "Laive",
+    "linkText": "mantequilla-con-sal-laive-90g-15025",
+    "link": "/mantequilla-con-sal-laive-90g-15025/p",
+    "productReference": "15025",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39207326",
+      "name": "Mantequilla con Sal Laive 90g",
+      "measurementUnit": "un",
+      "ean": "7750151009607",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/774979/Mantequilla-con-Sal-Laive-90g-1-317897615.jpg?v=638858001928330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1019714",
+    "productName": "Mantequilla con Sal Gloria 90g",
+    "brand": "Gloria",
+    "linkText": "mantequilla-con-sal-gloria-90g-3-2",
+    "link": "/mantequilla-con-sal-gloria-90g-3-2/p",
+    "productReference": "39835",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39255522",
+      "name": "Mantequilla con Sal Gloria 90g",
+      "measurementUnit": "un",
+      "ean": "7751271031653",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/791005/Mantequilla-con-Sal-Gloria-90g-1-351640701.jpg?v=638938245912430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4245",
+    "productName": "Mantequilla sin Sal Président Barra 200 gr",
+    "brand": "Président",
+    "linkText": "mantequilla-president-sin-sal-barra-200-g-48275002",
+    "link": "/mantequilla-president-sin-sal-barra-200-g-48275002/p",
+    "productReference": "48275002",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4247",
+      "name": "Mantequilla sin Sal Président Barra 200 gr",
+      "measurementUnit": "un",
+      "ean": "77901421425",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/216108/48275002-1.jpg?v=636588856453500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105904",
+    "productName": "Mantequilla con Sal Président 250g",
+    "brand": "Président",
+    "linkText": "mantequilla-con-sal-president-250g-1064220",
+    "link": "/mantequilla-con-sal-president-250g-1064220/p",
+    "productReference": "1064220",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39341460",
+      "name": "Mantequilla con Sal Président 250g",
+      "measurementUnit": "un",
+      "ean": "3228020215106",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821787/MANTEQUILLA-POTE-PRESIDENT-250G-1-351720046.jpg?v=639084262033430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1075109",
+    "productName": "Mantequilla Sin Sal Plusa 200g",
+    "brand": "Plusa",
+    "linkText": "mantequilla-sin-sal-plusa-200g-1034286",
+    "link": "/mantequilla-sin-sal-plusa-200g-1034286/p",
+    "productReference": "1034286",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "39310647",
+      "name": "Mantequilla Sin Sal Plusa 200g",
+      "measurementUnit": "un",
+      "ean": "7750587000124",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795268/Mantequilla-Sin-Sal-Plusa-200g-1-351691263.jpg?v=638966325922000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1019715",
+    "productName": "Margarina Sello de Oro Barra 90g",
+    "brand": "Sello de Oro",
+    "linkText": "margarina-sello-de-oro-barra-90g-3221",
+    "link": "/margarina-sello-de-oro-barra-90g-3221/p",
+    "productReference": "3221",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "39255523",
+      "name": "Margarina Sello de Oro Barra 90g",
+      "measurementUnit": "un",
+      "ean": "7750243017558",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/712966/Margarina-Sello-de-Oro-90g-1-351640702.jpg?v=638551497732670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.7,
+         "ListPrice": 3.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4238",
+    "productName": "Crema de Mantequilla Light Laive 180g",
+    "brand": "Laive",
+    "linkText": "crema-de-mantequilla-light-laive-180g-427141",
+    "link": "/crema-de-mantequilla-light-laive-180g-427141/p",
+    "productReference": "427141",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Mantequillas/"
+    ],
+    "items": [
+     {
+      "itemId": "4240",
+      "name": "Crema de Mantequilla Light Laive 180g",
+      "measurementUnit": "un",
+      "ean": "7750151007627",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/838471/427141-01-2518.jpg?v=639177574082130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.3,
+         "ListPrice": 11.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4220",
+    "productName": "Margarina Dorina Light 450g",
+    "brand": "Dorina",
+    "linkText": "margarina-dorina-light-450g-95625",
+    "link": "/margarina-dorina-light-450g-95625/p",
+    "productReference": "95625",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "4222",
+      "name": "Margarina Dorina Light 450g",
+      "measurementUnit": "un",
+      "ean": "8719200231405",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821738/frontal-2531.jpg?v=639084261840900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4223",
+    "productName": "Margarina Manty Clásica 300g",
+    "brand": "Manty",
+    "linkText": "margarina-manty-clasica-300g-222066-2",
+    "link": "/margarina-manty-clasica-300g-222066-2/p",
+    "productReference": "222066",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "4225",
+      "name": "Margarina Manty Clásica 300g",
+      "measurementUnit": "un",
+      "ean": "7750243028356",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/851091/frontal-2528.jpg?v=639262354453470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4218",
+    "productName": "Margarina Dorina Clásica 450g",
+    "brand": "Dorina",
+    "linkText": "margarina-dorina-cl-sica-450g-95621",
+    "link": "/margarina-dorina-cl-sica-450g-95621/p",
+    "productReference": "95621",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "4220",
+      "name": "Margarina Dorina Clásica 450g",
+      "measurementUnit": "un",
+      "ean": "7752285020060",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821739/frontal-2533.jpg?v=639084261845270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4219",
+    "productName": "Margarina Dorina Clásica 220g",
+    "brand": "Dorina",
+    "linkText": "margarina-dorina-cl-sica-220g-95622",
+    "link": "/margarina-dorina-cl-sica-220g-95622/p",
+    "productReference": "95622",
+    "categories": [
+     "/Lácteos/Mantequillas y Margarinas/Margarinas/"
+    ],
+    "items": [
+     {
+      "itemId": "4221",
+      "name": "Margarina Dorina Clásica 220g",
+      "measurementUnit": "un",
+      "ean": "8719200231252",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/578796/frontal-2532.jpg?v=637988817644130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

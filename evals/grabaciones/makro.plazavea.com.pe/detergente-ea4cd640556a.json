@@ -1,0 +1,459 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/catalog_system/pub/products/search?fq=C%3A%2F399%2F400%2F&fq=B%3A57925&ft=detergente&_from=0&_to=9",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:42.061Z",
+ "cuerpo": [
+  {
+   "productId": "101178419",
+   "productName": "Detergente Líquido BOLIVAR Cuidado Total 1.9L",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-liquido-bolivar-cuidado-total-19l-20464560",
+   "link": "https://www.makro.plazavea.com.pe/detergente-liquido-bolivar-cuidado-total-19l-20464560/p",
+   "productReference": "20464560",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes Líquidos/"
+   ],
+   "items": [
+    {
+     "itemId": "11554873",
+     "name": "Detergente Líquido BOLIVAR Cuidado Total 1.9L",
+     "measurementUnit": "un",
+     "ean": "7750243079525",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303497/20464560.jpg?v=639264190801770000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 35.9,
+        "ListPrice": 35.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 28,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101129100",
+   "productName": "Detergente Líquido BOLÍVAR Cuidado Total Doypack 3L",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-liquido-bolivar-cuidado-total-doypack-3l-20462964",
+   "link": "https://www.makro.plazavea.com.pe/detergente-liquido-bolivar-cuidado-total-doypack-3l-20462964/p",
+   "productReference": "20462964",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes Líquidos/"
+   ],
+   "items": [
+    {
+     "itemId": "11501412",
+     "name": "Detergente Líquido BOLÍVAR Cuidado Total Doypack 3L",
+     "measurementUnit": "un",
+     "ean": "7750243079532",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303395/20462964.jpg?v=639264190388670000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 42.5,
+        "ListPrice": 42.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 88,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "11501412"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "0.860"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101033634",
+   "productName": "Detergente en Polvo BOLIVAR Baby Kids Bolsa 1.5Kg",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-en-polvo-bolivar-baby-kids-bolsa-15kg-20423855",
+   "link": "https://www.makro.plazavea.com.pe/detergente-en-polvo-bolivar-baby-kids-bolsa-15kg-20423855/p",
+   "productReference": "20423855",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes en Polvo/"
+   ],
+   "items": [
+    {
+     "itemId": "11402051",
+     "name": "Detergente en Polvo BOLIVAR Baby Kids Bolsa 1.5Kg",
+     "measurementUnit": "un",
+     "ean": "7750243079037",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303162/20423855.jpg?v=639264189348000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 20.7,
+        "ListPrice": 20.7,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 124,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "11402051"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "0.50"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101934065",
+   "productName": "Detergente Líquido BOLÍVAR Cuidado Total Floral Galonera 5L",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-liquido-bolivar-cuidado-total-floral-galonera-5l-20570494",
+   "link": "https://www.makro.plazavea.com.pe/detergente-liquido-bolivar-cuidado-total-floral-galonera-5l-20570494/p",
+   "productReference": "20570494",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes Líquidos/"
+   ],
+   "items": [
+    {
+     "itemId": "12282183",
+     "name": "Detergente Líquido BOLÍVAR Cuidado Total Floral Galonera 5L",
+     "measurementUnit": "un",
+     "ean": "7750243085021",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303652/20570494.jpg?v=639264191476000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 65.5,
+        "ListPrice": 73.6,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 79,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "12282183"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "2.60"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101033630",
+   "productName": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 2.4kg",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-24kg-20423859",
+   "link": "https://www.makro.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-24kg-20423859/p",
+   "productReference": "20423859",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes en Polvo/"
+   ],
+   "items": [
+    {
+     "itemId": "11402047",
+     "name": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 2.4kg",
+     "measurementUnit": "un",
+     "ean": "7750243078955",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303179/20423859.jpg?v=639264189423100000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 29.5,
+        "ListPrice": 29.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 607,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "11402047"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "2.10"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101033643",
+   "productName": "Detergente en Polvo BOLIVAR Cuidado y Suavidad Bolsa 2.4Kg",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-en-polvo-bolivar-cuidado-y-suavidad-bolsa-24kg-20423858",
+   "link": "https://www.makro.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-y-suavidad-bolsa-24kg-20423858/p",
+   "productReference": "20423858",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes en Polvo/"
+   ],
+   "items": [
+    {
+     "itemId": "11402060",
+     "name": "Detergente en Polvo BOLIVAR Cuidado y Suavidad Bolsa 2.4Kg",
+     "measurementUnit": "un",
+     "ean": "7750243079020",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303187/20423858.jpg?v=639264189444800000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 29.5,
+        "ListPrice": 29.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 42,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "11402060"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "2.10"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101166058",
+   "productName": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 9Kg",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-9kg",
+   "link": "https://www.makro.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-9kg/p",
+   "productReference": "20423857",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes en Polvo/"
+   ],
+   "items": [
+    {
+     "itemId": "11542357",
+     "name": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 9Kg",
+     "measurementUnit": "un",
+     "ean": "7750243078986",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/30603299/20423857.jpg?v=638751791992000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 94,
+        "ListPrice": 94,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 101,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101033652",
+   "productName": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 730g",
+   "brand": "BOLIVAR",
+   "linkText": "detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-730g-20423854",
+   "link": "https://www.makro.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-730g-20423854/p",
+   "productReference": "20423854",
+   "categories": [
+    "/Limpieza/Cuidado de la Ropa/Detergentes en Polvo/"
+   ],
+   "items": [
+    {
+     "itemId": "11402069",
+     "name": "Detergente en Polvo BOLIVAR Cuidado Total Floral Bolsa 730g",
+     "measurementUnit": "un",
+     "ean": "7750243079051",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36303194/20423854.jpg?v=639264189469200000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 9.5,
+        "ListPrice": 9.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 885,
+        "PromotionTeasers": [
+         {
+          "Name": "MAKRO-Bi-Precio|Vigente Oculto",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "4"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PromotionalPriceTableItemsIds",
+             "Value": "11402069"
+            },
+            {
+             "Name": "PromotionalPriceTableItemsDiscount",
+             "Value": "0.40"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=hilo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-07T15:46:38.728Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1714",
+    "productName": "Piqueo VILLA NATURA Papas fritas al hilo Bolsa 150Gr",
+    "brand": "VILLA NATURA",
+    "linkText": "piqueo-villa-natura-papas-fritas-al-hilo-bolsa-150gr",
+    "link": "/piqueo-villa-natura-papas-fritas-al-hilo-bolsa-150gr/p",
+    "productReference": "985593",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "1767",
+      "name": "Piqueo VILLA NATURA Papas fritas al hilo Bolsa 150Gr",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/2273376/985593.jpg?v=637651019573430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "1767"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.60"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99943017",
+    "productName": "Papas al Hilo VILLA NATURA Bolsa 500g",
+    "brand": "VILLA NATURA",
+    "linkText": "papas-al-hilo-villa-natura-bolsa-500g",
+    "link": "/papas-al-hilo-villa-natura-bolsa-500g/p",
+    "productReference": "20148096",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "10035541",
+      "name": "Papas al Hilo VILLA NATURA Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "7752992001796",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/10511546/20148096.jpg?v=637867066680200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.5,
+         "ListPrice": 18.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10035541"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.920"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101166398",
+    "productName": "Papas al Hilo ARO Bolsa 800g",
+    "brand": "ARO",
+    "linkText": "papas-al-hilo-aro-bolsa-800g",
+    "link": "/papas-al-hilo-aro-bolsa-800g/p",
+    "productReference": "20328574",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "11542697",
+      "name": "Papas al Hilo ARO Bolsa 800g",
+      "measurementUnit": "un",
+      "ean": "2200203285749",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30212994/20328574.jpg?v=638678725566030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.6,
+         "ListPrice": 26.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11542697"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.060"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101166212",
+    "productName": "Papas al Hilo BUCKY Bolsa 500g",
+    "brand": "BUCKY",
+    "linkText": "papas-al-hilo-bucky-bolsa-500g",
+    "link": "/papas-al-hilo-bucky-bolsa-500g/p",
+    "productReference": "20255033",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "11542511",
+      "name": "Papas al Hilo BUCKY Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "798190210810",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30212906/20255033.jpg?v=638678723102870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11542511"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.50"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99968574",
+    "productName": "Papas al Hilo VILLA NATURA Bolsa 250g",
+    "brand": "VILLA NATURA",
+    "linkText": "papas-al-hilo-villa-natura-bolsa-250g",
+    "link": "/papas-al-hilo-villa-natura-bolsa-250g/p",
+    "productReference": "20201171",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "10060114",
+      "name": "Papas al Hilo VILLA NATURA Bolsa 250g",
+      "measurementUnit": "un",
+      "ean": "7752992003561",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/16381882/20201171.jpg?v=637970155798300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.2,
+         "ListPrice": 10.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10060114"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.510"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100114568",
+    "productName": "Papas Fritas LAY'S Al Hilo Sal Bolsa 155g",
+    "brand": "LAY'S",
+    "linkText": "papas-fritas-lays-al-hilo-sal-bolsa-155g-20236223",
+    "link": "/papas-fritas-lays-al-hilo-sal-bolsa-155g-20236223/p",
+    "productReference": "20236223",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "10207284",
+      "name": "Papas Fritas LAY'S Al Hilo Sal Bolsa 155g",
+      "measurementUnit": "un",
+      "ean": "7758574003707",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/35573370/20236223.jpg?v=639213897011030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10207284"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.290"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101936140",
+    "productName": "Papas al Hilo Natural BUCKY Bolsa 30g",
+    "brand": "BUCKY",
+    "linkText": "papas-al-hilo-natural-bucky-plaza-vea-bolsa-30g-20354561",
+    "link": "/papas-al-hilo-natural-bucky-plaza-vea-bolsa-30g-20354561/p",
+    "productReference": "20354561",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "12283600",
+      "name": "Papas al Hilo Natural BUCKY Bolsa 30g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/33954406/20354561.jpg?v=639077333751670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12283600"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

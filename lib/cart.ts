@@ -387,6 +387,10 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ct
   //    Solo la última sección: en Wong las galletas viven en «Galletas, Snacks y Golosinas».
   const seccion = ruta.split("/").filter(Boolean).pop() ?? "";
   if (/\b(?:snacks?|piqueos?|chifles|comidas (?:empacadas|preparadas|listas))\b/.test(seccion) && !/\b(?:snacks?|chips|hojuelas?|chifles?|piqueos?|fritas?)\b/.test(limpiar(consulta))) punto -= 1;
+  //    Lo importado, después de lo de acá: «cerveza» traía primero Stella Artois
+  //    (Wong), Heineken (Metro), Coronita (Plaza Vea) y Classe Royale (Makro),
+  //    porque las tiendas ordenan por lo que venden caro (PO 2026-12-07).
+  if (/\bimportad[oa]s?\b/.test(seccion) && !/\bimportad[oa]s?\b/.test(limpiar(consulta))) punto -= 0.5;
   //    Igual lo del auto: «champú» traía en Plaza Vea un champú para el carro.
   if (/\bauto(?:s|motriz)?\b/.test(ruta) && !/\b(?:auto|autos|carro|carros)\b/.test(limpiar(consulta))) punto -= 1.5;
 
@@ -435,13 +439,70 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ct
 
 const VARIANTE = /\b(?:cero|zero|sin alcohol)\b/;
 
+// --- «No lo encontré» antes que cualquier cosa -------------------------------
+//
+// Cuando el supermercado no tiene lo pedido, su buscador igual contesta algo:
+// Makro daba un quitaesmalte para «curitas», un jamón para «pañitos húmedos»
+// y unas papas al hilo para «hilo dental»; Plaza Vea, una empanada para
+// «comida de perro» (prueba con 119 productos, 2026-12-06). Pedido de la PO
+// (2026-12-07): decir «no lo encontré». Principio: carrito incompleto y honesto
+// antes que completo e inventado.
+//
+// Se parece si el nombre trae más de la mitad de las palabras pedidas, o si
+// entre el nombre, la marca y la sección de la tienda están todas. Los nombres
+// distintos para lo mismo (champú → Shampoo) van en las palabras de la casa.
+// Con tipeo también se parece: «aseite» es aceite (una letra de diferencia en
+// palabras de 5 o más), igual que lo entiende el buscador de la tienda.
+const SINONIMOS: Record<string, string[]> = {
+  chancho: ["cerdo"],
+  champu: ["shampoo"],
+  panitos: ["toallitas"],
+  frejol: ["frijol"],
+  frejoles: ["frijoles"],
+  bistec: ["bisteck"],
+  palta: ["aguacate"],
+  curitas: ["apositos", "banditas"],
+  inka: ["inca"],
+  // «manteca» en Lima muchas veces es mantequilla; «jabón de ropa» es el detergente;
+  // «comida de perro» se vende como «alimento para perro».
+  manteca: ["mantequilla"],
+  jabon: ["detergente"],
+  comida: ["alimento"],
+};
+function unaLetra(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+function aparece(clave: string, texto: string, palabras: string[]): boolean {
+  if (texto.includes(clave)) return true;
+  if ((SINONIMOS[clave] ?? []).some((s) => texto.includes(s))) return true;
+  return palabras.some((w) => unaLetra(w, clave));
+}
+function seParece(consulta: string, p: ProductoWong): boolean {
+  const claves = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
+  if (claves.length === 0) return true; // «té»: nada con qué medir, se respeta a la tienda
+  const nombre = limpiar(p.nombre ?? "");
+  const palabras = palabrasDe(nombre);
+  const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
+  if (enNombre / claves.length > 0.5) return true;
+  const todo = limpiar(`${p.nombre ?? ""} ${p.marca ?? ""} ${p.categoriaRuta ?? p.categoria ?? ""}`);
+  return claves.every((k) => aparece(k, todo, palabrasDe(todo)));
+}
+
 // Reordena el Top-N devuelto por el proveedor. Es agnóstico del proveedor a
 // propósito: FakeWong y WongVTEX pasan por aquí igual, y ninguno se nombra.
 function reordenarPorClase(consulta: string, p: ProductoWong, pedido?: Pedido): ProductoWong {
   const { alternativas, ...cabeza } = p;
-  if (!p.encontrado || !alternativas?.length) return p;
+  if (!p.encontrado) return p;
 
-  const candidatos = [cabeza as ProductoWong, ...alternativas];
+  // Lo que no se parece a lo pedido no se ofrece como si lo fuera.
+  const parecidos = [cabeza as ProductoWong, ...(alternativas ?? [])].filter((c) => !c.encontrado || seParece(consulta, c));
+  if (parecidos.length === 0) {
+    return { ingrediente: p.ingrediente, encontrado: false, motivo: "sin resultados", proveedor: p.proveedor };
+  }
+  const candidatos = parecidos;
   // ¿Trajo la tienda el producto mismo? Solo entonces el derivado va detrás.
   // ¿Y lo trajo suelto, sin paquete? Solo entonces el pack va detrás.
   const nucleo = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
