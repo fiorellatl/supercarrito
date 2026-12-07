@@ -34,7 +34,7 @@ import { useState } from "react";
 import type { CompraCerrada } from "@/lib/perfil-store";
 import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
-import { soles } from "@/app/ui/sistema";
+import { color, soles } from "@/app/ui/sistema";
 
 export type CarritoEntregado = {
   compra: CompraCerrada;
@@ -215,7 +215,7 @@ export default function CarritoListo({
           </button>
         )}
 
-        <Boton variante="suave" onClick={onLista} style={{ justifySelf: "center" }}>
+        <Boton variante="suave" onClick={onLista} style={{ justifySelf: "center", color: color.tinta, textDecoration: "underline", textUnderlineOffset: 3 }}>
           Volver a mi lista
         </Boton>
       </div>

@@ -549,6 +549,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pideTienda, tiendas]);
   const [verRuido, setVerRuido] = useState(false);
+  const [verConocidos, setVerConocidos] = useState(false);
   const [horaPrecios, setHoraPrecios] = useState<number | null>(null);
   // La cadena de la tienda elegida («Wong», «Metro»): todo lo que la pantalla
   // dice de «la tienda» la nombra así. Sin tienda, Wong, como siempre.
@@ -2736,10 +2737,8 @@ export default function App() {
               cadena={tuCadena}
               onTienda={abrirTienda}
               guardada={listas.find((x) => x.id === listaActualId)?.nombre}
-              onGuardar={vacia ? undefined : () => {
-                setNombreLista(listas.find((x) => x.id === listaActualId)?.nombre ?? "");
-                setHojaGuardar(true);
-              }}
+              // «Guardar lista» bajó al pie de la lista: el toldo queda con la
+              // tienda y «Tú» (crítica de diseño, 2026-12-07).
               onCasa={() => ir("casa")}
               onMarchaBlanca={() =>
                 setAviso({
@@ -3030,6 +3029,22 @@ export default function App() {
                   );
                 })}
               </div>
+              {!vacia && (
+                <p style={{ margin: "10px 0 0" }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNombreLista(listas.find((x) => x.id === listaActualId)?.nombre ?? "");
+                      setHojaGuardar(true);
+                    }}
+                    style={{ ...enlaceTexto, minHeight: 44 }}
+                  >
+                    {listas.find((x) => x.id === listaActualId)?.nombre
+                      ? `Guardada como «${listas.find((x) => x.id === listaActualId)?.nombre}» · cambiar el nombre`
+                      : "Guardar esta lista con nombre"}
+                  </button>
+                </p>
+              )}
 
               {/* Lo que no se busca no desaparece: se pliega, con su motivo, y
                   una salida para decir «sí es compra». */}
@@ -3371,11 +3386,20 @@ export default function App() {
                   derecha={<span style={{ ...lapiz, fontSize: 18 }}>›</span>}
                   onTocar={abrirPreferencias}
                 />
+                {/* Lo que elegiste, plegado en un renglón: la lista entera repetía
+                    «lo elegiste así» y empujaba la cuenta (crítica, 2026-12-07). */}
                 {nPrefs > 0 && (
                   <>
-                    {Object.entries(perfil.preferencias).map(([clave, pref]) => (
-                      <Fila key={clave} titulo={fraseDe(clave, pref, nombreDelSku(compras, pref.skuElegido))} nota={motivoDe(pref)} />
-                    ))}
+                    <Fila
+                      titulo={`${nPrefs} ${nPrefs === 1 ? "producto que ya conozco" : "productos que ya conozco"}`}
+                      nota="Los que elegiste: la próxima vez salen solos"
+                      derecha={<span aria-hidden style={{ ...lapiz, fontSize: 18, display: "inline-block", transform: verConocidos ? "rotate(90deg)" : undefined }}>›</span>}
+                      onTocar={() => setVerConocidos((v) => !v)}
+                    />
+                    {verConocidos &&
+                      Object.entries(perfil.preferencias).map(([clave, pref]) => (
+                        <Fila key={clave} titulo={fraseDe(clave, pref, nombreDelSku(compras, pref.skuElegido))} nota={motivoDe(pref)} />
+                      ))}
                   </>
                 )}
 

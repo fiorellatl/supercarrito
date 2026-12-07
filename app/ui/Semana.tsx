@@ -296,9 +296,6 @@ export default function Semana({
                   </Chip>
                 ))}
               </div>
-              <button className="sc-boton sc-nueva-receta" onClick={() => setEditor(borradorVacio())}>
-                + Nueva receta
-              </button>
             </div>
 
             <ul className="sc-recetario">
@@ -311,6 +308,13 @@ export default function Semana({
                 />
               ))}
             </ul>
+            {/* Al final, en su línea: al lado de los filtros los tapaba («Al…»)
+                (crítica de diseño, 2026-12-07). */}
+            {!(filtro === "mias" && propias.length === 0) && (
+              <button className="sc-boton sc-nueva-receta" onClick={() => setEditor(borradorVacio())} style={{ marginTop: 14 }}>
+                + Nueva receta
+              </button>
+            )}
             {filtro === "mias" && propias.length === 0 && (
               <div style={{ display: "grid", gap: 10, justifyItems: "start", marginTop: 4 }}>
                 <p style={{ ...lapiz, margin: 0 }}>
@@ -422,10 +426,12 @@ function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSe
               padding: "4px 0 6px",
               font: "inherit",
               fontSize: 28,
-              fontWeight: 800,
+              fontWeight: activa ? 800 : 600,
               letterSpacing: "-0.035em",
-              // Sobre el rojo del toldo: la activa en blanco con su raya, la otra apagada.
-              color: activa ? "#fff" : "rgba(255,255,255,.62)",
+              // Sobre el rojo del toldo: la activa en blanco con su raya; la otra,
+              // más delgada y sin raya. Al 62 % quedaba en ~2:1 de contraste y no
+              // se leía (crítica de diseño, 2026-12-07): al 90 % pasa 3:1.
+              color: activa ? "#fff" : "rgba(255,255,255,.9)",
               borderBottom: `3px solid ${activa ? "#fff" : "transparent"}`,
               cursor: "pointer",
             }}
