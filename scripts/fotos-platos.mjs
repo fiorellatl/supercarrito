@@ -49,7 +49,7 @@ const PLATOS = {
   "arroz-tapado": { recetas: ["acomer-arroz-tapado"], fuentes: ["es:Arroz tapado", "buscar:arroz tapado"] },
   "tallarin-saltado": { recetas: ["acomer-tallarin-saltado-con-carne"], fuentes: ["es:Tallarín saltado", "buscar:tallarín saltado"] },
   "higado-encebollado": { recetas: ["acomer-higado-encebollado"], fuentes: ["buscar:hígado encebollado", "buscar:liver and onions"] },
-  "pollo-mostaza": { recetas: ["acomer-pollo-a-la-mostaza"], fuentes: ["directa:pollo-mostaza", "buscar:mustard chicken", "buscar:chicken mustard sauce"] },
+  "pollo-mostaza": { recetas: ["acomer-pollo-a-la-mostaza"], fuentes: ["archivo:-2019-03-06 Creamy mustard chicken with broccoli.JPG", "directa:pollo-mostaza", "buscar:mustard chicken", "buscar:chicken mustard sauce"] },
   "sopa-garbanzos": { recetas: ["acomer-sopa-de-garbanzos-con-carne"], fuentes: ["buscar:chickpea soup", "buscar:sopa de garbanzos con carne"] },
   "chilcano": { recetas: ["acomer-chilcano-de-pescado"], fuentes: ["buscar:chilcano de pescado", "buscar:sopa de pescado Perú"] },
   "milanesa-pollo": { recetas: ["acomer-milanesa-de-pollo"], fuentes: ["buscar:milanesa de pollo", "es:Milanesa"] },
