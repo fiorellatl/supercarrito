@@ -1,7 +1,7 @@
 {
  "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=cerveza&count=24&page=1&locale=es-PE",
  "status": 200,
- "grabado": "2026-12-07T15:46:41.652Z",
+ "grabado": "2026-12-08T12:31:17.235Z",
  "cuerpo": {
   "products": [
    {
@@ -29,7 +29,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 139.9,
+         "Price": 129.9,
          "ListPrice": 168,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -201,32 +201,32 @@
     ]
    },
    {
-    "productId": "1046992",
-    "productName": "Sixpack x2 Cerveza Cusqueña Trigo Botella 310ml",
-    "brand": "Cusqueña",
-    "linkText": "pack-x2-sixpack-cerveza-cusquena-trigo-botella-310ml",
-    "link": "/pack-x2-sixpack-cerveza-cusquena-trigo-botella-310ml/p",
-    "productReference": "1013075",
+    "productId": "1099489",
+    "productName": "Sixpack x2 Cerveza Modelo Especial Lata 355ml",
+    "brand": "Modelo",
+    "linkText": "sixpack-x2-cerveza-modelo-especial-lata-355ml-1057791",
+    "link": "/sixpack-x2-cerveza-modelo-especial-lata-355ml-1057791/p",
+    "productReference": "1057791",
     "categories": [
-     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Importadas/"
     ],
     "items": [
      {
-      "itemId": "39282626",
-      "name": "Sixpack x2 Cerveza Cusqueña Trigo Botella 310ml",
+      "itemId": "39335044",
+      "name": "Sixpack x2 Cerveza Modelo Especial Lata 355ml",
       "measurementUnit": "un",
-      "ean": "2050044304945",
+      "ean": "2050044456842",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694686/Pack-x2-Sixpack-Cerveza-Cusque-a-Trigo-Botella-310ml-1-351672073.jpg?v=638460561766100000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/846706/1057791-1.jpg?v=639231973589800000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
          "Price": 44.9,
-         "ListPrice": 55.4,
+         "ListPrice": 65.8,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": [
@@ -263,32 +263,32 @@
     ]
    },
    {
-    "productId": "1099489",
-    "productName": "Sixpack x2 Cerveza Modelo Especial Lata 355ml",
-    "brand": "Modelo",
-    "linkText": "sixpack-x2-cerveza-modelo-especial-lata-355ml-1057791",
-    "link": "/sixpack-x2-cerveza-modelo-especial-lata-355ml-1057791/p",
-    "productReference": "1057791",
+    "productId": "1046992",
+    "productName": "Sixpack x2 Cerveza Cusqueña Trigo Botella 310ml",
+    "brand": "Cusqueña",
+    "linkText": "pack-x2-sixpack-cerveza-cusquena-trigo-botella-310ml",
+    "link": "/pack-x2-sixpack-cerveza-cusquena-trigo-botella-310ml/p",
+    "productReference": "1013075",
     "categories": [
-     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Importadas/"
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
     ],
     "items": [
      {
-      "itemId": "39335044",
-      "name": "Sixpack x2 Cerveza Modelo Especial Lata 355ml",
+      "itemId": "39282626",
+      "name": "Sixpack x2 Cerveza Cusqueña Trigo Botella 310ml",
       "measurementUnit": "un",
-      "ean": "2050044456842",
+      "ean": "2050044304945",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/846706/1057791-1.jpg?v=639231973589800000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694686/Pack-x2-Sixpack-Cerveza-Cusque-a-Trigo-Botella-310ml-1-351672073.jpg?v=638460561766100000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
          "Price": 44.9,
-         "ListPrice": 65.8,
+         "ListPrice": 55.4,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": [
@@ -619,68 +619,6 @@
     ]
    },
    {
-    "productId": "4395",
-    "productName": "Sixpack Cerveza Pilsen Callao Lata 355ml",
-    "brand": "Pilsen",
-    "linkText": "sixpack-cerveza-pilsen-callao-lata-355ml-441981",
-    "link": "/sixpack-cerveza-pilsen-callao-lata-355ml-441981/p",
-    "productReference": "441981",
-    "categories": [
-     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
-    ],
-    "items": [
-     {
-      "itemId": "4397",
-      "name": "Sixpack Cerveza Pilsen Callao Lata 355ml",
-      "measurementUnit": "un",
-      "ean": "7753749002028",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778708/441981-1.jpg?v=638880730490230000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 26.9,
-         "ListPrice": 26.9,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": [
-          {
-           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
-           "conditions": {
-            "parameters": [
-             {
-              "name": "PaymentMethodId",
-              "value": "3,1,4,2"
-             },
-             {
-              "name": "RestrictionsBins",
-              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
-             }
-            ],
-            "minimumQuantity": 0
-           },
-           "effects": {
-            "parameters": [
-             {
-              "name": "PercentualDiscount",
-              "value": "5"
-             }
-            ]
-           },
-           "generalValues": []
-          }
-         ]
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "4366",
     "productName": "Sixpack Cerveza Cusqueña Dorada Botella 310ml",
     "brand": "Cusqueña",
@@ -743,32 +681,32 @@
     ]
    },
    {
-    "productId": "969357",
-    "productName": "Sixpack Cerveza Cusqueña Negra Botella 310ml",
-    "brand": "Cusqueña",
-    "linkText": "sixpack-cerveza-cusque-a-negra-botella-310ml-27591",
-    "link": "/sixpack-cerveza-cusque-a-negra-botella-310ml-27591/p",
-    "productReference": "27591",
+    "productId": "4395",
+    "productName": "Sixpack Cerveza Pilsen Callao Lata 355ml",
+    "brand": "Pilsen",
+    "linkText": "sixpack-cerveza-pilsen-callao-lata-355ml-441981",
+    "link": "/sixpack-cerveza-pilsen-callao-lata-355ml-441981/p",
+    "productReference": "441981",
     "categories": [
      "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
     ],
     "items": [
      {
-      "itemId": "39207189",
-      "name": "Sixpack Cerveza Cusqueña Negra Botella 310ml",
+      "itemId": "4397",
+      "name": "Sixpack Cerveza Pilsen Callao Lata 355ml",
       "measurementUnit": "un",
-      "ean": "2050002041493",
+      "ean": "7753749002028",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821552/27591-1.jpg?v=639083264681700000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778708/441981-1.jpg?v=638880730490230000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 24.7,
-         "ListPrice": 27.7,
+         "Price": 26.9,
+         "ListPrice": 26.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": [
@@ -965,6 +903,68 @@
     ]
    },
    {
+    "productId": "969357",
+    "productName": "Sixpack Cerveza Cusqueña Negra Botella 310ml",
+    "brand": "Cusqueña",
+    "linkText": "sixpack-cerveza-cusque-a-negra-botella-310ml-27591",
+    "link": "/sixpack-cerveza-cusque-a-negra-botella-310ml-27591/p",
+    "productReference": "27591",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Nacionales/"
+    ],
+    "items": [
+     {
+      "itemId": "39207189",
+      "name": "Sixpack Cerveza Cusqueña Negra Botella 310ml",
+      "measurementUnit": "un",
+      "ean": "2050002041493",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821552/27591-1.jpg?v=639083264681700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.7,
+         "ListPrice": 27.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
     "productId": "1090602",
     "productName": "Twelvepack Cerveza Budweiser Lata 355ml",
     "brand": "Budweiser",
@@ -1051,7 +1051,7 @@
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 36.7,
+         "Price": 48.9,
          "ListPrice": 52.9,
          "Tax": 0,
          "AvailableQuantity": 10000,
@@ -1213,68 +1213,6 @@
     ]
    },
    {
-    "productId": "1100972",
-    "productName": "Sixpack x2 Cerveza Coronita Botella 210ml",
-    "brand": "Coronita",
-    "linkText": "sixpack-x2-cerveza-coronita-botella-210ml-1059190",
-    "link": "/sixpack-x2-cerveza-coronita-botella-210ml-1059190/p",
-    "productReference": "1059190",
-    "categories": [
-     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Importadas/"
-    ],
-    "items": [
-     {
-      "itemId": "39336531",
-      "name": "Sixpack x2 Cerveza Coronita Botella 210ml",
-      "measurementUnit": "un",
-      "ean": "2050044459270",
-      "unitMultiplier": 1,
-      "images": [
-       {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843776/Sixpack-x2-Cerveza-Coronita-Botella-210ml-1-351715198.jpg?v=639299176538800000"
-       }
-      ],
-      "sellers": [
-       {
-        "commertialOffer": {
-         "Price": 31.8,
-         "ListPrice": 37.8,
-         "Tax": 0,
-         "AvailableQuantity": 10000,
-         "teasers": [
-          {
-           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
-           "conditions": {
-            "parameters": [
-             {
-              "name": "PaymentMethodId",
-              "value": "3,1,4,2"
-             },
-             {
-              "name": "RestrictionsBins",
-              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
-             }
-            ],
-            "minimumQuantity": 0
-           },
-           "effects": {
-            "parameters": [
-             {
-              "name": "PercentualDiscount",
-              "value": "5"
-             }
-            ]
-           },
-           "generalValues": []
-          }
-         ]
-        }
-       }
-      ]
-     }
-    ]
-   },
-   {
     "productId": "548962",
     "productName": "Sixpack Cerveza Estrella Damm Lata 330ml",
     "brand": "Damm",
@@ -1325,6 +1263,68 @@
            },
            "generalValues": []
           },
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1100972",
+    "productName": "Sixpack x2 Cerveza Coronita Botella 210ml",
+    "brand": "Coronita",
+    "linkText": "sixpack-x2-cerveza-coronita-botella-210ml-1059190",
+    "link": "/sixpack-x2-cerveza-coronita-botella-210ml-1059190/p",
+    "productReference": "1059190",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Cervezas/Cervezas Importadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39336531",
+      "name": "Sixpack x2 Cerveza Coronita Botella 210ml",
+      "measurementUnit": "un",
+      "ean": "2050044459270",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843776/Sixpack-x2-Cerveza-Coronita-Botella-210ml-1-351715198.jpg?v=639299176538800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.8,
+         "ListPrice": 37.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
           {
            "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
            "conditions": {
@@ -1420,32 +1420,32 @@
     ]
    },
    {
-    "productId": "1058975",
-    "productName": "Sixpack x4 Cerveza Estrella Damm Botella 330ml",
+    "productId": "1067760",
+    "productName": "Pack x3 Sixpack Cerveza Estrella Damm Lata 330ml",
     "brand": "Damm",
-    "linkText": "sixpack-x4-cerveza-estrella-damm-botella-330ml-1023426",
-    "link": "/sixpack-x4-cerveza-estrella-damm-botella-330ml-1023426/p",
-    "productReference": "1023426",
+    "linkText": "pack-x3-sixpack-cerveza-estrella-damm-lata-330ml-1027847",
+    "link": "/pack-x3-sixpack-cerveza-estrella-damm-lata-330ml-1027847/p",
+    "productReference": "1027847",
     "categories": [
      "/Cervezas, Vinos y Licores/Cervezas/Cervezas Importadas/"
     ],
     "items": [
      {
-      "itemId": "39295494",
-      "name": "Sixpack x4 Cerveza Estrella Damm Botella 330ml",
+      "itemId": "39303298",
+      "name": "Pack x3 Sixpack Cerveza Estrella Damm Lata 330ml",
       "measurementUnit": "un",
-      "ean": "2050044353417",
+      "ean": "2050044369647",
       "unitMultiplier": 1,
       "images": [
        {
-        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761458/1023426-1.jpg?v=638791112293800000"
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/732606/Pack-x3-Sixpack-Cerveza-Estrella-Damm-Lata-330ml-1-351685092.jpg?v=638654423883330000"
        }
       ],
       "sellers": [
        {
         "commertialOffer": {
-         "Price": 99.6,
-         "ListPrice": 179.6,
+         "Price": 69,
+         "ListPrice": 131.4,
          "Tax": 0,
          "AvailableQuantity": 10000,
          "teasers": [

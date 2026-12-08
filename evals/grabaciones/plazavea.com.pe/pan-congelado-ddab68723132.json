@@ -1,0 +1,118 @@
+{
+ "url": "https://www.plazavea.com.pe/api/catalog_system/pub/products/search?fq=C%3A%2F210%2F994%2F1047%2F&ft=pan%20congelado&_from=0&_to=9",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:20.205Z",
+ "cuerpo": [
+  {
+   "productId": "102055511",
+   "productName": "Pan Ciabatta Congelado LA FLORENCIA Bolsa 6un",
+   "brand": "LA FLORENCIA",
+   "linkText": "pan-ciabatta-congelado-la-florencia-bolsa-6un-20504569",
+   "link": "https://www.plazavea.com.pe/pan-ciabatta-congelado-la-florencia-bolsa-6un-20504569/p",
+   "productReference": "20504569",
+   "categories": [
+    "/Congelados/Panes, Pastas, Bocaditos y Salsas/Panes Congelados/"
+   ],
+   "items": [
+    {
+     "itemId": "12389871",
+     "name": "Pan Ciabatta Congelado LA FLORENCIA Bolsa 6un",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/34644375/20504569.jpg?v=639143604768270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 8.9,
+        "ListPrice": 8.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 115,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102055510",
+   "productName": "Pan Francés Congelado LA FLORENCIA Bolsa 6un",
+   "brand": "LA FLORENCIA",
+   "linkText": "pan-frances-congelado-la-florencia-bolsa-6un-20504568",
+   "link": "https://www.plazavea.com.pe/pan-frances-congelado-la-florencia-bolsa-6un-20504568/p",
+   "productReference": "20504568",
+   "categories": [
+    "/Congelados/Panes, Pastas, Bocaditos y Salsas/Panes Congelados/"
+   ],
+   "items": [
+    {
+     "itemId": "12389870",
+     "name": "Pan Francés Congelado LA FLORENCIA Bolsa 6un",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/34644377/20504568.jpg?v=639143604779970000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 8.9,
+        "ListPrice": 8.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 79,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "15067",
+   "productName": "Pan de Queso FORNO DE MINAS Bolsa 400g",
+   "brand": "FORNO DE MINAS",
+   "linkText": "pan-forno-de-minas-queso-bolsa-400g",
+   "link": "https://www.plazavea.com.pe/pan-forno-de-minas-queso-bolsa-400g/p",
+   "productReference": "20098545",
+   "categories": [
+    "/Congelados/Panes, Pastas, Bocaditos y Salsas/Panes Congelados/"
+   ],
+   "items": [
+    {
+     "itemId": "14946",
+     "name": "Pan de Queso FORNO DE MINAS Bolsa 400g",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/554078/20098545.jpg?v=637426574873970000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 18.9,
+        "ListPrice": 18.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 33,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

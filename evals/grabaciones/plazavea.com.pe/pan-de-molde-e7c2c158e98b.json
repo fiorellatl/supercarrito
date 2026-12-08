@@ -1,0 +1,983 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/category-1/panaderia-y-pasteleria/category-2/pan-envasado/category-3/pan-de-molde?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:20.240Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "101242748",
+    "productName": "Pan de Molde Blanco XL BIMBO Extra Grande Bolsa 770g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-blanco-xl-bimbo-extra-grande-bolsa-770g",
+    "link": "/pan-de-molde-blanco-xl-bimbo-extra-grande-bolsa-770g/p",
+    "productReference": "20468212",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11619592",
+      "name": "Pan de Molde Blanco XL BIMBO Extra Grande Bolsa 770g",
+      "measurementUnit": "un",
+      "ean": "7750727014165",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34831933/20468212.jpg?v=639162180808200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.09,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11619592"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.30"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11619592"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.30"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "#PAGAXLLEVAY#[30310578]08/12/26 DSCTO%:26.12 SUCUR:264",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList1",
+              "value": "11619591,11619592"
+             },
+             {
+              "name": "SkuIdsList2",
+              "value": "11360063"
+             }
+            ],
+            "minimumQuantity": 1
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscountSkusList1",
+              "value": "0"
+             },
+             {
+              "name": "PercentualDiscountSkusList2",
+              "value": "26.12"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4689",
+    "productName": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+    "brand": "DON MAMINO",
+    "linkText": "pan-de-molde-blanco-don-mamino-sin-corteza-bolsa-560g",
+    "link": "/pan-de-molde-blanco-don-mamino-sin-corteza-bolsa-560g/p",
+    "productReference": "941237",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4712",
+      "name": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/172688/941237.jpg?v=635785230582470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.1,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101242747",
+    "productName": "Pan de Molde Integral XL BIMBO Extra Grande Bolsa 810g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-integral-xl-bimbo-extra-grande-bolsa-810g",
+    "link": "/pan-de-molde-integral-xl-bimbo-extra-grande-bolsa-810g/p",
+    "productReference": "20468215",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11619591",
+      "name": "Pan de Molde Integral XL BIMBO Extra Grande Bolsa 810g",
+      "measurementUnit": "un",
+      "ean": "7750727014172",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34831930/20468215.jpg?v=639162180791700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.09,
+         "ListPrice": 12.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "#PAGAXLLEVAY#[30310578]08/12/26 DSCTO%:26.12 SUCUR:264",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "SkuIdsList1",
+              "value": "11619591,11619592"
+             },
+             {
+              "name": "SkuIdsList2",
+              "value": "11360063"
+             }
+            ],
+            "minimumQuantity": 1
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscountSkusList1",
+              "value": "0"
+             },
+             {
+              "name": "PercentualDiscountSkusList2",
+              "value": "26.12"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4755",
+    "productName": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 600g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-integral-bimbo-vital-multicereal-bolsa-600g",
+    "link": "/pan-de-molde-integral-bimbo-vital-multicereal-bolsa-600g/p",
+    "productReference": "20075004",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4837",
+      "name": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 600g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29277955/20075004.jpg?v=638580362582600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 12.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101905664",
+    "productName": "Pan Blanco BIMBO sin Bordes Bolsa 590g",
+    "brand": "BIMBO",
+    "linkText": "pan-blanco-bimbo-sin-bordes-bolsa-590g-20570304",
+    "link": "/pan-blanco-bimbo-sin-bordes-bolsa-590g-20570304/p",
+    "productReference": "20570304",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "12258898",
+      "name": "Pan Blanco BIMBO sin Bordes Bolsa 590g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34475492/20570304.jpg?v=639130834014100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.39,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100488498",
+    "productName": "Pan Artesano Blanco BIMBO Bolsa 560g",
+    "brand": "BIMBO",
+    "linkText": "pan-artesano-blanco-bimbo-bolsa-560g",
+    "link": "/pan-artesano-blanco-bimbo-bolsa-560g/p",
+    "productReference": "20283495",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10695958",
+      "name": "Pan Artesano Blanco BIMBO Bolsa 560g",
+      "measurementUnit": "un",
+      "ean": "7750727012635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31352694/20283495.jpg?v=638835428521300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4267",
+    "productName": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-blanco-bimbo-vital-de-semillas-bolsa-600g",
+    "link": "/pan-de-molde-blanco-bimbo-vital-de-semillas-bolsa-600g/p",
+    "productReference": "20075003",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4572",
+      "name": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29277956/20075003.jpg?v=638580362628700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 12.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100488497",
+    "productName": "Pan Artesano Integral BIMBO Bolsa 560g",
+    "brand": "BIMBO",
+    "linkText": "pan-artesano-integral-bimbo-bolsa-560g",
+    "link": "/pan-artesano-integral-bimbo-bolsa-560g/p",
+    "productReference": "20283494",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10695957",
+      "name": "Pan Artesano Integral BIMBO Bolsa 560g",
+      "measurementUnit": "un",
+      "ean": "7750727012697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31352608/20283494.jpg?v=638835428335070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.4,
+         "ListPrice": 12.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101242751",
+    "productName": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-bimbo-blanco-familiar-bolsa-590g",
+    "link": "/pan-de-molde-bimbo-blanco-familiar-bolsa-590g/p",
+    "productReference": "20468213",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11619595",
+      "name": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+      "measurementUnit": "un",
+      "ean": "7750727014189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/30571302/20468213.jpg?v=638746626030830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.7,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14903",
+    "productName": "Pan de Molde UNIÓN Multisemillas y Avena Bolsa 540g",
+    "brand": "UNIÓN",
+    "linkText": "pan-de-molde-union-multisemillas-y-avena-bolsa-540g",
+    "link": "/pan-de-molde-union-multisemillas-y-avena-bolsa-540g/p",
+    "productReference": "20105693",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "14543",
+      "name": "Pan de Molde UNIÓN Multisemillas y Avena Bolsa 540g",
+      "measurementUnit": "un",
+      "ean": "7752056001069",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/949927/20105693.jpg?v=637496236195870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.4,
+         "ListPrice": 11.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4554",
+    "productName": "Pan de Molde DON MAMINO con Salvado de Trigo Bolsa 560g",
+    "brand": "DON MAMINO",
+    "linkText": "pan-de-molde-don-mamino-con-salvado-de-trigo-bolsa-560g",
+    "link": "/pan-de-molde-don-mamino-con-salvado-de-trigo-bolsa-560g/p",
+    "productReference": "20045564",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4191",
+      "name": "Pan de Molde DON MAMINO con Salvado de Trigo Bolsa 560g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/202288/20045564.jpg?v=636717501532430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.1,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4345",
+    "productName": "Pan de Molde UNIÓN Granos Integrales Bolsa 540g",
+    "brand": "UNIÓN",
+    "linkText": "pan-de-molde-union-granos-integrales-bolsa-540g",
+    "link": "/pan-de-molde-union-granos-integrales-bolsa-540g/p",
+    "productReference": "20081663",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4796",
+      "name": "Pan de Molde UNIÓN Granos Integrales Bolsa 540g",
+      "measurementUnit": "un",
+      "ean": "7752056000895",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/949928/20081663.jpg?v=637496236225800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.4,
+         "ListPrice": 11.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101242749",
+    "productName": "Pan de Molde BIMBO Integral Cero Cero Bolsa 650g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-bimbo-integral-cero-cero-bolsa-650g",
+    "link": "/pan-de-molde-bimbo-integral-cero-cero-bolsa-650g/p",
+    "productReference": "20468214",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11619593",
+      "name": "Pan de Molde BIMBO Integral Cero Cero Bolsa 650g",
+      "measurementUnit": "un",
+      "ean": "7750727014226",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/30571300/20468214.jpg?v=638746625260830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.89,
+         "ListPrice": 12,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100115267",
+    "productName": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 360g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-integral-bimbo-vital-multicereal-bolsa-360g",
+    "link": "/pan-de-molde-integral-bimbo-vital-multicereal-bolsa-360g/p",
+    "productReference": "20235603",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10208084",
+      "name": "Pan de Molde Integral BIMBO Vital Multicereal Bolsa 360g",
+      "measurementUnit": "un",
+      "ean": "7750727010969",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29277959/20235603.jpg?v=638580362762730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.4,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3928",
+    "productName": "Pan de Molde Integral UNIÓN Mediano Bolsa 360g",
+    "brand": "UNIÓN",
+    "linkText": "pan-de-molde-integral-union-mediano-bolsa-360g",
+    "link": "/pan-de-molde-integral-union-mediano-bolsa-360g/p",
+    "productReference": "161947",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4054",
+      "name": "Pan de Molde Integral UNIÓN Mediano Bolsa 360g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/1232446/161947.jpg?v=637515021870800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.7,
+         "ListPrice": 8.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4098",
+    "productName": "Pan de Molde Integral BELL'S Mediano Bolsa 500g",
+    "brand": "BELL'S",
+    "linkText": "pan-de-molde-integral-bells-mediano-bolsa-500g",
+    "link": "/pan-de-molde-integral-bells-mediano-bolsa-500g/p",
+    "productReference": "20043780",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4194",
+      "name": "Pan de Molde Integral BELL'S Mediano Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/405382/20043780.jpg?v=637352578183600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101905663",
+    "productName": "Pan Integral BIMBO sin Bordes Bolsa 160g",
+    "brand": "BIMBO",
+    "linkText": "pan-integral-bimbo-sin-bordes-bolsa-160g-20570306",
+    "link": "/pan-integral-bimbo-sin-bordes-bolsa-160g-20570306/p",
+    "productReference": "20570306",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "12258897",
+      "name": "Pan Integral BIMBO sin Bordes Bolsa 160g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34475490/20570306.jpg?v=639130833995730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.39,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "13133",
+    "productName": "Pan de Molde Integral PYC Mediano Bolsa 500g",
+    "brand": "PYC",
+    "linkText": "pan-de-molde-integral-pyc-mediano-bolsa-500g",
+    "link": "/pan-de-molde-integral-pyc-mediano-bolsa-500g/p",
+    "productReference": "20098341",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11333",
+      "name": "Pan de Molde Integral PYC Mediano Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "7750727005071",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29109408/20098341.jpg?v=638527392172600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.8,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4062",
+    "productName": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+    "brand": "BELL'S",
+    "linkText": "pan-de-molde-blanco-bells-mediano-bolsa-500g",
+    "link": "/pan-de-molde-blanco-bells-mediano-bolsa-500g/p",
+    "productReference": "20043755",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4189",
+      "name": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/405383/20043755.jpg?v=637352578242670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14902",
+    "productName": "Pan de Molde UNIÓN Multisemillas y Chips de Miel Bolsa 540g",
+    "brand": "UNIÓN",
+    "linkText": "pan-de-molde-union-multisemillas-y-chips-de-miel-bolsa-540g",
+    "link": "/pan-de-molde-union-multisemillas-y-chips-de-miel-bolsa-540g/p",
+    "productReference": "20105692",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "14535",
+      "name": "Pan de Molde UNIÓN Multisemillas y Chips de Miel Bolsa 540g",
+      "measurementUnit": "un",
+      "ean": "7752056001076",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/951627/20105692.jpg?v=637496248188500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3915",
+    "productName": "Pan de Molde UNIÓN Fibra Multicereal Bolsa 540g",
+    "brand": "UNIÓN",
+    "linkText": "pan-de-molde-union-fibra-multicereal-bolsa-540g",
+    "link": "/pan-de-molde-union-fibra-multicereal-bolsa-540g/p",
+    "productReference": "119986",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "4036",
+      "name": "Pan de Molde UNIÓN Fibra Multicereal Bolsa 540g",
+      "measurementUnit": "un",
+      "ean": "7752056000093",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/949925/119986.jpg?v=637496236123600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.7,
+         "ListPrice": 12.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101242750",
+    "productName": "Pan de Molde BIMBO Integral Familiar Bolsa 620g",
+    "brand": "BIMBO",
+    "linkText": "pan-de-molde-bimbo-integral-familiar-bolsa-620g",
+    "link": "/pan-de-molde-bimbo-integral-familiar-bolsa-620g/p",
+    "productReference": "20468216",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11619594",
+      "name": "Pan de Molde BIMBO Integral Familiar Bolsa 620g",
+      "measurementUnit": "un",
+      "ean": "7750727014196",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/30571301/20468216.jpg?v=638746625635400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101066038",
+    "productName": "Pan VITAL Mix de Quinuas Bolsa 600g",
+    "brand": "VITAL",
+    "linkText": "pan-vital-mix-de-quinuas-bolsa-600g",
+    "link": "/pan-vital-mix-de-quinuas-bolsa-600g/p",
+    "productReference": "20425270",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "11433876",
+      "name": "Pan VITAL Mix de Quinuas Bolsa 600g",
+      "measurementUnit": "un",
+      "ean": "7750727013779",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29277961/20425270.jpg?v=638802395439370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.8,
+         "ListPrice": 12.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100513608",
+    "productName": "Pan de Molde Integral Multicereal LA FLORENCIA Bolsa 500g",
+    "brand": "LA FLORENCIA",
+    "linkText": "pan-de-molde-integral-multicereal-la-florencia-bolsa-500g-20283499",
+    "link": "/pan-de-molde-integral-multicereal-la-florencia-bolsa-500g-20283499/p",
+    "productReference": "20283499",
+    "categories": [
+     "/Panadería y Pastelería/Pan Envasado/Pan de Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10733542",
+      "name": "Pan de Molde Integral Multicereal LA FLORENCIA Bolsa 500g",
+      "measurementUnit": "un",
+      "ean": "2200202834993",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36631410/20283499.jpg?v=639289041590400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
