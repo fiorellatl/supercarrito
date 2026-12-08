@@ -4,6 +4,19 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ Medir el viaje, versión 2 (2026-12-08, aprobado por la PO)
+
+**Medido:** del 5 al 8 dic llegaron 53 «celulares» y 49 solo abrieron: eran vistas previas de cada PR y
+navegadores automáticos de capturas (`NEXT_PUBLIC_CONTEOS` en `netlify.toml` vale para todos los
+contextos). Nadie llegó a «abrió el carrito». **Hecho:** se cuenta solo en listaza.netlify.app y nunca
+con `navigator.webdriver`; pasos nuevos (cómo llegó: lista pasada o Lista de la casa; cómo anotó:
+escribió, pegó, foto, voz, receta o repitió; «no lo encontré»; la respuesta de «¿Llegó todo?»); lo que
+el buscador no encontró se guarda como texto + cadena **sin el id del celular** (tabla
+`no_encontrados`, decisión de la PO para hacer el buscador con palabras reales; `/privacidad` lo dice);
+embudo y lista de no encontrados en `/encuesta/respuestas` (funciones `ver_conteos`,
+`ver_no_encontrados`, solo su cuenta). «Reglas del viaje» en CLAUDE.md. Evals Q-016…Q-026.
+**Por aprender:** en qué etapa se va la gente y qué palabras fallan, para priorizar el buscador.
+
 ## ▶️ «Tu Wong Prime» en Revisar (2026-12-05, aprobado por la PO; en PR)
 
 Pedido: «los beneficios de Prime (en precios y regalos)». **Medido:** el precio Prime no se puede
