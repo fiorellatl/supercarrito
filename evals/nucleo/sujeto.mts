@@ -17,7 +17,7 @@ import {
   type Libreta,
   sacar,
 } from "../../lib/libreta.ts";
-import { soloLoNuevo } from "../../lib/carrito.ts";
+import { otraVez, soloLoNuevo, type ItemResuelto } from "../../lib/carrito.ts";
 import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
 import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
@@ -219,6 +219,14 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       otraMarcaDelTipo: (nuestro, candidatos, opciones) =>
         otrasMarcasDelMismoTipo(nuestro, candidatos, opciones ?? {})[0]?.nombre ?? null,
       envasesParaCubrir: (a, n, b) => envasesParaCubrir(a, n, b) ?? null,
+      // Lo mismo escrito otra vez (Alejandra, 2026-12-08): qué hace la línea nueva.
+      otraVez: (yaEstan: ItemResuelto[], nuevo: ItemResuelto, desde?: string) => {
+        const r = otraVez(yaEstan, nuevo, desde);
+        if (!r) return null;
+        return r.tipo === "mismo"
+          ? { tipo: r.tipo, ya: r.ya.ingrediente }
+          : { tipo: r.tipo, ya: r.item.otroDe, porElegir: !!r.item.porElegir, opciones: r.item.candidatos.map((c) => c.nombre) };
+      },
       cantidadSegunVenta,
       porcionesDe,
       // La barra: lo que la familia ve después de cada toque.

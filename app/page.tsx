@@ -56,7 +56,7 @@ import {
   type CompraCerrada,
   type ListaGuardada,
 } from "@/lib/perfil-store";
-import { soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
+import { nombreDeLinea, otraVez, soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
   anotar,
@@ -1162,6 +1162,8 @@ export default function App() {
 
   // Cuándo se escribió algo a mano en Mi lista (ver «se abren solas»).
   const recienEscrito = useRef<number | null>(null);
+  // «Otro sabor o tamaño» tocado en un renglón: ese es el que «ya está».
+  const otroDesde = useRef<string | null>(null);
   function anotarEscrito(texto: string) {
     recienEscrito.current = Date.now();
     return anotarTexto(texto);
@@ -1356,22 +1358,29 @@ export default function App() {
           })),
         });
       }
+      // Si esta línea salió de «Otro sabor o tamaño», desde qué renglón.
+      const desde =
+        otroDesde.current && clave(nombreDeLinea(otroDesde.current)) === clave(l.texto) ? otroDesde.current : undefined;
+      if (desde) otroDesde.current = null;
       setItems((xs) => {
         const otros = (xs ?? []).filter((x) => x.lineaId !== l.id);
         // Lo mismo dos veces es memoria repetida, no dos compras (lib/carrito.ts).
         const propios = soloLoNuevo(otros, nuevos);
+        if (propios.length > 0) return [...otros, ...propios];
+        // Escrito solo en su línea y ya estaba: quiere otro (otro sabor, otro
+        // tamaño o uno más). Alejandra, 2026-12-08 (lib/carrito.ts otraVez).
+        const otra = nuevos.length === 1 ? otraVez(otros, nuevos[0], desde) : null;
+        if (otra?.tipo === "otro") return [...otros, { ...otra.item, lineaId: l.id }];
         // Si TODO lo de esta línea ya estaba, se dice: la línea se leyó y no
-        // trae nada nuevo. Nunca se compra dos veces lo mismo por accidente.
+        // trae nada nuevo. Nunca se compra dos veces lo mismo por accidente,
+        // pero sumar uno más queda a un toque.
         return [
           ...otros,
-          ...(propios.length > 0
-            ? propios
-            : [
-                {
-                  ...sinProducto("ya está en tu lista"),
-                  elegido: { ingrediente: l.texto, encontrado: false, motivo: "ya está en tu lista" },
-                },
-              ]),
+          {
+            ...sinProducto("ya está en tu lista"),
+            elegido: { ingrediente: l.texto, encontrado: false, motivo: "ya está en tu lista" },
+            ...(otra?.tipo === "mismo" ? { otroDe: otra.ya.ingrediente } : {}),
+          },
         ];
       });
     } catch {
@@ -1619,9 +1628,19 @@ export default function App() {
     setItems((xs) =>
       (xs ?? []).map((it) => (it.ingrediente === ingrediente ? { ...it, cantidadElegida: cantidad } : it))
     );
-    const unidad = items?.find((it) => it.ingrediente === ingrediente)?.elegido?.unidadVenta;
-    actualizarPerfil((p) => aprenderCantidad(p, ingrediente, cantidad, unidad));
+    const este = items?.find((it) => it.ingrediente === ingrediente);
+    const unidad = este?.elegido?.unidadVenta;
+    // Lo del «otro» no le enseña nada al término: la memoria es del primero.
+    if (!este?.otroDe) actualizarPerfil((p) => aprenderCantidad(p, ingrediente, cantidad, unidad));
     setHoja(null);
+  }
+
+  // «Otro sabor o tamaño» (2026-12-08): se anota otra vez lo mismo y entra por
+  // el mismo camino que escribirlo a mano: «¿Otro …?» se abre solo.
+  function llevarOtro(it: ItemResuelto) {
+    recienEscrito.current = Date.now();
+    otroDesde.current = it.ingrediente;
+    setLibreta((lb) => anotar(lb, nombreDeLinea(it.ingrediente), "escrita"));
   }
 
   // Restar y sumar con los pasos reales de la tienda. Nunca baja de un paso:
@@ -1663,6 +1682,9 @@ export default function App() {
       origen: { proveedor: nuevo.proveedor, sku: nuevo.sku },
       candidatos: candidatos.map((c) => ({ nombre: c.nombre, marca: c.marca, precio: c.precio })),
     });
+    // El «otro» (otro sabor, otro tamaño) no cambia lo que se recuerda para
+    // el término: la próxima vez sigue saliendo el primero que eligió.
+    if (antes?.otroDe) return;
     actualizarPerfil((p) => aprenderDeCorreccion(p, ingrediente, nuevo, candidatos));
     // Aprender sin preguntar: tras guardar el hecho, ¿ya hay una marca que notar?
     void anotado.then(mirarSugerencia);
@@ -1800,6 +1822,8 @@ export default function App() {
     .map((l) => ({ linea: l, lectura: lecturaDe(l) }))
     .filter(({ lectura }) => lectura.naturaleza !== "compra");
   const itemHoja = hoja ? items?.find((it) => it.ingrediente === hoja.ingrediente) : undefined;
+  // Si la hoja es de un «otro», el que ya estaba en la lista.
+  const queYaEsta = itemHoja?.otroDe ? items?.find((it) => it.ingrediente === itemHoja.otroDe && !it.fuera) : undefined;
   // Las opciones de la hoja, con lo que la familia nos contó: lo que necesita
   // evitar sale (y se dice cuántas), lo que le gusta va primero.
   const prefsHoja = itemHoja ? opcionesCon(itemHoja.candidatos.filter((c) => c.encontrado), misPrefs, itemHoja.ingrediente) : undefined;
@@ -1895,7 +1919,8 @@ export default function App() {
   const nombrar = (lista: ItemResuelto[]) =>
     lista.length === 1 ? lista[0].ingrediente : `${lista.length} cosas`;
   const activos = (items ?? []).filter((i) => !i.fuera);
-  const sinEncontrar = activos.filter((i) => !i.elegido?.encontrado);
+  // Lo repetido no falta en ninguna tienda: ya está en la lista.
+  const sinEncontrar = activos.filter((i) => !i.elegido?.encontrado && i.elegido?.motivo !== "ya está en tu lista");
   const agotados = vivos.filter((i) => !i.porElegir && i.elegido?.disponible === false);
   const sinCantidad = vivos.filter((i) => estadoDe(i, subtotalDe(i, perfil)) === "pendiente");
   const sinElegir = sinCantidad.filter((i) => i.porElegir);
@@ -2064,10 +2089,18 @@ export default function App() {
 
     if (estado === "sin-resultado") {
       const repetida = it.elegido?.motivo === "ya está en tu lista";
+      // El que ya estaba, si se puede sumar uno más desde aquí.
+      const delQueYaEsta = repetida && it.otroDe ? items?.find((x) => x.ingrediente === it.otroDe) : undefined;
+      const sumable =
+        delQueYaEsta && !delQueYaEsta.fuera && estadoDe(delQueYaEsta, subtotalDe(delQueYaEsta, perfil)) === "confirmado"
+          ? delQueYaEsta
+          : undefined;
       const nota = it.elegido?.degradado
         ? `${tuCadena} no contestó · sigue en tu lista`
         : repetida
-          ? "ya está en tu lista"
+          ? sumable
+            ? `ya lo tienes: ${sumable.elegido?.nombre ?? sumable.ingrediente}`
+            : "ya está en tu lista"
           : it.elegido?.motivo === "no lo entendí"
           ? "no entendí qué buscar"
           : `no lo encontré tal cual en ${tuCadena}`;
@@ -2082,7 +2115,17 @@ export default function App() {
         ...(it.elegido?.degradado
           ? [{ texto: "Intentar de nuevo", onClick: () => reintentar(l.id) }]
           : repetida
-            ? []
+            ? sumable
+              ? [
+                  {
+                    texto: "Sumar 1",
+                    onClick: () => {
+                      moverCantidad(sumable, 1);
+                      quitarLinea();
+                    },
+                  },
+                ]
+              : []
             : [
               {
                 texto: "Escribirlo distinto",
@@ -2149,6 +2192,9 @@ export default function App() {
         texto: `Ver otras (${otras.length})`,
         onClick: () => setHoja({ tipo: "opciones", ingrediente: it.ingrediente }),
       });
+    // Este y además otro: otro sabor, otro tamaño (Alejandra, 2026-12-08).
+    if (estado === "confirmado" && !it.fuera && otras.length > 0)
+      acciones.push({ texto: "Otro sabor o tamaño", onClick: () => llevarOtro(it) });
     if (deLaLinea === 1) acciones.push({ texto: "Quitar", onClick: quitarLinea });
     else
       acciones.push({
@@ -3906,7 +3952,28 @@ export default function App() {
 
       {hoja?.tipo === "opciones" && itemHoja && (
         <HojaOpciones
-          ingrediente={itemHoja.ingrediente}
+          ingrediente={nombreDeLinea(itemHoja.ingrediente)}
+          yaEnLista={itemHoja.otroDe ? queYaEsta?.elegido : undefined}
+          onSumarUno={
+            queYaEsta && estadoDe(queYaEsta, subtotalDe(queYaEsta, perfil)) === "confirmado"
+              ? () => {
+                  const linea = itemHoja.lineaId;
+                  moverCantidad(queYaEsta, 1);
+                  cerrarHoja();
+                  if (linea) setLibreta((lb) => quitar(lb, linea));
+                }
+              : undefined
+          }
+          // Desde «cambiar»: llevar este y además otro. Se anota otra vez lo
+          // mismo y entra por el mismo camino que escribirlo a mano.
+          onOtroMas={
+            !itemHoja.porElegir && !itemHoja.otroDe && itemHoja.elegido?.encontrado
+              ? () => {
+                  cerrarHoja();
+                  llevarOtro(itemHoja);
+                }
+              : undefined
+          }
           opciones={opcionesHoja.map(conPrecioDeTienda)}
           notaDe={(o) => notaDeOpcion(o, misPrefs)}
           aviso={avisoHoja}
