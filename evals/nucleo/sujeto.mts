@@ -263,7 +263,17 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         const deja = e.propuestas.filter((p) => p.incluir && p.decision === "dejar").map((p) => p.producto);
         const apagadas = e.propuestas.filter((p) => !p.incluir).map((p) => p.producto || p.dicho);
         const avisos = e.propuestas.filter((p) => p.aviso).length;
-        return { tipo: e.tipo, agrega, suma, deja, apagadas, avisos };
+        // Cambiar, quitar y «¿separar?» solo salen cuando los hay: los casos de
+        // antes siguen leyéndose igual.
+        const cambia = e.propuestas.filter((p) => seAgrega(p) && p.decision === "cambiar").map((p) => `${p.yaEsta!.texto} → ${textoDeLinea(p)}`);
+        const quita = e.propuestas.filter((p) => seAgrega(p) && p.decision === "quitar").map((p) => p.yaEsta!.texto);
+        const separar = e.propuestas.filter((p) => p.separar).map((p) => p.separar!.join(" | "));
+        return {
+          tipo: e.tipo, agrega, suma, deja, apagadas, avisos,
+          ...(cambia.length ? { cambia } : {}),
+          ...(quita.length ? { quita } : {}),
+          ...(separar.length ? { separar } : {}),
+        };
       },
       dictadoAplicado: (texto: string, lista: string[] = []) => {
         const libreta = lista.reduce((l, t) => anotarVoz(l, t), libretaVaciaVoz());

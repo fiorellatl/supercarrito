@@ -15,6 +15,7 @@ import {
   entenderParaLista,
   medidaLegible,
   puedeSumar,
+  textoDeLinea,
   resumen,
   loQueFalta,
   type Entendido,
@@ -123,8 +124,8 @@ export default function HojaDictado({
   }
 
   const propuestas = filas.map(aPropuesta);
-  const { nuevas, sumadas } = resumen(propuestas);
-  const cuantas = nuevas + sumadas;
+  const { nuevas, sumadas, cambios, quitadas } = resumen(propuestas);
+  const cuantas = nuevas + sumadas + cambios + quitadas;
   const cambiado = dicho.trim() !== leido.trim();
   const escuchando = voz.estado === "escuchando" || voz.estado === "procesando";
 
@@ -133,6 +134,12 @@ export default function HojaDictado({
   }
 
   const cambiar = (id: string, cambio: Partial<Fila>) => setFilas((fs) => fs.map((f) => (f.id === id ? { ...f, ...cambio } : f)));
+  // «¿Son 2 cosas?» → la fila se vuelve las que la familia confirmó, en su lugar.
+  const separar = (f: Fila) => {
+    const e = entenderParaLista(f.separar!.join(", "), libreta, []);
+    if (e.tipo !== "productos") return;
+    setFilas((fs) => fs.flatMap((x) => (x.id === f.id ? e.propuestas.map(aFila) : [x])));
+  };
 
   const titulo = entendido?.tipo === "receta" ? `Para ${entendido.receta.nombre}` : "Dicta tu lista";
   const conCantidad = filas.filter((f) => !f.despensa);
@@ -160,7 +167,9 @@ export default function HojaDictado({
                 ? "Primero toca «Entender de nuevo»"
                 : cuantas === 0
                   ? "Nada que agregar"
-                  : sumadas && nuevas
+                  : cambios || quitadas
+                    ? `Guardar ${cuantas} ${cuantas === 1 ? "cambio" : "cambios"} en mi lista`
+                    : sumadas && nuevas
                     ? `Agregar ${nuevas} y sumar ${sumadas}`
                     : sumadas
                       ? `Sumar a ${sumadas} de tu lista`
@@ -266,7 +275,7 @@ export default function HojaDictado({
       {!escuchando && conCantidad.length > 0 && (
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 8 }} aria-label="Lo que entendí">
           {conCantidad.map((f) => (
-            <FilaDictada key={f.id} f={f} onCambiar={(c) => cambiar(f.id, c)} />
+            <FilaDictada key={f.id} f={f} onCambiar={(c) => cambiar(f.id, c)} onSeparar={() => separar(f)} />
           ))}
         </ul>
       )}
@@ -332,8 +341,9 @@ const MEDIDAS: { v: Medida; t: string }[] = [
   { v: "un", t: "unid." },
 ];
 
-function FilaDictada({ f, onCambiar }: { f: Fila; onCambiar: (c: Partial<Fila>) => void }) {
+function FilaDictada({ f, onCambiar, onSeparar }: { f: Fila; onCambiar: (c: Partial<Fila>) => void; onSeparar?: () => void }) {
   const p = aPropuesta(f);
+  if (f.decision === "quitar") return <FilaQuitar f={f} onCambiar={onCambiar} />;
   const total = puedeSumar(p) ? medidaLegible({ cantidad: p.yaEsta!.cantidad! + p.cantidad!, unidad: p.unidad, envase: p.envase }) : "";
   const apagada = !f.incluir || f.decision === "dejar" || !f.producto.trim();
   return (
@@ -418,12 +428,25 @@ function FilaDictada({ f, onCambiar }: { f: Fila; onCambiar: (c: Partial<Fila>) 
         <p style={{ ...lapiz, fontSize: 12, margin: "4px 0 0 34px" }}>Sin cantidad: la eliges después.</p>
       )}
       {f.aviso && <p style={{ ...lapiz, margin: "6px 0 0 34px", color: color.ladrillo }}>{f.aviso}</p>}
+      {f.separar && onSeparar && f.incluir && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", margin: "8px 0 0 34px" }}>
+          <span style={{ ...lapiz, margin: 0 }}>¿Son {f.separar.length} cosas?</span>
+          <Boton variante="fantasma" chico onClick={onSeparar}>
+            Separar: {f.separar.join(" · ")}
+          </Boton>
+        </div>
+      )}
       {f.yaEsta && f.incluir && f.producto.trim() && (
         <div style={{ margin: "8px 0 0 34px" }}>
           <p style={{ ...lapiz, margin: "0 0 6px" }}>
             Ya está en tu lista: <b style={{ color: color.tinta }}>{f.yaEsta.texto}</b>
           </p>
           <div role="radiogroup" aria-label="Qué hago" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            {f.corrige && (
+              <Opcion activa={f.decision === "cambiar"} onClick={() => onCambiar({ decision: "cambiar" })}>
+                Cambiar a {textoDeLinea(p)}
+              </Opcion>
+            )}
             {puedeSumar(p) && (
               <Opcion activa={f.decision === "sumar"} onClick={() => onCambiar({ decision: "sumar" })}>
                 Sumar · queda {total}
@@ -440,6 +463,55 @@ function FilaDictada({ f, onCambiar }: { f: Fila; onCambiar: (c: Partial<Fila>) 
           </div>
         </div>
       )}
+    </li>
+  );
+}
+
+// «saca la cebolla»: un renglón más, que se destilda si fue un error. Lo que no
+// está en la lista se ve apagado, con su aviso, y no hace nada.
+function FilaQuitar({ f, onCambiar }: { f: Fila; onCambiar: (c: Partial<Fila>) => void }) {
+  const activa = f.incluir && !!f.yaEsta;
+  return (
+    <li
+      className="sc-aparece"
+      style={{ padding: "10px 12px", minWidth: 0, borderRadius: radio.fila, border: `1px solid ${color.renglon}`, background: activa ? color.blanco : color.papel }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={activa}
+          aria-label={activa ? `No quitar ${f.producto}` : `Quitar ${f.producto}`}
+          disabled={!f.yaEsta}
+          onClick={() => onCambiar({ incluir: !f.incluir })}
+          className="sc-boton"
+          style={{ width: 44, height: 44, margin: "-6px 0 -6px -10px", border: 0, background: "transparent", display: "grid", placeItems: "center", cursor: f.yaEsta ? "pointer" : "default" }}
+        >
+          <span
+            style={{
+              width: 24,
+              height: 24,
+              borderRadius: 7,
+              border: `2px solid ${activa ? color.ladrillo : color.lapiz2}`,
+              background: activa ? color.ladrillo : "transparent",
+              color: "#fff",
+              display: "grid",
+              placeItems: "center",
+              fontSize: 15,
+              fontWeight: 800,
+            }}
+          >
+            {activa ? "−" : ""}
+          </span>
+        </button>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <span style={{ ...rotulo, display: "block" }}>Quitar de tu lista</span>
+          <span style={{ fontFamily: fuente, fontSize: 17, fontWeight: 600, color: activa ? color.tinta : color.lapiz, textDecoration: activa ? "line-through" : "none" }}>
+            {f.yaEsta?.texto ?? f.producto}
+          </span>
+        </div>
+      </div>
+      {f.aviso && <p style={{ ...lapiz, margin: "6px 0 0 34px", color: color.ladrillo }}>{f.aviso}</p>}
     </li>
   );
 }

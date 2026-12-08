@@ -90,7 +90,8 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
    ├─ /api/tiendas, /precios → lib/tienda.ts  directorio de tiendas + orderForms/simulation
    ├─ /api/importar-captura → lib/extractor.ts → extractor-claude | extractor-muestra
    ├─ (cliente) voz: app/ui/Microfono.tsx (Web Speech API del navegador) → lib/voz.ts (reglas)
-   │                → HojaDictado (vista previa; nada entra sin «Agregar») · BuscadorRecetas
+   │                → HojaDictado (vista previa; nada entra, cambia ni se quita sin el toque) · BuscadorRecetas
+   │                  lib/vocabulario.ts (productos conocidos: partir lo dictado sin comas)
    ├─ /api/ubicacion → lib/ubicacion.ts (punto → distrito, límites IGN) · lib/direcciones.ts (Photon | muestra)
    └─ (cliente) lib/entrega.ts  deep link /checkout/cart/add?…&sc=70&qcart=1
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)

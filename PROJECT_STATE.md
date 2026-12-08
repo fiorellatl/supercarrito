@@ -4,6 +4,22 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ La voz entiende una frase dicha de corrido (2026-12-08, bloque A aprobado por la PO; en PR)
+
+**Medido** con ~150 frases de un pedido normal en las 5 cadenas: Chrome escribe lo dictado sin comas
+y «dos kilos de papa un litro de leche» o «arroz azúcar aceite sal» entraban como UN renglón que
+ninguna tienda encuentra; «agrégame», «también» (con tilde) quedaban pegados al producto; «1,5 kg»
+entraba como «1 5 kg» y «1 l de aceite» se buscaba como «l de aceite» (aceite de oliva). **Hecho**
+(`lib/voz.ts`, `lib/vocabulario.ts`, `HojaDictado`): se corta donde empieza otra cantidad; una
+seguidilla se parte solo si todos sus pedazos son productos conocidos (unos 300, configuración; el
+sabor o la forma no es otra compra: «yogurt fresa», «fideos tallarín»); si hay una palabra que no
+conozco se sugiere «¿Son 2 cosas? Separar». Lo que se calla se hereda («2 de vainilla», «200 de
+queso»). Corregir hablando se PROPONE y se confirma con el toque: «saca…» (antes solo decía cómo
+hacerlo), «cambia X por Y», «que sean tres kilos», «dos, no tres», «no, mejor dos». Mi lista ya no
+busca la medida en litros. Evals N-033…N-061; `recorrido:voz` con un caso nuevo. Pendiente (bloques
+B y C, después del PR 68): números con letra en lo escrito, tamaños con palabras («de tres litros»),
+diminutivos, tipeo. Doc del diagnóstico: claude.ai/artifact/JyXNbSBpjFJpuEbPdyRxvm.
+
 ## ▶️ «Tu Wong Prime» en Revisar (2026-12-05, aprobado por la PO; en PR)
 
 Pedido: «los beneficios de Prime (en precios y regalos)». **Medido:** el precio Prime no se puede

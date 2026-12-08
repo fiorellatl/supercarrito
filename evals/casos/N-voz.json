@@ -283,7 +283,7 @@
     },
     {
       "id": "N-011",
-      "titulo": "Lo dictado nunca quita: «saca la cebolla» no toca la lista",
+      "titulo": "«saca la cebolla» se propone y quita la cebolla solo con el toque final",
       "entrada": {
         "funcion": "dictadoAplicado",
         "args": [
@@ -296,7 +296,6 @@
       },
       "esperado": {
         "valor": [
-          "cebolla",
           "papa"
         ]
       },
@@ -857,6 +856,835 @@
       "alcance": "hoy",
       "dimensiones": [
         "recetas"
+      ]
+    },
+    {
+      "id": "N-033",
+      "titulo": "Chrome no pone comas: cada cantidad nueva empieza otro producto",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "dos kilos de papa un litro de leche y una docena de huevos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa",
+            "1 l de leche",
+            "12 huevos"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "lista"
+      ]
+    },
+    {
+      "id": "N-034",
+      "titulo": "Productos sueltos sin comas se separan si todos son conocidos",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "arroz azúcar aceite sal"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "arroz",
+            "azúcar",
+            "aceite",
+            "sal"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-035",
+      "titulo": "«leche pan y mantequilla» son tres cosas",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "leche pan y mantequilla"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "leche",
+            "pan",
+            "mantequilla"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-036",
+      "titulo": "Con una palabra que no conozco no se parte solo: se sugiere",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "leche gloria pan"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "leche gloria pan"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "separar": [
+            "leche gloria | pan"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-037",
+      "titulo": "«pan con pollo» es un solo producto",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "pan con pollo"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "pan con pollo"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-038",
+      "titulo": "«papel higiénico» y «agua sin gas» no se parten",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "papel higiénico agua sin gas"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "papel higiénico",
+            "agua sin gas"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-039",
+      "titulo": "«agrégame», «también» y las muletillas, con tilde, no quedan en el producto",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "eh agrégame dos kilos de papa y también papel higiénico"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa",
+            "papel higiénico"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "peruanismos"
+      ]
+    },
+    {
+      "id": "N-040",
+      "titulo": "«este necesito…» no es parte del producto",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "este necesito arroz y aceite"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "arroz",
+            "aceite"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "peruanismos"
+      ]
+    },
+    {
+      "id": "N-041",
+      "titulo": "Kilo y medio entra a Mi lista como «1,5 kg», no «1 5 kg»",
+      "entrada": {
+        "funcion": "dictadoAplicado",
+        "args": [
+          "ponme un kilo y medio de pollo"
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "1,5 kg de pollo"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-042",
+      "titulo": "«1/2 kg» son 500 g",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "Agrega 1/2 kg de queso fresco"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "500 g de queso fresco"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-043",
+      "titulo": "«un six pack de cerveza» es un six pack",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "un six pack de cerveza"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "1 six pack de cerveza"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-044",
+      "titulo": "Lo que se calla se hereda: «4 yogures de fresa y 2 de vainilla»",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "4 yogures de fresa y 2 de vainilla"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "4 yogures de fresa",
+            "2 yogures de vainilla"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-045",
+      "titulo": "La medida se hereda: «200 gramos de jamonada y 200 de queso edam»",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "200 gramos de jamonada y 200 de queso edam"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "200 g de jamonada",
+            "200 g de queso edam"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-046",
+      "titulo": "«un kilo de limones y medio de tomates» son dos cosas",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "un kilo de limones y medio de tomates"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "1 kg de limones",
+            "500 g de tomates"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-047",
+      "titulo": "El envase se hereda: «dos paquetes de tallarín y uno de canuto»",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "dos paquetes de fideos tallarín y uno de canuto"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 paquetes de fideos tallarín",
+            "1 paquete de canuto"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-048",
+      "titulo": "Después de «de» no se corta: «coca cola de tres litros» es un producto",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "una coca cola de tres litros"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "1 coca cola de tres litros"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-049",
+      "titulo": "La cantidad dicha al final pasa adelante",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "papa amarilla dos kilos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa amarilla"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-050",
+      "titulo": "«dos kilos, no tres»: vale lo primero",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "dos kilos de papa no tres"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-051",
+      "titulo": "«tres kilos de papa, no, mejor dos»: vale lo último, en kilos",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "tres kilos de papa no mejor dos"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "2 kg de papa"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades"
+      ]
+    },
+    {
+      "id": "N-052",
+      "titulo": "«que sean dos litros de leche» cambia la línea que ya está",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "que sean dos litros de leche",
+          [
+            "1 l de leche",
+            "pan"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "cambia": [
+            "1 l de leche → 2 l de leche"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-053",
+      "titulo": "«cambia la leche por la light» propone leche light con la misma cantidad",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "cambia la leche por la light",
+          [
+            "1 l de leche"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "cambia": [
+            "1 l de leche → 1 l de leche light"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-054",
+      "titulo": "«corrige papa por camote» cambia el producto",
+      "entrada": {
+        "funcion": "dictadoAplicado",
+        "args": [
+          "corrige papa por camote",
+          [
+            "2 kg de papa",
+            "pan"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2 kg de camote",
+          "pan"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-055",
+      "titulo": "«no, mejor quita el arroz» se propone como quitar",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "no mejor quita el arroz",
+          [
+            "arroz",
+            "pan"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "quita": [
+            "arroz"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-056",
+      "titulo": "Quitar sigue a lo siguiente hasta otro verbo: «saca la cebolla y el ajo, y agrega papa»",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "saca la cebolla y el ajo y agrega papa",
+          [
+            "cebolla",
+            "ajo"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "papa"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "quita": [
+            "cebolla",
+            "ajo"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-057",
+      "titulo": "Quitar lo que no está en la lista no hace nada y lo dice",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "saca el pescado",
+          [
+            "arroz"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [
+            "pescado"
+          ],
+          "avisos": 1
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "alucinacion"
+      ]
+    },
+    {
+      "id": "N-058",
+      "titulo": "«papa, no, quita la papa»: se retira de lo dicho, no de la lista",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "papa, cebolla, no, quita la papa"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "cebolla"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-059",
+      "titulo": "«no espera son dos kilos no tres» corrige lo último de la lista",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "no espera son dos kilos no tres",
+          [
+            "arroz",
+            "3 kg de papa"
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0,
+          "cambia": [
+            "3 kg de papa → 2 kg de papa"
+          ]
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "cantidades",
+        "contexto"
+      ]
+    },
+    {
+      "id": "N-060",
+      "titulo": "El sabor no es otra compra: «mermelada fresa pan» son dos cosas, no tres",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "mermelada fresa pan"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "mermelada fresa",
+            "pan"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista"
+      ]
+    },
+    {
+      "id": "N-061",
+      "titulo": "La cantidad es del primero: «un litro de aceite azúcar sal» son tres cosas",
+      "entrada": {
+        "funcion": "dictado",
+        "args": [
+          "un litro de aceite azúcar sal"
+        ]
+      },
+      "esperado": {
+        "valor": {
+          "tipo": "productos",
+          "agrega": [
+            "1 l de aceite",
+            "azúcar",
+            "sal"
+          ],
+          "suma": [],
+          "deja": [],
+          "apagadas": [],
+          "avisos": 0
+        }
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "lista",
+        "cantidades"
       ]
     }
   ]
