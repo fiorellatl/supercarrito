@@ -1370,7 +1370,12 @@ export default function App() {
         // Escrito solo en su línea y ya estaba: quiere otro (otro sabor, otro
         // tamaño o uno más). Alejandra, 2026-12-08 (lib/carrito.ts otraVez).
         const otra = nuevos.length === 1 ? otraVez(otros, nuevos[0], desde) : null;
-        if (otra?.tipo === "otro") return [...otros, { ...otra.item, lineaId: l.id }];
+        // Solo lo escrito o dictado a mano pide «¿Otro…?». En una lista pegada,
+        // una captura o una compra repetida, lo doble suele ser sin querer: se
+        // dice «ya está» y sumar uno queda a un toque.
+        const aMano = l.origen === "escrita" || l.origen === "dictada";
+        if (otra?.tipo === "otro" && aMano) return [...otros, { ...otra.item, lineaId: l.id }];
+        const yaEstaba = otra?.tipo === "mismo" ? otra.ya.ingrediente : otra?.tipo === "otro" ? otra.item.otroDe : undefined;
         // Si TODO lo de esta línea ya estaba, se dice: la línea se leyó y no
         // trae nada nuevo. Nunca se compra dos veces lo mismo por accidente,
         // pero sumar uno más queda a un toque.
@@ -1379,7 +1384,7 @@ export default function App() {
           {
             ...sinProducto("ya está en tu lista"),
             elegido: { ingrediente: l.texto, encontrado: false, motivo: "ya está en tu lista" },
-            ...(otra?.tipo === "mismo" ? { otroDe: otra.ya.ingrediente } : {}),
+            ...(yaEstaba ? { otroDe: yaEstaba } : {}),
           },
         ];
       });
