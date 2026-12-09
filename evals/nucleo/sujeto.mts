@@ -36,7 +36,7 @@ import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/
 import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId } from "../../lib/compartir.ts";
-import { queContar, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
+import { embudo, queContar, seCuentaAqui, textoNoEncontrado, PASO_POR_ORIGEN, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
 import { faltan as faltanEncuesta, limpiar as limpiarEncuesta, resumir as resumirEncuesta } from "../../lib/encuesta.ts";
 import { juntarPreferencias, marcaParaSugerir, opcionesCon, parecidoMasBarato, sanearPreferencias, veredicto, type MisPreferencias } from "../../lib/mis-preferencias.ts";
 import distritos from "../../data/distritos.json" with { type: "json" };
@@ -309,6 +309,13 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         }
         return mandados;
       },
+      // Conteos v2: dónde se cuenta, qué viaja de un «no lo encontré», cómo
+      // anotó y el embudo que lee la PO (como «paso personas deCada100 [detalle]»).
+      seCuenta: (host: string, automatico: boolean) => seCuentaAqui(host, automatico),
+      noEncontradoViaja: (texto: string) => textoNoEncontrado(texto),
+      pasoDeOrigen: (origen: string) => PASO_POR_ORIGEN[origen] ?? null,
+      embudo: (pasos: Record<string, number>) =>
+        embudo(pasos).map((f) => [f.paso, f.personas, f.deCada100, f.detalle.map((d) => `${d.texto} ${d.personas}`).join(" · ")].join(" | ")),
       // La encuesta (/encuesta): qué falta para mandar y qué viaja.
       encuestaFalta: (r: Record<string, string>) => faltanEncuesta(r),
       encuestaViaja: (r: Record<string, string>) => limpiarEncuesta(r),

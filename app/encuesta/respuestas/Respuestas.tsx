@@ -4,11 +4,15 @@
 // por pregunta y las respuestas abiertas como tarjetas. Solo se ven con su
 // cuenta: la función ver_encuestas de Supabase decide, no esta pantalla.
 // No está en ningún menú.
+// Debajo, el viaje (2026-12-08): el embudo de los conteos anónimos y lo que el
+// buscador no encontró, con las palabras tal cual las escribieron.
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Boton from "@/app/ui/Boton";
 import { color, fuente, lapiz, radio, rotulo } from "@/app/ui/sistema";
-import { entrarConGoogle, leerEncuestas, type LecturaEncuestas } from "@/lib/cuenta";
+import { entrarConGoogle, leerEncuestas, leerViaje, type LecturaEncuestas, type LecturaViaje } from "@/lib/cuenta";
+import { cadenaDe } from "@/lib/cadenas";
+import { embudo } from "@/lib/conteos";
 import { resumir, type ResumenEncuesta, type ResumenPregunta } from "@/lib/encuesta";
 
 const s = {
@@ -90,6 +94,7 @@ function Tablero({ r }: { r: ResumenEncuesta }) {
           <Abiertas preguntas={abiertas} />
         </>
       )}
+      <Viaje />
     </main>
   );
 }
@@ -190,6 +195,121 @@ function Abiertas({ preguntas }: { preguntas: Extract<ResumenPregunta, { tipo: "
             </article>
           ))}
         </div>
+      )}
+    </section>
+  );
+}
+
+// --- El viaje ------------------------------------------------------------------
+
+function Viaje() {
+  const [dias, setDias] = useState(14);
+  const [v, setV] = useState<LecturaViaje | null>(null);
+  useEffect(() => {
+    setV(null);
+    void leerViaje(dias).then(setV);
+  }, [dias]);
+
+  return (
+    <section style={{ marginTop: 40 }} aria-labelledby="t-viaje">
+      <h2 id="t-viaje" style={{ ...s.h1, fontSize: 26 }}>El viaje.</h2>
+      <p style={{ ...lapiz, fontSize: 14, margin: "8px 0 0" }}>
+        Personas distintas (celulares) en cada paso. Sin nombres ni productos: solo cuántas llegaron hasta ahí.
+        Cuenta desde el 9 de diciembre sin vistas previas ni robots.
+      </p>
+      <div role="tablist" style={{ display: "flex", gap: 8, marginTop: 12 }}>
+        {[7, 14, 30].map((d) => {
+          const sel = d === dias;
+          return (
+            <button
+              key={d}
+              role="tab"
+              aria-selected={sel}
+              onClick={() => setDias(d)}
+              style={{
+                minHeight: 40,
+                padding: "8px 14px",
+                borderRadius: radio.boton,
+                border: `1.5px solid ${sel ? color.tinta : color.renglon}`,
+                background: sel ? color.tinta : color.papel,
+                color: sel ? "#fff" : color.tinta,
+                fontFamily: fuente,
+                fontSize: 14,
+                fontWeight: sel ? 700 : 500,
+                cursor: "pointer",
+              }}
+            >
+              {d} días
+            </button>
+          );
+        })}
+      </div>
+      {!v ? (
+        <p style={{ ...lapiz, fontSize: 15, margin: "12px 0 0" }}>Buscando los números…</p>
+      ) : v.estado !== "listo" ? (
+        <p style={{ ...lapiz, fontSize: 15, margin: "12px 0 0" }}>
+          {v.estado === "error" ? "Supabase no contestó. Recarga en un rato." : "No se pudieron leer los números con esta cuenta."}
+        </p>
+      ) : (
+        <>
+          <Embudo pasos={v.pasos} />
+          <NoEncontrados filas={v.noEncontrados} />
+        </>
+      )}
+    </section>
+  );
+}
+
+function Embudo({ pasos }: { pasos: Record<string, number> }) {
+  const filas = embudo(pasos);
+  const max = Math.max(1, ...filas.map((f) => f.personas));
+  return (
+    <ol style={{ ...s.bloque, listStyle: "none", display: "grid", gap: 14 }}>
+      {filas.map((f) => (
+        <li key={f.paso}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
+            <span style={{ fontSize: 15, fontWeight: 600, color: color.tinta, lineHeight: 1.3 }}>{f.texto}</span>
+            <span style={s.num}>
+              {f.personas}
+              {f.deCada100 != null && f.paso !== "abrio" && (
+                <span style={{ ...lapiz, fontSize: 13, fontWeight: 500 }}> · {f.deCada100} de cada 100</span>
+              )}
+            </span>
+          </div>
+          <div style={{ height: 8, borderRadius: 99, background: color.papel2, marginTop: 5, overflow: "hidden" }} aria-hidden>
+            <div style={{ width: `${(f.personas / max) * 100}%`, height: "100%", borderRadius: 99, background: color.tinta }} />
+          </div>
+          {f.detalle.length > 0 && (
+            <p style={{ ...lapiz, fontSize: 13, margin: "5px 0 0" }}>
+              {f.detalle.map((d) => `${d.texto} ${d.personas}`).join(" · ")}
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Lo que no se encontró en los últimos 30 días: lo más repetido primero. Cada
+// palabra es una tarea posible para el buscador (sinónimo, plural, tienda).
+function NoEncontrados({ filas }: { filas: { texto: string; cadena: string; veces: number; ultimo: string }[] }) {
+  return (
+    <section style={{ marginTop: 24 }} aria-labelledby="t-noencontrados">
+      <h3 id="t-noencontrados" style={{ ...s.pregunta, fontSize: 19 }}>Lo que el buscador no encontró.</h3>
+      <p style={{ ...lapiz, fontSize: 14, margin: "4px 0 0" }}>Últimos 30 días, tal como lo escribieron. No se sabe quién.</p>
+      {filas.length === 0 ? (
+        <p style={{ ...lapiz, fontSize: 15, margin: "10px 0 0" }}>Nada todavía.</p>
+      ) : (
+        <ul style={{ ...s.bloque, listStyle: "none", display: "grid", gap: 8 }}>
+          {filas.map((f) => (
+            <li key={`${f.cadena}|${f.texto}`} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
+              <span style={{ fontSize: 15, color: color.tinta, overflowWrap: "anywhere" }}>
+                «{f.texto}» <span style={{ ...lapiz, fontSize: 13 }}>en {cadenaDe(f.cadena).nombre}</span>
+              </span>
+              <span style={s.num}>{f.veces}</span>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

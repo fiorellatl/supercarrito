@@ -77,7 +77,7 @@ import type { LineaExtraida } from "@/lib/evidencia";
 import type { ProductoWong } from "@/lib/catalog";
 import type { ConTarjeta } from "@/lib/tarjetas";
 import { enlaceSoloWeb, entregaPorEnlace, unidadesDeVenta } from "@/lib/entrega";
-import { contar } from "@/lib/conteos";
+import { anotarNoEncontrado, contar, PASO_POR_CIERRE, PASO_POR_ORIGEN } from "@/lib/conteos";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { LineaAValorar, Tienda } from "@/lib/tienda";
 
@@ -488,7 +488,7 @@ export default function App() {
   const compRef = useRef<HTMLInputElement>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
   const cargada = useRef(false);
-  const lineasAntes = useRef<number | null>(null);
+  const lineasAntes = useRef<Set<string> | null>(null);
   const carritoCargado = useRef(false);
   const rutaPrevia = useRef<Ruta>("lista");
   // Líneas que ya se le preguntaron a Wong y todavía no contestaron. El ref evita
@@ -583,7 +583,10 @@ export default function App() {
       setRuta("listacasa");
     } else if (claveInvitada) {
       void tiendaCasa.leer(claveInvitada).then((r) => {
-        if (r.tipo === "ok") setInvitacion({ clave: claveInvitada, lista: r.lista });
+        if (r.tipo === "ok") {
+          contar("llego_casa");
+          setInvitacion({ clave: claveInvitada, lista: r.lista });
+        }
         else
           setInvitacionFallida(
             r.tipo === "no-existe"
@@ -599,6 +602,7 @@ export default function App() {
       const recibida = valor ? listaDeEnlace(valor) : null;
       if (valor) window.history.replaceState(null, "", window.location.pathname);
       if (!recibida) return setListas(ls);
+      contar("llego_enlace");
       // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
       const ya = ls.find((l) => huellaDeLista(l) === huellaDeLista(recibida));
       if (ya) {
@@ -619,7 +623,7 @@ export default function App() {
       ([l, c]) => {
         setLibreta(l);
         cargada.current = true;
-        lineasAntes.current = l.lineas.length;
+        lineasAntes.current = new Set(l.lineas.map((x) => x.id));
         // Carritos guardados antes del rediseño no sabían de qué línea salía
         // cada producto. Se les devuelve su línea por el texto; lo que no
         // encaja se vuelve a buscar, nunca se inventa.
@@ -646,10 +650,18 @@ export default function App() {
   // vuelve del celular al abrir no cuenta: fija el punto de partida (lineasAntes).
   useEffect(() => {
     if (!cargada.current) return;
-    const n = libreta.lineas.length;
-    if (lineasAntes.current !== null && n > lineasAntes.current) contar("anoto");
-    lineasAntes.current = n;
-  }, [libreta.lineas.length]);
+    // Además del «anotó», cómo: escribió, pegó, foto, voz, receta o repitió.
+    const antes = lineasAntes.current;
+    if (antes !== null) {
+      const nuevas = libreta.lineas.filter((x) => !antes.has(x.id));
+      if (nuevas.length > 0) contar("anoto");
+      for (const o of new Set(nuevas.map((x) => x.origen))) {
+        const paso = PASO_POR_ORIGEN[o];
+        if (paso) contar(paso);
+      }
+    }
+    lineasAntes.current = new Set(libreta.lineas.map((x) => x.id));
+  }, [libreta.lineas]);
 
   useEffect(() => {
     if (carritoCargado.current) void repositorioCarrito.guardar(items);
@@ -1338,6 +1350,11 @@ export default function App() {
       } else {
         const r = resolver(data as CarritoApi, perfilRef.current, misPrefsRef.current);
         nuevos = r.items.map((it) => ({ ...it, lineaId: l.id }));
+        // Conteo «no lo encontré»: el texto que buscó, sin quién (lib/conteos.ts).
+        // Si la tienda no contestó (degradado) no es que no exista: no se cuenta.
+        for (const it of r.items)
+          if (!it.elegido?.encontrado && !it.elegido?.degradado)
+            anotarNoEncontrado(perfilRef.current.tienda?.cadena, it.ingrediente);
         // Sin aviso «¡N productos agregados!» (revisión de tendencias, 2026-12-05):
         // tapaba la lista y el total justo cuando el renglón ya lo mostraba.
         // Lo confirma el renglón mismo, que entra en su lugar.
@@ -2421,6 +2438,8 @@ export default function App() {
           }}
           onCierre={(c, cierre) => {
             setCierres((m) => ({ ...m, [String(c.ts)]: cierre }));
+            const pasoCierre = PASO_POR_CIERRE[cierre.llego];
+            if (pasoCierre) contar(pasoCierre);
             void repositorioCierres.guardar(c.ts, cierre);
             if (cierre.llego === "falto" && cierre.faltaron?.length) {
               entrar();

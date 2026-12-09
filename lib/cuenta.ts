@@ -374,3 +374,31 @@ export async function leerEncuestas(): Promise<LecturaEncuestas> {
   if (error) return { estado: /no autorizada|permission denied/i.test(error.message) ? "no-autorizada" : "error" };
   return { estado: "listo", filas: Array.isArray(data) ? data : [] };
 }
+
+// --- El viaje: conteos y lo que no se encontró (solo la PO) -------------------
+// ver_conteos y ver_no_encontrados (supabase/esquema.sql) hacen la misma
+// revisión que ver_encuestas: solo le contestan a la cuenta de la PO.
+
+export type LecturaViaje =
+  | {
+      estado: "listo";
+      pasos: Record<string, number>;
+      noEncontrados: { texto: string; cadena: string; veces: number; ultimo: string }[];
+    }
+  | { estado: "sin-cuenta" | "fuera" | "no-autorizada" | "error" };
+
+export async function leerViaje(dias = 14): Promise<LecturaViaje> {
+  const sb = supabase();
+  if (!sb || !cuentaDisponible) return { estado: "sin-cuenta" };
+  if (!(await usuarioActual(sb))) return { estado: "fuera" };
+  const [c, n] = await Promise.all([sb.rpc("ver_conteos", { p_dias: dias }), sb.rpc("ver_no_encontrados", { p_dias: 30 })]);
+  const error = c.error ?? n.error;
+  if (error) return { estado: /no autorizada|permission denied/i.test(error.message) ? "no-autorizada" : "error" };
+  const pasos: Record<string, number> = {};
+  for (const f of (c.data ?? []) as { paso: string; personas: number }[]) pasos[f.paso] = Number(f.personas);
+  const noEncontrados = ((n.data ?? []) as { texto: string; cadena: string; veces: number; ultimo: string }[]).map((f) => ({
+    ...f,
+    veces: Number(f.veces),
+  }));
+  return { estado: "listo", pasos, noEncontrados };
+}

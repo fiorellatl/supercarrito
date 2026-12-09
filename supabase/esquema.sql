@@ -319,3 +319,86 @@ $$;
 
 revoke all on function public.ver_encuestas() from public, anon;
 grant execute on function public.ver_encuestas() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Medir el viaje, versión 2 (2026-12-08, aprobado por la PO). Ver lib/conteos.ts.
+-- 1) Pasos nuevos en la misma tabla: cómo llegó, cómo anotó, «no lo encontré»
+--    y la respuesta de «¿Llegó todo?». Sigue sin nombre, correo, dirección ni
+--    montos: solo el paso y el número al azar del celular.
+alter table public.conteos drop constraint if exists conteos_paso_check;
+alter table public.conteos add constraint conteos_paso_check check (paso in (
+  'abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio',
+  'llego_enlace', 'llego_casa',
+  'anoto_escribio', 'anoto_pego', 'anoto_foto', 'anoto_voz', 'anoto_receta', 'anoto_repitio',
+  'no_encontro',
+  'cierre_todo', 'cierre_falto', 'cierre_no_compro'
+));
+
+-- 2) Lo que el buscador no encontró: el texto y la cadena, SIN el número del
+--    celular (no se puede saber quién lo escribió). Recortado a 60 letras.
+--    Igual que las otras: sin políticas, solo se escribe por la función.
+create table if not exists public.no_encontrados (
+  id bigint generated always as identity primary key,
+  dia date not null default (now() at time zone 'America/Lima')::date,
+  cadena text not null check (cadena in ('wong', 'metro', 'plazavea', 'makro', 'florayfauna')),
+  texto text not null check (char_length(texto) between 1 and 60)
+);
+alter table public.no_encontrados enable row level security;
+revoke all on public.no_encontrados from anon, authenticated;
+
+create or replace function public.anotar_no_encontrado(p_cadena text, p_texto text)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.no_encontrados (cadena, texto) values (p_cadena, left(lower(trim(p_texto)), 60));
+$$;
+revoke all on function public.anotar_no_encontrado(text, text) from public;
+grant execute on function public.anotar_no_encontrado(text, text) to anon, authenticated;
+
+-- 3) Para la página privada /encuesta/respuestas: solo la cuenta de la PO.
+--    Devuelven totales, nunca filas por celular.
+create or replace function public.ver_conteos(p_dias int default 14)
+returns table (paso text, personas bigint)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is distinct from '111490aa-0c28-45de-9a1e-2388959bcfd3'::uuid then
+    raise exception 'no autorizada' using errcode = '42501';
+  end if;
+  return query
+    select c.paso, count(distinct c.visitante)
+    from public.conteos c
+    where c.dia > (now() at time zone 'America/Lima')::date - p_dias
+    group by c.paso;
+end;
+$$;
+revoke all on function public.ver_conteos(int) from public, anon;
+grant execute on function public.ver_conteos(int) to authenticated;
+
+create or replace function public.ver_no_encontrados(p_dias int default 30)
+returns table (texto text, cadena text, veces bigint, ultimo date)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is distinct from '111490aa-0c28-45de-9a1e-2388959bcfd3'::uuid then
+    raise exception 'no autorizada' using errcode = '42501';
+  end if;
+  return query
+    select n.texto, n.cadena, count(*), max(n.dia)
+    from public.no_encontrados n
+    where n.dia > (now() at time zone 'America/Lima')::date - p_dias
+    group by n.texto, n.cadena
+    order by count(*) desc, max(n.dia) desc
+    limit 100;
+end;
+$$;
+revoke all on function public.ver_no_encontrados(int) from public, anon;
+grant execute on function public.ver_no_encontrados(int) to authenticated;
