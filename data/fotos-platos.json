@@ -1,5 +1,5 @@
 {
-  "_nota": "Fotos de Wikimedia Commons con licencia libre (scripts/fotos-platos.mjs), con autor y licencia bajo cada foto. Las marcadas «propia» son de Listaza: el script no las toca y no llevan crédito.",
+  "_nota": "Fotos con licencia libre de Wikimedia Commons y Flickr (scripts/fotos-platos.mjs), con autor y licencia bajo cada foto. Las marcadas «propia» son de Listaza: el script no las toca y no llevan crédito.",
   "platos": {
     "aji-de-gallina": {
       "recetas": [
@@ -38,10 +38,10 @@
         "avena-con-leche"
       ],
       "foto": "/platos/avena.jpg",
-      "autor": "Bodhi Peace",
-      "licencia": "CC BY-SA 4.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Cooked_oatmeal_in_bowl_3.jpg"
+      "autor": "Jens Rost",
+      "licencia": "CC BY-SA 2.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "pagina": "https://www.flickr.com/photos/56380734@N05/7046817725"
     },
     "caldo-de-gallina": {
       "recetas": [
@@ -99,10 +99,10 @@
         "choclo-con-queso"
       ],
       "foto": "/platos/choclo-con-queso.jpg",
-      "autor": "rat_racer",
-      "licencia": "CC BY-SA 2.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Puesto_choclo_con_queso.jpg"
+      "autor": "HugoMon",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Comida_peruana.jpg"
     },
     "club-sandwich": {
       "recetas": [
@@ -223,10 +223,10 @@
         "pan-con-palta-y-huevo"
       ],
       "foto": "/platos/pan-palta-huevo.jpg",
-      "autor": "Asramsey",
-      "licencia": "CC BY-SA 4.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Fresh_Avocado_Toast_with_Egg.jpg"
+      "autor": "Andy Li",
+      "licencia": "CC0",
+      "licenciaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Smashed_Avocado_On_Toast_(with_one_poached_egg)_-_Jonny%27s_2026-01-06.jpg"
     },
     "panqueques": {
       "recetas": [
@@ -243,10 +243,10 @@
         "acomer-papa-a-la-huancaina"
       ],
       "foto": "/platos/papa-a-la-huancaina.jpg",
-      "autor": "The original uploader was Letincelle at English Wikipedia .",
-      "licencia": "CC BY-SA 2.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Papa_huancaina.jpg"
+      "autor": "AgainErick",
+      "licencia": "CC BY-SA 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Cuisine_Per%C3%BA_Papa_a_la_Huanca%C3%ADna.jpg"
     },
     "papa-rellena": {
       "recetas": [
@@ -263,20 +263,20 @@
         "acomer-pollo-a-la-mostaza"
       ],
       "foto": "/platos/pollo-mostaza.jpg",
-      "autor": "Hrituparna Saha",
+      "autor": "Kolforn",
       "licencia": "CC BY-SA 4.0",
       "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:MUSTARD_CHICKEN_-_KOLKATA_WEST_BENGAL-_1.jpg"
+      "pagina": "https://commons.wikimedia.org/wiki/File:-2019-03-06_Creamy_mustard_chicken_with_broccoli.JPG"
     },
     "pollo-sillao": {
       "recetas": [
         "acomer-pollo-al-sillao"
       ],
       "foto": "/platos/pollo-sillao.jpg",
-      "autor": "Dennis Wong from Hong Kong, Hong Kong",
-      "licencia": "CC BY 2.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Soy_Sauce_Chicken.jpg"
+      "autor": "gran",
+      "licencia": "CC BY 3.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fried_chicken_thighs_with_rice.jpg"
     },
     "quinua-carretillera": {
       "recetas": [
@@ -376,10 +376,10 @@
         "acomer-tallarines-rojos"
       ],
       "foto": "/platos/tallarines-rojos.jpg",
-      "autor": "Jorge Castro Ruso",
-      "licencia": "CC BY-SA 2.0",
-      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Tallarines_rojos_con_pollo.jpg"
+      "autor": "Aerous",
+      "licencia": "CC BY-SA 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Pinoy_spaghetti_and_fried_chicken.jpg"
     },
     "tamales": {
       "recetas": [
