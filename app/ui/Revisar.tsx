@@ -19,7 +19,7 @@
 // envío se ve aparte y sumado a la vista; la comparación es solo del MISMO
 // producto (lib/comparar.ts) y dice cuántos no entran; la tarjeta no resta.
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { createPortal } from "react-dom";
 import Boton from "@/app/ui/Boton";
 import Hoja from "@/app/ui/Hoja";
@@ -76,10 +76,15 @@ export type OtraMarca = Partial<Corto> & {
   nombre: string;
   otro: string;
   sku_alla: string;
+  marca?: string;
+  mismaMarca?: boolean; // va otro producto de tu marca (2026-12-10)
   aca?: PorMedida;
   alla?: PorMedida;
-  opciones: { sku: string; nombre: string; corto?: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
+  opciones: { sku: string; nombre: string; corto?: string; precio?: number; porMedida?: PorMedida; favorita?: boolean; mismaMarca?: boolean }[];
 };
+// «otra marca» o «otro Bimbo»: lo que va allá, dicho como es.
+const queCambia = (o: OtraMarca) => (o.mismaMarca && o.marca ? `otro ${marcaBonita(o.marca)}` : "otra marca");
+const marcaBonita = (m: string) => (m === m.toUpperCase() ? m.charAt(0) + m.slice(1).toLowerCase() : m);
 const porMedidaTexto = (m?: PorMedida) => (m ? `${soles(m.precio)} ${m.medida === "un" ? "c/u" : `el ${m.medida}`}` : "");
 
 const redondo = (n: number) => Math.round(n * 100) / 100;
@@ -498,6 +503,10 @@ export function OtraTienda({
   const [verFuera, setVerFuera] = useState(false);
   const [abierta, setAbierta] = useState(false);
   const [cambiando, setCambiando] = useState<OtraMarca | null>(null);
+  const conTuMarca = !!cambiando?.opciones.some((o) => o.mismaMarca);
+  const opcionesEnOrden = cambiando
+    ? [...cambiando.opciones.filter((o) => o.mismaMarca), ...cambiando.opciones.filter((o) => !o.mismaMarca)]
+    : [];
   const [elegida, setElegida] = useState<string | null>(null);
   const [confirmar, setConfirmar] = useState(false);
   if (estado.tipo === "nada") return null;
@@ -586,6 +595,7 @@ export function OtraTienda({
       corto: o.corto ?? o.nombre,
       tipo: o.tipo,
       ...(({ principal, detalle, masBarato }) => ({ delta: principal, detalle, masBarato }))(delta(o.pagaAca, o.pagaAlla, o.aca, o.alla)),
+      queCambia: queCambia(o),
       otra: o as OtraMarca | undefined,
     })),
     ...parecidos.map((p) => ({
@@ -595,6 +605,7 @@ export function OtraTienda({
       corto: p.corto ?? p.nombre,
       tipo: p.tipo,
       ...(({ principal, detalle, masBarato }) => ({ delta: principal, detalle, masBarato }))(delta(p.pagaAca, p.pagaAlla, p.aca, p.alla)),
+      queCambia: "otro tamaño",
       otra: undefined as OtraMarca | undefined,
     })),
   ];
@@ -603,7 +614,9 @@ export function OtraTienda({
     parecidos.length && otrasMarcas.length
       ? `con ${cambios.length} cambios de marca o tamaño`
       : otrasMarcas.length
-        ? `con ${otrasMarcas.length} de otra marca`
+        ? otrasMarcas.some((o) => o.mismaMarca)
+          ? `con ${otrasMarcas.length === 1 ? "1 cambio" : `${otrasMarcas.length} cambios`} de producto`
+          : `con ${otrasMarcas.length} de otra marca`
         : parecidos.length
           ? `con ${parecidos.length} de otro tamaño`
           : "";
@@ -672,7 +685,7 @@ export function OtraTienda({
                   <span style={{ ...lapiz, display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12.5 }}>
                     <span>
                       {c.tipo ? `${c.tipo} · ` : ""}
-                      {c.marca ? "otra marca" : "otro tamaño"}
+                      {c.queCambia}
                     </span>
                     {c.delta && <span style={{ whiteSpace: "nowrap", fontWeight: 600, color: c.masBarato ? color.tinta : color.lapiz }}>{c.delta}</span>}
                   </span>
@@ -727,7 +740,7 @@ export function OtraTienda({
     <>
       {cambiando && (
         <Hoja
-          titulo={`Otra marca en ${otra}`}
+          titulo={conTuMarca ? `Otra opción en ${otra}` : `Otra marca en ${otra}`}
           sub={`En vez de ${cambiando.corto ?? cambiando.nombre}${cambiando.aca ? ` · ${porMedidaTexto(cambiando.aca)}` : ""}`}
           onCerrar={() => setCambiando(null)}
           pie={
@@ -750,15 +763,21 @@ export function OtraTienda({
                   setCambiando(null);
                 }}
               >
-                No quiero otra marca para este
+                {conTuMarca ? "No quiero ninguno de estos" : "No quiero otra marca para este"}
               </Boton>
             </div>
           }
         >
-          <div role="radiogroup" aria-label="Otra marca">
-            {cambiando.opciones.map((op) => (
+          <div role="radiogroup" aria-label={conTuMarca ? "Otra opción" : "Otra marca"}>
+            {/* De tu marca primero, y luego las otras (2026-12-10); los títulos solo si hay de las dos. */}
+            {opcionesEnOrden.map((op, i) => (
+              <Fragment key={op.sku}>
+              {conTuMarca && opcionesEnOrden.some((x) => !x.mismaMarca) && (i === 0 || !op.mismaMarca !== !opcionesEnOrden[i - 1].mismaMarca) && (
+                <p style={{ ...lapiz, margin: i === 0 ? "0" : "14px 0 0", fontSize: 13 }}>
+                  {op.mismaMarca ? `De ${marcaBonita(cambiando.marca ?? "tu marca")}` : "Otra marca"}
+                </p>
+              )}
               <button
-                key={op.sku}
                 type="button"
                 role="radio"
                 aria-checked={elegida === op.sku}
@@ -797,6 +816,7 @@ export function OtraTienda({
                   </span>
                 </span>
               </button>
+              </Fragment>
             ))}
           </div>
           <p style={{ ...lapiz, margin: "10px 0 0" }}>Me acuerdo de lo que elijas para la próxima.</p>
@@ -804,8 +824,20 @@ export function OtraTienda({
       )}
       {confirmar && (
         <Hoja
-          titulo={otrasMarcas.length === 1 ? "1 va con otra marca" : `${otrasMarcas.length} van con otra marca`}
-          sub={`Tu marca no está en ${otra}. Esto es lo que llevaría tu carrito:`}
+          titulo={
+            otrasMarcas.some((o) => o.mismaMarca)
+              ? otrasMarcas.length === 1
+                ? "1 va con otro producto"
+                : `${otrasMarcas.length} van con otro producto`
+              : otrasMarcas.length === 1
+                ? "1 va con otra marca"
+                : `${otrasMarcas.length} van con otra marca`
+          }
+          sub={
+            otrasMarcas.some((o) => o.mismaMarca)
+              ? `Lo que pediste no está en ${otra}. Esto es lo que llevaría tu carrito:`
+              : `Tu marca no está en ${otra}. Esto es lo que llevaría tu carrito:`
+          }
           onCerrar={() => setConfirmar(false)}
           pie={
             <div style={{ display: "grid", gap: 8 }}>
