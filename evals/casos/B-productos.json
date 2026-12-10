@@ -2258,6 +2258,140 @@
     ]
    },
    "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-119",
+   "titulo": "Otra opción: también otro pan de tu marca (Bimbo blanco por el artesano), nunca uno integral ni de semillas ni el mismo",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otrasDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 10.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 10.1
+      },
+      {
+       "nombre": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+       "marca": "BIMBO",
+       "precio": 8.7
+      },
+      {
+       "nombre": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 11.5
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ],
+     {
+      "mismaMarca": true
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+     "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+     "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+     "Pan de Molde Blanco BELL'S Mediano Bolsa 500g"
+    ]
+   },
+   "por_que": "Fiore (2026-12-10), en «Otra marca en Plaza Vea» para su Bimbo Artesano: «¿aquí me puede aparecer otra marca Bimbo?». Datos reales de Plaza Vea de ese día. Por defecto sigue la misma gama (Bell's fuente); el Bimbo blanco familiar se ofrece."
+  },
+  {
+   "id": "B-120",
+   "titulo": "Otra marca a secas (sin pedir la tuya) sigue sin proponer tu marca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otrasDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 10.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 10.1
+      },
+      {
+       "nombre": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+       "marca": "BIMBO",
+       "precio": 8.7
+      },
+      {
+       "nombre": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 11.5
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+     "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+     "Pan de Molde Blanco BELL'S Mediano Bolsa 500g"
+    ]
+   },
+   "por_que": "La función sin mismaMarca se comporta como antes del 2026-12-10."
   }
  ]
 }

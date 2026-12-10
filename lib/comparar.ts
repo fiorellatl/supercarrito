@@ -71,9 +71,11 @@ export type OtraMarca = Corto & {
   nombre: string;
   otro: string; // lo que va allá, con cuántos si no es uno por uno
   sku_alla: string;
+  marca?: string; // la de acá: «Bimbo»
+  mismaMarca?: boolean; // lo que va allá es de tu marca, otro producto (2026-12-10)
   aca?: PorMedida;
   alla?: PorMedida;
-  opciones: { sku: string; nombre: string; corto: string; precio?: number; porMedida?: PorMedida; favorita?: boolean }[];
+  opciones: { sku: string; nombre: string; corto: string; precio?: number; porMedida?: PorMedida; favorita?: boolean; mismaMarca?: boolean }[];
 };
 
 export type LadoComparado = {
@@ -219,7 +221,7 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[], prefs: M
         const yaDijo = elegidaAntes(l.sku);
         if (yaDijo === "no") return; // «No quiero otra marca para este»
         const c = criterio(prefs);
-        let opciones = otrasMarcasDelMismoTipo(l, candidatos, { ...c, unidades: l.unidades });
+        let opciones = otrasMarcasDelMismoTipo(l, candidatos, { ...c, unidades: l.unidades, mismaMarca: true });
         // Lo que ya funcionaba (Cuisine & Co → Bell's): mismas palabras, mismo tamaño.
         if (opciones.length === 0)
           opciones = candidatos
@@ -426,9 +428,13 @@ export async function comparar(
       const eq = equivalentes.get(l.sku)!;
       const c = criterio(prefs);
       const n = alla.get(l.sku);
+      const deTuMarca = (o: ProductoWong) =>
+        (!!l.marca && normal(o.marca).replace(/\s/g, "") === normal(l.marca).replace(/\s/g, "")) || undefined;
       return {
         sku: l.sku,
         nombre: l.nombre,
+        marca: l.marca,
+        mismaMarca: deTuMarca(eq),
         tipo: tituloDeTipo(l),
         corto: nombreCorto(l),
         cortoAlla: `${n && n !== l.unidades ? `${n} × ` : ""}${nombreCorto(eq)}`,
@@ -445,6 +451,7 @@ export async function comparar(
           precio: o.sku === eq.sku ? precioAlla.get(o.sku!) ?? o.precio : o.precio,
           porMedida: porMedida(o.nombre, o.sku === eq.sku ? precioAlla.get(o.sku!) ?? o.precio : o.precio),
           favorita: c.favorita(o) || undefined,
+          mismaMarca: deTuMarca(o),
         })),
       };
     }),
