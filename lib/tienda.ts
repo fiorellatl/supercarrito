@@ -58,6 +58,10 @@ export type PreciosDeTienda = {
   // El total tal y como lo calcula la tienda, no como lo calculamos nosotros.
   // Es la razón de ser de todo esto.
   total?: number;
+  // Cómo lo enseña la tienda en su carrito, si resta rebajas aparte: Plaza Vea
+  // pone «Subtotal» con precios de lista y debajo «Descuentos». Mismo total,
+  // otros números: la boleta los repite para que la familia los reconozca.
+  desglose?: { subtotal: number; descuentos: number };
 };
 
 export type LineaAValorar = { sku: string; unidades: number };
@@ -246,7 +250,16 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
 
     const porSku = new Map<
       string,
-      { price?: number; listPrice?: number; sellingPrice?: number; tax?: number; availability?: string; unitMultiplier?: number }
+      {
+        price?: number;
+        listPrice?: number;
+        sellingPrice?: number;
+        tax?: number;
+        availability?: string;
+        unitMultiplier?: number;
+        quantity?: number;
+        priceDefinition?: { total?: number };
+      }
     >();
     for (const it of d?.items ?? []) porSku.set(String(it.id), it);
     const teasers = await promos;
@@ -266,7 +279,22 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         // al kilo antes de comparar; menos de 2% de diferencia es redondeo del paso.
         const multiplo = it?.unitMultiplier && it.unitMultiplier > 0 ? it.unitMultiplier : 1;
         const vende = it?.sellingPrice != null && it.sellingPrice > 0 ? it.sellingPrice / multiplo : undefined;
-        const cobra = vende != null && it?.price != null && vende < it.price * 0.98 ? Math.round(vende) : it?.price;
+        // 🧾 Lo que de verdad cobra la tienda por ESAS unidades es
+        // `priceDefinition.total`. Plaza Vea redondea el precio de cada paso y
+        // no todos los pasos cuestan igual: limón a S/ 4.59 el kilo con rebaja,
+        // 4 pasos de 50 g = 0.21 + 0.21 + 0.21 + 0.20 = S/ 0.83, mientras que
+        // `sellingPrice` decía 0.20 por paso (S/ 0.80). La boleta decía 0.80 y
+        // el carrito 0.83 (2026-12-10). Si la tienda da el total de la línea,
+        // el precio por kilo sale de ahí y la cuenta cuadra al céntimo.
+        const total = it?.priceDefinition?.total;
+        const delTotal =
+          total != null && total > 0 && it?.quantity && it.quantity > 0 ? total / it.quantity / multiplo : undefined;
+        const cobra =
+          delTotal != null
+            ? delTotal
+            : vende != null && it?.price != null && vende < it.price * 0.98
+              ? Math.round(vende)
+              : it?.price;
         // Flora y Fauna publica sin IGV y lo suma en `tax` (por unidad): se
         // enseña lo que se paga. En Wong/Metro/Plaza Vea `tax` es 0.
         const precio = cobra != null ? (cobra + (it?.tax ?? 0)) / 100 : undefined;
@@ -288,6 +316,7 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
         };
       }),
       total: sumarTotales(d),
+      desglose: desgloseDe(d),
     };
   },
 
@@ -434,4 +463,14 @@ function sumarTotales(d: unknown): number | undefined {
     .filter((t) => t.id === "Items" || t.id === "Discounts" || t.id === "Tax")
     .reduce((s, t) => s + (t.value ?? 0), 0);
   return Number.isFinite(suma) ? Math.round(suma) / 100 : undefined;
+}
+
+function desgloseDe(d: unknown): PreciosDeTienda["desglose"] {
+  const totals = (d as { totals?: { id?: string; value?: number }[] })?.totals;
+  if (!Array.isArray(totals)) return undefined;
+  const de = (id: string) => totals.find((t) => t.id === id)?.value ?? 0;
+  // Con impuesto aparte (Flora y Fauna) el subtotal de la tienda no es el de
+  // lista: no se repite un número que la familia no va a ver.
+  if (de("Tax") !== 0 || de("Discounts") >= 0 || de("Items") <= 0) return undefined;
+  return { subtotal: de("Items") / 100, descuentos: de("Discounts") / 100 };
 }
