@@ -1,0 +1,1176 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/category-1/carnes-aves-y-pescados/category-2/cerdo?count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:50.683Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "22481",
+    "productName": "Chuleta Punta de Lomo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "chuleta-punta-de-lomo-el-buen-corte-x-kg-20124483",
+    "link": "/chuleta-punta-de-lomo-el-buen-corte-x-kg-20124483/p",
+    "productReference": "20124483",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22440",
+      "name": "Chuleta Punta de Lomo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "150989",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/16381019/20124483.jpg?v=637970148442500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10843",
+    "productName": "Chuleta de Brazuelo de Cerdo x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "chuleta-de-brazuelo-de-cerdo-x-kg-980251",
+    "link": "/chuleta-de-brazuelo-de-cerdo-x-kg-980251/p",
+    "productReference": "980251",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "10276",
+      "name": "Chuleta de Brazuelo de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "108782",
+      "unitMultiplier": 1.1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/16381017/980251.jpg?v=637970148378200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101073941",
+    "productName": "Carne Molida Cerdo SAN FERNANDO Empaque 500g",
+    "brand": "SAN FERNANDO",
+    "linkText": "carne-molida-cerdo-san-fernando-empaque-500g-20357935",
+    "link": "/carne-molida-cerdo-san-fernando-empaque-500g-20357935/p",
+    "productReference": "20357935",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Elaborados de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "11441593",
+      "name": "Carne Molida Cerdo SAN FERNANDO Empaque 500g",
+      "measurementUnit": "un",
+      "ean": "7750946006729",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29212805/20357935.jpg?v=638563961834770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23646",
+    "productName": "Panceta con Hueso y Piel EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "panceta-con-hueso-y-piel-el-buen-corte-x-kg-20127190",
+    "link": "/panceta-con-hueso-y-piel-el-buen-corte-x-kg-20127190/p",
+    "productReference": "20127190",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "23607",
+      "name": "Panceta con Hueso y Piel EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "155304",
+      "unitMultiplier": 1.4,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363488/20127190.jpg?v=638276834923500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "23607"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "7.00000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Pay-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "23607"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "7.00000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "23607"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "7.00000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "23607"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "7.00000"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22425",
+    "productName": "Guiso de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "guiso-de-cerdo-el-buen-corte-x-kg-20123116",
+    "link": "/guiso-de-cerdo-el-buen-corte-x-kg-20123116/p",
+    "productReference": "20123116",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Caseros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22231",
+      "name": "Guiso de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "150637",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34332091/20123116.jpg?v=639124910225300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.9,
+         "ListPrice": 21.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101789109",
+    "productName": "Carne Molida de Cerdo REDONDOS Empaque 500g",
+    "brand": "REDONDOS",
+    "linkText": "carne-molida-de-cerdo-redondos-empaque-500g-20568437",
+    "link": "/carne-molida-de-cerdo-redondos-empaque-500g-20568437/p",
+    "productReference": "20568437",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Elaborados de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "12158679",
+      "name": "Carne Molida de Cerdo REDONDOS Empaque 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34469668/20568437.jpg?v=639130813194770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22300",
+    "productName": "Bife de Lomo de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "bife-de-lomo-de-cerdo-el-buen-corte-x-kg-20123113",
+    "link": "/bife-de-lomo-de-cerdo-el-buen-corte-x-kg-20123113/p",
+    "productReference": "20123113",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22390",
+      "name": "Bife de Lomo de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "150330",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363474/20123113.jpg?v=638276834561200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 28.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101971320",
+    "productName": "Saltado de Cerdo REDONDOS Refrigerado Paquete 500g",
+    "brand": "REDONDOS",
+    "linkText": "saltado-de-cerdo-redondos-refrigerado-paquete-500g-20237541",
+    "link": "/saltado-de-cerdo-redondos-refrigerado-paquete-500g-20237541/p",
+    "productReference": "20237541",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Elaborados de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "12316378",
+      "name": "Saltado de Cerdo REDONDOS Refrigerado Paquete 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34359685/20237541.jpg?v=639125042211200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "26758",
+    "productName": "Chuleta de Lomo con Piel x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "chuleta-de-lomo-con-piel-x-kg-966797",
+    "link": "/chuleta-de-lomo-con-piel-x-kg-966797/p",
+    "productReference": "966797",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "26702",
+      "name": "Chuleta de Lomo con Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "110013",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34332088/966797.jpg?v=639124910197030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.9,
+         "ListPrice": 21.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "26702"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.60"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Pay-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "26702"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.60"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "26702"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.60"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "26702"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.60"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22399",
+    "productName": "Bondiola de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "bondiola-de-cerdo-el-buen-corte-x-kg-20123114",
+    "link": "/bondiola-de-cerdo-el-buen-corte-x-kg-20123114/p",
+    "productReference": "20123114",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Caseros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22208",
+      "name": "Bondiola de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "150590",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363480/20123114.jpg?v=638276834732100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 28.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10117",
+    "productName": "Chuleta de Lomo de Cerdo x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "chuleta-de-lomo-de-cerdo-x-kg-980292",
+    "link": "/chuleta-de-lomo-de-cerdo-x-kg-980292/p",
+    "productReference": "980292",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "10849",
+      "name": "Chuleta de Lomo de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "108829",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/518435/980292.jpg?v=637417675951800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 20.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102049395",
+    "productName": "Saltadito de Cerdo SAN FERNANDO Paquete 500g",
+    "brand": "SAN FERNANDO",
+    "linkText": "saltadito-de-cerdo-san-fernando-paquete-500g-20357936",
+    "link": "/saltadito-de-cerdo-san-fernando-paquete-500g-20357936/p",
+    "productReference": "20357936",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Caseros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "12385652",
+      "name": "Saltadito de Cerdo SAN FERNANDO Paquete 500g",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34608088/20357936.jpg?v=639137862698600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9,
+         "ListPrice": 9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "43818",
+    "productName": "Panceta sin Hueso con Piel EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "panceta-sin-hueso-con-piel-el-buen-corte-x-kg-20087572",
+    "link": "/panceta-sin-hueso-con-piel-el-buen-corte-x-kg-20087572/p",
+    "productReference": "20087572",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "43897",
+      "name": "Panceta sin Hueso con Piel EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "182522",
+      "unitMultiplier": 1.6,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34332094/20087572.jpg?v=639182158293900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 30.9,
+         "ListPrice": 30.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10116",
+    "productName": "Chuleta de Pierna sin Piel x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "chuleta-de-pierna-sin-piel-x-kg-980287",
+    "link": "/chuleta-de-pierna-sin-piel-x-kg-980287/p",
+    "productReference": "980287",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "10848",
+      "name": "Chuleta de Pierna sin Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "106436",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/16381016/980287.jpg?v=637970148348000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "24962",
+    "productName": "Panceta con Hueso sin Piel EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "panceta-con-hueso-sin-piel-el-buen-corte-x-kg-20127189",
+    "link": "/panceta-con-hueso-sin-piel-el-buen-corte-x-kg-20127189/p",
+    "productReference": "20127189",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "24912",
+      "name": "Panceta con Hueso sin Piel EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "155281",
+      "unitMultiplier": 1.3,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/37002443/20127189.jpg?v=639318270219600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 30.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "24912"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "6.50000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Pay-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "24912"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "6.50000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "24912"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "6.50000"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "24912"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "6.50000"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101443925",
+    "productName": "Carne Molida de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "carne-molida-de-cerdo-el-buen-corte-x-kg-20178686",
+    "link": "/carne-molida-de-cerdo-el-buen-corte-x-kg-20178686/p",
+    "productReference": "20178686",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Elaborados de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "11819984",
+      "name": "Carne Molida de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "2200201786866",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31353310/20178686.jpg?v=638835596495630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22301",
+    "productName": "Lomito Fino de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "lomito-fino-de-cerdo-el-buen-corte-x-kg-20123115",
+    "link": "/lomito-fino-de-cerdo-el-buen-corte-x-kg-20123115/p",
+    "productReference": "20123115",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22209",
+      "name": "Lomito Fino de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "150613",
+      "unitMultiplier": 1.3,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363478/20123115.jpg?v=638276834679930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 34.9,
+         "ListPrice": 34.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101789112",
+    "productName": "Lomo Fino Duroc REDONDOS x kg",
+    "brand": "REDONDOS",
+    "linkText": "lomo-fino-duroc-redondos-x-kg-20568439",
+    "link": "/lomo-fino-duroc-redondos-x-kg-20568439/p",
+    "productReference": "20568439",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Caseros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "12158682",
+      "name": "Lomo Fino Duroc REDONDOS x kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34469671/20568439.jpg?v=639130813213630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10845",
+    "productName": "Chuleta de Pierna con Piel x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "chuleta-de-pierna-con-piel-x-kg-980284",
+    "link": "/chuleta-de-pierna-con-piel-x-kg-980284/p",
+    "productReference": "980284",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "10278",
+      "name": "Chuleta de Pierna con Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "108812",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/16381018/980284.jpg?v=637970148412470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.9,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "22468",
+    "productName": "Panceta sin Hueso sin Piel EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "panceta-sin-hueso-sin-piel-el-buen-corte-x-kg-20018860",
+    "link": "/panceta-sin-hueso-sin-piel-el-buen-corte-x-kg-20018860/p",
+    "productReference": "20018860",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "22423",
+      "name": "Panceta sin Hueso sin Piel EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "146852",
+      "unitMultiplier": 1.1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363484/20018860.jpg?v=638276834824970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.9,
+         "ListPrice": 31.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40832",
+    "productName": "Panceta con Piel con Hueso EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "panceta-con-piel-con-hueso-el-buen-corte-x-kg-966795",
+    "link": "/panceta-con-piel-con-hueso-el-buen-corte-x-kg-966795/p",
+    "productReference": "966795",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "40823",
+      "name": "Panceta con Piel con Hueso EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "128308",
+      "unitMultiplier": 2.6,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/518447/966795.jpg?v=637417676318600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23484",
+    "productName": "Asado de Cerdo EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "asado-de-cerdo-el-buen-corte-x-kg-20087568",
+    "link": "/asado-de-cerdo-el-buen-corte-x-kg-20087568/p",
+    "productReference": "20087568",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Caseros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "23439",
+      "name": "Asado de Cerdo EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "182355",
+      "unitMultiplier": 1.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363490/20087568.jpg?v=638276834968430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12624",
+    "productName": "Medallón de Lomo SAN FERNANDO x kg",
+    "brand": "SAN FERNANDO",
+    "linkText": "medallon-de-lomo-san-fernando-x-kg-20082790",
+    "link": "/medallon-de-lomo-san-fernando-x-kg-20082790/p",
+    "productReference": "20082790",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "13237",
+      "name": "Medallón de Lomo SAN FERNANDO x kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34332081/20082790.jpg?v=639124910147130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "23483",
+    "productName": "Matambrito EL BUEN CORTE x kg",
+    "brand": "EL BUEN CORTE",
+    "linkText": "matambrito-el-buen-corte-x-kg-20081392",
+    "link": "/matambrito-el-buen-corte-x-kg-20081392/p",
+    "productReference": "20081392",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Cortes Parrilleros de Cerdo/"
+    ],
+    "items": [
+     {
+      "itemId": "23437",
+      "name": "Matambrito EL BUEN CORTE x kg",
+      "measurementUnit": "kg",
+      "ean": "177382",
+      "unitMultiplier": 1.3,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/27363482/20081392.jpg?v=638276834782230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -46,7 +46,7 @@ export const clavePalabras = (t: string) => plano(t).split(" ").filter(Boolean).
 
 const CONOCIDOS = new Set<string>([
   ...SUELTOS.split(/\s+/).filter(Boolean).map(clavePalabras),
-  ...COMPUESTOS.split("|").map((x) => clavePalabras(x)).filter(Boolean),
+  ...COMPUESTOS.split(/[|\n]/).map((x) => clavePalabras(x)).filter(Boolean),
 ]);
 const LARGO = 4;
 
@@ -127,4 +127,116 @@ export function sugerirPartir(texto: string): string[] | undefined {
   }
   if (grupos.length < 2) return undefined;
   return grupos.map((g) => g.join(" "));
+}
+
+// --- Como se escribe y como se habla -------------------------------------------
+//
+// Medido en las 5 cadenas (2026-12-08): «tomatito» y «agüita» no traían nada,
+// «lentejitas» daba caramelos, «limoncitos» un limoncello; «mantequiya» nada,
+// «cocacola» una máquina de hot dogs, «inka cola» un combo de tres gaseosas. Las
+// tiendas no entienden el diminutivo ni la falta de ortografía. Con esta misma
+// lista de productos se le pregunta a la tienda por la palabra de siempre; la
+// línea de la familia no se toca. Solo cambia una palabra que NO es un producto
+// conocido («zapallito» y «canchita» sí lo son y se quedan).
+
+// Cómo suena: «aseite» y «aceite», «mantequiya» y «mantequilla», «inka cola» e
+// «inca kola» suenan igual. La «ch» se protege antes de borrar la «h».
+const sonido = (t: string) =>
+  plano(t)
+    .replace(/ch/g, "§")
+    .replace(/h/g, "")
+    .replace(/ll/g, "y")
+    .replace(/qu(?=[ei])/g, "k")
+    .replace(/c(?=[ei])/g, "s")
+    .replace(/z/g, "s")
+    .replace(/c/g, "k")
+    .replace(/v/g, "b")
+    .replace(/§/g, "ch");
+const sonidoDe = (t: string) => clavePalabras(t).split(" ").map(sonido).join(" ");
+
+// sonido → como se escribe (el primero que aparece manda: «inca kola» antes que
+// «inka kola», porque así lo escriben las tiendas).
+const POR_SONIDO = new Map<string, string>();
+const JUNTOS = new Map<string, string>(); // «cocacola» → «coca cola»
+for (const c of [...COMPUESTOS.split(/[|\n]/), ...SUELTOS.split(/\s+/)].map((x) => clavePalabras(x)).filter(Boolean)) {
+  const s = sonidoDe(c);
+  if (!POR_SONIDO.has(s)) POR_SONIDO.set(s, c);
+  if (c.includes(" ") && !JUNTOS.has(s.replace(/ /g, ""))) JUNTOS.set(s.replace(/ /g, ""), c);
+}
+const UNO_A_UNO = SUELTOS.split(/\s+/).filter(Boolean).map(clavePalabras);
+
+// «tomatito» → tomate, «limoncitos» → limón, «agüita» → agua, «arrocito» → arroz.
+function sinDiminutivo(palabra: string): string | undefined {
+  const w = plano(palabra);
+  if (CONOCIDOS.has(clavePalabras(w))) return undefined;
+  for (const sufijo of [/ecit[oa]s?$/, /cit[oa]s?$/, /it[oa]s?$/]) {
+    if (!sufijo.test(w)) continue;
+    const raizDe = w.replace(sufijo, "");
+    if (raizDe.length < 2) continue;
+    const raices = [raizDe, raizDe.replace(/qu$/, "c"), raizDe.replace(/c$/, "z"), raizDe.replace(/gu$/, "g")];
+    for (const r of raices)
+      for (const fin of ["", "o", "a", "e"])
+        if (CONOCIDOS.has(clavePalabras(r + fin))) return r + fin;
+  }
+  return undefined;
+}
+
+// Una letra de más, de menos o cambiada, con la primera igual («lehe» → leche,
+// «salchica» → salchicha). Solo si hay UN producto conocido así: con dos, no se
+// adivina.
+function unaLetraDe(a: string, b: string): boolean {
+  if (a === b || a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+function porUnaLetra(palabra: string): string | undefined {
+  const w = clavePalabras(palabra);
+  if (w.length < 4 || w.includes(" ") || CONOCIDOS.has(w)) return undefined;
+  const salen = UNO_A_UNO.filter((c) => c.length >= 4 && unaLetraDe(w, c));
+  return salen.length === 1 ? salen[0] : undefined;
+}
+
+const esPalabra = (w: string) => /^[a-záéíóúüñ]+$/i.test(w);
+
+// Lo escrito con la palabra que la tienda conoce. `unaLetra` también corrige
+// una letra de diferencia: es más arriesgado («pura» podría ser una marca), así
+// que lib/cart.ts lo usa solo cuando la línea es una sola palabra o cuando la
+// tienda no encontró nada parecido.
+export function comoSeConoce(texto: string, { unaLetra = false } = {}): string {
+  const palabras = texto.trim().split(/\s+/).filter(Boolean);
+  const out: string[] = [];
+  let i = 0;
+  while (i < palabras.length) {
+    let hecho = false;
+    // Lo que ya es un producto conocido no se toca (hasta 3 palabras juntas).
+    for (let n = Math.min(3, palabras.length - i); n >= 1 && !hecho; n--) {
+      const tramo = palabras.slice(i, i + n);
+      if (!tramo.every(esPalabra)) continue;
+      if (CONOCIDOS.has(clavePalabras(tramo.join(" ")))) {
+        out.push(...tramo);
+        i += n;
+        hecho = true;
+        break;
+      }
+      // También sin pasar a singular: «arros» no es el plural de «arro».
+      const igual = [sonidoDe(tramo.join(" ")), tramo.map(sonido).join(" ")]
+        .filter((s) => s.replace(/ /g, "").length >= 4)
+        .map((s) => POR_SONIDO.get(s) ?? (n === 1 ? JUNTOS.get(s) : undefined))
+        .find(Boolean);
+      if (igual) {
+        out.push(igual);
+        i += n;
+        hecho = true;
+      }
+    }
+    if (hecho) continue;
+    const w = palabras[i];
+    const cambio = esPalabra(w) ? (sinDiminutivo(w) ?? (unaLetra ? porUnaLetra(w) : undefined)) : undefined;
+    out.push(cambio ?? w);
+    i += 1;
+  }
+  // «cebollita china» → «cebolla china»: después de quitar el diminutivo puede
+  // quedar un nombre que suena distinto; se deja así, la tienda lo entiende.
+  return out.join(" ");
 }

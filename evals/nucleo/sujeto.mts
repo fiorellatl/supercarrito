@@ -18,7 +18,7 @@ import {
   sacar,
 } from "../../lib/libreta.ts";
 import { otraVez, soloLoNuevo, type ItemResuelto } from "../../lib/carrito.ts";
-import { comprarLibreta, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
+import { comprarLibreta, comoLoLlamaLaTienda, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
 import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
 import { cambiosDePrecio, familiaDe, mesesDeGasto } from "../../lib/gastos.ts";
@@ -231,6 +231,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
           : { tipo: r.tipo, ya: r.item.otroDe, porElegir: !!r.item.porElegir, opciones: r.item.candidatos.map((c) => c.nombre) };
       },
       cantidadSegunVenta,
+      // Lo que se le pregunta a la tienda por lo que escribió la familia (2026-12-10).
+      comoLoLlamaLaTienda,
       porcionesDe,
       // La barra: lo que la familia ve después de cada toque.
       navegar: recorrer,

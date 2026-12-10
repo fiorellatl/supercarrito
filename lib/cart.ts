@@ -5,6 +5,7 @@ import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { quitarCantidadInicial, sinEncabezado } from "@/lib/libreta";
 import { alCentimo, cantidadSegunVenta } from "@/lib/cantidades";
 import { piezasDelEnvase, tamanoTotal } from "@/lib/homologar";
+import { clavePalabras, comoSeConoce, esProductoConocido } from "@/lib/vocabulario";
 
 type Menus = Record<string, { nombre: string; platos: string[] }>;
 type Recipes = Record<string, string[]>;
@@ -83,7 +84,9 @@ const RELLENO = new Set([
 
 function normalizarListaLibre(mensaje: string): string[] {
   const items = mensaje
-    .split(/[,\n;]+|\by\b/gi) // comas, saltos, ";" o " y "
+    // comas, saltos, ";" o " y ", salvo «litro y medio» (antes salía un «medio
+    // pavo» de «inca kola de litro y medio», 2026-12-10)
+    .split(/[,\n;]+|\by\b(?!\s+medi[oa](?:\s*$|\s+de\b))/gi)
     .map((s) => s.trim().toLowerCase())
     .map((s) => s.replace(/^(un|una|unos|unas|el|la|los|las)\s+/i, "")) // "un pollo" -> "pollo"
     .filter((s) => s.length > 1 && /[a-záéíóúñ]/i.test(s) && !RELLENO.has(s));
@@ -326,7 +329,7 @@ function esElProducto(clave: string, nombre: string): boolean | undefined {
 // Lo ya preparado tampoco: «bistec» traía un bistec apanado y «frejol», unos
 // frejoles aderezados en lata (prueba con 119 productos, 2026-12-06).
 // «Parcialmente descremado» es como se llama el yogurt Gloria de siempre: no cuenta.
-const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sabor (?:a )?chocolate|apanad[ao]s?|empanizad[ao]s?|aderezad[ao]s?|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal|con miel|ninos)\b/;
+const ESPECIAL = /\+ ?pro\b|\b(?:condensada|chocolatada|sabor (?:a )?chocolate|apanad[ao]s?|empanizad[ao]s?|aderezad[ao]s?|sin azucar|light|diet|sin lactosa|deslactosad[ao]|(?<!parcialmente )descremad[ao]|griego|skyr|kefir|quark|sin gluten|proteic[ao]|keto|sin sal|con miel|ninos|0%? azucar|aceite de (?:oliva|coco|sesamo|ajonjoli|palta|linaza)|extra virgen|aceites? esencial(?:es)?)\b/;
 
 // ¿Qué tan buen candidato es, más allá del orden que trajo el proveedor?
 type Contexto = { hayBase: boolean; haySuelto: boolean };
@@ -435,8 +438,14 @@ function puntuarCandidato(consulta: string, p: ProductoWong, pedido?: Pedido, ct
   //    claras de huevo de 500 g «calzan» por no decir nada (evals C-023).
   const diceCuanto =
     pedido?.unidad === "un" ? (tamanoTotal(p.nombre ?? "")?.unidad === "un" || !!piezasDelEnvase(p.nombre ?? "")) : true;
-  if (alPeso || (cubreTodo && diceCuanto && pedido?.cantidad && pedido.unidad && cantidadSegunVenta(p, pedido.cantidad, pedido.unidad, pedido.producto).cantidad != null))
-    punto += 0.4;
+  //    Y solo si son pocos envases: «2 litros de leche» ponía primero ocho
+  //    botellitas de 250 ml con sabor a vainilla, porque «calzaban» (2026-12-10).
+  const cuantos = !alPeso && cubreTodo && diceCuanto && pedido?.cantidad && pedido.unidad ? cantidadSegunVenta(p, pedido.cantidad, pedido.unidad, pedido.producto).cantidad : undefined;
+  if (alPeso || (cuantos != null && (pedido?.unidad === "un" || cuantos <= 4))) punto += 0.4;
+  //    Kilos pedidos son algo sólido, litros algo líquido: «detergente ariel 2
+  //    kilos» es el de polvo, no el líquido de 3,7 L.
+  const contenido = pedido?.unidad === "kg" || pedido?.unidad === "l" ? tamanoTotal(p.nombre ?? "") : null;
+  if (contenido && (contenido.unidad === "ml" ? pedido?.unidad === "kg" : contenido.unidad === "g" && pedido?.unidad === "l")) punto -= 0.3;
   // «six pack» es de 6: el de 12 va detrás.
   const piezasPedidas = pidioPack ? piezasDelEnvase(consulta) : null;
   if (piezasPedidas && piezasDelEnvase(p.nombre ?? "") === piezasPedidas) punto += 0.3;
@@ -505,6 +514,7 @@ function aparece(clave: string, texto: string, palabras: string[]): boolean {
   if ((SINONIMOS[clave] ?? []).some((s) => texto.includes(s))) return true;
   return palabras.some((w) => unaLetra(w, clave));
 }
+const FUERA_DEL_SUPER = /^(?:calzado|moda|ropa|vestuario|jugueteria|juguetes|tecnologia|electro\w*|computo|computacion|deportes|muebles|dormitorio|libreria|ferreteria|automotriz)\b/;
 function seParece(consulta: string, p: ProductoWong): boolean {
   const claves = clavesDe(sinEnvase(terminoDeBusqueda(consulta)));
   if (claves.length === 0) return true; // «té»: nada con qué medir, se respeta a la tienda
@@ -515,7 +525,7 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   // «con» («Queso de Cabra con … pimiento») lo lleva de ingrediente: ninguno es
   // lo pedido, salvo que la sección de la tienda lo diga (Flora y Fauna, 2026-12-07).
   const soloAcompana = (k: string) =>
-    (new RegExp(`\\bsin ${k}`).test(nombre) && !pedido.includes(`sin ${k}`)) ||
+    (new RegExp(`(?:\\bsin|\\b0%?) ${k}`).test(nombre) && !pedido.includes(`sin ${k}`) && !new RegExp(`\\b0%? ${k}`).test(pedido)) ||
     (!ruta.includes(k) &&
       !/\bcon\b/.test(pedido) &&
         !nombre.split(" con ")[0].includes(k) &&
@@ -523,6 +533,11 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   if (claves.some(soloAcompana)) return false;
   // Comida de mascota solo si se pidió para la mascota.
   if ((MASCOTA.test(ruta) || /^mascotas\b/.test(ruta) || MASCOTA_MARCA.test(nombre)) && !MASCOTA.test(pedido)) return false;
+  // Lo de la casa pedido («chancho», «leche») y la tienda contesta con ropa,
+  // juguetes o aparatos: Plaza Vea daba unas pantuflas de chancho y un monitor
+  // médico por «lehe» (2026-12-08). No se parece, salvo que la sección lo diga.
+  const departamento = ruta.split("/").filter(Boolean)[0] ?? "";
+  if (FUERA_DEL_SUPER.test(departamento) && claves.some((k) => esProductoConocido(k)) && !claves.some((k) => ruta.includes(k))) return false;
   const palabras = palabrasDe(nombre);
   const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
   if (enNombre / claves.length > 0.5) return true;
@@ -543,6 +558,9 @@ function reescrituras(texto: string): string[] {
   const base = terminoDeBusqueda(texto).toLowerCase().trim();
   const frase = OTRA_FRASE[limpiar(base)];
   if (frase) return [frase];
+  // Una letra de diferencia con un producto conocido: «lehe gloria» → «leche gloria».
+  const corregida = comoSeConoce(base, { unaLetra: true });
+  if (limpiar(corregida) !== limpiar(base)) return [corregida];
   const conPara = base.replace(/\bde\b/g, "para");
   const palabras = (t: string) =>
     t.split(/\s+/).map((w) => OTRA_PALABRA[limpiar(w)] ?? w).join(" ");
@@ -668,6 +686,8 @@ const PALABRAS_DE_LA_CASA: Record<string, string[]> = {
   // discos»; Wong contestaba «papel de baño» con pañuelos (2026-12-07).
   algodon: ["algodon", "algodon hidrofilo", "algodon en discos"],
   "papel de bano": ["papel higienico"],
+  // Plaza Vea contesta «papa» con Inka Chips (2026-12-10).
+  papa: ["papa amarilla", "papa blanca", "papa"],
 };
 const POR_GRUPO = 8;
 
@@ -784,8 +804,44 @@ const COMO_LO_LLAMA_LA_TIENDA: [RegExp, string][] = [
   // «pancito» es pan: así entra por el pan francés primero (palabras de la casa).
   [/\bpancitos?\b/gi, "pan"],
 ];
+// El tamaño dicho con palabras, en cifras como lo escribe la tienda: «coca cola
+// de tres litros» no traía nada en ninguna de las 5 cadenas, y «inca kola de
+// litro y medio» daba la de 3 L (2026-12-08). «coca cola 3l» sí. Solo DESPUÉS
+// del producto: «2 litros de leche» al principio es cuánto, no el tamaño.
+const EN_CIFRA: Record<string, number> = { un: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, diez: 10, veinte: 20 };
+const cifra = (n: string) => EN_CIFRA[n.toLowerCase()] ?? Number(n.replace(",", "."));
+const litros = (n: number) => `${n}l`;
+function tamanoEnCifras(texto: string): string {
+  const N = String.raw`(\d+(?:[.,]\d+)?|un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|diez|veinte)`;
+  return texto
+    .replace(/(?<=\S)\s+(?:de\s+)?(?:un\s+)?litro\s+y\s+medio\b/gi, " 1.5l")
+    .replace(new RegExp(String.raw`(?<=\S)\s+(?:de\s+)?${N}\s+litros?\s+y\s+medio\b`, "gi"), (_, n) => ` ${litros(cifra(n) + 0.5)}`)
+    .replace(new RegExp(String.raw`(?<=\S)\s+(?:de\s+)?${N}\s*(?:litros?|lts?)\b`, "gi"), (_, n) => ` ${litros(cifra(n))}`)
+    .replace(/(?<=\S)\s+(?:de\s+)?medio\s+litro\b/gi, " 500ml")
+    .replace(/(?<=\S)\s+de\s+litro\b/gi, " 1l");
+}
+
+const SOLA_SE_LLAMA: Record<string, string> = { chancho: "cerdo" };
 export function comoLoLlamaLaTienda(texto: string): string {
-  return COMO_LO_LLAMA_LA_TIENDA.reduce((t, [re, por]) => t.replace(re, por), texto);
+  const dicho = tamanoEnCifras(COMO_LO_LLAMA_LA_TIENDA.reduce((t, [re, por]) => t.replace(re, por), texto));
+  // Diminutivos y ortografía con la lista de productos conocidos (lib/vocabulario.ts):
+  // «tomatito» → tomate, «mantequiya» → mantequilla, «cocacola» → coca cola.
+  // Una letra de diferencia («lehe» → leche) solo si la línea es una palabra:
+  // en una frase podría ser una marca. Si no, se prueba cuando la tienda no
+  // encontró nada (ver `reescrituras`).
+  const busca = terminoDeBusqueda(dicho).trim();
+  const sola = busca.split(/\s+/).length === 1;
+  let corregido = comoSeConoce(dicho, { unaLetra: sola });
+  // Una sola palabra en plural se busca en singular: «2 leches» traía en Plaza
+  // Vea una base repostera Tres Leches (2026-12-10).
+  const plural = sola && /(?:[aeiou]s|[lnrdj]es)$/i.test(busca) && esProductoConocido(busca) ? clavePalabras(busca) : undefined;
+  // Y la palabra sola que la tienda conoce por otro nombre: «chancho» traía en
+  // Plaza Vea un tamal, en Makro un queso de chancho (que sí se busca así).
+  const otroNombre = sola ? SOLA_SE_LLAMA[limpiar(plural ?? clavePalabras(busca))] : undefined;
+  const cambio = otroNombre ?? (plural && plural !== limpiar(busca) ? plural : undefined);
+  if (cambio && corregido.toLowerCase().endsWith(busca.toLowerCase())) corregido = corregido.slice(0, -busca.length) + cambio;
+  // Sin cambiar mayúsculas ni tildes de lo que no se corrigió.
+  return limpiar(corregido) === limpiar(dicho) ? dicho : corregido;
 }
 
 async function buscarConAlternativa(
@@ -878,7 +934,9 @@ async function buscarComoSeEscribio(
       const r = await buscarEnWong(sinEnvase(otra), cadena);
       const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
       // Con otra frase («salchicha» por «hot dog») se mide contra esa frase.
-      const contra = Object.values(OTRA_FRASE).includes(otra) ? otra : ingrediente;
+      // Y la corregida («leche» por «lehe»), contra lo corregido.
+      const corregida = limpiar(comoSeConoce(terminoDeBusqueda(ingrediente).toLowerCase(), { unaLetra: true })) === limpiar(otra);
+      const contra = Object.values(OTRA_FRASE).includes(otra) || corregida ? otra : ingrediente;
       const res = reordenarPorClase(contra, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
       if (traza) traza.intentos.push(anotar("dicho de otra forma", otra, res));
       if (res.degradado) break;

@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=tomate&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:43.552Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "2829",
+    "productName": "Tomate Italiano x kg",
+    "brand": "Genérico",
+    "linkText": "tomate-italiano-x-kg-4044",
+    "link": "/tomate-italiano-x-kg-4044/p",
+    "productReference": "4044",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "2831",
+      "name": "Tomate Italiano x kg",
+      "measurementUnit": "kg",
+      "ean": "2540970000009",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/165228/frontal-3108.jpg?v=636415350885670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.69,
+         "ListPrice": 7.19,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "56101",
+    "productName": "Tomate Saladette Hidropónico de Invernadero Ecologic Bolsa",
+    "brand": "Ecologic",
+    "linkText": "tomate-saladette-hidroponico-de-invernadero-ecologic-bolsa-755930-2-2",
+    "link": "/tomate-saladette-hidroponico-de-invernadero-ecologic-bolsa-755930-2-2/p",
+    "productReference": "755930",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "39137942",
+      "name": "Tomate Saladette Hidropónico de Invernadero Ecologic Bolsa",
+      "measurementUnit": "un",
+      "ean": "7757110000330",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/302329/Tomate-Saladette-Hidroponico-de-Invernadero-Ecologic-Bandeja-1-44544270.jpg?v=636959592380330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "56100",
+    "productName": "Tomate Redondo Hidropónico de Invernadero Ecologic Bolsa",
+    "brand": "Ecologics",
+    "linkText": "tomate-redondo-hidroponico-de-invernadero-ecologic-bolsa-755929-2-2",
+    "link": "/tomate-redondo-hidroponico-de-invernadero-ecologic-bolsa-755929-2-2/p",
+    "productReference": "755929",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "39137941",
+      "name": "Tomate Redondo Hidropónico de Invernadero Ecologic Bolsa",
+      "measurementUnit": "un",
+      "ean": "7757110000354",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/302328/Tomate-Redondo-Hidroponico-de-Invernadero-Ecologic-Bandeja-1-44544269.jpg?v=636959592378000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.7,
+         "ListPrice": 9.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1054973",
+    "productName": "Tomate  Cherry Ecologic 250g",
+    "brand": "Ecologics",
+    "linkText": "tomate-cherry-ecologic-250g-1019281",
+    "link": "/tomate-cherry-ecologic-250g-1019281/p",
+    "productReference": "1019281",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "39291175",
+      "name": "Tomate  Cherry Ecologic 250g",
+      "measurementUnit": "un",
+      "ean": "2050044388181",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/722139/TOMATE-CHERRY-VASO-X-250-GR-ECOLOGIC-1-351676775.jpg?v=638605713821270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 6.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1054974",
+    "productName": "Tomate Cherry Cuisine & Co 200g",
+    "brand": "Cuisine & Co",
+    "linkText": "tomate-cherry-cuisine-co-200g-1019278",
+    "link": "/tomate-cherry-cuisine-co-200g-1019278/p",
+    "productReference": "1019278",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "39291176",
+      "name": "Tomate Cherry Cuisine & Co 200g",
+      "measurementUnit": "un",
+      "ean": "2050044388167",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/723529/Tomate-Cherry-Cuisine-Co-200g-1-351676776.jpg?v=638611763466300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 5.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1054975",
+    "productName": "Tomate Cherry Cuisine & Co 600g",
+    "brand": "Cuisine & Co",
+    "linkText": "tomate-cherry-cuisine-co-600g-1019279",
+    "link": "/tomate-cherry-cuisine-co-600g-1019279/p",
+    "productReference": "1019279",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Tomates y Pimientos/"
+    ],
+    "items": [
+     {
+      "itemId": "39291177",
+      "name": "Tomate Cherry Cuisine & Co 600g",
+      "measurementUnit": "un",
+      "ean": "2050044388174",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/723530/Tomate-Cherry-Cuisine-Co-600g-1-351676777.jpg?v=638611763470070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "56088",
+    "productName": "Tomate Cherry Baby Hidropónico de Invernadero Ecologic Bandeja 300g",
+    "brand": "Ecologics",
+    "linkText": "tomate-cherry-baby-hidroponico-de-invernadero-ecologic-bandeja-300g-755919-2-2",
+    "link": "/tomate-cherry-baby-hidroponico-de-invernadero-ecologic-bandeja-300g-755919-2-2/p",
+    "productReference": "755919",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39137929",
+      "name": "Tomate Cherry Baby Hidropónico de Invernadero Ecologic Bandeja 300g",
+      "measurementUnit": "un",
+      "ean": "7757110000323",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/302318/Tomate-Cherry-Baby-Hidroponico-de-Invernadero-Ecologic-Bolsa-300-g-1-44544259.jpg?v=636959592356570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1008613",
+    "productName": "Tomate Cherry La Huerta 300g",
+    "brand": "Genérico",
+    "linkText": "tomate-cherry-la-huerta-300g-971494",
+    "link": "/tomate-cherry-la-huerta-300g-971494/p",
+    "productReference": "971494",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39245623",
+      "name": "Tomate Cherry La Huerta 300g",
+      "measurementUnit": "un",
+      "ean": "7754836001986",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/698633/Tomate-Cherry-La-Huerta-300g-1-331861668.jpg?v=638479570381300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12,
+         "ListPrice": 12,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108073",
+    "productName": "Tomate Triturado Cuisine & Co 910g",
+    "brand": "Cuisine & Co",
+    "linkText": "tomate-triturado-cuisine-co-910g-1062778",
+    "link": "/tomate-triturado-cuisine-co-910g-1062778/p",
+    "productReference": "1062778",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39343628",
+      "name": "Tomate Triturado Cuisine & Co 910g",
+      "measurementUnit": "un",
+      "ean": "2050044469736",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839547/1062778-1.jpg?v=639186016905670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034140",
+    "productName": "Tomate Pelado La Molisana 400g",
+    "brand": "La Molisana",
+    "linkText": "tomate-pelado-la-molisana-400g-999211",
+    "link": "/tomate-pelado-la-molisana-400g-999211/p",
+    "productReference": "999211",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269900",
+      "name": "Tomate Pelado La Molisana 400g",
+      "measurementUnit": "un",
+      "ean": "8004690950012",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/687991/TOMATE-PELADO-LATA-LA-MOLISANA-400GR-1-351657094.jpg?v=638422006376100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "937618",
+    "productName": "Tomate Cherry Hidropónico de Invernadero Don Miguel Bandeja 300 g",
+    "brand": "Don Miguel",
+    "linkText": "tomate-cherry-hidroponico-de-invernadero-don-miguel-bandeja-300-g",
+    "link": "/tomate-cherry-hidroponico-de-invernadero-don-miguel-bandeja-300-g/p",
+    "productReference": "943767",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "39178322",
+      "name": "Tomate Cherry Hidropónico de Invernadero Don Miguel Bandeja 300 g",
+      "measurementUnit": "un",
+      "ean": "7758010000628",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/469050/Tomate-Cherry-Hidrop-nico-de-Invernadero-Don-Miguel-Bandeja-300-g-1-228865293.jpg?v=637667306504470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2897",
+    "productName": "Tomate Cherry de Invernadero Don Miguel x Bandeja",
+    "brand": "Don Miguel",
+    "linkText": "tomate-cherry-de-invernadero-don-miguel-x-bandeja-33652-2",
+    "link": "/tomate-cherry-de-invernadero-don-miguel-x-bandeja-33652-2/p",
+    "productReference": "33652",
+    "categories": [
+     "/Frutas y Verduras/Verduras/Verduras Preparadas y Picadas/"
+    ],
+    "items": [
+     {
+      "itemId": "2899",
+      "name": "Tomate Cherry de Invernadero Don Miguel x Bandeja",
+      "measurementUnit": "un",
+      "ean": "7758010000635",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/446918/33652-01-7391.jpg?v=637596480107500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034138",
+    "productName": "Tomate Picado La Molisana 400g",
+    "brand": "La Molisana",
+    "linkText": "tomate-picado-la-molisana-400g-999212",
+    "link": "/tomate-picado-la-molisana-400g-999212/p",
+    "productReference": "999212",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269898",
+      "name": "Tomate Picado La Molisana 400g",
+      "measurementUnit": "un",
+      "ean": "8004690950036",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/687992/TOMATE-PICADO-LATA-LA-MOLISANA-400GR-1-351657092.jpg?v=638422006378600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049745",
+    "productName": "Tomates Pelados Gourmet117 400g",
+    "brand": "Gourmet117",
+    "linkText": "tomates-pelados-gourmet117-400g-1005072",
+    "link": "/tomates-pelados-gourmet117-400g-1005072/p",
+    "productReference": "1005072",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "39285342",
+      "name": "Tomates Pelados Gourmet117 400g",
+      "measurementUnit": "un",
+      "ean": "7758661000299",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/725293/Tomates-Pelados-Gourmet117-400g-1-351663293.jpg?v=638622993733900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.8,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14912",
+    "productName": "Tomate Cerezas Pelados Mutti Lata 400 g",
+    "brand": "Mutti",
+    "linkText": "tomate-cerezas-pelados-mutti-lata-400-g-442976",
+    "link": "/tomate-cerezas-pelados-mutti-lata-400-g-442976/p",
+    "productReference": "442976",
+    "categories": [
+     "/Abarrotes/Alimentos en Conserva/Vegetales en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "15373",
+      "name": "Tomate Cerezas Pelados Mutti Lata 400 g",
+      "measurementUnit": "un",
+      "ean": "8005110550508",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/335879/Tomate-Cerezas-Pelados-Mutti-Lata-400-g-1-86668.jpg?v=637110148971670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7726",
+    "productName": "Salsa de Tomate Pomarola 145g",
+    "brand": "Molitalia",
+    "linkText": "salsa-de-tomate-pomarola-145g",
+    "link": "/salsa-de-tomate-pomarola-145g/p",
+    "productReference": "177859",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "7728",
+      "name": "Salsa de Tomate Pomarola 145g",
+      "measurementUnit": "un",
+      "ean": "7750885003469",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/536931/frontal-410.jpg?v=637850366449500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11575",
+    "productName": "Passta De Tomate Mutti Frasco 400 g",
+    "brand": "Mutti",
+    "linkText": "passta-de-tomate-mutti-frasco-400-g",
+    "link": "/passta-de-tomate-mutti-frasco-400-g/p",
+    "productReference": "554686",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "11587",
+      "name": "Passta De Tomate Mutti Frasco 400 g",
+      "measurementUnit": "un",
+      "ean": "8005110630408",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/268629/PASSATA-DI-TOMATE-ALBAHACA-MUTTI-400GR-Passata-Mutti-1-39819.jpg?v=636830964341530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.9,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "566065",
+    "productName": "Pasta de Tomate Cuisine & Co Doypack 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "pasta-de-tomate-cuisine-co-doypack-100-g-2",
+    "link": "/pasta-de-tomate-cuisine-co-doypack-100-g-2/p",
+    "productReference": "788952",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39163874",
+      "name": "Pasta de Tomate Cuisine & Co Doypack 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043751252",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/436755/Pasta-De-Tomata-Cuisine-Co-Doypack-100-g-1-144584068.jpg?v=637564428426370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.8,
+         "ListPrice": 1.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7617",
+    "productName": "Concentrado de Tomate Molitalia 110g",
+    "brand": "Molitalia",
+    "linkText": "concentrado-de-tomate-molitalia-110g",
+    "link": "/concentrado-de-tomate-molitalia-110g/p",
+    "productReference": "282634",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "7619",
+      "name": "Concentrado de Tomate Molitalia 110g",
+      "measurementUnit": "un",
+      "ean": "7750885005654",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/557720/frontal-497.jpg?v=637917002904130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1034139",
+    "productName": "Passata de Tomate Clásico La Molisana 690g",
+    "brand": "La Molisana",
+    "linkText": "passata-de-tomate-cl-sico-la-molisana-690g-999210",
+    "link": "/passata-de-tomate-cl-sico-la-molisana-690g-999210/p",
+    "productReference": "999210",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269899",
+      "name": "Passata de Tomate Clásico La Molisana 690g",
+      "measurementUnit": "un",
+      "ean": "8004690950043",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/687990/PASSATA-TOMATE-CLASIC-LA-MOLISANA-690GR-1-351657093.jpg?v=638422006370770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 12.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "559817",
+    "productName": "Salsa de Tomate Cuisine & Co Doypack 380 g",
+    "brand": "Cuisine & Co",
+    "linkText": "salsa-de-tomate-cuisine-co-doypack-380-g-2",
+    "link": "/salsa-de-tomate-cuisine-co-doypack-380-g-2/p",
+    "productReference": "788954",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39157643",
+      "name": "Salsa de Tomate Cuisine & Co Doypack 380 g",
+      "measurementUnit": "un",
+      "ean": "2050043751290",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/386204/788954-1.jpg?v=637383960092330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7618",
+    "productName": "Pasta de Tomate Mutti C/Albahaca Frasco 700 g",
+    "brand": "Mutti",
+    "linkText": "pasta-de-tomate-mutti-c-albahaca-frasco-700-g-2",
+    "link": "/pasta-de-tomate-mutti-c-albahaca-frasco-700-g-2/p",
+    "productReference": "442967",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "7620",
+      "name": "Pasta de Tomate Mutti C/Albahaca Frasco 700 g",
+      "measurementUnit": "un",
+      "ean": "8005110191015",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/268607/Pasta-de-Tomate-Mutti-C-Albahaca-Frasco-400-g-1-8311.jpg?v=636830856343730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7619",
+    "productName": "Pasta de Tomate Mutti Pomodoro 700g",
+    "brand": "Mutti",
+    "linkText": "pasta-de-tomate-mutti-pomodoro-700g-442966",
+    "link": "/pasta-de-tomate-mutti-pomodoro-700g-442966/p",
+    "productReference": "442966",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "7621",
+      "name": "Pasta de Tomate Mutti Pomodoro Frasco 700 g",
+      "measurementUnit": "un",
+      "ean": "80042563",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/668794/frontal-496.jpg?v=638333553724070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1894",
+    "productName": "Salsa de Tomate Don Italo 250g",
+    "brand": "Don Italo",
+    "linkText": "salsa-de-tomate-don-italo-250g-4232",
+    "link": "/salsa-de-tomate-don-italo-250g-4232/p",
+    "productReference": "4232",
+    "categories": [
+     "/Congelados/Pastas y Salsas/Salsas/"
+    ],
+    "items": [
+     {
+      "itemId": "1894",
+      "name": "Salsa de Tomate Don Italo 250g",
+      "measurementUnit": "un",
+      "ean": "2050000002847",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/809687/Salsa-de-Tomate-Don-Italo-250g-1-7803.jpg?v=639023674251630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.23,
+         "ListPrice": 18.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

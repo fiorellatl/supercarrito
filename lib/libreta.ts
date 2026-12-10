@@ -200,9 +200,24 @@ export function resolverCompra(libreta: Libreta, compradas: string[]): Libreta {
 //
 // Sale SOLO lo que es una compra. Lo dudoso se queda en tierra hasta que la
 // familia lo confirme: preguntar por «gracias» es lo que devolvía un sofá cama.
+// «arroz y 2 leches», «2 kg de papa y cebolla»: cada parte con SU cantidad
+// (2026-12-10). Antes la línea entera viajaba con la primera cantidad: «2 kg de
+// papa y cebolla» se buscaba como «papa y cebolla» y salían unas Inka Chips de
+// cebolla, y en «arroz y 2 leches» el 2 se perdía. Solo se parte si alguna parte
+// dice cuánto (sin cantidades, el motor ya parte por la «y»), y nunca en «kilo y
+// medio de pollo» ni en «inca kola de litro y medio».
+const Y_DE_LISTA = /\s+(?:y|e)\s+(?!medi[oa](?:\s*[).]?\s*$|\s+de\b))|\s*\+\s*/i;
+function partesConCantidad(texto: string): string[] | undefined {
+  const partes = texto.split(Y_DE_LISTA).map((t) => t.trim()).filter(Boolean);
+  if (partes.length < 2) return undefined;
+  if (!partes.some((p) => cantidadEscrita(sinEncabezado(p) || p))) return undefined;
+  return partes;
+}
+
 export function aPedidos(libreta: Libreta) {
   return libreta.lineas
     .filter((l) => lecturaDe(l).naturaleza === "compra")
+    .flatMap((l) => (l.cantidad == null && l.esCompra !== true ? (partesConCantidad(l.texto) ?? [l.texto]) : [l.texto]).map((texto) => ({ ...l, texto })))
     .map((l) => {
       // La cantidad se lee sin el encabezado: «mami compra 2 kg de pollo».
       const leida =
@@ -228,7 +243,15 @@ export function aPedidos(libreta: Libreta) {
 // Una sola gramática para leer la cantidad (aquí) y para quitarla de lo que se
 // busca (`quitarCantidadInicial`, que usa lib/cart.ts): si fueran dos, un día
 // se leería una cantidad y se buscaría otra.
-const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis`;
+// Con letra, hasta sesenta (2026-12-10): «ocho panes» se buscaba como «ocho
+// panes» y Wong daba un panetón; «doce huevos» no encontraba nada.
+const CON_LETRA: Record<string, number> = {
+  un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10,
+  once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, "dieciséis": 16, diecisiete: 17,
+  dieciocho: 18, diecinueve: 19, veinte: 20, veinticuatro: 24, veinticinco: 25, treinta: 30, cuarenta: 40,
+  cincuenta: 50, sesenta: 60,
+};
+const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|${Object.keys(CON_LETRA).sort((a, b) => b.length - a.length).join("|")}`;
 // «un cuarto» es un cuarto de kilo, como se pide en el mercado. Los envases
 // que se cuentan («dos tarritos», «una lata») son piezas. «una bolsa» NO está:
 // una bolsa de pan no dice cuántos panes, y eso se pregunta.
@@ -260,11 +283,30 @@ function sufijoCantidad(texto: string): number | undefined {
   return n;
 }
 
+// «tomates 1kg», «papa amarilla 2k», «limones (un kilo)», «detergente ariel 2
+// kilos»: el peso al final, como se escribe en WhatsApp (2026-12-10). Antes
+// «tomates 1kg» se buscaba con el «1kg» pegado y Wong no traía nada. Se lee
+// como cuánto se quiere: si la tienda vende la bolsa de ese peso («arroz
+// costeño 5kg»), es una bolsa; si vende al peso, son esos kilos.
+const SUFIJO_PESO = new RegExp(
+  String.raw`(?<=\S)\s*\(?\s*(?:de\s+)?(\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s*(kg|kgs|kilos?|k|g|gr|grs|gramos)(\s+y\s+medio)?\.?\s*\)?\s*$`,
+  "i"
+);
+function sufijoPeso(texto: string): number | undefined {
+  const t = texto.trim();
+  const m = t.match(SUFIJO_PESO);
+  if (!m || !t.slice(0, m.index).trim() || /^\s*\d/.test(t)) return undefined;
+  const n = PALABRAS[m[1].toLowerCase()] ?? Number(m[1].replace(",", "."));
+  if (!Number.isFinite(n) || n <= 0) return undefined;
+  const kg = (/^g/i.test(m[2]) ? n / 1000 : n) + (m[3] ? 0.5 : 0);
+  return kg > 0 && kg <= 50 ? kg : undefined;
+}
+
 const PREFIJO = new RegExp(
   String.raw`^\s*(?:(${NUMERO})\s*(${UNIDAD})?|(kilo|docena))(\s+y\s+medio)?\.?\s+(?:de\s+)?(?=\S)`,
   "i"
 );
-const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
+const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, ...CON_LETRA };
 
 // Lo que se busca en la tienda, sin la cantidad del principio.
 export function quitarCantidadInicial(texto: string): string {
@@ -272,6 +314,7 @@ export function quitarCantidadInicial(texto: string): string {
   // El número del final solo se quita si se leyó como cantidad (y si no había
   // ya una al principio: «2 leche gloria 6» no se adivina).
   if (sinPrefijo !== texto.replace(BOLSA, "")) return sinPrefijo.replace(SUFIJO_X, "");
+  if (sufijoPeso(sinPrefijo)) return sinPrefijo.replace(SUFIJO_PESO, "").trim();
   return sufijoCantidad(sinPrefijo) ? sinPrefijo.replace(SUFIJO_X, "").replace(SUFIJO_NUMERO, "") : sinPrefijo;
 }
 
@@ -284,20 +327,27 @@ export function envaseSinCuenta(texto: string): string | undefined {
   return texto.trim().match(BOLSA)?.[1].toLowerCase();
 }
 
-export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" } | undefined {
+export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" | "l" } | undefined {
   if (envaseSinCuenta(texto)) return undefined;
   const m = texto.trim().toLowerCase().match(PREFIJO);
   if (!m) {
+    const kg = sufijoPeso(texto);
+    if (kg) return { cantidad: kg, unidad: "kg" };
     const n = sufijoCantidad(texto);
     return n ? { cantidad: n, unidad: "un" } : undefined;
   }
-  // Litros y mililitros no son ni kilos ni piezas: mejor preguntar que adivinar.
-  if (/^\S+\s*(?:l|lt|lts|litros?|ml)\b/i.test(texto.trim())) return undefined;
   const [, num, unidadEscrita, sola, yMedio] = m;
   const n = num ? (PALABRAS[num] ?? Number(num.replace(",", "."))) : 1;
   const u = unidadEscrita ?? sola;
   if (!Number.isFinite(n) || n <= 0) return undefined;
   const extra = yMedio ? 0.5 : 0;
+  // Litros (2026-12-10): «2 litros de leche» eran UNA caja de 946 ml sin
+  // avisar. Ahora viajan como litros y lib/cantidades.ts cuenta los envases
+  // (2 cajas de 946 ml), o propone si no calza.
+  if (u && /^(?:l|lts?|litros?|ml|mililitros?)$/.test(u)) {
+    const l = (/^m/.test(u) ? n / 1000 : n) + extra;
+    return l > 0 && l <= 50 ? { cantidad: l, unidad: "l" } : undefined;
+  }
   if (u && /^docena/.test(u)) return { cantidad: (n + extra) * 12, unidad: "un" };
   if (u && /^cuarto/.test(u)) return { cantidad: (n + extra) * 0.25, unidad: "kg" };
   if (u && new RegExp(`^(?:${ENVASE})$`).test(u)) {

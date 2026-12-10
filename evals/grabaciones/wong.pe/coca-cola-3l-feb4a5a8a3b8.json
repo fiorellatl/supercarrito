@@ -1,0 +1,195 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=coca%20cola%203l&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:57.591Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "22",
+    "productName": "Gaseosa Coca Cola Sabor Original Botella 3L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-sabor-original-botella-3l-45035",
+    "link": "/gaseosa-coca-cola-sabor-original-botella-3l-45035/p",
+    "productReference": "45035",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "22",
+      "name": "Gaseosa Coca Cola Sabor Original Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182001250",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/696277/45035-01-7.jpg?v=638469960710230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40752",
+    "productName": "Gaseosa Coca Cola Original 3L 2un + Gaseosa Inca Kola Original 3L",
+    "brand": "Coca Cola",
+    "linkText": "gaseosa-coca-cola-original-3l-2un-gaseosa-inca-kola-original-3l-722252",
+    "link": "/gaseosa-coca-cola-original-3l-2un-gaseosa-inca-kola-original-3l-722252/p",
+    "productReference": "722252",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "40415",
+      "name": "Gaseosa Coca Cola Original 3L 2un + Gaseosa Inca Kola Original 3L",
+      "measurementUnit": "un",
+      "ean": "7750182005661",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681533/Pack-Gaseosa-Twopack-Coca-Cola-3L-Inca-Kola-3L-1-7986590.jpg?v=638381183606130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.3,
+         "ListPrice": 37.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "40753",
+    "productName": "Gaseosa Coca Cola Original 3L + Gaseosa Inca Kola Original 3L 2un",
+    "brand": "Inca Kola",
+    "linkText": "gaseosa-coca-cola-original-3l-gaseosa-inca-kola-original-3l-2un-722253",
+    "link": "/gaseosa-coca-cola-original-3l-gaseosa-inca-kola-original-3l-2un-722253/p",
+    "productReference": "722253",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "40416",
+      "name": "Gaseosa Coca Cola Original 3L + Gaseosa Inca Kola Original 3L 2un",
+      "measurementUnit": "un",
+      "ean": "7750182005678",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/681534/Pack-Gaseosa-Coca-Cola-3L-Twopack-Inca-Kola-3L-1-7986591.jpg?v=638381183611900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.3,
+         "ListPrice": 37.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

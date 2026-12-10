@@ -4,7 +4,30 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
-## ▶️ La voz entiende una frase dicha de corrido (2026-12-08, bloque A aprobado por la PO; en PR)
+## ▶️ Cantidades, tamaños y palabras como se escriben (2026-12-10, bloques B y C aprobados por la PO; en PR)
+
+Medido con 44 frases en las 5 cadenas (como la app: libreta → aPedidos → comprarLibreta): de 83 a 196 bien de 220.
+Lo que queda mal es casi todo Flora y Fauna, que no vende Coca Cola, Primor ni Ariel (dice «no lo encontré»).
+
+- **Cantidades** (`lib/libreta.ts`): números con letra hasta sesenta («ocho panes», «doce huevos»); peso al final
+  («tomates 1kg», «papa amarilla 2k», «limones (un kilo)») se lee como cuánto y no se busca; litros se leen
+  («2 litros de leche» = 2 L, antes 1 caja sin avisar); «arroz y 2 leches» y «2 kg de papa y cebolla» se parten
+  con la cantidad de cada parte (nunca «kilo y medio de pollo»). Cambio de regla: C-009/C-010/C-011 (litros ya no
+  se preguntan) y C-041 («arroz costeño 5 kg» = 5 kg; la bolsa de 5 kg calza sola, si no, se propone).
+- **Envases** (`lib/cantidades.ts`): «un litro» acepta la caja de 946 ml y la botella de 900 ml (±12%, hasta 6
+  envases). El «calza con lo pedido» solo suma con 4 envases o menos (antes 8 botellitas de 250 ml con vainilla).
+  Kilos pedidos prefieren lo sólido (detergente en polvo), litros lo líquido.
+- **Palabras** (`lib/vocabulario.ts` comoSeConoce, usado en `comoLoLlamaLaTienda`): diminutivos (tomatito,
+  limoncitos, agüita, lentejitas, culantrito), cómo suena (mantequiya, aseite, asucar, inka cola, cocacola, coca
+  kola) y una letra («lehe») solo si la línea es una palabra o la tienda no encontró nada. Tamaño con palabras
+  («de tres litros», «de litro y medio») en cifras. Palabra sola en plural en singular («2 leches» daba Tres Leches);
+  «chancho» solo = cerdo; «papa» trae papa antes que Inka Chips. Ropa, juguetes y aparatos no se parecen a comida
+  (pantuflas de chancho). Aceite de oliva/coco, extra virgen y esencial son «especiales».
+- Arreglado de paso: los compuestos de `lib/vocabulario.ts` se juntaban al cambiar de línea («hot dog inca kola»).
+- Evals B-121…B-140, C-046…C-058. Capturas: /mnt/project-files/supercarrito/cantidades-y-palabras/.
+- Abierto: «8 panes» en Flora y Fauna da pan de molde ×8; Wong «huevos rosados» da Kinder Joy.
+
+## ▶️ La voz entiende una frase dicha de corrido (2026-12-08, bloque A aprobado por la PO; PR 71 en main)
 
 **Medido** con ~150 frases de un pedido normal en las 5 cadenas: Chrome escribe lo dictado sin comas
 y «dos kilos de papa un litro de leche» o «arroz azúcar aceite sal» entraban como UN renglón que
