@@ -1,0 +1,1445 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=toyo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T16:47:37.130Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "969251",
+    "productName": "Vino Tinto Carménère Gran Reserva Toro de Piedra Botella 750ml",
+    "brand": "Toro de Piedra",
+    "linkText": "vino-tinto-carmen-re-gran-reserva-toro-de-piedra-botella-750ml-2",
+    "link": "/vino-tinto-carmen-re-gran-reserva-toro-de-piedra-botella-750ml-2/p",
+    "productReference": "966936002",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "39207084",
+      "name": "Vino Tinto Carménère Gran Reserva Toro de Piedra Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7802940002013",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/545755/Vino-Tinto-Carmenere-Cabernet-Sauvignon-Toro-de-Piedra-Gran-Reserva-Botella-750ml-1-316643969.jpg?v=637889144702600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 79.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "951451",
+    "productName": "Matcha Ceremonial Yoy Polvo 30g",
+    "brand": "Yoyo Rock",
+    "linkText": "matcha-ceremonial-yoy-polvo-30g",
+    "link": "/matcha-ceremonial-yoy-polvo-30g/p",
+    "productReference": "947254",
+    "categories": [
+     "/Desayuno/Café e Infusiones/Infusiones en Filtrantes y en Hoja/"
+    ],
+    "items": [
+     {
+      "itemId": "39192037",
+      "name": "Matcha Ceremonial Yoy Polvo 30g",
+      "measurementUnit": "un",
+      "ean": "700083811899",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/656217/Matcha-Ceremonial-Yoy-Polvo-30g-1-238046387.jpg?v=638298129866500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 91.9,
+         "ListPrice": 91.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049006",
+    "productName": "Scrapbooking Studio Canal Toys",
+    "brand": "Canal Toys",
+    "linkText": "scrapbooking-studio-canal-toys-1015650",
+    "link": "/scrapbooking-studio-canal-toys-1015650/p",
+    "productReference": "1015650",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Muñecas y Accesorios/"
+    ],
+    "items": [
+     {
+      "itemId": "39284636",
+      "name": "Scrapbooking Studio Canal Toys",
+      "measurementUnit": "un",
+      "ean": "3555801287893",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/714972/Scrapbooking-Studio-Canal-Toys-1-351673750.jpg?v=638563283927670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 79.9,
+         "ListPrice": 129,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105439",
+    "productName": "Kit Squishy Canal Toys",
+    "brand": "Canal Toys",
+    "linkText": "canal-toys-kit-squishy",
+    "link": "/canal-toys-kit-squishy/p",
+    "productReference": "1063895",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Juguetes Preescolares/"
+    ],
+    "items": [
+     {
+      "itemId": "39341000",
+      "name": "Kit Squishy Canal Toys",
+      "measurementUnit": "un",
+      "ean": "3555801245046",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/821688/CANAL-TOYS-KIT-SQUISHY-1-351719587.jpg?v=639084046383200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "951452",
+    "productName": "Matcha Ceremonial Yoy Sachet 15un",
+    "brand": "Yoyo Rock",
+    "linkText": "matcha-ceremonial-yoy-sachet-15un",
+    "link": "/matcha-ceremonial-yoy-sachet-15un/p",
+    "productReference": "947255",
+    "categories": [
+     "/Desayuno/Café e Infusiones/Infusiones en Filtrantes y en Hoja/"
+    ],
+    "items": [
+     {
+      "itemId": "39192038",
+      "name": "Matcha Ceremonial Yoy Sachet 15un",
+      "measurementUnit": "un",
+      "ean": "614143472619",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/656218/Matcha-Ceremonial-Yoy-Sachet-15un-1-238046388.jpg?v=638298129870700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 50.9,
+         "ListPrice": 50.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047088",
+    "productName": "Rueda para Mezclar Arcilla Slimes",
+    "brand": "Canal Toys",
+    "linkText": "rueda-para-mezclar-arcilla-slimes-1012825",
+    "link": "/rueda-para-mezclar-arcilla-slimes-1012825/p",
+    "productReference": "1012825",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39282725",
+      "name": "Rueda para Mezclar Arcilla Slimes",
+      "measurementUnit": "un",
+      "ean": "3555801221095",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/695047/Rueda-para-Mezclar-Arcilla-Slimes-1-351671918.jpg?v=638463910940870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 79.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1077688",
+    "productName": "Maleta con Slime Canal Toys Unicornio",
+    "brand": "Canal Toys",
+    "linkText": "maleta-con-slime-canal-toys-unicornio-1037173",
+    "link": "/maleta-con-slime-canal-toys-unicornio-1037173/p",
+    "productReference": "1037173",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39313230",
+      "name": "Maleta con Slime Canal Toys Unicornio",
+      "measurementUnit": "un",
+      "ean": "3555801360756",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761844/Maleta-con-Slime-Canal-Toys-Unicornio-1-351693772.jpg?v=638792986666330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 99.9,
+         "ListPrice": 99.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1049008",
+    "productName": "Slime Canal Toys Fidget Kit",
+    "brand": "Canal Toys",
+    "linkText": "slime-canal-toys-fidget-kit-1015652",
+    "link": "/slime-canal-toys-fidget-kit-1015652/p",
+    "productReference": "1015652",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39284638",
+      "name": "Slime Canal Toys Fidget Kit",
+      "measurementUnit": "un",
+      "ean": "3555801360206",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/700935/FIDGET-SLIME-KIT-1-351673752.jpg?v=638494042530900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091744",
+    "productName": "Slime Yummy Twist Kit",
+    "brand": "Canal Toys",
+    "linkText": "slime-yummy-twist-kit-1050255",
+    "link": "/slime-yummy-twist-kit-1050255/p",
+    "productReference": "1050255",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39327291",
+      "name": "Slime Yummy Twist Kit",
+      "measurementUnit": "un",
+      "ean": "3555801361920",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793015/Slime-Yummy-Twist-Kit-1-351706326.jpg?v=638953583085900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 69.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4961",
+    "productName": "Vino Tinto Frontera Concha y Toro Carménère Botella 750ml",
+    "brand": "Concha y Toro",
+    "linkText": "vino-tinto-frontera-concha-y-toro-carm-n-re-botella-750ml-148341",
+    "link": "/vino-tinto-frontera-concha-y-toro-carm-n-re-botella-750ml-148341/p",
+    "productReference": "148341",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "4963",
+      "name": "Vino Tinto Frontera Concha y Toro Carménère Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7804320135854",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480210/148341-01-7747.jpg?v=637695742994970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4724",
+    "productName": "Vino Blanco Frontera Concha y Toro Botella 750ml",
+    "brand": "Concha y Toro",
+    "linkText": "vino-blanco-frontera-concha-y-toro-botella-750ml-10526",
+    "link": "/vino-blanco-frontera-concha-y-toro-botella-750ml-10526/p",
+    "productReference": "10526",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Blanco/"
+    ],
+    "items": [
+     {
+      "itemId": "4726",
+      "name": "Vino Blanco Frontera Concha y Toro Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7804320636009",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480120/10526-01-2265.jpg?v=637695735520970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091551",
+    "productName": "Peluche Toy Story 5 Lotso 30cm",
+    "brand": "Toy Story",
+    "linkText": "peluche-toy-story-5-lotso-30cm-1049999",
+    "link": "/peluche-toy-story-5-lotso-30cm-1049999/p",
+    "productReference": "1049999",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Peluches y Mascotas Interactivas/"
+    ],
+    "items": [
+     {
+      "itemId": "39327099",
+      "name": "Peluche Toy Story 5 Lotso 30cm",
+      "measurementUnit": "un",
+      "ean": "7453133403782",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/830556/PELUCHE-12-LOTSO-SAN-VALENTIN-1-351706136.jpg?v=639137830625530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969250",
+    "productName": "Vino Tinto Cabernet Sauvignon Gran Reserva Toro de Piedra Botella 750ml",
+    "brand": "Toro de Piedra",
+    "linkText": "vino-tinto-cabernet-sauvignon-gran-reserva-toro-de-piedra-botella-750ml-2",
+    "link": "/vino-tinto-cabernet-sauvignon-gran-reserva-toro-de-piedra-botella-750ml-2/p",
+    "productReference": "966936001",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "39207083",
+      "name": "Vino Tinto Cabernet Sauvignon Gran Reserva Toro de Piedra Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7802940730701",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/545754/Vino-Tinto-Cabernet-Sauvignon-Toro-de-Piedra-Gran-Reserva-Botella-750ml-1-316643968.jpg?v=637889144699470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 79.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4960",
+    "productName": "Vino Tinto Frontera Concha y Toro Botella 750ml",
+    "brand": "Concha y Toro",
+    "linkText": "vino-tinto-frontera-concha-y-toro-botella-750ml-10576",
+    "link": "/vino-tinto-frontera-concha-y-toro-botella-750ml-10576/p",
+    "productReference": "10576",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "4962",
+      "name": "Vino Tinto Frontera Concha y Toro Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "2050000410253",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/480197/10576-01-5523.jpg?v=637695739634400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5113",
+    "productName": "Vino Tinto Cabernet Sauvignon Toso Estate Botella 750ml",
+    "brand": "Pascual Toso",
+    "linkText": "vino-tinto-cabernet-sauvignon-toso-estate-botella-750ml-220017",
+    "link": "/vino-tinto-cabernet-sauvignon-toso-estate-botella-750ml-220017/p",
+    "productReference": "220017",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "5115",
+      "name": "Vino Tinto Cabernet Sauvignon Toso Estate Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7791670021008",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/458602/220017-01-7763.jpg?v=637625278355500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.9,
+         "ListPrice": 46.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107317",
+    "productName": "Slime 3 Macetas Canal Toys",
+    "brand": "Canal Toys",
+    "linkText": "slime-3-macetas-canal-toys-1065696",
+    "link": "/slime-3-macetas-canal-toys-1065696/p",
+    "productReference": "1065696",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Juguetes Preescolares/"
+    ],
+    "items": [
+     {
+      "itemId": "39342870",
+      "name": "Slime 3 Macetas Canal Toys",
+      "measurementUnit": "un",
+      "ean": "3555801362422",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/824964/Slime-3-Macetas-Canal-Toys-1-351721428.jpg?v=639105650335430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 49.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "969252",
+    "productName": "Vino Tinto Syrah Cabernet Sauvignon Gran Reserva Toro de Piedra Botella 750ml",
+    "brand": "Toro de Piedra",
+    "linkText": "vino-tinto-syrah-cabernet-sauvignon-gran-reserva-toro-de-piedra-botella-750ml-2",
+    "link": "/vino-tinto-syrah-cabernet-sauvignon-gran-reserva-toro-de-piedra-botella-750ml-2/p",
+    "productReference": "966936003",
+    "categories": [
+     "/Cervezas, Vinos y Licores/Vinos/Vino Tinto/"
+    ],
+    "items": [
+     {
+      "itemId": "39207085",
+      "name": "Vino Tinto Syrah Cabernet Sauvignon Gran Reserva Toro de Piedra Botella 750ml",
+      "measurementUnit": "un",
+      "ean": "7802940002006",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/545756/Vino-Tinto-Syrah-Cabernet-Sauvignon-Toro-de-Piedra-Gran-Reserva-Botella-750ml-1-316643970.jpg?v=637889144704800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 79.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1094893",
+    "productName": "Fábrica para Decorar Lapiceros",
+    "brand": "Canal Toys",
+    "linkText": "fabrica-para-decorar-lapiceros-1053170",
+    "link": "/fabrica-para-decorar-lapiceros-1053170/p",
+    "productReference": "1053170",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Juguetes Preescolares/"
+    ],
+    "items": [
+     {
+      "itemId": "39330448",
+      "name": "Fábrica para Decorar Lapiceros",
+      "measurementUnit": "un",
+      "ean": "3555801288234",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800847/F-brica-para-Decorar-Lapiceros-1-351709406.jpg?v=638987387867600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 99.9,
+         "ListPrice": 99.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1077692",
+    "productName": "Pack de 2 Slimes Canal Toys Tipo Bebida",
+    "brand": "Canal Toys",
+    "linkText": "pack-de-2-slimes-canal-toys-tipo-bebida-1037170",
+    "link": "/pack-de-2-slimes-canal-toys-tipo-bebida-1037170/p",
+    "productReference": "1037170",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39313234",
+      "name": "Pack de 2 Slimes Canal Toys Tipo Bebida",
+      "measurementUnit": "un",
+      "ean": "3555801360688",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761841/Pack-de-2-Slimes-Canal-Toys-Tipo-Bebida-1-351693776.jpg?v=638792986657930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108354",
+    "productName": "Figura Stretch Toy Story 15cm",
+    "brand": "Toy Story",
+    "linkText": "figura-stretch-toy-story-15cm-1066698",
+    "link": "/figura-stretch-toy-story-15cm-1066698/p",
+    "productReference": "1066698",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Figuras de Acción/"
+    ],
+    "items": [
+     {
+      "itemId": "39343909",
+      "name": "Figura Stretch Toy Story 15cm",
+      "measurementUnit": "un",
+      "ean": "7899871629600",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/831183/Figura-Stretch-Toy-Story-15cm-1-351722425.jpg?v=639142150904870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 29.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 20% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107286",
+    "productName": "Crea tu Slime Canal Toys 3 Pack",
+    "brand": "Canal Toys",
+    "linkText": "crea-tu-slime-canal-toys-3-pack-1065665",
+    "link": "/crea-tu-slime-canal-toys-3-pack-1065665/p",
+    "productReference": "1065665",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Juguetes Preescolares/"
+    ],
+    "items": [
+     {
+      "itemId": "39342839",
+      "name": "Crea tu Slime Canal Toys 3 Pack",
+      "measurementUnit": "un",
+      "ean": "3555801362347",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/824997/Crea-tu-Slime-Canal-Toys-3-Pack-1-351721398.jpg?v=639106509722370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 49.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1077689",
+    "productName": "Pack de Slime Canal Toys Tipo Bebida",
+    "brand": "Canal Toys",
+    "linkText": "pack-de-slime-canal-toys-tipo-bebida-1037169",
+    "link": "/pack-de-slime-canal-toys-tipo-bebida-1037169/p",
+    "productReference": "1037169",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39313231",
+      "name": "Pack de Slime Canal Toys Tipo Bebida",
+      "measurementUnit": "un",
+      "ean": "3555801360671",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/761840/Pack-de-Slime-Canal-Toys-Tipo-Bebida-1-351693773.jpg?v=638792986655600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091743",
+    "productName": "Slime Premium Experience Kit",
+    "brand": "Canal Toys",
+    "linkText": "slime-premium-experience-kit-1050254",
+    "link": "/slime-premium-experience-kit-1050254/p",
+    "productReference": "1050254",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39327290",
+      "name": "Slime Premium Experience Kit",
+      "measurementUnit": "un",
+      "ean": "3555801361586",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793014/Slime-Premium-Experience-Kit-1-351706325.jpg?v=638953583080130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 69.9,
+         "ListPrice": 69.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1113749",
+    "productName": "Balde de Slime Canal Toys",
+    "brand": "Canal Toys",
+    "linkText": "balde-de-slime-canal-toys-1072384",
+    "link": "/balde-de-slime-canal-toys-1072384/p",
+    "productReference": "1072384",
+    "categories": [
+     "/La Juguetería/Juguetes Infantiles/Arte y Manualidades/"
+    ],
+    "items": [
+     {
+      "itemId": "39349297",
+      "name": "Balde de Slime Canal Toys",
+      "measurementUnit": "un",
+      "ean": "3555801362125",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/843805/Balde-de-Slime-Canal-Toys-1-351727164.jpg?v=639213755671900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 29.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "30"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

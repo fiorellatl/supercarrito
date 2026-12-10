@@ -1,0 +1,485 @@
+{
+ "url": "https://www.wong.pe/api/catalog_system/pub/products/search?ft=toyo&_from=0&_to=23",
+ "status": 200,
+ "grabado": "2026-12-10T16:47:37.152Z",
+ "cuerpo": [
+  {
+   "productId": "1115953",
+   "productName": "Lego Toyota Supra",
+   "brand": "Lego",
+   "linkText": "lego-toyota-supra-1074757",
+   "link": "https://www.wong.pe/lego-toyota-supra-1074757/p",
+   "productReference": "1074757",
+   "categories": [
+    "/La Juguetería/Juegos de Interior/Juegos de Bloques/"
+   ],
+   "items": [
+    {
+     "itemId": "39351487",
+     "name": "Lego Toyota Supra",
+     "measurementUnit": "un",
+     "ean": "673419424769",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/848919/77260-TOYOTA-SUPRA-MK4-DE-A-TODO-GAS-1-351729303.jpg?v=639240754514270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 199,
+        "ListPrice": 199,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1104669",
+   "productName": "Auto Toyota Supra",
+   "brand": "Jada",
+   "linkText": "auto-toyota-supra-1062955",
+   "link": "https://www.wong.pe/auto-toyota-supra-1062955/p",
+   "productReference": "1062955",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39340229",
+     "name": "Auto Toyota Supra",
+     "measurementUnit": "un",
+     "ean": "801310320167",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/824782/Auto-Toyota-Supra-1-351718816.jpg?v=639105649523800000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 59.9,
+        "ListPrice": 59.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 10,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1076852",
+   "productName": "Auto Friccion Toyota Tundra",
+   "brand": "Grandex",
+   "linkText": "auto-friccion-toyota-tundra-1036204",
+   "link": "https://www.wong.pe/auto-friccion-toyota-tundra-1036204/p",
+   "productReference": "1036204",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39312395",
+     "name": "Auto Friccion Toyota Tundra",
+     "measurementUnit": "un",
+     "ean": "883788613804",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/775445/Auto-Grandex-Fricci-n-Toyota-Tundra-1-16-1-351692984.jpg?v=638859621769470000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 22.9,
+        "ListPrice": 49.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1076851",
+   "productName": "Auto Friccion Toyota Hilux",
+   "brand": "Grandex",
+   "linkText": "auto-friccion-toyota-hilux-1036203",
+   "link": "https://www.wong.pe/auto-friccion-toyota-hilux-1036203/p",
+   "productReference": "1036203",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39312394",
+     "name": "Auto Friccion Toyota Hilux",
+     "measurementUnit": "un",
+     "ean": "883788613675",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/775444/Auto-Grandex-Fricci-n-Toyota-Hilux-1-16-1-351692983.jpg?v=638859621766830000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 19.9,
+        "ListPrice": 39.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1103791",
+   "productName": "Auto Race Ford Toyota Surtido",
+   "brand": "Grandex",
+   "linkText": "auto-race-ford-toyota-surtido-1062028",
+   "link": "https://www.wong.pe/auto-race-ford-toyota-surtido-1062028/p",
+   "productReference": "1062028",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39339352",
+     "name": "Auto Race Ford Toyota Surtido",
+     "measurementUnit": "un",
+     "ean": "2050044466766",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/836103/Auto-Race-Ford-Toyota-Surtido-AUTO-RC-1-24-FORD-TOYOTA-SURT-1-351717971.jpg?v=639167961904470000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 29.9,
+        "ListPrice": 59.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1104707",
+   "productName": "Vehiculo F&F Toyota Supra 1995",
+   "brand": "Jada",
+   "linkText": "vehiculo-ff-toyota-supra-1995-1062993",
+   "link": "https://www.wong.pe/vehiculo-ff-toyota-supra-1995-1062993/p",
+   "productReference": "1062993",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39340267",
+     "name": "Vehiculo F&F Toyota Supra 1995",
+     "measurementUnit": "un",
+     "ean": "801310976029",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/824816/Vehiculo-F-F-Toyota-Supra-1995-1-351718854.jpg?v=639105649658370000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 119.9,
+        "ListPrice": 119.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 1,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1104696",
+   "productName": "Auto Toyota F&F Supra 1995",
+   "brand": "Jada",
+   "linkText": "auto-toyota-ff-supra-1995-1062982",
+   "link": "https://www.wong.pe/auto-toyota-ff-supra-1995-1062982/p",
+   "productReference": "1062982",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39340256",
+     "name": "Auto Toyota F&F Supra 1995",
+     "measurementUnit": "un",
+     "ean": "801310333815",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/824805/Auto-Toyota-F-F-Supra-1995-1-351718843.jpg?v=639105649615600000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 59.9,
+        "ListPrice": 59.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 10,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "1104712",
+   "productName": "Auto F&F Toyota Supra 1995 con Figura",
+   "brand": "Jada",
+   "linkText": "auto-ff-toyota-supra-1995-con-figura-1062998",
+   "link": "https://www.wong.pe/auto-ff-toyota-supra-1995-con-figura-1062998/p",
+   "productReference": "1062998",
+   "categories": [
+    "/La Juguetería/Juguetes Infantiles/Autos y Pistas/"
+   ],
+   "items": [
+    {
+     "itemId": "39340272",
+     "name": "Auto F&F Toyota Supra 1995 con Figura",
+     "measurementUnit": "un",
+     "ean": "801310307380",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://wongfood.vteximg.com.br/arquivos/ids/824821/Auto-F-F-Toyota-Supra-1995-con-Figura-1-351718859.jpg?v=639105649681270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 159.9,
+        "ListPrice": 159.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 10,
+        "PromotionTeasers": [
+         {
+          "Name": "[TCENCO] Dic26 - Juguetes - Con 30% Dscto Con TC Wong del 07al13 Diciembre - Porcentual",
+          "GeneralValues": {},
+          "Conditions": {
+           "MinimumQuantity": 0,
+           "Parameters": [
+            {
+             "Name": "PaymentMethodId",
+             "Value": "3,1,4,2"
+            },
+            {
+             "Name": "RestrictionsBins",
+             "Value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+            }
+           ]
+          },
+          "Effects": {
+           "Parameters": [
+            {
+             "Name": "PercentualDiscount",
+             "Value": "30"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
