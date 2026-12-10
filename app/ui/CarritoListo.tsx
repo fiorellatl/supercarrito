@@ -8,12 +8,15 @@
 //   │    8 productos. Te falta elegir   │
 //   │    el horario y pagar.            │
 //   │ [ Ir a mi carrito en Wong ]       │  ← no vuelve a sumar nada
-//   │   ¿Lo ves vacío? Llénalo de nuevo │  ← el enlace que lo llena
+//   │ ¿Te falta algo? Vuelve a llenarlo │  ← el enlace que lo llena (no duplica)
 //   ├───────────────────────────────────┤
 //   │ BOLETA (borde dentado)            │  ← lo que cruzó, con su cuenta
 //   │ Wong Aurora        5 dic, 9:32    │
 //   │ Leche Gloria  6 un × 4.20  25.20  │
 //   │ …  Ver los 8                      │
+//   │ Productos                 128.40  │
+//   │   En Wong verás 135.10 − 6.70 de  │  ← solo si la tienda resta rebajas aparte
+//   │   descuentos: es lo mismo.        │
 //   │ Envío a Miraflores          9.90  │
 //   │ Total aprox.              138.30  │
 //   │ ▓ Frente a Metro ahorras   12.40 ▓│  ← solo si lo es, con la misma cuenta de Revisar
@@ -46,6 +49,9 @@ export type CarritoEntregado = {
   envio?: { precio: number; distrito: string; gratis?: boolean };
   ahorro?: { frente: string; monto: number; comparados: number };
   tarjeta?: { tarjeta: string; ahorro: number };
+  // Plaza Vea enseña el subtotal con precios de lista y resta las rebajas
+  // aparte: 57.75 − 2.88 = 54.87. Los mismos soles que la boleta, otros números.
+  comoLoMuestra?: { subtotal: number; descuentos: number };
   mes?: { nombre: string; total: number; compras: number };
 };
 
@@ -103,12 +109,15 @@ export default function CarritoListo({
               Ir a mi carrito en {e.cadena}
             </Boton>
           </a>
+          {/* Si un producto no entró (o se borró), el mismo enlace lo vuelve a
+              poner. Lo que ya está no se duplica: VTEX se queda con la cantidad
+              mayor (lib/entrega.ts). */}
           <p>
-            ¿Lo ves vacío?{" "}
+            ¿Te falta algo allá?{" "}
             <a href={e.url} target="_blank" rel="noopener noreferrer">
-              Llénalo de nuevo
-            </a>{" "}
-            o{" "}
+              Vuelve a llenarlo
+            </a>
+            , lo que ya está no se repite. O{" "}
             <button type="button" onClick={onCopiar}>
               {copiado ? "enlace copiado" : "copia el enlace"}
             </button>
@@ -140,6 +149,12 @@ export default function CarritoListo({
         <div className="sc-listo-suma">
           <span>Productos</span>
           <b>{compra.total.toFixed(2)}</b>
+          {e.comoLoMuestra && (
+            <small className="sc-listo-como">
+              En {e.cadena} verás {e.comoLoMuestra.subtotal.toFixed(2)} − {Math.abs(e.comoLoMuestra.descuentos).toFixed(2)} de
+              descuentos: es lo mismo.
+            </small>
+          )}
           {e.envio && (
             <>
               <span>Envío a {e.envio.distrito}</span>
