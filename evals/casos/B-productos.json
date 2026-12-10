@@ -2343,6 +2343,140 @@
   },
   {
    "id": "B-119",
+   "titulo": "Otra opción: también otro pan de tu marca (Bimbo blanco por el artesano), nunca uno integral ni de semillas ni el mismo",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otrasDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 10.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 10.1
+      },
+      {
+       "nombre": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+       "marca": "BIMBO",
+       "precio": 8.7
+      },
+      {
+       "nombre": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 11.5
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ],
+     {
+      "mismaMarca": true
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+     "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+     "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+     "Pan de Molde Blanco BELL'S Mediano Bolsa 500g"
+    ]
+   },
+   "por_que": "Fiore (2026-12-10), en «Otra marca en Plaza Vea» para su Bimbo Artesano: «¿aquí me puede aparecer otra marca Bimbo?». Datos reales de Plaza Vea de ese día. Por defecto sigue la misma gama (Bell's fuente); el Bimbo blanco familiar se ofrece."
+  },
+  {
+   "id": "B-120",
+   "titulo": "Otra marca a secas (sin pedir la tuya) sigue sin proponer tu marca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "calculos"
+   ],
+   "entrada": {
+    "funcion": "otrasDelTipo",
+    "args": [
+     {
+      "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+      "marca": "Bimbo",
+      "precio": 12.9
+     },
+     [
+      {
+       "nombre": "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 10.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+       "marca": "DON MAMINO",
+       "precio": 10.1
+      },
+      {
+       "nombre": "Pan de Molde BIMBO Blanco Familiar Bolsa 590g",
+       "marca": "BIMBO",
+       "precio": 8.7
+      },
+      {
+       "nombre": "Pan de Molde Blanco BIMBO Vital de Semillas Bolsa 600g",
+       "marca": "BIMBO",
+       "precio": 11.5
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Integral 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Tipo Artesanal Bimbo Artesano Original 560g",
+       "marca": "Bimbo",
+       "precio": 13.6
+      },
+      {
+       "nombre": "Pan de Molde Blanco BELL'S Mediano Bolsa 500g",
+       "marca": "BELL'S",
+       "precio": 7.5
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "Pan de Molde Blanco BELL’S Tipo Fuente Corte Vertical sin Corteza Bolsa 500g",
+     "Pan de Molde Blanco DON MAMINO sin Corteza Bolsa 560g",
+     "Pan de Molde Blanco BELL'S Mediano Bolsa 500g"
+    ]
+   },
+   "por_que": "La función sin mismaMarca se comporta como antes del 2026-12-10."
+  },
+  {
+   "id": "B-121",
    "titulo": "«tomatito» se busca como tomate",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2362,7 +2496,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-120",
+   "id": "B-122",
    "titulo": "«limoncitos» se busca como limón",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2382,7 +2516,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-121",
+   "id": "B-123",
    "titulo": "«agüita» se busca como agua",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2402,7 +2536,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-122",
+   "id": "B-124",
    "titulo": "«lentejitas» se busca como lenteja (no caramelos)",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2422,7 +2556,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-123",
+   "id": "B-125",
    "titulo": "«cebollita china» se busca como cebolla china",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2442,7 +2576,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-124",
+   "id": "B-126",
    "titulo": "«zapallito italiano» ya es un producto: no se toca",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2462,7 +2596,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-125",
+   "id": "B-127",
    "titulo": "«mantequiya» se busca como mantequilla",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2482,7 +2616,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-126",
+   "id": "B-128",
    "titulo": "«cocacola» junto se busca como coca cola",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2502,7 +2636,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-127",
+   "id": "B-129",
    "titulo": "«inka cola» se busca como la escriben las tiendas: inca kola",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2522,7 +2656,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-128",
+   "id": "B-130",
    "titulo": "«lehe» sola, una letra menos: leche",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2542,7 +2676,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-129",
+   "id": "B-131",
    "titulo": "Una marca en una frase no se corrige por una letra: «leche pura vida»",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2562,7 +2696,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-130",
+   "id": "B-132",
    "titulo": "«coca cola de tres litros» se busca como coca cola 3l",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2582,7 +2716,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-131",
+   "id": "B-133",
    "titulo": "«inca kola de litro y medio» se busca como inca kola 1.5l",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2602,7 +2736,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-132",
+   "id": "B-134",
    "titulo": "«chancho» solo se busca como cerdo",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2622,7 +2756,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-133",
+   "id": "B-135",
    "titulo": "«queso de chancho» es un fiambre: no se toca",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2642,7 +2776,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-134",
+   "id": "B-136",
    "titulo": "«2 leches» se busca en singular (Plaza Vea daba Tres Leches)",
    "capa": "funciones",
    "alcance": "hoy",
@@ -2662,7 +2796,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-135",
+   "id": "B-137",
    "titulo": "«chancho» en Plaza Vea es cerdo, no unas pantuflas",
    "capa": "tienda",
    "alcance": "hoy",
@@ -2685,7 +2819,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-136",
+   "id": "B-138",
    "titulo": "«lehe» en Plaza Vea es leche, no un monitor médico",
    "capa": "tienda",
    "alcance": "hoy",
@@ -2707,7 +2841,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-137",
+   "id": "B-139",
    "titulo": "«lentejitas» en Wong son lentejas, no caramelos",
    "capa": "tienda",
    "alcance": "hoy",
@@ -2730,7 +2864,7 @@
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   },
   {
-   "id": "B-138",
+   "id": "B-140",
    "titulo": "«coca cola de tres litros» en Wong trae la de 3 L",
    "capa": "tienda",
    "alcance": "hoy",

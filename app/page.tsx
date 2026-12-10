@@ -470,6 +470,8 @@ export default function App() {
   const [tiendas, setTiendas] = useState<Tienda[] | null>(null);
   const [preciosDeTienda, setPreciosDeTienda] = useState<boolean | null>(null);
   const [totalTienda, setTotalTienda] = useState<number | null>(null);
+  // Subtotal de lista y descuentos, como los enseña el carrito de la tienda.
+  const [desgloseTienda, setDesgloseTienda] = useState<{ subtotal: number; descuentos: number } | null>(null);
   // Para qué tienda ya contestó la valoración (bien o mal). Mientras la tienda
   // elegida no haya contestado, el total del pie NO se enseña: el de catálogo
   // cambiaba un segundo después al llegar el de la tienda (bitácora O2), y un
@@ -955,6 +957,7 @@ export default function App() {
         contar("precios");
         // El total sale SOLO de lo que tiene cantidad. El tanteo no suma.
         setTotalTienda(typeof cobro.total === "number" ? cobro.total : null);
+        setDesgloseTienda(cobro.desglose ?? null);
         const data = { lineas: [...(cobro.lineas ?? []), ...(tanteo.lineas ?? [])] };
 
         // El precio y la disponibilidad de la tienda SUSTITUYEN a los del
@@ -1755,6 +1758,13 @@ export default function App() {
         ? { frente: cadenaDe(mas.id).nombre, monto: -mas.diferencia, comparados: mas.comparados }
         : undefined,
       tarjeta: conTuTarjeta ? { tarjeta: conTuTarjeta.tarjeta, ahorro: conTuTarjeta.ahorro } : undefined,
+      // Solo si su cuenta da el mismo total que la boleta: otro número que no
+      // cuadra sería peor que ninguno.
+      comoLoMuestra:
+        desgloseTienda &&
+        Math.abs(desgloseTienda.subtotal + desgloseTienda.descuentos - compra.total) < 0.015
+          ? desgloseTienda
+          : undefined,
       mes: { nombre: MESES[hoy.getMonth()], total: Math.round(delMes.reduce((s, c) => s + c.total, 0) * 100) / 100, compras: delMes.length },
     };
   }

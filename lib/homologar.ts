@@ -293,7 +293,7 @@ export type Candidato = Producto & { precio?: number; disponible?: boolean };
 export function otrasMarcasDelMismoTipo<T extends Candidato>(
   nuestro: Candidato,
   candidatos: T[],
-  opciones: { excluir?: (c: T) => boolean; favorita?: (c: T) => boolean; masBarata?: boolean; unidades?: number } = {}
+  opciones: { excluir?: (c: T) => boolean; favorita?: (c: T) => boolean; masBarata?: boolean; unidades?: number; mismaMarca?: boolean } = {}
 ): T[] {
   if (!nuestro.nombre || nuestro.unidadVenta === "kg" || !nuestro.marca) return [];
   const ta = tamanoTotal(nuestro.nombre);
@@ -304,7 +304,11 @@ export function otrasMarcasDelMismoTipo<T extends Candidato>(
   const vistos = new Set<string>();
   const sirven = candidatos.filter((c) => {
     if (!c.nombre || !c.marca || c.unidadVenta === "kg" || c.disponible === false) return false;
-    if (normal(c.marca).replace(/\s/g, "") === marca) return false;
+    // Otro de tu marca (PO, 2026-12-10: «¿aquí me puede aparecer otra marca
+    // Bimbo?»): el blanco de siempre por el artesano, con las mismas reglas.
+    // Nunca el mismo producto: ese ya se buscó antes y no estaba.
+    if (normal(c.marca).replace(/\s/g, "") === marca && (!opciones.mismaMarca || normal(c.nombre) === normal(nuestro.nombre)))
+      return false;
     if (vistos.has(c.nombre)) return false;
     vistos.add(c.nombre);
     const suyas = palabras(c.nombre, c.marca);

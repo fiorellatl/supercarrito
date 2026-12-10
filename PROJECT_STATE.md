@@ -24,7 +24,7 @@ Lo que queda mal es casi todo Flora y Fauna, que no vende Coca Cola, Primor ni A
   «chancho» solo = cerdo; «papa» trae papa antes que Inka Chips. Ropa, juguetes y aparatos no se parecen a comida
   (pantuflas de chancho). Aceite de oliva/coco, extra virgen y esencial son «especiales».
 - Arreglado de paso: los compuestos de `lib/vocabulario.ts` se juntaban al cambiar de línea («hot dog inca kola»).
-- Evals B-119…B-138, C-046…C-058. Capturas: /mnt/project-files/supercarrito/cantidades-y-palabras/.
+- Evals B-121…B-140, C-046…C-058. Capturas: /mnt/project-files/supercarrito/cantidades-y-palabras/.
 - Abierto: «8 panes» en Flora y Fauna da pan de molde ×8; Wong «huevos rosados» da Kinder Joy.
 
 ## ▶️ La voz entiende una frase dicha de corrido (2026-12-08, bloque A aprobado por la PO; PR 71 en main)

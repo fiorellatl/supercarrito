@@ -218,6 +218,9 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       // Otra marca del mismo tipo (PO, 2026-12-06): cuál propone, o null.
       otraMarcaDelTipo: (nuestro, candidatos, opciones) =>
         otrasMarcasDelMismoTipo(nuestro, candidatos, opciones ?? {})[0]?.nombre ?? null,
+      // Todas las que propone, en orden (2026-12-10: también otro de tu marca).
+      otrasDelTipo: (nuestro, candidatos, opciones) =>
+        otrasMarcasDelMismoTipo(nuestro, candidatos, opciones ?? {}).map((c) => c.nombre),
       envasesParaCubrir: (a, n, b) => envasesParaCubrir(a, n, b) ?? null,
       // Lo mismo escrito otra vez (Alejandra, 2026-12-08): qué hace la línea nueva.
       otraVez: (yaEstan: ItemResuelto[], nuevo: ItemResuelto, desde?: string) => {
