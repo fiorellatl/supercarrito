@@ -1,0 +1,765 @@
+{
+ "url": "https://www.florayfauna.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20congelado&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T18:22:03.327Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "10079",
+    "productName": "Pan sin gluten zanahoria Glutn Free by Green",
+    "brand": "GLUTEN FREE",
+    "linkText": "pan-sin-gluten-zanahoria-glutn-free-by-green",
+    "link": "/pan-sin-gluten-zanahoria-glutn-free-by-green/p",
+    "productReference": "75836",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10085",
+      "name": "Pan sin gluten zanahoria Glutn Free by Green",
+      "measurementUnit": "un",
+      "ean": "0781100167748",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165094/Pan-Sin-Gluten-Zanahoria-Glutn-Free-By-Green.jpg?v=639099751303500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.22,
+         "ListPrice": 18.22,
+         "Tax": 3.28,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4766",
+    "productName": "Pan de Molde de Yema sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-yema-300gr-evita",
+    "link": "/pan-de-molde-yema-300gr-evita/p",
+    "productReference": "41668",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4764",
+      "name": "Pan de Molde de Yema sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000296",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165640/Pan-De-Molde-De-Yema-Sin-Gluten-Evita-300-G.jpg?v=639032376271300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11622",
+    "productName": "Pan buns de avena y quinua Picky Tummies 240g",
+    "brand": "PICKY TUMMIES",
+    "linkText": "pan-buns-de-avena-y-quinua-picky-tummies-240g",
+    "link": "/pan-buns-de-avena-y-quinua-picky-tummies-240g/p",
+    "productReference": "91596",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11629",
+      "name": "Pan buns de avena y quinua Picky Tummies 240g",
+      "measurementUnit": "un",
+      "ean": "610985584855",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/170279/91596-1.jpg.jpg?v=639262097360470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.32,
+         "ListPrice": 14.32,
+         "Tax": 2.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9858",
+    "productName": "Pan Gluten Free x16 und Live Lowcarb und",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-gluten-free-x16-und-live-lowcarb-und",
+    "link": "/pan-gluten-free-x16-und-live-lowcarb-und/p",
+    "productReference": "61946",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9851",
+      "name": "Pan Gluten Free x16 und Live Lowcarb und",
+      "measurementUnit": "un",
+      "ean": "781100167823",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165532/Pan-Gluten-Free-x16-und-Live-Lowcarb-und.jpg?v=639135309253570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10082",
+    "productName": "Pan hot dog keto friendly live lowcarb",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-hot-dog-keto-friendly-live-lowcarb",
+    "link": "/pan-hot-dog-keto-friendly-live-lowcarb/p",
+    "productReference": "75832",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10088",
+      "name": "Pan hot dog keto friendly live lowcarb",
+      "measurementUnit": "un",
+      "ean": "765066755911",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165083/Pan-Hot-Dog-Keto-Friendly-Live-Lowcarb.jpg?v=639027250684770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25,
+         "ListPrice": 25,
+         "Tax": 4.5,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11624",
+    "productName": "Pan buns de zanahoria Picky Tummies 240g",
+    "brand": "PICKY TUMMIES",
+    "linkText": "pan-buns-de-zanahoria-picky-tummies-240g",
+    "link": "/pan-buns-de-zanahoria-picky-tummies-240g/p",
+    "productReference": "91598",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11631",
+      "name": "Pan buns de zanahoria Picky Tummies 240g",
+      "measurementUnit": "un",
+      "ean": "610985584848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/170283/91598-01.jpg.jpg?v=639262099865470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.32,
+         "ListPrice": 14.32,
+         "Tax": 2.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4765",
+    "productName": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-linaza-300gr-evita",
+    "link": "/pan-de-molde-linaza-300gr-evita/p",
+    "productReference": "41667",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4763",
+      "name": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+      "measurementUnit": "un",
+      "ean": "7759234000272",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165638/Pan-De-Molde--Linaza-Sin-Gluten-Evita-300-GR.jpg?v=639084978152470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4746",
+    "productName": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-kiwicha-300gr-evita",
+    "link": "/pan-de-molde-kiwicha-300gr-evita/p",
+    "productReference": "41669",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4744",
+      "name": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000302",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165642/Pan-De-Molde-De-Kiwicha-Sin-Gluten-Evita-300-G.jpg?v=639084977849570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5730",
+    "productName": "Pan de semillas 450gr Fika",
+    "brand": "FIKA",
+    "linkText": "pan-natural-sin-gluten-450gr-fika",
+    "link": "/pan-natural-sin-gluten-450gr-fika/p",
+    "productReference": "46187",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "5728",
+      "name": "Pan de semillas 450gr Fika",
+      "measurementUnit": "un",
+      "ean": "0726798327036",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165834/Pan-Natural-Sin-Gluten-Fika-450-G.jpg?v=639135302502870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.71,
+         "ListPrice": 17.71,
+         "Tax": 3.19,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9419",
+    "productName": "Pan pita fibra fika 275 g",
+    "brand": "FIKA",
+    "linkText": "pan-pita-3-semillas-fika-275-g",
+    "link": "/pan-pita-3-semillas-fika-275-g/p",
+    "productReference": "64845",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9415",
+      "name": "Pan pita fibra fika 275 g",
+      "measurementUnit": "un",
+      "ean": "731416380911",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165840/Pan-Pita-3-semillas-Fika-275-g.jpg?v=639135243647130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.02,
+         "ListPrice": 16.02,
+         "Tax": 2.88,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9859",
+    "productName": "Pan Burger Gluten Free Live Low Carb 4 und",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-burger-gluten-free-live-low-carb-4-und",
+    "link": "/pan-burger-gluten-free-live-low-carb-4-und/p",
+    "productReference": "64924",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9852",
+      "name": "Pan Burger Gluten Free Live Low Carb 4 und",
+      "measurementUnit": "un",
+      "ean": "736372137906",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165530/Pan-Burger-Gluten-Free-Live-Low-Carb-4-Und.jpg?v=639011708829530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.42,
+         "ListPrice": 25.42,
+         "Tax": 4.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10080",
+    "productName": "Bases para pizza sin gluten keto caja 2und live lowcarb",
+    "brand": "LIVE LOWCARB",
+    "linkText": "bases-para-pizza-sin-gluten-keto-caja-2und-live-lowcarb",
+    "link": "/bases-para-pizza-sin-gluten-keto-caja-2und-live-lowcarb/p",
+    "productReference": "75835",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Pizzas Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "10086",
+      "name": "Bases para pizza sin gluten keto caja 2und live lowcarb",
+      "measurementUnit": "un",
+      "ean": "736372137920",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165086/Bases-Para-Pizza-Sin-Gluten-Keto-Caja-2und-Live-Lowcarb.jpg?v=639135300242870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.8,
+         "ListPrice": 37.8,
+         "Tax": 6.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10060",
+    "productName": "PIZZA CAPRESSE LA PECOSA HEALTHY",
+    "brand": "LA PECOSA HEALTHY",
+    "linkText": "pizza-capresse-la-pecosa-healthy",
+    "link": "/pizza-capresse-la-pecosa-healthy/p",
+    "productReference": "66858",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Pizzas Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "10066",
+      "name": "PIZZA CAPRESSE LA PECOSA HEALTHY",
+      "measurementUnit": "un",
+      "ean": "7756047000000",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167520/PIZZA-CAPRESSE-LA-PECOSA-HEALTHY.jpg?v=639135298190830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.8,
+         "ListPrice": 22.8,
+         "Tax": 4.1,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10058",
+    "productName": "Pizza Americana La Pecosa Healthy 300 g",
+    "brand": "LA PECOSA HEALTHY",
+    "linkText": "pizza-americana-la-pecosa-healthy-und",
+    "link": "/pizza-americana-la-pecosa-healthy-und/p",
+    "productReference": "56664",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Pizzas Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "10062",
+      "name": "Pizza Americana La Pecosa Healthy 300 g",
+      "measurementUnit": "un",
+      "ean": "7756047000079",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167420/Pizza-Americana-La-Pecosa-Healthy-Und.jpg?v=639135300000830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.49,
+         "ListPrice": 24.49,
+         "Tax": 4.41,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10057",
+    "productName": "Pizza Continetal La Pecosa Healthy 340 g",
+    "brand": "LA PECOSA HEALTHY",
+    "linkText": "pizza-continetal-la-pecosa-healthy-und",
+    "link": "/pizza-continetal-la-pecosa-healthy-und/p",
+    "productReference": "56665",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Pizzas Congeladas/"
+    ],
+    "items": [
+     {
+      "itemId": "10063",
+      "name": "Pizza Continetal La Pecosa Healthy 340 g",
+      "measurementUnit": "un",
+      "ean": "7756047000086",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167516/Pizza-Continetal-La-Pecosa-Healthy-Und.jpg?v=639135278332270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.19,
+         "ListPrice": 26.19,
+         "Tax": 4.71,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9422",
+    "productName": "Croissant fika 120g",
+    "brand": "FIKA",
+    "linkText": "croissant-fika-240-g",
+    "link": "/croissant-fika-240-g/p",
+    "productReference": "64841",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9418",
+      "name": "Croissant fika 120g",
+      "measurementUnit": "un",
+      "ean": "731416380935",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165843/Croissant-Fika-240-g.jpg?v=639135297578370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.64,
+         "ListPrice": 23.64,
+         "Tax": 4.26,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9533",
+    "productName": "Cupcake de chocolate La Purita Verdad 105G",
+    "brand": "LA PURITA",
+    "linkText": "cupcake-d-chocolate-la-purita-verda-105g",
+    "link": "/cupcake-d-chocolate-la-purita-verda-105g/p",
+    "productReference": "67409",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9529",
+      "name": "CUPCAKE D/CHOCOLATE LA PURITA VERDA 105G",
+      "measurementUnit": "un",
+      "ean": "761862469069",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165284/CUPCAKE-D-CHOCOLATE-LA-PURITA-VERDA-105G.jpg?v=639135296003630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 1.6,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10083",
+    "productName": "Pan bagels keto friendly live lowcarb",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-bagels-keto-friendly-live-lowcarb",
+    "link": "/pan-bagels-keto-friendly-live-lowcarb/p",
+    "productReference": "75831",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10089",
+      "name": "Pan bagels keto friendly live lowcarb",
+      "measurementUnit": "un",
+      "ean": "736372137951",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165080/Pan-Bagels-Keto-Friendly-Live-Lowcarb.jpg?v=639012057588670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.95,
+         "ListPrice": 16.95,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11413",
+    "productName": "Prebaked Cheese Baegel 600g",
+    "brand": "BAEGEL",
+    "linkText": "prebaked-cheese-baegel-600g",
+    "link": "/prebaked-cheese-baegel-600g/p",
+    "productReference": "91343",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11410",
+      "name": "Prebaked Cheese Baegel 600g",
+      "measurementUnit": "un",
+      "ean": "7750530280023",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/169118/91343-01.jpg?v=639154175980930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 44.07,
+         "ListPrice": 44.07,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10600",
+    "productName": "Prebaked Plain Baegel 600g",
+    "brand": "BAEGEL",
+    "linkText": "prebaked-plain-baegel-600g",
+    "link": "/prebaked-plain-baegel-600g/p",
+    "productReference": "82262",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10608",
+      "name": "Prebaked Plain Baegel 600g",
+      "measurementUnit": "un",
+      "ean": "7750530280009",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/166977/Prebaked-Plain-Baegel-600g.jpg?v=639097115095470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 38.14,
+         "ListPrice": 38.14,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10599",
+    "productName": "Prebaked everything Baegel 600g",
+    "brand": "BAEGEL",
+    "linkText": "prebaked-everything-bagel-600g",
+    "link": "/prebaked-everything-bagel-600g/p",
+    "productReference": "82263",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10607",
+      "name": "Prebaked everything Baegel 600g",
+      "measurementUnit": "un",
+      "ean": "7750530280016",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/166975/Prebaked-Everything-Baegel-600g.jpg?v=639012061738870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 42.37,
+         "ListPrice": 42.37,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

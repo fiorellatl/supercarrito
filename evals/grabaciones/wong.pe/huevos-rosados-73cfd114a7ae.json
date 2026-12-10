@@ -1,0 +1,45 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=huevos%20rosados&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T18:22:01.641Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "568363",
+    "productName": "Huevo Sorpresa Kinder Joy 2un Rosado",
+    "brand": "Kinder",
+    "linkText": "huevo-sorpresa-kinder-joy-2un-rosado-792809",
+    "link": "/huevo-sorpresa-kinder-joy-2un-rosado-792809/p",
+    "productReference": "792809",
+    "categories": [
+     "/Abarrotes/Chocolatería/Chocolates de Leche/"
+    ],
+    "items": [
+     {
+      "itemId": "39166169",
+      "name": "Huevo Sorpresa Kinder Joy 2un Rosado",
+      "measurementUnit": "un",
+      "ean": "7861002900421",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/760455/Huevo-Sorpresa-Kinder-Joy-2un-Rosado-1-200336849.jpg?v=638786182382370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 18.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

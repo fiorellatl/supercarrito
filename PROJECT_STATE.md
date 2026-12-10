@@ -4,7 +4,7 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
-## ▶️ Cantidades, tamaños y palabras como se escriben (2026-12-10, bloques B y C aprobados por la PO; en PR)
+## ▶️ Cantidades, tamaños y palabras como se escriben (2026-12-10, bloques B y C aprobados por la PO; PR 78 en main)
 
 Medido con 44 frases en las 5 cadenas (como la app: libreta → aPedidos → comprarLibreta): de 83 a 196 bien de 220.
 Lo que queda mal es casi todo Flora y Fauna, que no vende Coca Cola, Primor ni Ariel (dice «no lo encontré»).
@@ -25,7 +25,7 @@ Lo que queda mal es casi todo Flora y Fauna, que no vende Coca Cola, Primor ni A
   (pantuflas de chancho). Aceite de oliva/coco, extra virgen y esencial son «especiales».
 - Arreglado de paso: los compuestos de `lib/vocabulario.ts` se juntaban al cambiar de línea («hot dog inca kola»).
 - Evals B-121…B-140, C-046…C-058. Capturas: /mnt/project-files/supercarrito/cantidades-y-palabras/.
-- Abierto: «8 panes» en Flora y Fauna da pan de molde ×8; Wong «huevos rosados» da Kinder Joy.
+- Después (PR aparte, 2026-12-10): «8 panes» donde solo hay pan de molde pregunta cuántos (no 8 bolsas); «huevos rosados» = huevos pardos y un huevo de chocolate no se parece a un huevo. Evals B-141…B-143.
 
 ## ▶️ La voz entiende una frase dicha de corrido (2026-12-08, bloque A aprobado por la PO; PR 71 en main)
 
