@@ -626,386 +626,386 @@
    },
    "por_que": "Prueba con 119 productos del hogar, 2026-12-06: lo primero debe ser lo que la gente quiere decir."
   },
- {
-  "id": "B-088",
-  "titulo": "«curitas» en Makro: no lo encontré, no un quitaesmalte",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "curitas",
-   "cadena": "makro"
+  {
+   "id": "B-088",
+   "titulo": "«curitas» en Makro: no lo encontré, no un quitaesmalte",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "curitas",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "."
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
   },
-  "esperado": {
-   "items": [
-    {
-     "noNombre": "."
-    }
-   ]
+  {
+   "id": "B-089",
+   "titulo": "«hilo dental» en Makro: no lo encontré, no papas al hilo",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "hilo dental",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "."
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
   },
-  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
- },
- {
-  "id": "B-089",
-  "titulo": "«hilo dental» en Makro: no lo encontré, no papas al hilo",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "hilo dental",
-   "cadena": "makro"
+  {
+   "id": "B-090",
+   "titulo": "«comida de perro» en Wong sigue trayendo alimento para perro",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "comida de perro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "perro"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
   },
-  "esperado": {
-   "items": [
-    {
-     "noNombre": "."
-    }
-   ]
+  {
+   "id": "B-091",
+   "titulo": "«manteca» en Wong sigue trayendo mantequilla",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "manteca"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "manteca|mantequilla"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
   },
-  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
- },
- {
-  "id": "B-090",
-  "titulo": "«comida de perro» en Wong sigue trayendo alimento para perro",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "comida de perro"
+  {
+   "id": "B-092",
+   "titulo": "«uva» en Metro trae uva (buscador de texto), no un arándano",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "uva",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "uva",
+      "noNombre": "ar[aá]ndano|gelatina"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "perro"
-    }
-   ]
+  {
+   "id": "B-093",
+   "titulo": "«cerveza» en Wong empieza por una nacional",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "cerveza"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cerveza",
+      "noNombre": "stella|heineken|corona|budweiser|schofferhofer"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
   },
-  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
- },
- {
-  "id": "B-091",
-  "titulo": "«manteca» en Wong sigue trayendo mantequilla",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "manteca"
+  {
+   "id": "B-094",
+   "titulo": "«cerveza» en Plaza Vea empieza por una nacional",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "cerveza",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cerveza",
+      "noNombre": "stella|heineken|corona|budweiser"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "manteca|mantequilla"
-    }
-   ]
+  {
+   "id": "B-095",
+   "titulo": "«detergente bolívar» en Makro trae Bolívar",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "detergente bolívar",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "bol[ií]var"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-06: la marca escrita manda; Makro traía Sapolio."
   },
-  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
- },
- {
-  "id": "B-092",
-  "titulo": "«uva» en Metro trae uva (buscador de texto), no un arándano",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "uva",
-   "cadena": "metro"
+  {
+   "id": "B-096",
+   "titulo": "«jabón de ropa» en Plaza Vea se busca también como «jabón para ropa»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "jabón de ropa",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "jab[oó]n"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "uva",
-     "noNombre": "ar[aá]ndano|gelatina"
-    }
-   ]
+  {
+   "id": "B-097",
+   "titulo": "«comida de perro» en Makro trae alimento para perro",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "comida de perro",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "perro"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
   },
-  "por_que": "PO 2026-12-07: si el supermercado no tiene nada parecido, «no lo encontré» antes que un producto cualquiera."
- },
- {
-  "id": "B-093",
-  "titulo": "«cerveza» en Wong empieza por una nacional",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "cerveza"
+  {
+   "id": "B-098",
+   "titulo": "«algodón» en Makro trae algodón",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "algodón",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "algod[oó]n"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "cerveza",
-     "noNombre": "stella|heineken|corona|budweiser|schofferhofer"
-    }
-   ]
+  {
+   "id": "B-099",
+   "titulo": "«papel de baño» en Wong es papel higiénico, no pañuelos",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papel de baño"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "higi[eé]nico",
+      "noNombre": "pa[ñn]uelos"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
   },
-  "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
- },
- {
-  "id": "B-094",
-  "titulo": "«cerveza» en Plaza Vea empieza por una nacional",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "cerveza",
-   "cadena": "plazavea"
+  {
+   "id": "B-100",
+   "titulo": "«curitas» en Makro sigue diciendo no lo encontré (no un apósito multiuso)",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "curitas",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "."
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "cerveza",
-     "noNombre": "stella|heineken|corona|budweiser"
-    }
-   ]
+  {
+   "id": "B-101",
+   "titulo": "«fresa» en Metro: la de siempre al peso, no la caja premium",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "fresa",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "fresa.*kg"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
   },
-  "por_que": "PO 2026-12-07: «cerveza» empieza por una nacional; la importada, solo si se pide."
- },
- {
-  "id": "B-095",
-  "titulo": "«detergente bolívar» en Makro trae Bolívar",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "detergente bolívar",
-   "cadena": "makro"
+  {
+   "id": "B-102",
+   "titulo": "«leche evaporada gloria» en Plaza Vea trae la de lata, no una UHT",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche evaporada gloria",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "evaporada|reconstituida",
+      "noNombre": "uht"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "bol[ií]var"
-    }
-   ]
+  {
+   "id": "B-103",
+   "titulo": "«curitas» en Flora y Fauna: no unas rosquitas La Purita",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "curitas",
+    "cadena": "florayfauna"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "rosquitas"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
   },
-  "por_que": "PO 2026-12-06: la marca escrita manda; Makro traía Sapolio."
- },
- {
-  "id": "B-096",
-  "titulo": "«jabón de ropa» en Plaza Vea se busca también como «jabón para ropa»",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "jabón de ropa",
-   "cadena": "plazavea"
+  {
+   "id": "B-104",
+   "titulo": "«alcohol» en Flora y Fauna: nunca algo «sin alcohol»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "alcohol",
+    "cadena": "florayfauna"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "sin alcohol"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
   },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "jab[oó]n"
-    }
-   ]
+  {
+   "id": "B-105",
+   "titulo": "«tomate» en Makro: el tomate de siempre, no el cherry",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "tomate",
+    "cadena": "makro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "tomate",
+      "noNombre": "cherry"
+     }
+    ]
+   },
+   "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
   },
-  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
- },
- {
-  "id": "B-097",
-  "titulo": "«comida de perro» en Makro trae alimento para perro",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "comida de perro",
-   "cadena": "makro"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "perro"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
- },
- {
-  "id": "B-098",
-  "titulo": "«algodón» en Makro trae algodón",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "algodón",
-   "cadena": "makro"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "algod[oó]n"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
- },
- {
-  "id": "B-099",
-  "titulo": "«papel de baño» en Wong es papel higiénico, no pañuelos",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "papel de baño"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "higi[eé]nico",
-     "noNombre": "pa[ñn]uelos"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
- },
- {
-  "id": "B-100",
-  "titulo": "«curitas» en Makro sigue diciendo no lo encontré (no un apósito multiuso)",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "curitas",
-   "cadena": "makro"
-  },
-  "esperado": {
-   "items": [
-    {
-     "noNombre": "."
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: antes de decir «no lo encontré», se prueba la misma frase dicha de otra forma."
- },
- {
-  "id": "B-101",
-  "titulo": "«fresa» en Metro: la de siempre al peso, no la caja premium",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "fresa",
-   "cadena": "metro"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "fresa.*kg"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
- },
- {
-  "id": "B-102",
-  "titulo": "«leche evaporada gloria» en Plaza Vea trae la de lata, no una UHT",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "leche evaporada gloria",
-   "cadena": "plazavea"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "evaporada|reconstituida",
-     "noNombre": "uht"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
- },
- {
-  "id": "B-103",
-  "titulo": "«curitas» en Flora y Fauna: no unas rosquitas La Purita",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "curitas",
-   "cadena": "florayfauna"
-  },
-  "esperado": {
-   "items": [
-    {
-     "noNombre": "rosquitas"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
- },
- {
-  "id": "B-104",
-  "titulo": "«alcohol» en Flora y Fauna: nunca algo «sin alcohol»",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "alcohol",
-   "cadena": "florayfauna"
-  },
-  "esperado": {
-   "items": [
-    {
-     "noNombre": "sin alcohol"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
- },
- {
-  "id": "B-105",
-  "titulo": "«tomate» en Makro: el tomate de siempre, no el cherry",
-  "capa": "tienda",
-  "alcance": "hoy",
-  "dimensiones": [
-   "productos"
-  ],
-  "entrada": {
-   "texto": "tomate",
-   "cadena": "makro"
-  },
-  "esperado": {
-   "items": [
-    {
-     "nombre": "tomate",
-     "noNombre": "cherry"
-    }
-   ]
-  },
-  "por_que": "PO 2026-12-07: buenas prácticas del reporte del buscador y lo que quedó abierto."
- },
   {
    "id": "B-013",
    "titulo": "Marca: «leche gloria»",
@@ -2340,6 +2340,416 @@
     ]
    },
    "por_que": "Pruebas tras el feedback de Alejandra (2026-12-08): palabras de casa que las tiendas no entienden o que calzan dentro de otra palabra."
+  },
+  {
+   "id": "B-119",
+   "titulo": "«tomatito» se busca como tomate",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "tomatito"
+    ]
+   },
+   "esperado": {
+    "valor": "tomate"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-120",
+   "titulo": "«limoncitos» se busca como limón",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "limoncitos"
+    ]
+   },
+   "esperado": {
+    "valor": "limon"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-121",
+   "titulo": "«agüita» se busca como agua",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "agüita"
+    ]
+   },
+   "esperado": {
+    "valor": "agua"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-122",
+   "titulo": "«lentejitas» se busca como lenteja (no caramelos)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "lentejitas"
+    ]
+   },
+   "esperado": {
+    "valor": "lenteja"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-123",
+   "titulo": "«cebollita china» se busca como cebolla china",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "cebollita china"
+    ]
+   },
+   "esperado": {
+    "valor": "cebolla china"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-124",
+   "titulo": "«zapallito italiano» ya es un producto: no se toca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "zapallito italiano"
+    ]
+   },
+   "esperado": {
+    "valor": "zapallito italiano"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-125",
+   "titulo": "«mantequiya» se busca como mantequilla",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "mantequiya"
+    ]
+   },
+   "esperado": {
+    "valor": "mantequilla"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-126",
+   "titulo": "«cocacola» junto se busca como coca cola",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "cocacola"
+    ]
+   },
+   "esperado": {
+    "valor": "coca cola"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-127",
+   "titulo": "«inka cola» se busca como la escriben las tiendas: inca kola",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "inka cola"
+    ]
+   },
+   "esperado": {
+    "valor": "inca kola"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-128",
+   "titulo": "«lehe» sola, una letra menos: leche",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "lehe"
+    ]
+   },
+   "esperado": {
+    "valor": "leche"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-129",
+   "titulo": "Una marca en una frase no se corrige por una letra: «leche pura vida»",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "leche pura vida"
+    ]
+   },
+   "esperado": {
+    "valor": "leche pura vida"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-130",
+   "titulo": "«coca cola de tres litros» se busca como coca cola 3l",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "coca cola de tres litros"
+    ]
+   },
+   "esperado": {
+    "valor": "coca cola 3l"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-131",
+   "titulo": "«inca kola de litro y medio» se busca como inca kola 1.5l",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "inca kola de litro y medio"
+    ]
+   },
+   "esperado": {
+    "valor": "inca kola 1.5l"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-132",
+   "titulo": "«chancho» solo se busca como cerdo",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "chancho"
+    ]
+   },
+   "esperado": {
+    "valor": "cerdo"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-133",
+   "titulo": "«queso de chancho» es un fiambre: no se toca",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "queso de chancho"
+    ]
+   },
+   "esperado": {
+    "valor": "queso de chancho"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-134",
+   "titulo": "«2 leches» se busca en singular (Plaza Vea daba Tres Leches)",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "funcion": "comoLoLlamaLaTienda",
+    "args": [
+     "2 leches"
+    ]
+   },
+   "esperado": {
+    "valor": "2 leche"
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-135",
+   "titulo": "«chancho» en Plaza Vea es cerdo, no unas pantuflas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "chancho",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cerdo",
+      "noNombre": "pantufla"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-136",
+   "titulo": "«lehe» en Plaza Vea es leche, no un monitor médico",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "lehe",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "leche"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-137",
+   "titulo": "«lentejitas» en Wong son lentejas, no caramelos",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "lentejitas",
+    "cadena": "wong"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "lenteja",
+      "noNombre": "caramelo"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-138",
+   "titulo": "«coca cola de tres litros» en Wong trae la de 3 L",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "coca cola de tres litros",
+    "cadena": "wong"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "3l"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
   }
  ]
 }

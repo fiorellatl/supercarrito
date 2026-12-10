@@ -1,0 +1,1419 @@
+{
+ "url": "https://www.makro.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=curita&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:46.226Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "100805513",
+    "productName": "Copa Milkshake CRISA 12Oz 1un 200x90x90mm",
+    "brand": "CRISA",
+    "linkText": "copa-milkshake-crisa-12oz-1un",
+    "link": "/copa-milkshake-crisa-12oz-1un/p",
+    "productReference": "941952",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Copas/"
+    ],
+    "items": [
+     {
+      "itemId": "11089794",
+      "name": "Copa Milkshake CRISA 12Oz 1un 200x90x90mm",
+      "measurementUnit": "un",
+      "ean": "78917920872",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29780991/941952.jpg?v=638654004939770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11089794"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.240"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100706830",
+    "productName": "Cubito Sabor a Carne MAGGI Caja 75un",
+    "brand": "MAGGI",
+    "linkText": "cubito-sabor-a-carne-maggi-caja-75un",
+    "link": "/cubito-sabor-a-carne-maggi-caja-75un/p",
+    "productReference": "20355774",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Caldos en Cubitos/"
+    ],
+    "items": [
+     {
+      "itemId": "10961982",
+      "name": "Cubito Sabor a Carne MAGGI Caja 75un",
+      "measurementUnit": "un",
+      "ean": "8445290787835",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/26534863/20355774.jpg?v=638217035897170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.1,
+         "ListPrice": 14.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10961982"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.70"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101784914",
+    "productName": "Quita Esmalte PORTUGAL Limón Frasco 175ml",
+    "brand": "PORTUGAL",
+    "linkText": "quita-esmalte-portugal-limon-frasco-175ml-20566823",
+    "link": "/quita-esmalte-portugal-limon-frasco-175ml-20566823/p",
+    "productReference": "20566823",
+    "categories": [
+     "/Belleza/Maquillaje y Cosméticos/Maquillaje de Uñas/"
+    ],
+    "items": [
+     {
+      "itemId": "12155439",
+      "name": "Quita Esmalte PORTUGAL Limón Frasco 175ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34468101/20566823.jpg?v=639130805223030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.3,
+         "ListPrice": 7.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12155439"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101188308",
+    "productName": "Jarra CRISA Mexico 1.78L",
+    "brand": "CRISA",
+    "linkText": "jarra-crisa-mexico-1-78l",
+    "link": "/jarra-crisa-mexico-1-78l/p",
+    "productReference": "20215355",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Jarras/"
+    ],
+    "items": [
+     {
+      "itemId": "11564858",
+      "name": "Jarra CRISA Mexico 1.78L",
+      "measurementUnit": "un",
+      "ean": "37195501340",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30210435/20215355.jpg?v=638678017104300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11564858"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100653914",
+    "productName": "Filete de Bonito DORITA en Aceite Vegetal Lata 170g",
+    "brand": "DORITA",
+    "linkText": "filete-de-bonito-dorita-en-aceite-vegetal-lata-170g",
+    "link": "/filete-de-bonito-dorita-en-aceite-vegetal-lata-170g/p",
+    "productReference": "20349958",
+    "categories": [
+     "/Abarrotes/Conservas/Pescados en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "10906153",
+      "name": "Filete de Bonito DORITA en Aceite Vegetal Lata 170g",
+      "measurementUnit": "un",
+      "ean": "7757688000213",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/26228921/20349958.jpg?v=638187642491300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.1,
+         "ListPrice": 26.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10906153"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.780"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100511033",
+    "productName": "Chopp Chilis CRISA 16Onz 150x90x155mm",
+    "brand": "CRISA",
+    "linkText": "chopp-chilis-crisa-16onz",
+    "link": "/chopp-chilis-crisa-16onz/p",
+    "productReference": "141658",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Vasos/"
+    ],
+    "items": [
+     {
+      "itemId": "10730787",
+      "name": "Chopp Chilis CRISA 16Onz 150x90x155mm",
+      "measurementUnit": "un",
+      "ean": "78917828642",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29780994/141658.jpg?v=638654005054830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.9,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10730787"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "2.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101784913",
+    "productName": "Quita Esmalte PORTUGAL Limón Frasco 70ml",
+    "brand": "PORTUGAL",
+    "linkText": "quita-esmalte-portugal-limon-frasco-70ml-20566824",
+    "link": "/quita-esmalte-portugal-limon-frasco-70ml-20566824/p",
+    "productReference": "20566824",
+    "categories": [
+     "/Belleza/Maquillaje y Cosméticos/Maquillaje de Uñas/"
+    ],
+    "items": [
+     {
+      "itemId": "12155438",
+      "name": "Quita Esmalte PORTUGAL Limón Frasco 70ml",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34468100/20566824.jpg?v=639130805216800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.1,
+         "ListPrice": 4.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "12155438"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.20"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101188306",
+    "productName": "Azucarero CRISA con Tapa de Vidrio 375ml",
+    "brand": "CRISA",
+    "linkText": "azucarero-crisa-con-tapa-de-vidrio-375ml",
+    "link": "/azucarero-crisa-con-tapa-de-vidrio-375ml/p",
+    "productReference": "20219550",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Utensilios de cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "11564856",
+      "name": "Azucarero CRISA con Tapa de Vidrio 375ml",
+      "measurementUnit": "un",
+      "ean": "37195200014",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30210433/20219550.jpg?v=638678017064030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.99,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11564856"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.750"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100805522",
+    "productName": "Bowl CRISA Tempo 10.7cm",
+    "brand": "CRISA",
+    "linkText": "bowl-crisa-tempo-10-7cm",
+    "link": "/bowl-crisa-tempo-10-7cm/p",
+    "productReference": "20011047",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Utensilios de Reposteria, Moldes y Bowls/"
+    ],
+    "items": [
+     {
+      "itemId": "11089803",
+      "name": "Bowl CRISA Tempo 10.7cm",
+      "measurementUnit": "un",
+      "ean": "78917965996",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29780992/20011047.jpg?v=638654004980370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.99,
+         "ListPrice": 10.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11089803"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.550"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100706829",
+    "productName": "Cubito Sabor a Gallina MAGGI Caja 75un",
+    "brand": "MAGGI",
+    "linkText": "cubito-sabor-a-gallina-maggi-caja-75un",
+    "link": "/cubito-sabor-a-gallina-maggi-caja-75un/p",
+    "productReference": "20355775",
+    "categories": [
+     "/Abarrotes/Salsas, Cremas y Condimentos/Caldos en Cubitos/"
+    ],
+    "items": [
+     {
+      "itemId": "10961981",
+      "name": "Cubito Sabor a Gallina MAGGI Caja 75un",
+      "measurementUnit": "un",
+      "ean": "8445290788115",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/26534862/20355775.jpg?v=638217035408730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.1,
+         "ListPrice": 14.1,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10961981"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.70"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101189365",
+    "productName": "Quita Sarro DIAMANTE x 4Kg",
+    "brand": "DIAMANTE",
+    "linkText": "quita-sarro-diamante-x-4kg",
+    "link": "/quita-sarro-diamante-x-4kg/p",
+    "productReference": "20214105",
+    "categories": [
+     "/Limpieza/Cuidado del Hogar/Desinfectantes/"
+    ],
+    "items": [
+     {
+      "itemId": "11565920",
+      "name": "Quita Sarro DIAMANTE x 4Kg",
+      "measurementUnit": "un",
+      "ean": "7750889000426",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30215189/20214105.jpg?v=638679058634170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.9,
+         "ListPrice": 26.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11565920"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.40"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100805505",
+    "productName": "Bowl Tempo CRISA 14 cm",
+    "brand": "CRISA",
+    "linkText": "bowl-tempo-crisa-14-cm",
+    "link": "/bowl-tempo-crisa-14-cm/p",
+    "productReference": "20011049",
+    "categories": [
+     "/Decohogar/Menaje de Cocina/Utensilios de Reposteria, Moldes y Bowls/"
+    ],
+    "items": [
+     {
+      "itemId": "11089786",
+      "name": "Bowl Tempo CRISA 14 cm",
+      "measurementUnit": "un",
+      "ean": "78917947107",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/29780990/20011049.jpg?v=638654004902930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.99,
+         "ListPrice": 10.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11089786"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.550"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100653910",
+    "productName": "Filete de Caballa DORITA Lata 170g",
+    "brand": "DORITA",
+    "linkText": "filete-de-caballa-dorita-lata-170g",
+    "link": "/filete-de-caballa-dorita-lata-170g/p",
+    "productReference": "20349960",
+    "categories": [
+     "/Abarrotes/Conservas/Pescados en Conserva/"
+    ],
+    "items": [
+     {
+      "itemId": "10906149",
+      "name": "Filete de Caballa DORITA Lata 170g",
+      "measurementUnit": "un",
+      "ean": "7757688000183",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/28758725/20349960.jpg?v=638437427917030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 28.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10906149"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.610"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101166101",
+    "productName": "Colita de Cuadril TERNEZ x kg",
+    "brand": "TERNEZ",
+    "linkText": "colita-de-cuadril-ternez-x-kg-20215494",
+    "link": "/colita-de-cuadril-ternez-x-kg-20215494/p",
+    "productReference": "20215494",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res/Cortes Parrilleros de Res/"
+    ],
+    "items": [
+     {
+      "itemId": "11542400",
+      "name": "Colita de Cuadril TERNEZ x kg",
+      "measurementUnit": "kg",
+      "ean": "2200202154947",
+      "unitMultiplier": 0.8,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30212714/20215494.jpg?v=638678720057600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.9,
+         "ListPrice": 43.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "47012",
+    "productName": "Vaso Tequilero Tradicional CRISA 1.5oz 90x30x30mm",
+    "brand": "CRISA",
+    "linkText": "vaso-tequilero-tradicional-crisa-1-5oz",
+    "link": "/vaso-tequilero-tradicional-crisa-1-5oz/p",
+    "productReference": "944561",
+    "categories": [
+     "/Decohogar/Menaje de Comedor/Vasos/"
+    ],
+    "items": [
+     {
+      "itemId": "47293",
+      "name": "Vaso Tequilero Tradicional CRISA 1.5oz 90x30x30mm",
+      "measurementUnit": "un",
+      "ean": "78917921725",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/30210394/944561.jpg?v=638678016193400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.9,
+         "ListPrice": 2.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100793136",
+    "productName": "Colita de Cuadril FRIGON x kg",
+    "brand": "FRIGON",
+    "linkText": "colita-de-cuadril-frigon-x-kg-20328454",
+    "link": "/colita-de-cuadril-frigon-x-kg-20328454/p",
+    "productReference": "20328454",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res/Cortes Parrilleros de Res/"
+    ],
+    "items": [
+     {
+      "itemId": "11068097",
+      "name": "Colita de Cuadril FRIGON x kg",
+      "measurementUnit": "kg",
+      "ean": "2200203284544",
+      "unitMultiplier": 1.1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34361406/20328454.jpg?v=639125053804700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45.5,
+         "ListPrice": 45.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100867777",
+    "productName": "Galletas COLOMBINA Mini Casita Caja 50g",
+    "brand": "COLOMBINA",
+    "linkText": "galletas-colombina-mini-casita-caja-50g",
+    "link": "/galletas-colombina-mini-casita-caja-50g/p",
+    "productReference": "20390142",
+    "categories": [
+     "/Abarrotes/Galletas y Golosinas/Galletas Dulces/"
+    ],
+    "items": [
+     {
+      "itemId": "11215069",
+      "name": "Galletas COLOMBINA Mini Casita Caja 50g",
+      "measurementUnit": "un",
+      "ean": "7702011206381",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/33269470/20390142.jpg?v=639015834683830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.5,
+         "ListPrice": 6.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11215069"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1714",
+    "productName": "Piqueo VILLA NATURA Papas fritas al hilo Bolsa 150Gr",
+    "brand": "VILLA NATURA",
+    "linkText": "piqueo-villa-natura-papas-fritas-al-hilo-bolsa-150gr",
+    "link": "/piqueo-villa-natura-papas-fritas-al-hilo-bolsa-150gr/p",
+    "productReference": "985593",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "1767",
+      "name": "Piqueo VILLA NATURA Papas fritas al hilo Bolsa 150Gr",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/2273376/985593.jpg?v=637651019573430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "1767"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "1.60"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101137840",
+    "productName": "Ron BACARDÍ Carta Blanca Botella 700ml",
+    "brand": "BACARDÍ",
+    "linkText": "ron-bacardi-carta-blanca-botella-700ml",
+    "link": "/ron-bacardi-carta-blanca-botella-700ml/p",
+    "productReference": "20463884",
+    "categories": [
+     "/Vinos, licores y cervezas/Licores/Ron/"
+    ],
+    "items": [
+     {
+      "itemId": "11512765",
+      "name": "Ron BACARDÍ Carta Blanca Botella 700ml",
+      "measurementUnit": "un",
+      "ean": "7610113024362",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34711820/20463884.jpg?v=639149970865730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 48.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11512765"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "9.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "52779",
+    "productName": "Ron BACARDI Carta Blanca Botella 1.75L",
+    "brand": "BACARDÍ",
+    "linkText": "ron-bacardi-carta-blanca-botella-1-75l",
+    "link": "/ron-bacardi-carta-blanca-botella-1-75l/p",
+    "productReference": "391863",
+    "categories": [
+     "/Vinos, licores y cervezas/Licores/Ron/"
+    ],
+    "items": [
+     {
+      "itemId": "54130",
+      "name": "Ron BACARDI Carta Blanca Botella 1.75L",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/34710927/391863.jpg?v=639149964296700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 72.9,
+         "ListPrice": 85.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "54130"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "16.00"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101327891",
+    "productName": "Papas Fritas LAY'S Artesanas Sal Marina Bolsa 135g",
+    "brand": "LAY'S",
+    "linkText": "papas-fritas-lays-artesanas-sal-marina-bolsa-135g-20468781",
+    "link": "/papas-fritas-lays-artesanas-sal-marina-bolsa-135g-20468781/p",
+    "productReference": "20468781",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "11707311",
+      "name": "Papas Fritas LAY'S Artesanas Sal Marina Bolsa 135g",
+      "measurementUnit": "un",
+      "ean": "7702189059772",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36352031/20468781.jpg?v=639269210924300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11707311"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.80"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101250198",
+    "productName": "Papas Fritas LAY'S Artesanas Alitas BBQ Bolsa 130g",
+    "brand": "LAY'S",
+    "linkText": "papas-fritas-lays-artesanas-alitas-bbq-bolsa-130g-20468779",
+    "link": "/papas-fritas-lays-artesanas-alitas-bbq-bolsa-130g-20468779/p",
+    "productReference": "20468779",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "11627017",
+      "name": "Papas Fritas LAY'S Artesanas Alitas BBQ Bolsa 130g",
+      "measurementUnit": "un",
+      "ean": "7702189059789",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36263928/20468779.jpg?v=639259881598970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "11627017"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.80"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100693836",
+    "productName": "Papas Fritas LAY'S Clásicas Sal Bolsa 140g",
+    "brand": "LAY'S",
+    "linkText": "papas-fritas-lays-clasicas-sal-bolsa-140g-20355479",
+    "link": "/papas-fritas-lays-clasicas-sal-bolsa-140g-20355479/p",
+    "productReference": "20355479",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "10947877",
+      "name": "Papas Fritas LAY'S Clásicas Sal Bolsa 140g",
+      "measurementUnit": "un",
+      "ean": "7758574005541",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36263890/20355479.jpg?v=639259881469430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10947877"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.80"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "100665225",
+    "productName": "Papas Fritas LAY'S Ondas Sal Bolsa 130g",
+    "brand": "LAY'S",
+    "linkText": "papas-fritas-lays-ondas-sal-bolsa-130g-20352709",
+    "link": "/papas-fritas-lays-ondas-sal-bolsa-130g-20352709/p",
+    "productReference": "20352709",
+    "categories": [
+     "/Abarrotes/Snacks y Piqueos/Papas/"
+    ],
+    "items": [
+     {
+      "itemId": "10918144",
+      "name": "Papas Fritas LAY'S Ondas Sal Bolsa 130g",
+      "measurementUnit": "un",
+      "ean": "7758574005169",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://makroplazavea.vtexassets.com/arquivos/ids/36263883/20352709.jpg?v=639259881450770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "MAKRO-Bi-Precio|Vigente Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "10918144"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "0.70"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -107,7 +107,7 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
    ├─ /api/importar-captura → lib/extractor.ts → extractor-claude | extractor-muestra
    ├─ (cliente) voz: app/ui/Microfono.tsx (Web Speech API del navegador) → lib/voz.ts (reglas)
    │                → HojaDictado (vista previa; nada entra, cambia ni se quita sin el toque) · BuscadorRecetas
-   │                  lib/vocabulario.ts (productos conocidos: partir lo dictado sin comas)
+   │                  lib/vocabulario.ts (productos conocidos: partir lo dictado sin comas; diminutivos y ortografía para buscar)
    ├─ /api/ubicacion → lib/ubicacion.ts (punto → distrito, límites IGN) · lib/direcciones.ts (Photon | muestra)
    └─ (cliente) lib/entrega.ts  deep link /checkout/cart/add?…&sc=70&qcart=1
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)
@@ -214,7 +214,7 @@ sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `NEXT_PUBLIC_LISTA_CASA` (`supabase`|`muestra`; sin ella no se ofrece la Lista de la casa),
 `NEXT_PUBLIC_CONTEOS` (`1` enciende los conteos anónimos de `lib/conteos.ts`; sin ella no se cuenta nada; aun encendida, solo cuenta en listaza.netlify.app).
 
-**Evals, no tests unitarios** (`evals/`, 2026-11-29): 411 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz; P = Mis preferencias; Q = conteos anónimos) contra el código real;
+**Evals, no tests unitarios** (`evals/`, 2026-11-29): 411+ casos (C = cantidades, también el número y el peso al final, números con letra y litros; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz; P = Mis preferencias; Q = conteos anónimos) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones
 frente a `evals/linea-base.json`, y `npm run recorrido` (`evals/recorrido.mjs`). Verificar = `tsc` + `build` + `npm run humo` + `npm run evals` (reglas de
 contexto; con `SUPERCARRITO_URL` también la API) + recorrido en navegador a

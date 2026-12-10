@@ -124,7 +124,14 @@ export function cantidadSegunVenta(
   // Sin contenido en ml no sabemos cuántos: se pregunta.
   if (unidadPedida === "l") {
     if (tam?.unidad !== "ml" || tam.valor <= 0) return {};
-    return proponer((pedida * 1000) / tam.valor, mililitros(tam.valor), mililitros(pedida * 1000));
+    // En Lima «un litro» de leche es la caja de 946 ml y «un litro» de aceite, la
+    // botella de 900 ml: hasta un 12% de diferencia son esos envases, y la
+    // línea dice cuál va (2026-12-10). Antes «1 litro de aceite» proponía
+    // «Llevar 2 de 900 ml».
+    const n = (pedida * 1000) / tam.valor;
+    const cerca = Math.round(n);
+    if (cerca >= 1 && cerca <= 6 && Math.abs(cerca * tam.valor - pedida * 1000) / (pedida * 1000) <= 0.12) return { cantidad: cerca };
+    return proponer(n, mililitros(tam.valor), mililitros(pedida * 1000));
   }
   if (unidadPedida === "kg") {
     if (tam?.unidad !== "g" || tam.valor <= 0) return {};

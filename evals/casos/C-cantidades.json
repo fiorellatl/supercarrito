@@ -176,7 +176,7 @@
   },
   {
    "id": "C-009",
-   "titulo": "Litros se preguntan: «1 litro de leche»",
+   "titulo": "Litros se leen: «1 litro de leche» es 1 L",
    "capa": "lectura",
    "alcance": "hoy",
    "dimensiones": [
@@ -189,14 +189,16 @@
     "pedidos": [
      {
       "buscaContiene": "leche",
-      "cantidad": null
+      "cantidad": 1,
+      "unidad": "l"
      }
     ]
-   }
+   },
+   "por_que": "Cambio de regla del 2026-12-10 (bloque B aprobado por la PO): «2 litros de leche» era UNA caja de 946 ml sin avisar. Ahora viajan como litros y lib/cantidades.ts cuenta los envases o propone."
   },
   {
    "id": "C-010",
-   "titulo": "Litros se preguntan: «2 litros de aceite»",
+   "titulo": "Litros se leen: «2 litros de aceite» son 2 L",
    "capa": "lectura",
    "alcance": "hoy",
    "dimensiones": [
@@ -209,14 +211,16 @@
     "pedidos": [
      {
       "buscaContiene": "aceite",
-      "cantidad": null
+      "cantidad": 2,
+      "unidad": "l"
      }
     ]
-   }
+   },
+   "por_que": "Cambio de regla del 2026-12-10 (bloque B aprobado por la PO): «2 litros de leche» era UNA caja de 946 ml sin avisar. Ahora viajan como litros y lib/cantidades.ts cuenta los envases o propone."
   },
   {
    "id": "C-011",
-   "titulo": "Mililitros se preguntan: «500 ml de crema de leche»",
+   "titulo": "Mililitros se leen: «500 ml de crema de leche» son 0,5 L",
    "capa": "lectura",
    "alcance": "hoy",
    "dimensiones": [
@@ -229,10 +233,12 @@
     "pedidos": [
      {
       "buscaContiene": "crema de leche",
-      "cantidad": null
+      "cantidad": 0.5,
+      "unidad": "l"
      }
     ]
-   }
+   },
+   "por_que": "Cambio de regla del 2026-12-10 (bloque B aprobado por la PO): «2 litros de leche» era UNA caja de 946 ml sin avisar. Ahora viajan como litros y lib/cantidades.ts cuenta los envases o propone."
   },
   {
    "id": "C-012",
@@ -871,7 +877,7 @@
   },
   {
    "id": "C-041",
-   "titulo": "«arroz costeño 5 kg» al final es la presentación, no se toca",
+   "titulo": "«arroz costeño 5 kg»: el peso al final es cuánto; la bolsa de 5 kg calza sola",
    "capa": "lectura",
    "alcance": "hoy",
    "dimensiones": [
@@ -883,11 +889,13 @@
    "esperado": {
     "pedidos": [
      {
-      "busca": "arroz costeño 5 kg"
+      "busca": "arroz costeño",
+      "cantidad": 5,
+      "unidad": "kg"
      }
     ]
    },
-   "por_que": "Un peso al final suele ser el tamaño de la bolsa; leerlo como 5 kg de arroz sería inventar."
+   "por_que": "Cambio de regla del 2026-12-10: «tomates 1kg» se buscaba con el 1kg pegado y Wong no traía nada. El peso al final se lee como cuánto; si la tienda vende la bolsa de ese peso es UNA bolsa (cantidades.ts), y si no calza se propone, nunca se suma solo."
   },
   {
    "id": "C-042",
@@ -1000,6 +1008,324 @@
      "cantidad": 2
     }
    }
+  },
+  {
+   "id": "C-046",
+   "titulo": "«ocho panes»: el número con letra es cuánto",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "ocho panes"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "panes",
+      "cantidad": 8,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-047",
+   "titulo": "«doce huevos»: 12",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "doce huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 12,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-048",
+   "titulo": "«tomates 1kg»: el peso al final es cuánto y no se busca",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "tomates 1kg"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "tomates",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-049",
+   "titulo": "«papa amarilla 2k»: 2 kg",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "papa amarilla 2k"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa amarilla",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-050",
+   "titulo": "«limones (un kilo)»: 1 kg",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "limones (un kilo)"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "limones",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-051",
+   "titulo": "«detergente ariel 2 kilos»: 2 kg, se busca el detergente",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "detergente ariel 2 kilos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "detergente ariel",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-052",
+   "titulo": "«arroz y 2 leches»: dos compras, el 2 es de la leche",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "arroz y 2 leches"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "arroz",
+      "cantidad": null
+     },
+     {
+      "busca": "leches",
+      "cantidad": 2,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-053",
+   "titulo": "«2 kg de papa y cebolla»: los 2 kg son de la papa; la cebolla se pregunta",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 kg de papa y cebolla"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     },
+     {
+      "busca": "cebolla",
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-054",
+   "titulo": "«1 kg de carne y medio kilo de pollo»: dos compras con su peso",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "1 kg de carne y medio kilo de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "carne",
+      "cantidad": 1,
+      "unidad": "kg"
+     },
+     {
+      "busca": "pollo",
+      "cantidad": 0.5,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-055",
+   "titulo": "«kilo y medio de pollo» sigue siendo una sola compra",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "kilo y medio de pollo"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 1.5,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-056",
+   "titulo": "«2 litros de leche» y la caja es de 946 ml: 2 cajas",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Leche Entera UHT GLORIA Caja 946ml",
+      "unidadVenta": "un"
+     },
+     2,
+     "l",
+     "leche"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 2
+    }
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-057",
+   "titulo": "«1 litro de aceite» y la botella es de 900 ml: 1 botella, no 2",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Aceite Vegetal PRIMOR Premium Botella 900ml",
+      "unidadVenta": "un"
+     },
+     1,
+     "l",
+     "aceite"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "cantidad": 1
+    }
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-058",
+   "titulo": "Un litro con frasquitos de 11 ml no se da por calzado: se propone",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "cantidadSegunVenta",
+    "args": [
+     {
+      "nombre": "Aceite Esencial de Molle 11 ml",
+      "unidadVenta": "un"
+     },
+     1,
+     "l",
+     "aceite"
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "propuesta": {
+      "cantidad": 91,
+      "boton": "Llevar 91 de 11 ml",
+      "explicacion": "pediste 1 L; viene de 11 ml"
+     }
+    }
+   },
+   "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
   }
  ]
 }

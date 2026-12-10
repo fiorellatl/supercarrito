@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=cerdo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:35.339Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1738",
+    "productName": "Chuleta de Lomo de Cerdo Sin Piel x kg",
+    "brand": "Genérico",
+    "linkText": "chuleta-de-lomo-de-cerdo-sin-piel-x-kg-114726-2",
+    "link": "/chuleta-de-lomo-de-cerdo-sin-piel-x-kg-114726-2/p",
+    "productReference": "114726",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "1738",
+      "name": "Chuleta de Lomo de Cerdo Sin Piel x kg",
+      "measurementUnit": "kg",
+      "ean": "2520720000008",
+      "unitMultiplier": 0.15,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535449/frontal-3541.jpg?v=637843666242700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1737",
+    "productName": "Lomo Fino de Cerdo x kg",
+    "brand": "Genérico",
+    "linkText": "lomo-fino-de-cerdo-x-kg-114657-2",
+    "link": "/lomo-fino-de-cerdo-x-kg-114657-2/p",
+    "productReference": "114657",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "1737",
+      "name": "Lomo Fino de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "2520710000001",
+      "unitMultiplier": 1.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739896/114657-01-5270.jpg?v=638690386002500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 40.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "26946",
+    "productName": "Panceta de Cerdo en Tiras con Piel y con Hueso x kg",
+    "brand": "Genérico",
+    "linkText": "panceta-de-cerdo-en-tiras-con-piel-y-con-hueso-x-kg-490120",
+    "link": "/panceta-de-cerdo-en-tiras-con-piel-y-con-hueso-x-kg-490120/p",
+    "productReference": "490120",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "25785",
+      "name": "Panceta de Cerdo en Tiras con Piel y con Hueso x kg",
+      "measurementUnit": "kg",
+      "ean": "2511150000003",
+      "unitMultiplier": 2.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/846140/490120-02-37808.jpg?v=639227572236870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.9,
+         "ListPrice": 33.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950068",
+    "productName": "Panceta de Cerdo en Tiras con Piel y con Hueso San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "panceta-de-cerdo-en-tiras-con-piel-y-con-hueso-san-fernando-x-kg",
+    "link": "/panceta-de-cerdo-en-tiras-con-piel-y-con-hueso-san-fernando-x-kg/p",
+    "productReference": "942234",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "39190476",
+      "name": "Panceta de Cerdo en Tiras con Piel y con Hueso San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2543400000006",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/500450/Panceta-de-Cerdo-en-Tiras-Con-Piel-y-Con-Hueso-x-Kg-1-226629775.jpg?v=637738389449070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.2,
+         "ListPrice": 37.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1743",
+    "productName": "Guiso de Cerdo x kg",
+    "brand": "Genérico",
+    "linkText": "guiso-de-cerdo-x-kg-2-2",
+    "link": "/guiso-de-cerdo-x-kg-2-2/p",
+    "productReference": "114744",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Guiso, Molida y Otros/"
+    ],
+    "items": [
+     {
+      "itemId": "1743",
+      "name": "Guiso de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "2520800000003",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535454/frontal-5269.jpg?v=637843666256000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.9,
+         "ListPrice": 28.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1739",
+    "productName": "Bife de Lomo de Cerdo x kg",
+    "brand": "Genérico",
+    "linkText": "bife-de-lomo-de-cerdo-x-kg-114727",
+    "link": "/bife-de-lomo-de-cerdo-x-kg-114727/p",
+    "productReference": "114727",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "1739",
+      "name": "Bife de Lomo de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "2520730000005",
+      "unitMultiplier": 1.6,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535448/frontal-3540.jpg?v=637843666240200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.9,
+         "ListPrice": 32.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950067",
+    "productName": "Panceta de Cerdo en Tiras con Piel y Sin Hueso San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "panceta-de-cerdo-en-tiras-con-piel-y-sin-hueso-san-fernando-x-kg",
+    "link": "/panceta-de-cerdo-en-tiras-con-piel-y-sin-hueso-san-fernando-x-kg/p",
+    "productReference": "942233",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "39190475",
+      "name": "Panceta de Cerdo en Tiras con Piel y Sin Hueso San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2543390000000",
+      "unitMultiplier": 1.5,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/500449/Panceta-de-Cerdo-en-Tiras-Con-Piel-y-Sin-Hueso-x-Kg-1-226629774.jpg?v=637738389443100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1047670",
+    "productName": "Cerdo Duroc Sabor Adobo Redondos 530g",
+    "brand": "Redondos",
+    "linkText": "cerdo-duroc-sabor-adobo-redondos-530g-993309",
+    "link": "/cerdo-duroc-sabor-adobo-redondos-530g-993309/p",
+    "productReference": "993309",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Enrollados y Preparados/"
+    ],
+    "items": [
+     {
+      "itemId": "39283306",
+      "name": "Cerdo Duroc Sabor Adobo Redondos 530g",
+      "measurementUnit": "un",
+      "ean": "7750571003346",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/697311/Cerdo-Duroc-Sabor-Adobo-Redondos-530g-1-351651571.jpg?v=638476117983770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.99,
+         "ListPrice": 23.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1043584",
+    "productName": "Cerdo Duroc Sabor Oriental 530g",
+    "brand": "Redondos",
+    "linkText": "cerdo-duroc-sabor-oriental-530g-1003636",
+    "link": "/cerdo-duroc-sabor-oriental-530g-1003636/p",
+    "productReference": "1003636",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Enrollados y Preparados/"
+    ],
+    "items": [
+     {
+      "itemId": "39279239",
+      "name": "Cerdo Duroc Sabor Oriental 530g",
+      "measurementUnit": "un",
+      "ean": "7750571003353",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/687436/Cerdo-Duroc-Sabor-Oriental-530g-1-351663467.jpg?v=638417686841470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.99,
+         "ListPrice": 23.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563175",
+    "productName": "Chuleta de Lomo de Cerdo Sin Piel Porcionado x kg",
+    "brand": "Genérico",
+    "linkText": "chuleta-de-lomo-de-cerdo-sin-piel-porcionado-x-kg-390747",
+    "link": "/chuleta-de-lomo-de-cerdo-sin-piel-porcionado-x-kg-390747/p",
+    "productReference": "390747",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39160994",
+      "name": "Chuleta de Lomo de Cerdo Sin Piel Porcionado x kg",
+      "measurementUnit": "kg",
+      "ean": "2523330000000",
+      "unitMultiplier": 0.54,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692965/Chuleta-de-Lomo-de-Cerdo-Porcionado-x-Kg-1-116869.jpg?v=638448465821670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "972874",
+    "productName": "Lomo Fino de Cerdo Duroc Redondos x kg",
+    "brand": "Redondos",
+    "linkText": "lomo-fino-de-cerdo-duroc-redondos-x-kg-2-2",
+    "link": "/lomo-fino-de-cerdo-duroc-redondos-x-kg-2-2/p",
+    "productReference": "968579",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39209805",
+      "name": "Lomo Fino de Cerdo Duroc Redondos x kg",
+      "measurementUnit": "kg",
+      "ean": "2569200000008",
+      "unitMultiplier": 0.7,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/558093/Lomo-Fino-de-Cerdo-Duroc-Redondos-x-kg-1-322244903.jpg?v=637919930957900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "972878",
+    "productName": "Tira de Panceta Con Piel de Cerdo Duroc Redondos x kg",
+    "brand": "Redondos",
+    "linkText": "tira-de-panceta-con-piel-de-cerdo-duroc-redondos-x-kg-2-2",
+    "link": "/tira-de-panceta-con-piel-de-cerdo-duroc-redondos-x-kg-2-2/p",
+    "productReference": "968583",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "39209809",
+      "name": "Tira de Panceta Con Piel de Cerdo Duroc Redondos x kg",
+      "measurementUnit": "kg",
+      "ean": "2569260000000",
+      "unitMultiplier": 1.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/558097/Tira-de-Panceta-Con-Piel-de-Cerdo-Duroc-Redondos-x-kg-1-322244907.jpg?v=637919930970870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 40.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "972877",
+    "productName": "Tira de Panceta Sin Piel de Cerdo Duroc Redondos x kg",
+    "brand": "Redondos",
+    "linkText": "tira-de-panceta-sin-piel-de-cerdo-duroc-redondos-x-kg-968582",
+    "link": "/tira-de-panceta-sin-piel-de-cerdo-duroc-redondos-x-kg-968582/p",
+    "productReference": "968582",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "39209808",
+      "name": "Tira de Panceta Sin Piel de Cerdo Duroc Redondos x kg",
+      "measurementUnit": "kg",
+      "ean": "2569090000003",
+      "unitMultiplier": 1.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/558096/Tira-de-Panceta-Sin-Piel-de-Cerdo-Duroc-Redondos-x-kg-1-322244906.jpg?v=637919930968830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "950588",
+    "productName": "Solomillo de Cerdo San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "solomillo-de-cerdo-san-fernando-x-kg-2-2",
+    "link": "/solomillo-de-cerdo-san-fernando-x-kg-2-2/p",
+    "productReference": "477692",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39191209",
+      "name": "Solomillo de Cerdo San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2525960000009",
+      "unitMultiplier": 1.34,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/578651/477692-1.jpg?v=637988423018600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.5,
+         "ListPrice": 41.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1052327",
+    "productName": "Carne Molida de Cerdo Duroc Redondos 500g",
+    "brand": "Redondos",
+    "linkText": "carne-molida-de-cerdo-duroc-redondos-500g-1017731",
+    "link": "/carne-molida-de-cerdo-duroc-redondos-500g-1017731/p",
+    "productReference": "1017731",
+    "categories": [
+     "/Carnes, Aves y Pescados/Res y Otras Carnes/Carne Molida/"
+    ],
+    "items": [
+     {
+      "itemId": "39288053",
+      "name": "Carne Molida de Cerdo Duroc Redondos 500g",
+      "measurementUnit": "un",
+      "ean": "7750571002622",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/769979/CARNE-MOLIDA-DE-CERDO-500GR-1-351675549.jpg?v=638830137940970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "570976",
+    "productName": "Pulpa de Bondiola San Fernando x Kg",
+    "brand": "San Fernando",
+    "linkText": "pulpa-de-bondiola-san-fernando-x-kg-2",
+    "link": "/pulpa-de-bondiola-san-fernando-x-kg-2/p",
+    "productReference": "477672",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39168747",
+      "name": "Pulpa de Bondiola San Fernando x Kg",
+      "measurementUnit": "kg",
+      "ean": "2519910000003",
+      "unitMultiplier": 1.105,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/868316/Pulpa-de-Bondiola-San-Fernando-x-Kg-1-37800.jpg?v=639322834639200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.3,
+         "ListPrice": 31.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "936839",
+    "productName": "Medallón de Lomo de Cerdo San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "medallon-de-lomo-de-cerdo-san-fernando-x-kg-2-2",
+    "link": "/medallon-de-lomo-de-cerdo-san-fernando-x-kg-2-2/p",
+    "productReference": "477693",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39177523",
+      "name": "Medallón de Lomo de Cerdo San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2525970000006",
+      "unitMultiplier": 0.858,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/554839/Medall-n-de-Lomo-de-Cerdo-San-Fernando-x-kg-1-168799.jpg?v=637907511761000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 39.9,
+         "ListPrice": 39.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9964",
+    "productName": "Panceta de Cerdo en Tiras Sin Piel y con Hueso x kg",
+    "brand": "Genérico",
+    "linkText": "panceta-de-cerdo-en-tiras-sin-piel-y-con-hueso-x-kg-2",
+    "link": "/panceta-de-cerdo-en-tiras-sin-piel-y-con-hueso-x-kg-2/p",
+    "productReference": "490121",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Costillar/"
+    ],
+    "items": [
+     {
+      "itemId": "9977",
+      "name": "Panceta de Cerdo en Tiras Sin Piel y con Hueso x kg",
+      "measurementUnit": "kg",
+      "ean": "2511160000000",
+      "unitMultiplier": 2.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/839624/490121-01-27735.jpg?v=639186969832170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 33.9,
+         "ListPrice": 33.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572922",
+    "productName": "Chuleta de Brazuelo de Cerdo sin Piel Porcionado x kg",
+    "brand": "Genérico",
+    "linkText": "chuleta-de-brazuelo-de-cerdo-sin-piel-porcionado-x-kg-2",
+    "link": "/chuleta-de-brazuelo-de-cerdo-sin-piel-porcionado-x-kg-2/p",
+    "productReference": "521172",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Pierna y Brazuelo/"
+    ],
+    "items": [
+     {
+      "itemId": "39170703",
+      "name": "Chuleta de Brazuelo de Cerdo sin Piel Porcionado x kg",
+      "measurementUnit": "kg",
+      "ean": "2519110000001",
+      "unitMultiplier": 0.25,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692966/Chuleta-de-Brazuelo-de-Cerdo-sin-Piel-Porcionado-x-kg-1-116873.jpg?v=638448465825730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1079480",
+    "productName": "Bondiola Duroc Redondos x kg",
+    "brand": "Redondos",
+    "linkText": "bondiola-duroc-redondos-x-kg-1029352",
+    "link": "/bondiola-duroc-redondos-x-kg-1029352/p",
+    "productReference": "1029352",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39320150",
+      "name": "Bondiola Duroc Redondos x kg",
+      "measurementUnit": "kg",
+      "ean": "2561400000000",
+      "unitMultiplier": 0.96,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/807326/Bondiola-Duroc-Redondos-x-kg-1-351706221.jpg?v=639016005957930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 40.9,
+         "ListPrice": 40.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1749",
+    "productName": "Chuleta de Cerdo Ahumada Kassler Zimmermann x kg",
+    "brand": "Zimmermann",
+    "linkText": "chuleta-de-cerdo-ahumada-kassler-zimmermann-x-kg-197628-2",
+    "link": "/chuleta-de-cerdo-ahumada-kassler-zimmermann-x-kg-197628-2/p",
+    "productReference": "197628",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Ahumados/"
+    ],
+    "items": [
+     {
+      "itemId": "1749",
+      "name": "Chuleta de Cerdo Ahumada Kassler Zimmermann x kg",
+      "measurementUnit": "kg",
+      "ean": "2522120000008",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/542441/197628-01-7273.jpg?v=637874791357570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 43.9,
+         "ListPrice": 43.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "938126",
+    "productName": "Bife de Lomo de Cerdo x kg",
+    "brand": "San Fernando",
+    "linkText": "bife-de-lomo-de-cerdo-x-kg-2-2",
+    "link": "/bife-de-lomo-de-cerdo-x-kg-2-2/p",
+    "productReference": "477691",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39178828",
+      "name": "Bife de Lomo de Cerdo x kg",
+      "measurementUnit": "kg",
+      "ean": "2525950000002",
+      "unitMultiplier": 1.96,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/539987/Bife-de-Lomo-de-Cerdo-x-kg-1-37805.jpg?v=637866369643530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 37.2,
+         "ListPrice": 37.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "570975",
+    "productName": "Enrollado de Bondiola San Fernando x Kg",
+    "brand": "San Fernando",
+    "linkText": "enrollado-de-bondiola-san-fernando-x-kg-2",
+    "link": "/enrollado-de-bondiola-san-fernando-x-kg-2/p",
+    "productReference": "477673",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Lomos/"
+    ],
+    "items": [
+     {
+      "itemId": "39168746",
+      "name": "Enrollado de Bondiola San Fernando x Kg",
+      "measurementUnit": "kg",
+      "ean": "2519920000000",
+      "unitMultiplier": 1.06,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/868317/Enrollado-de-Bondiola-San-Fernando-x-Kg-1-37801.jpg?v=639322834643700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 32.2,
+         "ListPrice": 32.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572921",
+    "productName": "Chuleta de Pierna de Cerdo Sin Piel Porcionado x Kg",
+    "brand": "Genérico",
+    "linkText": "chuleta-de-pierna-de-cerdo-sin-piel-porcionado-x-kg-2",
+    "link": "/chuleta-de-pierna-de-cerdo-sin-piel-porcionado-x-kg-2/p",
+    "productReference": "390743",
+    "categories": [
+     "/Carnes, Aves y Pescados/Cerdo/Pierna y Brazuelo/"
+    ],
+    "items": [
+     {
+      "itemId": "39170702",
+      "name": "Chuleta de Pierna de Cerdo Sin Piel Porcionado x Kg",
+      "measurementUnit": "kg",
+      "ean": "2523290000003",
+      "unitMultiplier": 3,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/692964/Chuleta-de-Pierna-de-Cerdo-Sin-Piel-Porcionado-x-Kg-1-116867.jpg?v=638448465817600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 22.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

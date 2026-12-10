@@ -1,0 +1,951 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=limon&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T17:24:42.071Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1033898",
+    "productName": "Teja de Limón Helena 30g",
+    "brand": "Helena",
+    "linkText": "teja-de-limon-helena-30g-998827-2",
+    "link": "/teja-de-limon-helena-30g-998827-2/p",
+    "productReference": "998827",
+    "categories": [
+     "/Panadería y Pastelería/Confitería/Tejas y Chocotejas/"
+    ],
+    "items": [
+     {
+      "itemId": "39269666",
+      "name": "Teja de Limón Helena 30g",
+      "measurementUnit": "un",
+      "ean": "2050044260784",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/653027/Teja-de-Lim-n-Helena-30g-1-351656385.jpg?v=638288409680430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.5,
+         "ListPrice": 6.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2821",
+    "productName": "Limón x kg",
+    "brand": "Genérico",
+    "linkText": "lim-n-x-kg-4029",
+    "link": "/lim-n-x-kg-4029/p",
+    "productReference": "4029",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2823",
+      "name": "Limón x kg",
+      "measurementUnit": "kg",
+      "ean": "2540880000007",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/652066/frontal-3109.jpg?v=638284197763770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.49,
+         "ListPrice": 5.49,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "2915",
+    "productName": "Limón Tahíti x kg",
+    "brand": "Genérico",
+    "linkText": "limon-tahiti-x-kg-72923",
+    "link": "/limon-tahiti-x-kg-72923/p",
+    "productReference": "72923",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Limones/"
+    ],
+    "items": [
+     {
+      "itemId": "2917",
+      "name": "Limón Tahíti x kg",
+      "measurementUnit": "kg",
+      "ean": "2545300000001",
+      "unitMultiplier": 0.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724115/72923-1.jpg?v=638620987704030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.89,
+         "ListPrice": 5.89,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "14062",
+    "productName": "Limón Dulce x kg",
+    "brand": "Genérico",
+    "linkText": "limon-dulce-x-kg-4096",
+    "link": "/limon-dulce-x-kg-4096/p",
+    "productReference": "4096",
+    "categories": [
+     "/Frutas y Verduras/Frutas/Frutas Nativas y Exóticas/"
+    ],
+    "items": [
+     {
+      "itemId": "14074",
+      "name": "Limón Dulce x kg",
+      "measurementUnit": "kg",
+      "ean": "2541160000007",
+      "unitMultiplier": 0.2,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/472566/Lim-n-Dulce-x-kg-1-83202.jpg?v=637674867245530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.99,
+         "ListPrice": 12.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11940",
+    "productName": "Free Tea Limon Light Six Pack Botella 450 ml c u",
+    "brand": "Free Tea",
+    "linkText": "free-tea-limon-light-six-pack-botella-450-ml-c-u-541777001",
+    "link": "/free-tea-limon-light-six-pack-botella-450-ml-c-u-541777001/p",
+    "productReference": "541777001",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Té Helado/"
+    ],
+    "items": [
+     {
+      "itemId": "11952",
+      "name": "Free Tea Limon Light Six Pack Botella 450 ml c u",
+      "measurementUnit": "un",
+      "ean": "7750670012362",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724682/541777001-01-42612.jpg?v=638621159634330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.2,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11941",
+    "productName": "Free Tea Limon Six Pack Botella 450 ml c u",
+    "brand": "Free Tea",
+    "linkText": "free-tea-limon-six-pack-botella-450-ml-c-u-541777002",
+    "link": "/free-tea-limon-six-pack-botella-450-ml-c-u-541777002/p",
+    "productReference": "541777002",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Té Helado/"
+    ],
+    "items": [
+     {
+      "itemId": "11953",
+      "name": "Free Tea Limon Six Pack Botella 450 ml c u",
+      "measurementUnit": "un",
+      "ean": "7750670012355",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724683/541777002-01-42613.jpg?v=638621159638700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.2,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9950",
+    "productName": "Free Tea Limon 450ml",
+    "brand": "Free Tea",
+    "linkText": "free-tea-limon-450ml-541774002",
+    "link": "/free-tea-limon-450ml-541774002/p",
+    "productReference": "541774002",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Té Helado/"
+    ],
+    "items": [
+     {
+      "itemId": "9962",
+      "name": "Free Tea Limon Frasco Vidrio 450 ml",
+      "measurementUnit": "un",
+      "ean": "7750670012164",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724678/541774002-01-27712.jpg?v=638621159620170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9949",
+    "productName": "Free Tea Limon Light 450ml",
+    "brand": "Free Tea",
+    "linkText": "free-tea-limon-light-450ml-541774001",
+    "link": "/free-tea-limon-light-450ml-541774001/p",
+    "productReference": "541774001",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Té Helado/"
+    ],
+    "items": [
+     {
+      "itemId": "9961",
+      "name": "Free Tea Limon Light Frasco Vidrio 450 ml",
+      "measurementUnit": "un",
+      "ean": "7750670012171",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724677/541774001-01-27711.jpg?v=638621159617200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1044036",
+    "productName": "YOG. GRIEGO PIE DE LIMON LAIVE VASO 115G",
+    "brand": "Laive",
+    "linkText": "yog-griego-pie-de-limon-laive-vaso-115g",
+    "link": "/yog-griego-pie-de-limon-laive-vaso-115g/p",
+    "productReference": "1011357",
+    "categories": [
+     "/Lácteos/Yogures/Yogurt Probiótico y  Funcional/"
+    ],
+    "items": [
+     {
+      "itemId": "39279690",
+      "name": "YOG. GRIEGO PIE DE LIMON LAIVE VASO 115G",
+      "measurementUnit": "un",
+      "ean": "7750151008624",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/688961/YOG-GRIEGO-PIE-DE-LIMON-LAIVE-VASO-115G-1-351668986.jpg?v=638427513836570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12238",
+    "productName": "Agua Socosani Saborizada Limon Botella 500 ml",
+    "brand": "Socosani",
+    "linkText": "agua-socosani-saborizada-limon-botella-500-ml-550533001",
+    "link": "/agua-socosani-saborizada-limon-botella-500-ml-550533001/p",
+    "productReference": "550533001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Saborizada/"
+    ],
+    "items": [
+     {
+      "itemId": "12250",
+      "name": "Agua Socosani Saborizada Limon Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "7755224283762",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/252218/Agua-Socosani-Saborizada-Limon-Botella-500-ml-1-46213.jpg?v=636754932568500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2,
+         "ListPrice": 2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10398",
+    "productName": "Té Negro Free Tea Limon Botella 500ml",
+    "brand": "Free Tea",
+    "linkText": "t-negro-free-tea-limon-botella-500ml-548933001",
+    "link": "/t-negro-free-tea-limon-botella-500ml-548933001/p",
+    "productReference": "548933001",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Té Helado/"
+    ],
+    "items": [
+     {
+      "itemId": "10410",
+      "name": "Té Negro Free Tea Limon Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "7750670012492",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724680/548933001-01-32031.jpg?v=638621159627030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.8,
+         "ListPrice": 2.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3115",
+    "productName": "Marshmellows Mr. Mallo Limones Bolsa 100 g",
+    "brand": "Mr. Mallo",
+    "linkText": "marshmellows-mr-mallo-limones-bolsa-100-g-381906",
+    "link": "/marshmellows-mr-mallo-limones-bolsa-100-g-381906/p",
+    "productReference": "381906",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Marshmellows, Gomas y Chicles/"
+    ],
+    "items": [
+     {
+      "itemId": "3117",
+      "name": "Marshmellows Mr. Mallo Limones Bolsa 100 g",
+      "measurementUnit": "un",
+      "ean": "8437008252070",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/208239/381906-01-8256.jpg?v=636541454498200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083237",
+    "productName": "Exprimidor de Limon Verde Press",
+    "brand": "Press",
+    "linkText": "exprimidor-de-limon-verde-press-1041707",
+    "link": "/exprimidor-de-limon-verde-press-1041707/p",
+    "productReference": "1041707",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39318780",
+      "name": "Exprimidor de Limon Verde Press",
+      "measurementUnit": "un",
+      "ean": "2050044409657",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/786723/Exprimidor-de-Limon-Verde-Press-1-351697972.jpg?v=638913631094970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.99,
+         "ListPrice": 28.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1042893",
+    "productName": "Exprimidor Krea de Limones Ristras",
+    "brand": "Krea",
+    "linkText": "exprimidor-krea-de-limones-ristras-995149-2",
+    "link": "/exprimidor-krea-de-limones-ristras-995149-2/p",
+    "productReference": "995149",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39278549",
+      "name": "Exprimidor Krea de Limones Ristras",
+      "measurementUnit": "un",
+      "ean": "7800155295688",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/700696/Exprimidor-Krea-de-Limones-Ristras-1-351652895.jpg?v=638490805914970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 24.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1096022",
+    "productName": "Exprimidor de Limon Press Amarillo Loza 100g",
+    "brand": "Krea",
+    "linkText": "e-primidor-de-limon-press-amarillo-loza-100g-1054362",
+    "link": "/e-primidor-de-limon-press-amarillo-loza-100g-1054362/p",
+    "productReference": "1054362",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39331582",
+      "name": "Exprimidor de Limon Press Amarillo Loza 100g",
+      "measurementUnit": "un",
+      "ean": "801288752106",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/860649/Exprimidor-de-Limon-Press-Amarillo-Exprimidor-de-Limon-Press-Amarillo-1-351710287.jpg?v=639299289980500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 28.99,
+         "ListPrice": 28.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1082202",
+    "productName": "Exprimidor de Limon  Baker Secret",
+    "brand": "Krea",
+    "linkText": "exprimidor-de-limon-baker-secret-1040793",
+    "link": "/exprimidor-de-limon-baker-secret-1040793/p",
+    "productReference": "1040793",
+    "categories": [
+     "/Hogar y Bazar/Cocina/Utensilios de Cocina/"
+    ],
+    "items": [
+     {
+      "itemId": "39317753",
+      "name": "Exprimidor de Limon  Baker Secret",
+      "measurementUnit": "un",
+      "ean": "6935780152288",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/794578/Exprimidor-de-Limon-Baker-Secret-1-351696970.jpg?v=638961682106170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 16.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "42",
+    "productName": "Gaseosa Sprite Lima Limón Botella 3L",
+    "brand": "Sprite",
+    "linkText": "gaseosa-sprite-lima-limon-botella-3l-159727",
+    "link": "/gaseosa-sprite-lima-limon-botella-3l-159727/p",
+    "productReference": "159727",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "42",
+      "name": "Gaseosa Sprite Lima Limón Botella 3L",
+      "measurementUnit": "un",
+      "ean": "7750182000222",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694303/159727-01-4816.jpg?v=638458833869000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8286",
+    "productName": "Gelatina Sabor Limón Diet Universal 19g",
+    "brand": "Universal",
+    "linkText": "gelatina-sabor-limon-diet-universal-19g-70841002",
+    "link": "/gelatina-sabor-limon-diet-universal-19g-70841002/p",
+    "productReference": "70841002",
+    "categories": [
+     "/Abarrotes/Repostería/Gelatinas y Mazamorras/"
+    ],
+    "items": [
+     {
+      "itemId": "8288",
+      "name": "Gelatina Sabor Limón Diet Universal 19g",
+      "measurementUnit": "un",
+      "ean": "7752230867450",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/711354/frontal-141.jpg?v=638538106015630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 3.9,
+         "ListPrice": 3.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1085234",
+    "productName": "Agua Gasificada con Antioxidantes Cielo Sabor Limón Botella 600ml",
+    "brand": "Cielo",
+    "linkText": "agua-gasificada-con-antioxidantes-cielo-sabor-lim-n-botella-600ml-1043408001",
+    "link": "/agua-gasificada-con-antioxidantes-cielo-sabor-lim-n-botella-600ml-1043408001/p",
+    "productReference": "1043408001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua con Gas/"
+    ],
+    "items": [
+     {
+      "itemId": "39321783",
+      "name": "Agua Gasificada con Antioxidantes Cielo Sabor Limón Botella 600ml",
+      "measurementUnit": "un",
+      "ean": "7750670020909",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/776686/BEB-CIELO-C-G-600ML-LIMON-1-351700902.jpg?v=638870421627370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 1.9,
+         "ListPrice": 1.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563590",
+    "productName": "Bebida en Polvo Clight Sin Calorías Sabor Limón 14g",
+    "brand": "Clight",
+    "linkText": "bebida-en-polvo-clight-sin-calorias-sabor-limon-14g-888058003",
+    "link": "/bebida-en-polvo-clight-sin-calorias-sabor-limon-14g-888058003/p",
+    "productReference": "888058003",
+    "categories": [
+     "/Aguas y Bebidas/Jugos y otras bebidas/Refrescos Preparados e Instantáneos/"
+    ],
+    "items": [
+     {
+      "itemId": "39161411",
+      "name": "Bebida en Polvo Clight Sin Calorías Sabor Limón 14g",
+      "measurementUnit": "un",
+      "ean": "7622210098498",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/402052/Refresco-Instant-neo-Lim-n-Clight-Sobre-Doble-14-g-1-163092187.jpg?v=637455692250730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.7,
+         "ListPrice": 2.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1064017",
+    "productName": "Sixpack Gaseosa Sprite Lima Limón Botella 500ml",
+    "brand": "Sprite",
+    "linkText": "sixpack-gaseosa-sprite-lima-limon-botella-500ml",
+    "link": "/sixpack-gaseosa-sprite-lima-limon-botella-500ml/p",
+    "productReference": "1024817",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "39299516",
+      "name": "Sixpack Gaseosa Sprite Lima Limón Botella 500ml",
+      "measurementUnit": "un",
+      "ean": "2050044359051",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/724015/Sixpack-Gaseosa-Sprite-Lima-Lim-n-Botella-500ml-1-351682150.jpg?v=638617056070400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 16.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "29783",
+    "productName": "Gaseosa Sprite Lima Limón Botella 2.25L",
+    "brand": "Sprite",
+    "linkText": "gaseosa-sprite-lima-limon-botella-2-25l-66880",
+    "link": "/gaseosa-sprite-lima-limon-botella-2-25l-66880/p",
+    "productReference": "66880",
+    "categories": [
+     "/Aguas y Bebidas/Gaseosas/Gaseosas Regulares/"
+    ],
+    "items": [
+     {
+      "itemId": "29062",
+      "name": "Gaseosa Sprite Lima Limón Botella 2.25L",
+      "measurementUnit": "un",
+      "ean": "7750182187848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/694307/Gaseosa-Sprite-Lima-Lim-n-Botella-2-25L-1-74283.jpg?v=638458833883930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.2,
+         "ListPrice": 6.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Bebibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1048635",
+    "productName": "Sixpack Bebida San Luis Sabor Limón Botella 625ml",
+    "brand": "San Luis",
+    "linkText": "sixpack-bebida-san-luis-sabor-limon-botella-625ml-1014622001",
+    "link": "/sixpack-bebida-san-luis-sabor-limon-botella-625ml-1014622001/p",
+    "productReference": "1014622001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Saborizada/"
+    ],
+    "items": [
+     {
+      "itemId": "39284515",
+      "name": "Sixpack Bebida San Luis Sabor Limón Botella 625ml",
+      "measurementUnit": "un",
+      "ean": "7750182008037",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/732615/1014622001-1.jpg?v=638654678975530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.98,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1039622",
+    "productName": "Bebida de Agua San Luis Sabor Limón Botella 1.5L",
+    "brand": "San Luis",
+    "linkText": "bebida-de-agua-san-luis-sabor-lim-n-botella-1-5l-1004434001",
+    "link": "/bebida-de-agua-san-luis-sabor-lim-n-botella-1-5l-1004434001/p",
+    "productReference": "1004434001",
+    "categories": [
+     "/Aguas y Bebidas/Aguas/Agua Saborizada/"
+    ],
+    "items": [
+     {
+      "itemId": "39275291",
+      "name": "Bebida de Agua San Luis Sabor Limón Botella 1.5L",
+      "measurementUnit": "un",
+      "ean": "7750182007962",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/757879/Bebida-de-Agua-San-Luis-Sabor-Lim-n-Botella-1-5L-1-351662060.jpg?v=638768362926470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
