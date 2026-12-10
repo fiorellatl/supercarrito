@@ -928,6 +928,8 @@ nav,
 .sc-listo-pasos li::before { content: counter(paso); grid-row: 1 / span 2; align-self: start; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #141414; display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; }
 .sc-listo-pasos li > span { grid-column: 2; padding-top: 3px; }
 .sc-listo-pasos li small { grid-column: 2; font-size: 13px; text-wrap: pretty; color: #C8321F; font-weight: 500; }
+.sc-listo-pasos li small.sc-listo-ojo { color: #5F5B55; font-weight: 400; line-height: 1.45; margin-top: 2px; }
+.sc-listo-ojo a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
 .sc-listo-yapa { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
 .sc-listo-yapa p { margin: 0; flex: 1; background: #FFD23F; color: #141414; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
 .sc-listo-gastos { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid #E2E1DB; border-radius: 16px; padding: 14px 16px; font: inherit; color: #141414; cursor: pointer; min-height: 44px; }
