@@ -193,7 +193,17 @@ export default function CarritoListo({
         <section className="sc-listo-tarjeta">
           <h2>En {e.cadena} te falta</h2>
           <ol className="sc-listo-pasos">
-            <li><span>Entra con tu cuenta.</span></li>
+            {/* Al entrar, la tienda junta este carrito con el que la cuenta ya
+                tenía guardado (Fiore, 2026-12-10: limpiando lo viejo borró el
+                queso de hoy). No podemos vaciar ni separar su carrito desde
+                aquí: se avisa con las palabras de Fiore. */}
+            <li>
+              <span>Entra con tu cuenta.</span>
+              <small className="sc-listo-ojo">
+                Puede que haya otros productos guardados en tu carrito de {e.cadena}, agregados antes. Si no los
+                borras, aparecerán junto a esta nueva lista.
+              </small>
+            </li>
             {e.tienda && (
               <li>
                 <span>
