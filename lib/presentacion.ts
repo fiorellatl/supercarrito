@@ -103,3 +103,39 @@ export function masBarataPorMedida(opciones: ProductoWong[]): string | undefined
   if (Math.abs(mismas[0].c.valor - mismas[1].c.valor) < 0.005) return undefined;
   return mismas[0].o.sku;
 }
+
+// Lo que distingue una opción de las demás (cuadrícula de elegir, PO 2026-12-10).
+// Si la familia escribió «yogurt laive griego», las seis opciones dicen eso
+// mismo: lo que cambia es «Frutos rojos» o «Batido natural · botella». Se
+// quitan del nombre las palabras pedidas, la marca y el tamaño (que ya se ven
+// aparte). Es solo cómo se muestra: el nombre entero sigue en la tarjeta para
+// lectores de pantalla y al tocarla. Si no queda nada, va el nombre entero.
+const TAMANO_EN_NOMBRE =
+  /\b\d+(?:[.,]\d+)?\s*(?:kg|kilos?|g|gr|grs|gramos|ml|l|lt|lts|litros?|un|und|unid|unidades)\b(?:\s*(?:x|×)\s*\d+)?|\b(?:x|×)\s*\d+\s*(?:un|und|unid|unidades)?\b/gi;
+const sinTilde = (x: string) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+export function loQueLaDistingue(nombre: string | undefined, pedido: string, marca?: string): string | undefined {
+  if (!nombre) return undefined;
+  const fuera = new Set(
+    `${pedido} ${marca ?? ""}`
+      .split(/[\s,.;:()]+/)
+      .map(sinTilde)
+      .filter((p) => p.length > 1)
+      .flatMap((p) => [p, p.replace(/e?s$/, "")]),
+  );
+  const quedan = nombre
+    .replace(TAMANO_EN_NOMBRE, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .filter((p) => {
+      const w = sinTilde(p).replace(/[^a-z0-9ñ]/g, "");
+      return w && !fuera.has(w) && !fuera.has(w.replace(/e?s$/, ""));
+    });
+  // Conectores sueltos al borde («de», «con») no dicen nada.
+  const conector = /^(de|del|con|en|y|para|la|el|x)$/i;
+  while (quedan.length && conector.test(quedan[0])) quedan.shift();
+  while (quedan.length && conector.test(quedan[quedan.length - 1])) quedan.pop();
+  const texto = quedan.join(" ").trim();
+  if (texto.length < 3) return nombre;
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
