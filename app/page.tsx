@@ -1649,6 +1649,28 @@ export default function App() {
     ofrecerCuenta();
   }
 
+  // Guardar el carrito que ya cruzó al supermercado (PO, 2026-12-10). No es lo
+  // que queda en Mi lista (eso ya no lo trae): son las líneas de la compra, con
+  // el producto elegido y su cantidad. Una lista por carrito: volver a
+  // guardarlo solo le cambia el nombre.
+  function guardarCarrito(compra: CompraCerrada, nombre: string) {
+    const previa = listas.find((x) => x.desdeCompra === compra.ts);
+    const lista: ListaGuardada = {
+      id: previa?.id ?? `l${compra.ts}`,
+      nombre,
+      creada: previa?.creada ?? Date.now(),
+      desdeCompra: compra.ts,
+      lineas: compra.lineas.map((l) => ({
+        nombre: l.nombre,
+        ...(l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad ?? ("un" as const) } : {}),
+        activa: true,
+      })),
+    };
+    cambiarListas((ls) => [lista, ...ls.filter((x) => x.id !== lista.id)]);
+    setAviso({ texto: previa ? `Ahora se llama «${nombre}».` : `Guardé «${nombre}». La encuentras en Compras.` });
+    if (!previa) ofrecerCuenta();
+  }
+
   function responderCantidad(ingrediente: string, cantidad: number) {
     setItems((xs) =>
       (xs ?? []).map((it) => (it.ingrediente === ingrediente ? { ...it, cantidadElegida: cantidad } : it))
@@ -3321,6 +3343,9 @@ export default function App() {
               onCopiar={() => copiarTexto(entregado.url)}
               onLista={() => ir("lista")}
               onGastos={() => ir("casa")}
+              guardada={listas.find((l) => l.desdeCompra === entregado.compra.ts)?.nombre}
+              nombreSugerido={listas.find((x) => x.id === listaActualId)?.nombre}
+              onGuardar={(nombre) => guardarCarrito(entregado.compra, nombre)}
             />
           }
         />
