@@ -1,0 +1,9 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:19.879Z",
+ "cuerpo": {
+  "redirect": "/panaderia-y-pasteleria/pan-envasado/pan-de-molde",
+  "products": []
+ }
+}

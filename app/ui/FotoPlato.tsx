@@ -1,5 +1,5 @@
 // La foto del plato con su crédito debajo: autor y licencia siempre a la vista,
-// como piden las licencias libres de Wikimedia Commons.
+// como piden las licencias libres (Wikimedia Commons o Flickr).
 
 import type { FotoPlato as Foto } from "@/lib/fotos-platos";
 import { color } from "@/app/ui/sistema";
@@ -10,6 +10,9 @@ export function Miniatura({ foto, px }: { foto: Foto; px: number }) {
     <img src={foto.foto.replace("/platos/", "/platos/mini/")} alt="" width={px} height={px} loading="lazy" decoding="async" style={{ width: px, height: px, objectFit: "cover", borderRadius: 12, display: "block" }} />
   );
 }
+
+// El nombre del sitio de donde viene la foto, para el crédito.
+const sitio = (pagina: string | null) => (pagina?.includes("flickr.com") ? "Flickr" : "Wikimedia Commons");
 
 export default function FotoPlato({ foto, nombre }: { foto: Foto; nombre: string }) {
   return (
@@ -30,7 +33,7 @@ export default function FotoPlato({ foto, nombre }: { foto: Foto; nombre: string
           foto.licencia
         )}{" "}
         ·{" "}
-        {foto.pagina ? <a href={foto.pagina} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Wikimedia Commons</a> : "Wikimedia Commons"}
+        {foto.pagina ? <a href={foto.pagina} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{sitio(foto.pagina)}</a> : sitio(null)}
       </figcaption>
       )}
     </figure>

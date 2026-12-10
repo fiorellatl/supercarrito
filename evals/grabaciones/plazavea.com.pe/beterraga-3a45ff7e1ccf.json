@@ -1,0 +1,9 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=beterraga&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:19.150Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:77/818/836&ft=beterragas",
+  "products": []
+ }
+}

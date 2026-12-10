@@ -547,6 +547,245 @@
         "contexto"
       ],
       "por_que": "Una opción que nadie eligió también es dato; «Listasa» no se junta con «Listaza» porque cómo lo escriben es lo que mide la prueba del nombre."
+    },
+    {
+      "id": "Q-016",
+      "titulo": "Solo se cuenta en la web publicada",
+      "entrada": {
+        "funcion": "seCuenta",
+        "args": [
+          "listaza.netlify.app",
+          false
+        ]
+      },
+      "esperado": {
+        "valor": true
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Contar es para personas reales en la web de verdad."
+    },
+    {
+      "id": "Q-017",
+      "titulo": "Una vista previa de un PR no se cuenta",
+      "entrada": {
+        "funcion": "seCuenta",
+        "args": [
+          "deploy-preview-70--listaza.netlify.app",
+          false
+        ]
+      },
+      "esperado": {
+        "valor": false
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Del 5 al 8 dic, 49 de 53 «celulares» solo abrieron: eran vistas previas y capturas."
+    },
+    {
+      "id": "Q-018",
+      "titulo": "Un navegador automático no se cuenta, ni en la web publicada",
+      "entrada": {
+        "funcion": "seCuenta",
+        "args": [
+          "listaza.netlify.app",
+          true
+        ]
+      },
+      "esperado": {
+        "valor": false
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Las capturas y los robots no son familias."
+    },
+    {
+      "id": "Q-019",
+      "titulo": "En local no se cuenta",
+      "entrada": {
+        "funcion": "seCuenta",
+        "args": [
+          "localhost",
+          false
+        ]
+      },
+      "esperado": {
+        "valor": false
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-020",
+      "titulo": "«No lo encontré» viaja en minúsculas y sin espacios de más",
+      "entrada": {
+        "funcion": "noEncontradoViaja",
+        "args": [
+          "  Hotdog   Otto Kunz "
+        ]
+      },
+      "esperado": {
+        "valor": "hotdog otto kunz"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-021",
+      "titulo": "Un teléfono o un correo pegado no viaja",
+      "entrada": {
+        "funcion": "noEncontradoViaja",
+        "args": [
+          "llamar a 987 654 321 o a ana@gmail.com"
+        ]
+      },
+      "esperado": {
+        "valor": "llamar a o a"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Lo que se guarda no debe poder decir quién lo escribió."
+    },
+    {
+      "id": "Q-022",
+      "titulo": "«No lo encontré» viaja recortado a 60 letras",
+      "entrada": {
+        "funcion": "noEncontradoViaja",
+        "args": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      },
+      "esperado": {
+        "valor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-023",
+      "titulo": "Lo dictado se cuenta como voz",
+      "entrada": {
+        "funcion": "pasoDeOrigen",
+        "args": [
+          "dictada"
+        ]
+      },
+      "esperado": {
+        "valor": "anoto_voz"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-024",
+      "titulo": "Lo pegado de WhatsApp se cuenta como pegado",
+      "entrada": {
+        "funcion": "pasoDeOrigen",
+        "args": [
+          "pegada"
+        ]
+      },
+      "esperado": {
+        "valor": "anoto_pego"
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
+    },
+    {
+      "id": "Q-025",
+      "titulo": "El embudo dice cuántos de cada 100 llegan y el detalle de cada etapa",
+      "entrada": {
+        "funcion": "embudo",
+        "args": [
+          {
+            "abrio": 40,
+            "llego_enlace": 5,
+            "anoto": 20,
+            "anoto_pego": 12,
+            "anoto_voz": 3,
+            "direccion": 15,
+            "precios": 12,
+            "no_encontro": 4,
+            "comparo": 8,
+            "carrito": 4,
+            "cierre_todo": 2,
+            "cierre_falto": 1,
+            "volvio": 3
+          }
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "abrio | 40 | 100 | por una lista que le pasaron 5",
+          "anoto | 20 | 50 | pegó un WhatsApp 12 · dictó 3",
+          "direccion | 15 | 38 | ",
+          "precios | 12 | 30 | le salió «no lo encontré» 4",
+          "comparo | 8 | 20 | ",
+          "carrito | 4 | 10 | ",
+          "cierre_todo | 3 | 8 | llegó todo 2 · faltó algo 1",
+          "volvio | 3 | 8 | "
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Cada número se explica: personas y de cada 100 que abrieron."
+    },
+    {
+      "id": "Q-026",
+      "titulo": "Sin nadie que abrió, el embudo no inventa porcentajes",
+      "entrada": {
+        "funcion": "embudo",
+        "args": [
+          {}
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "abrio | 0 |  | ",
+          "anoto | 0 |  | ",
+          "direccion | 0 |  | ",
+          "precios | 0 |  | ",
+          "comparo | 0 |  | ",
+          "carrito | 0 |  | ",
+          "cierre_todo | 0 |  | ",
+          "volvio | 0 |  | "
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ]
     }
   ]
 }

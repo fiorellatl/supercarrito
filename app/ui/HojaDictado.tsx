@@ -455,11 +455,10 @@ function FilaDictada({ f, onCambiar, onSeparar }: { f: Fila; onCambiar: (c: Part
             <Opcion activa={f.decision === "dejar"} onClick={() => onCambiar({ decision: "dejar" })}>
               Dejar como está
             </Opcion>
-            {!puedeSumar(p) && (
-              <Opcion activa={f.decision === "agregar"} onClick={() => onCambiar({ decision: "agregar" })}>
-                Agregar aparte
-              </Opcion>
-            )}
+            {/* Otro sabor o tamaño del mismo producto va en su propio renglón (PR 68). */}
+            <Opcion activa={f.decision === "agregar"} onClick={() => onCambiar({ decision: "agregar" })}>
+              Agregar aparte
+            </Opcion>
           </div>
         </div>
       )}

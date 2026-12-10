@@ -522,8 +522,13 @@ function seParece(consulta: string, p: ProductoWong): boolean {
 // primera búsqueda no trajo nada parecido, así que no cuestan en lo demás.
 // Solo las que nombran lo mismo («curitas» → «apósitos» traía un pañal multiuso).
 const OTRA_PALABRA: Record<string, string> = { comida: "alimento", chancho: "cerdo", manteca: "mantequilla" };
+// Lo mismo con otro nombre, frase entera: si la tienda no vende «hot dog» con
+// ese nombre, se le pregunta por «salchicha» (Flora y Fauna, 2026-12-08).
+const OTRA_FRASE: Record<string, string> = { "hot dog": "salchicha" };
 function reescrituras(texto: string): string[] {
   const base = terminoDeBusqueda(texto).toLowerCase().trim();
+  const frase = OTRA_FRASE[limpiar(base)];
+  if (frase) return [frase];
   const conPara = base.replace(/\bde\b/g, "para");
   const palabras = (t: string) =>
     t.split(/\s+/).map((w) => OTRA_PALABRA[limpiar(w)] ?? w).join(" ");
@@ -738,11 +743,51 @@ async function buscarMejor(
   return pSin > pCon ? sinSufijo : conSufijo;
 }
 
+// --- Como se dice en casa, como lo llama la tienda ---------------------------
+//
+// Alejandra escribió «hotdog» y no salió nada; con «salchicha» sí (2026-12-08).
+// Ninguna tienda entiende «hotdog» junto ni «chela», y «chela» hasta traía un
+// limpiador de pisos Chema. Se busca con el nombre de la tienda; la línea sigue
+// diciendo lo que escribió la familia. Configuración, no IA: una palabra nueva
+// se agrega aquí, con su porqué.
+const COMO_LO_LLAMA_LA_TIENDA: [RegExp, string][] = [
+  // Junto, con guion o en plural: las tiendas escriben «Hot Dog».
+  [/\bhot[\s-]?dogs?\b/gi, "hot dog"],
+  // «chela» es cerveza; la tienda daba Chema Clean.
+  [/\bchelas?\b/gi, "cerveza"],
+  // «papitas» son las papas fritas de bolsa. «papita amarilla» sigue siendo papa.
+  [/\bpapitas?\b(?!\s+(?:fritas?|amarillas?|blancas?|nativas?|huayro|canchan|perricholi|yungay|color|de\s+la\s+sierra))/gi, "papas fritas"],
+  [/\bpapitas?\s+fritas?\b/gi, "papas fritas"],
+  [/\bpapitas?\b(?=\s+(?:amarillas?|blancas?|nativas?|huayro|canchan|perricholi|yungay|color|de\s+la\s+sierra))/gi, "papa"],
+  // La leche de tarro es la evaporada: con «tarro» Wong no traía nada.
+  [/\b(?:leche\s+(?:de|en)\s+tarros?|tarros?\s+de\s+leche)\b/gi, "leche evaporada"],
+  // Plaza Vea escribe «Beterraga»; con «betarraga» traía semillas.
+  [/\bbetarragas?\b/gi, "beterraga"],
+  // «pancito» es pan: así entra por el pan francés primero (palabras de la casa).
+  [/\bpancitos?\b/gi, "pan"],
+];
+export function comoLoLlamaLaTienda(texto: string): string {
+  return COMO_LO_LLAMA_LA_TIENDA.reduce((t, [re, por]) => t.replace(re, por), texto);
+}
+
+async function buscarConAlternativa(
+  pedido: Pedido,
+  cadena: Cadena,
+  traza?: TrazaMatching
+): Promise<ItemCarrito> {
+  const dicho = comoLoLlamaLaTienda(pedido.producto);
+  if (dicho === pedido.producto) return buscarComoSeEscribio(pedido, cadena, traza);
+  const r = await buscarComoSeEscribio({ ...pedido, producto: dicho }, cadena, traza);
+  // La línea sigue con las palabras de la familia.
+  const suya = <T extends { ingrediente: string }>(c: T) => ({ ...c, ingrediente: pedido.producto });
+  return { ...suya(r), alternativas: r.alternativas?.map(suya) };
+}
+
 // "ají amarillo" no está en Wong -> probamos con "ají". "carne de res" -> "carne".
 // La traza es opcional y no cambia el resultado en absoluto: cuando existe, solo
 // se le añaden anotaciones. Así la instrumentación no puede alterar el matching
 // que se está observando.
-async function buscarConAlternativa(
+async function buscarComoSeEscribio(
   pedido: Pedido,
   cadena: Cadena,
   traza?: TrazaMatching
@@ -814,7 +859,9 @@ async function buscarConAlternativa(
     for (const otra of reescrituras(ingrediente)) {
       const r = await buscarEnWong(sinEnvase(otra), cadena);
       const suya = (c: ProductoWong) => ({ ...c, ingrediente: exacto.ingrediente });
-      const res = reordenarPorClase(ingrediente, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
+      // Con otra frase («salchicha» por «hot dog») se mide contra esa frase.
+      const contra = Object.values(OTRA_FRASE).includes(otra) ? otra : ingrediente;
+      const res = reordenarPorClase(contra, { ...suya(r), alternativas: r.alternativas?.map(suya) }, pedido);
       if (traza) traza.intentos.push(anotar("dicho de otra forma", otra, res));
       if (res.degradado) break;
       if (res.encontrado) {

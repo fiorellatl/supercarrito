@@ -1,0 +1,1497 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=leche%20evaporada&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:18.473Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "1031492",
+    "productName": "Leche Light Laive Sin Lactosa Botella 390g",
+    "brand": "Laive",
+    "linkText": "leche-light-laive-sin-lactosa-botella-390g-991941-2",
+    "link": "/leche-light-laive-sin-lactosa-botella-390g-991941-2/p",
+    "productReference": "991941",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39267234",
+      "name": "Leche Light Laive Sin Lactosa Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151008150",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859946/Leche-Light-Laive-Sin-Lactosa-Botella-390g-1-351650098.jpg?v=639294105667030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977437",
+    "productName": "Leche Reconstituida Gloria Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-lata-390g-975288",
+    "link": "/leche-reconstituida-gloria-lata-390g-975288/p",
+    "productReference": "975288",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39214339",
+      "name": "Leche Reconstituida Gloria Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034081",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812176/Leche-Reconstituida-Gloria-Lata-390g-1-349080305.jpg?v=639040953744970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572686",
+    "productName": "Leche Concentrada Sin Lactosa Laive Botella 400g",
+    "brand": "Laive",
+    "linkText": "leche-concentrada-sin-lactosa-laive-botella-390g-923851",
+    "link": "/leche-concentrada-sin-lactosa-laive-botella-390g-923851/p",
+    "productReference": "923851",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39170437",
+      "name": "Leche Concentrada Sin Lactosa Laive Botella 400g",
+      "measurementUnit": "un",
+      "ean": "7750151008945",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859943/Leche-Concentrada-Sin-Lactosa-Laive-Botella-400g-1-200983066.jpg?v=639294105653000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.8,
+         "ListPrice": 4.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1005844",
+    "productName": "Leche Reconstituida Gloria Light Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-light-lata-390g-976624",
+    "link": "/leche-reconstituida-gloria-light-lata-390g-976624/p",
+    "productReference": "976624",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39242892",
+      "name": "Leche Reconstituida Gloria Light Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271031110",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812178/Leche-Reconstituida-Gloria-Light-Lata-390g-1-351634399.jpg?v=639040953756270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977442",
+    "productName": "Leche para Diluir Laive Botella 390g",
+    "brand": "Laive",
+    "linkText": "leche-para-diluir-laive-botella-390g-975293",
+    "link": "/leche-para-diluir-laive-botella-390g-975293/p",
+    "productReference": "975293",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39214344",
+      "name": "Leche para Diluir Laive Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151008921",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859945/Leche-para-Diluir-Laive-Botella-390g-1-349080310.jpg?v=639294105662500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046254",
+    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113",
+    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013113/p",
+    "productReference": "1013113",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281894",
+      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034180",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/812179/Leche-Ultrafiltrada-Sin-Lactosa-Gloria-Zero-Lacto-Lata-390g-1-351671514.jpg?v=639040953762670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8406",
+    "productName": "Leche en Polvo Gloria Bolsa 96g",
+    "brand": "Gloria",
+    "linkText": "leche-en-polvo-gloria-bolsa-96g-373025",
+    "link": "/leche-en-polvo-gloria-bolsa-96g-373025/p",
+    "productReference": "373025",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8408",
+      "name": "Leche en Polvo Gloria Bolsa 96g",
+      "measurementUnit": "un",
+      "ean": "7751271003735",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859556/373025-1.png?v=639292495976430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1093461",
+    "productName": "Leche Light Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-light-gloria-zero-lacto-lata-390g-1051678",
+    "link": "/leche-light-gloria-zero-lacto-lata-390g-1051678/p",
+    "productReference": "1051678",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39329012",
+      "name": "Leche Light Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271038263",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/795378/Leche-Light-Gloria-Zero-Lacto-Lata-390g-1-351707977.jpg?v=638967729887670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108684",
+    "productName": "Leche Evaporada Bella Holandesa Lata 405g",
+    "brand": "Bella Holandesa",
+    "linkText": "leche-evaporada-bella-holandesa-lata-405g-1066917",
+    "link": "/leche-evaporada-bella-holandesa-lata-405g-1066917/p",
+    "productReference": "1066917",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39344237",
+      "name": "Leche Evaporada Bella Holandesa Lata 405g",
+      "measurementUnit": "un",
+      "ean": "8716200680936",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/828937/LECHE-EVAPORADA-BELLA-HOLANDESA-405G-1-351722620.jpg?v=639130165166970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8407",
+    "productName": "Leche en Polvo Gloria Lata 800 g",
+    "brand": "Gloria",
+    "linkText": "leche-en-polvo-gloria-lata-800-g",
+    "link": "/leche-en-polvo-gloria-lata-800-g/p",
+    "productReference": "400856",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8409",
+      "name": "Leche en Polvo Gloria Lata 800 g",
+      "measurementUnit": "un",
+      "ean": "7751271013109",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/341511/frontal-85.jpg?v=637140384560770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 45.2,
+         "ListPrice": 45.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1086752",
+    "productName": "Leche Reconstituida con Quinua Gloria 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-con-quinua-gloria-390g-1045148",
+    "link": "/leche-reconstituida-con-quinua-gloria-390g-1045148/p",
+    "productReference": "1045148",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39322298",
+      "name": "Leche Reconstituida con Quinua Gloria 390g",
+      "measurementUnit": "un",
+      "ean": "7751271037402",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/777450/LECHE-RECONSTITUIDA-GLORIA-QUINUA-390GR-1-351701420.jpg?v=638875283047600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1086755",
+    "productName": "Leche Reconstituida con Quinua , Kiwicha y Cañihua Gloria 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-con-quinua-kiwicha-y-ca-ihua-gloria-390g-1045149",
+    "link": "/leche-reconstituida-con-quinua-kiwicha-y-ca-ihua-gloria-390g-1045149/p",
+    "productReference": "1045149",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39322301",
+      "name": "Leche Reconstituida con Quinua , Kiwicha y Cañihua Gloria 390g",
+      "measurementUnit": "un",
+      "ean": "7751271037419",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/777451/LECHE-REC-QUIN-KIWIC-CANIHU-GLORIA-390GR-1-351701423.jpg?v=638875283050730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108024",
+    "productName": "Leche Gloria Niños Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-gloria-ni-os-lata-390g-1066091",
+    "link": "/leche-gloria-ni-os-lata-390g-1066091/p",
+    "productReference": "1066091",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39343578",
+      "name": "Leche Gloria Niños Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271038904",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/826165/LECHE-EVAP-MIEL-NI-OS-GLORIA-LATA-390GR-1-351722113.jpg?v=639112774413400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 4.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8415",
+    "productName": "Leche Reconstituida Gloria Niños Lata 390g",
+    "brand": "Gloria",
+    "linkText": "leche-reconstituida-gloria-ni-os-lata-390g-77783",
+    "link": "/leche-reconstituida-gloria-ni-os-lata-390g-77783/p",
+    "productReference": "77783",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8417",
+      "name": "Leche Reconstituida Gloria Niños Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271022361",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/710462/77783-1.jpg?v=638530274033200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.7,
+         "ListPrice": 4.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046256",
+    "productName": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 170g",
+    "brand": "Gloria",
+    "linkText": "leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-170g-1013115",
+    "link": "/leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-170g-1013115/p",
+    "productReference": "1013115",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281896",
+      "name": "Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 170g",
+      "measurementUnit": "un",
+      "ean": "7751271033640",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/693467/LECHE-GLORIA-ZERO-LACTO-170GR-1-351671516.jpg?v=638454622263530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8412",
+    "productName": "Leche Concentrada Laive Bolsa 390g",
+    "brand": "Laive",
+    "linkText": "leche-concentrada-laive-bolsa-390g-27801",
+    "link": "/leche-concentrada-laive-bolsa-390g-27801/p",
+    "productReference": "27801",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8414",
+      "name": "Leche Concentrada Laive Bolsa 390g",
+      "measurementUnit": "un",
+      "ean": "7750151601696",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/654145/27801-1.jpg?v=638294427481700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.6,
+         "ListPrice": 4.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "550101",
+    "productName": "Leche Evaporada Light Cuisine & Co Lata 410g",
+    "brand": "Cuisine & Co",
+    "linkText": "leche-evaporada-light-cuisine-co-lata-410g-767257",
+    "link": "/leche-evaporada-light-cuisine-co-lata-410g-767257/p",
+    "productReference": "767257",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "550101",
+      "name": "Leche Evaporada Light Cuisine & Co Lata 410g",
+      "measurementUnit": "un",
+      "ean": "7807910032236",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/739926/Leche-Evaporada-Light-Cuisine-Co-Lata-410g-1-66416540.jpg?v=638690386107530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.2,
+         "ListPrice": 4.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029512",
+    "productName": "Leche Reconstituida Gloria Niños Lata 170g",
+    "brand": "Gloria",
+    "linkText": "leche-gloria-ninos-x-170gr",
+    "link": "/leche-gloria-ninos-x-170gr/p",
+    "productReference": "987552",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39265249",
+      "name": "Leche Reconstituida Gloria Niños Lata 170g",
+      "measurementUnit": "un",
+      "ean": "7751271032919",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/632013/Leche-Reconstituida-Gloria-Ni-os-Lata-170g-LECHE-GLORIA-NI-OS-X-170GR-1-351645869.jpg?v=638191965709670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.9,
+         "ListPrice": 2.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1005845",
+    "productName": "Sixpack Leche Reconstituida Gloria Light Lata 390g",
+    "brand": "Gloria",
+    "linkText": "sixpack-leche-reconstituida-gloria-light-lata-390g-976625",
+    "link": "/sixpack-leche-reconstituida-gloria-light-lata-390g-976625/p",
+    "productReference": "976625",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39242893",
+      "name": "Sixpack Leche Reconstituida Gloria Light Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034142",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778706/976625-1.jpg?v=638880610320400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 25.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "977438",
+    "productName": "Sixpack Leche Reconstituida Gloria Lata 390g",
+    "brand": "Gloria",
+    "linkText": "sixpack-leche-reconstituida-gloria-lata-390g-975289",
+    "link": "/sixpack-leche-reconstituida-gloria-lata-390g-975289/p",
+    "productReference": "975289",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39214340",
+      "name": "Sixpack Leche Reconstituida Gloria Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034098",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/793396/Sixpack-Leche-Reconstituida-Gloria-Lata-390g-1-349080306.jpg?v=638997917900900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.9,
+         "ListPrice": 24.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1031493",
+    "productName": "Sixpack Leche Light Laive Sin Lactosa Botella 390g",
+    "brand": "Laive",
+    "linkText": "sixpack-leche-light-laive-sin-lactosa-botella-390g-991942-2",
+    "link": "/sixpack-leche-light-laive-sin-lactosa-botella-390g-991942-2/p",
+    "productReference": "991942",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39267235",
+      "name": "Sixpack Leche Light Laive Sin Lactosa Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151008167",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859947/Sixpack-Leche-Light-Laive-Sin-Lactosa-Botella-390g-1-351650099.jpg?v=639294105671100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.5,
+         "ListPrice": 26.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572685",
+    "productName": "Sixpack Leche para Diluir Laive Sin Lactosa Botella 390g",
+    "brand": "Laive",
+    "linkText": "sixpack-leche-para-diluir-laive-sin-lactosa-botella-390g-923850",
+    "link": "/sixpack-leche-para-diluir-laive-sin-lactosa-botella-390g-923850/p",
+    "productReference": "923850",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39170436",
+      "name": "Sixpack Leche para Diluir Laive Sin Lactosa Botella 390g",
+      "measurementUnit": "un",
+      "ean": "7750151007122",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859942/Sixpack-Leche-para-Diluir-Laive-Sin-Lactosa-Botella-390g-1-200983065.jpg?v=639294105648470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.9,
+         "ListPrice": 24.95,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1046255",
+    "productName": "Sixpack Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+    "brand": "Gloria",
+    "linkText": "sixpack-leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013114",
+    "link": "/sixpack-leche-ultrafiltrada-sin-lactosa-gloria-zero-lacto-lata-390g-1013114/p",
+    "productReference": "1013114",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "39281895",
+      "name": "Sixpack Leche Ultrafiltrada Sin Lactosa Gloria Zero Lacto Lata 390g",
+      "measurementUnit": "un",
+      "ean": "7751271034197",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/778707/1013114-1.jpg?v=638880610971500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 27.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8439",
+    "productName": "Pack x6 Mezcla Láctea Laive Sin Lactosa 480g",
+    "brand": "Laive",
+    "linkText": "pack-x6-mezcla-lactea-laive-sin-lactosa-480g",
+    "link": "/pack-x6-mezcla-lactea-laive-sin-lactosa-480g/p",
+    "productReference": "516796",
+    "categories": [
+     "/Lácteos/Leches/Leches Evaporadas, en polvo y Mezclas Lácteas/"
+    ],
+    "items": [
+     {
+      "itemId": "8441",
+      "name": "Pack x6 Mezcla Láctea Laive Sin Lactosa 480g",
+      "measurementUnit": "un",
+      "ean": "7750151004794",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/534896/Frontal-66.jpg?v=637841830269570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.5,
+         "ListPrice": 23.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "[TCENCO] Dic26 - Abarrotes - Comestibles Con 5% Dscto Con TC Wong del 02al31 Diciembre",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "3,1,4,2"
+             },
+             {
+              "name": "RestrictionsBins",
+              "value": "905051,905050,477357,489068,475796,449577,529206,550218,512533"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PercentualDiscount",
+              "value": "5"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

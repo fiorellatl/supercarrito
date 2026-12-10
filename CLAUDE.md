@@ -75,6 +75,22 @@ y jerarquía, sin color ni tipografía). Se discute la estructura, no el estilo.
 - **Nunca ajustamos un dato del usuario en silencio.** Redondeos y conversiones se ven.
 - **El ahorro es realista**: si comparamos tiendas, el delivery cuenta y se ve aparte.
 
+## Reglas del viaje (PO, 2026-12-08)
+
+Para revisar cada pantalla nueva contra el viaje (descubrir → anotar → ubicarse →
+ajustar → decidir → comprar → volver):
+
+- **La dirección se pide una vez**, antes del primer precio. Nunca en Semana,
+  Recetas, Compras, enlaces ni al guardar.
+- **No pedir trabajo para una tienda no elegida.** Arreglar faltantes o elegir
+  marcas solo cuando ya se sabe dónde conviene, o diciendo dónde sí hay.
+- **«Carrito» hasta que se pague.** «Compra» solo cuando la familia dice que la compró.
+- **Un aviso, un lugar, el mismo número.** Lo que falta se dice una vez, sin tapar
+  la lista; letrero, barra y total cuentan lo mismo.
+- **Toda pantalla termina con un siguiente paso**, también las vacías y las finales.
+- **Cada función nueva dice su etapa, sus estados y su conteo**: vacío, cargando,
+  falla, regreso y llegada por enlace, y qué paso de `lib/conteos.ts` la mide.
+
 ## Arquitectura real (2026-11)
 
 Next.js 15 (App Router) · React 19 · TypeScript · sin BD · Netlify.
@@ -97,7 +113,9 @@ app/page.tsx  (orquesta: Mi lista = carrito · Revisar y pedir · Mis compras) �
 lib/preferencias.ts (perfil) · lib/historial.ts (hechos) · lib/carrito.ts (identidad)
 lib/mis-preferencias.ts (lo que la familia cuenta: excluye lo que necesita evitar, ordena lo que prefiere)
 lib/cuenta.ts (Supabase: login opcional, listas/recetas en la cuenta, Lista de la casa por clave)
-lib/conteos.ts (siete conteos anónimos del viaje → Supabase contar_paso; apagado sin NEXT_PUBLIC_CONTEOS)
+lib/conteos.ts (conteos anónimos del viaje → Supabase contar_paso, solo en listaza.netlify.app y sin
+               navegador automático; «no lo encontré» → anotar_no_encontrado, sin id del celular;
+               embudo en /encuesta/respuestas; apagado sin NEXT_PUBLIC_CONTEOS)
 ```
 
 Reglas permanentes:
@@ -194,7 +212,7 @@ Variables: `CATALOG_PROVIDER` (`wong`|`fake`), `ANTHROPIC_API_KEY` (opcional;
 sin ella la captura usa el extractor de muestra), `EXTRACTOR_PROVIDER`,
 `DIRECCIONES_PROVIDER` (`photon`|`muestra`; con `CATALOG_PROVIDER=fake` usa la muestra),
 `NEXT_PUBLIC_LISTA_CASA` (`supabase`|`muestra`; sin ella no se ofrece la Lista de la casa),
-`NEXT_PUBLIC_CONTEOS` (`1` enciende los siete conteos anónimos de `lib/conteos.ts`; sin ella no se cuenta nada).
+`NEXT_PUBLIC_CONTEOS` (`1` enciende los conteos anónimos de `lib/conteos.ts`; sin ella no se cuenta nada; aun encendida, solo cuenta en listaza.netlify.app).
 
 **Evals, no tests unitarios** (`evals/`, 2026-11-29): 411 casos (C = cantidades, también el número al final; I = porciones y semana; J = navegación, incluido «atrás»; K = ubicación; L = mis gastos; M = Lista de la casa y cuenta; N = voz; P = Mis preferencias; Q = conteos anónimos) contra el código real;
 CI (`.github/workflows/evals.yml`) corre `evals:smoke`, que bloquea solo regresiones

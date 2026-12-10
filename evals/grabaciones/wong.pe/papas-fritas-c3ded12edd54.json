@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=papas%20fritas&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:18.216Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "61578",
+    "productName": "Papas Inka Chips Sal de Mar 135g",
+    "brand": "Inka Chips",
+    "linkText": "papas-inka-chips-sal-de-mar-135g-442997-2",
+    "link": "/papas-inka-chips-sal-de-mar-135g-442997-2/p",
+    "productReference": "442997",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39142181",
+      "name": "Papas Inka Chips Sal de Mar 135g",
+      "measurementUnit": "un",
+      "ean": "7750526002998",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/651593/Papas-Inka-Chips-Sal-de-Mar-135g-1-147823.jpg?v=638279878395770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12434",
+    "productName": "Papa en Hojuelas Inka Chips BBQ y Cebolla 135g",
+    "brand": "Inka Chips",
+    "linkText": "papa-en-hojuelas-inka-chips-bbq-y-cebolla-135g-557754002",
+    "link": "/papa-en-hojuelas-inka-chips-bbq-y-cebolla-135g-557754002/p",
+    "productReference": "557754002",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "12446",
+      "name": "Papa en Hojuelas Inka Chips BBQ y Cebolla 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003018",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650836/Papa-en-Hojuelas-Inka-Chips-BBQ-y-Cebolla-135g-1-53259.jpg?v=638278041833030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "557232",
+    "productName": "Papas Nativas en Hojuelas Inka Chips 135g",
+    "brand": "Inka Chips",
+    "linkText": "papas-nativas-en-hojuelas-inka-chips-135g-792379-2",
+    "link": "/papas-nativas-en-hojuelas-inka-chips-135g-792379-2/p",
+    "productReference": "792379",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39155062",
+      "name": "Papas Nativas en Hojuelas Inka Chips 135g",
+      "measurementUnit": "un",
+      "ean": "7750526002295",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650839/Papas-Nativas-en-Hojuelas-Inka-Chips-135g-1-148089849.jpg?v=638278041843870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083600",
+    "productName": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162",
+    "link": "/chifles-a-lo-carretillero-inka-chips-salado-tradicional-135g-1042162/p",
+    "productReference": "1042162",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39319144",
+      "name": "Chifles a lo Carretillero Inka Chips Salado Tradicional 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003094",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/868346/Chifles-a-lo-Carretillero-Inka-Chips-Salado-Tradicional-135g-1-351698330.jpg?v=639322834796530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "15716",
+    "productName": "Camote en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "camote-en-hojuelas-inka-chips-130g-351428",
+    "link": "/camote-en-hojuelas-inka-chips-130g-351428/p",
+    "productReference": "351428",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "30819",
+      "name": "Camote en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000147",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/817981/Camote-en-Hojuelas-Inka-Chips-130g-1-111944.jpg?v=639059313723400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "553864",
+    "productName": "Papa en Hojuelas Inka Chips Jalapeño 135g",
+    "brand": "Inka Chips",
+    "linkText": "papa-en-hojuelas-inka-chips-jalape-o-135g-557754003",
+    "link": "/papa-en-hojuelas-inka-chips-jalape-o-135g-557754003/p",
+    "productReference": "557754003",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39151758",
+      "name": "Papa en Hojuelas Inka Chips Jalapeño 135g",
+      "measurementUnit": "un",
+      "ean": "7750526001724",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650838/Papa-en-Hojuelas-Inka-Chips-Jalape-o-135g-1-121406990.jpg?v=638278041841030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "945078",
+    "productName": "Tostones con Sal Inka Chips 240g",
+    "brand": "Inka Chips",
+    "linkText": "tostones-con-sal-inka-chips-240g",
+    "link": "/tostones-con-sal-inka-chips-240g/p",
+    "productReference": "949178",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39185572",
+      "name": "Tostones con Sal Inka Chips 240g",
+      "measurementUnit": "un",
+      "ean": "7750526002202",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650844/Tostones-con-Sal-Inka-Chips-240g-1-245546026.jpg?v=638278041866900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.3,
+         "ListPrice": 14.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "62255",
+    "productName": "Yuca en Hojuelas Inka Chips 130g",
+    "brand": "Inka Chips",
+    "linkText": "yuca-en-hojuelas-inka-chips-130g-351425-2",
+    "link": "/yuca-en-hojuelas-inka-chips-130g-351425-2/p",
+    "productReference": "351425",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39142185",
+      "name": "Yuca en Hojuelas Inka Chips 130g",
+      "measurementUnit": "un",
+      "ean": "7750526000130",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/817980/Yuca-en-Hojuelas-Inka-Chips-130g-1-128579.jpg?v=639059313694270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.5,
+         "ListPrice": 9.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12433",
+    "productName": "Papa en Hojuelas Inka Chips Queso y Cebolla 135g",
+    "brand": "Inka Chips",
+    "linkText": "papa-en-hojuelas-inka-chips-queso-y-cebolla-135g-557754001",
+    "link": "/papa-en-hojuelas-inka-chips-queso-y-cebolla-135g-557754001/p",
+    "productReference": "557754001",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "12445",
+      "name": "Papa en Hojuelas Inka Chips Queso y Cebolla 135g",
+      "measurementUnit": "un",
+      "ean": "7750526002769",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/650832/557754001-01-53258.jpg?v=638278041776430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095323",
+    "productName": "Chifles a lo Carretillero Inka Chips Sabor Leche de Tigre 130g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-sabor-leche-de-tigre-130g-1053614",
+    "link": "/chifles-a-lo-carretillero-inka-chips-sabor-leche-de-tigre-130g-1053614/p",
+    "productReference": "1053614",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39330879",
+      "name": "Chifles a lo Carretillero Inka Chips Sabor Leche de Tigre 130g",
+      "measurementUnit": "un",
+      "ean": "7750526003360",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/868349/Chifles-a-lo-Carretillero-Inka-Chips-Sabor-Leche-de-Tigre-130g-1-351709820.jpg?v=639322834811870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1048250",
+    "productName": "Papas Inka Chips Sal de Mar 33g",
+    "brand": "Inka Chips",
+    "linkText": "papas-inka-chips-sal-de-mar-33g-1015073",
+    "link": "/papas-inka-chips-sal-de-mar-33g-1015073/p",
+    "productReference": "1015073",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39283876",
+      "name": "Papas Inka Chips Sal de Mar 33g",
+      "measurementUnit": "un",
+      "ean": "7750526002691",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/699339/Papas-Inka-Chips-Sal-de-Mar-33g-1-351673089.jpg?v=638483890229970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1095324",
+    "productName": "Papas Inka Chips Sabor Ají Parrillero 135g",
+    "brand": "Inka Chips",
+    "linkText": "papas-inka-chips-sabor-aji-parrillero-135g-1053613",
+    "link": "/papas-inka-chips-sabor-aji-parrillero-135g-1053613/p",
+    "productReference": "1053613",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39330880",
+      "name": "Papas Inka Chips Sabor Ají Parrillero 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003469",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/800376/Papas-Inka-Chips-Sabor-Aj-Parrillero-135g-1-351709821.jpg?v=638986846392930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.9,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1048249",
+    "productName": "Papas Inka Chips Sabor Jalapeño 30G",
+    "brand": "Inka Chips",
+    "linkText": "papas-inka-chips-sabor-jalape-o-30g-1015075",
+    "link": "/papas-inka-chips-sabor-jalape-o-30g-1015075/p",
+    "productReference": "1015075",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39283875",
+      "name": "Papas Inka Chips Sabor Jalapeño 30G",
+      "measurementUnit": "un",
+      "ean": "7750526002707",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/699341/Papas-Inka-Chips-Sabor-Jalape-o-30G-1-351673088.jpg?v=638483890235600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 2.5,
+         "ListPrice": 2.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1083599",
+    "productName": "Chifles a lo Carretillero Inka Chips Picante 130g",
+    "brand": "Inka Chips",
+    "linkText": "chifles-a-lo-carretillero-inka-chips-picante-130g-1042163",
+    "link": "/chifles-a-lo-carretillero-inka-chips-picante-130g-1042163/p",
+    "productReference": "1042163",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Chifles, Camotes, Yucas y Chicharrones/"
+    ],
+    "items": [
+     {
+      "itemId": "39319143",
+      "name": "Chifles a lo Carretillero Inka Chips Picante 130g",
+      "measurementUnit": "un",
+      "ean": "7750526003100",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/772971/Chifles-a-lo-Carretillero-Inka-Chips-Picante-130g-1-351698329.jpg?v=638845259461870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1122799",
+    "productName": "Papas Fritas Inka Chips Sabor Chorizo Parrillero 135g",
+    "brand": "Inka Chips",
+    "linkText": "papas-fritas-inka-chips-sabor-chorizo-parrillero-135g-1080939",
+    "link": "/papas-fritas-inka-chips-sabor-chorizo-parrillero-135g-1080939/p",
+    "productReference": "1080939",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39358041",
+      "name": "Papas Fritas Inka Chips Sabor Chorizo Parrillero 135g",
+      "measurementUnit": "un",
+      "ean": "7750526003797",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/863282/PAPA-INKA-CHIPS-CHORIZO-PARRILLERO-135G-1-351735924.jpg?v=639308361630000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8,
+         "ListPrice": 8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576565",
+    "productName": "Pecanas Peladas Cuisine&Co Pote 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "pecanas-peladas-cuisine-co-pote-100-g-2-2",
+    "link": "/pecanas-peladas-cuisine-co-pote-100-g-2-2/p",
+    "productReference": "890745",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174337",
+      "name": "Pecanas Peladas Cuisine&Co Pote 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043780177",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447804/890745-1.jpg?v=637602421679270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.2,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576560",
+    "productName": "Cashew Cuisine&Co Pote 200 g",
+    "brand": "Cuisine & Co",
+    "linkText": "cashew-cuisine-co-pote-200-g-2-2",
+    "link": "/cashew-cuisine-co-pote-200-g-2-2/p",
+    "productReference": "890738",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174332",
+      "name": "Cashew Cuisine&Co Pote 200 g",
+      "measurementUnit": "un",
+      "ean": "2050044506707",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447800/890738-1.jpg?v=637602420617100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.3,
+         "ListPrice": 24.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1033681",
+    "productName": "Pretzel con Sal de Maras Cuisine & Co Tradicional 110g",
+    "brand": "Cuisine & Co",
+    "linkText": "pretzel-con-sal-de-maras-cuisine-co-tradicional-110g-989262-2",
+    "link": "/pretzel-con-sal-de-maras-cuisine-co-tradicional-110g-989262-2/p",
+    "productReference": "989262",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Piqueos/"
+    ],
+    "items": [
+     {
+      "itemId": "39269450",
+      "name": "Pretzel con Sal de Maras Cuisine & Co Tradicional 110g",
+      "measurementUnit": "un",
+      "ean": "2050044225189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/651927/989262-1.jpg?v=638283196332130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576567",
+    "productName": "Semillas de Calabaza Cuisine&Co Pote 200 g",
+    "brand": "Cuisine & Co",
+    "linkText": "semillas-de-calabaza-cuisine-co-pote-200-g-2-2",
+    "link": "/semillas-de-calabaza-cuisine-co-pote-200-g-2-2/p",
+    "productReference": "890747",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174339",
+      "name": "Semillas de Calabaza Cuisine&Co Pote 200 g",
+      "measurementUnit": "un",
+      "ean": "2050043780191",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447806/890747-1.jpg?v=637602424873130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.2,
+         "ListPrice": 11.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562058",
+    "productName": "Nueces Peladas Cuisine & Co 90g",
+    "brand": "Cuisine & Co",
+    "linkText": "nueces-peladas-cuisine-co-90g-890759",
+    "link": "/nueces-peladas-cuisine-co-90g-890759/p",
+    "productReference": "890759",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39159875",
+      "name": "Nueces Peladas Cuisine & Co 90g",
+      "measurementUnit": "un",
+      "ean": "2050044203262",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/645965/890759-1.jpg?v=638246876579100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.2,
+         "ListPrice": 9.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576558",
+    "productName": "Almendras Cuisine&Co Pote 100 g",
+    "brand": "Cuisine & Co",
+    "linkText": "almendras-cuisine-co-pote-100-g-2-2",
+    "link": "/almendras-cuisine-co-pote-100-g-2-2/p",
+    "productReference": "890735",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174330",
+      "name": "Almendras Cuisine&Co Pote 100 g",
+      "measurementUnit": "un",
+      "ean": "2050043780078",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447798/890735-1.jpg?v=637602420107030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576566",
+    "productName": "Pistachos Salados Cuisine&Co Pote 150 g",
+    "brand": "Cuisine & Co",
+    "linkText": "pistachos-salados-cuisine-co-pote-150-g-2-2",
+    "link": "/pistachos-salados-cuisine-co-pote-150-g-2-2/p",
+    "productReference": "890746",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174338",
+      "name": "Pistachos Salados Cuisine&Co Pote 150 g",
+      "measurementUnit": "un",
+      "ean": "2050043780184",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447805/890746-1.jpg?v=637602421934100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.9,
+         "ListPrice": 17.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "562061",
+    "productName": "Pecanas Peladas Frutos y Snacks Seleccionados Cuisine & Co 80g",
+    "brand": "Cuisine & Co",
+    "linkText": "pecanas-peladas-frutos-y-snacks-seleccionados-cuisine-co-80g-890764-2",
+    "link": "/pecanas-peladas-frutos-y-snacks-seleccionados-cuisine-co-80g-890764-2/p",
+    "productReference": "890764",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39159878",
+      "name": "Pecanas Peladas Frutos y Snacks Seleccionados Cuisine & Co 80g",
+      "measurementUnit": "un",
+      "ean": "2050044203224",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/629758/890764-1.jpg?v=638180611733500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.4,
+         "ListPrice": 11.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576564",
+    "productName": "Pasas Morenas Cuisine&Co Pote 250 g",
+    "brand": "Cuisine & Co",
+    "linkText": "pasas-morenas-cuisine-co-pote-250-g-2-2",
+    "link": "/pasas-morenas-cuisine-co-pote-250-g-2-2/p",
+    "productReference": "890744",
+    "categories": [
+     "/Abarrotes/Galletas, Snacks y Golosinas/Frutos Secos y Frutos Deshidratados/"
+    ],
+    "items": [
+     {
+      "itemId": "39174336",
+      "name": "Pasas Morenas Cuisine&Co Pote 250 g",
+      "measurementUnit": "un",
+      "ean": "2050043780160",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/447803/890744-1.jpg?v=637602421433400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

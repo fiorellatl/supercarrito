@@ -1,0 +1,873 @@
+{
+ "url": "https://www.metro.pe/api/io/_v/api/intelligent-search/product_search/?query=hot%20dog&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:16.797Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "945398",
+    "productName": "Pack Suiza: Hot Dog 400g + Hot Dog 200g",
+    "brand": "Suiza",
+    "linkText": "pack-suiza-hot-dog-400g-hot-dog-200g-785369",
+    "link": "/pack-suiza-hot-dog-400g-hot-dog-200g-785369/p",
+    "productReference": "785369",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39185636",
+      "name": "Pack Suiza: Hot Dog 400g + Hot Dog 200g",
+      "measurementUnit": "un",
+      "ean": "7750151006767",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/652971/785369-01-28808.jpg?v=639177574287300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "944771",
+    "productName": "Hot Dog Pelado Suiza 200g",
+    "brand": "Suiza",
+    "linkText": "hot-dog-pelado-suiza-200g-2-2",
+    "link": "/hot-dog-pelado-suiza-200g-2-2/p",
+    "productReference": "11217",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39185011",
+      "name": "Hot Dog Pelado Suiza 200g",
+      "measurementUnit": "un",
+      "ean": "7750151006781",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/652969/11217-01-24124.jpg?v=639177574276070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "944778",
+    "productName": "Pack x3 Hot Dog Braedt 200g",
+    "brand": "Braedt",
+    "linkText": "pack-x3-hot-dog-braedt-200g-2-2",
+    "link": "/pack-x3-hot-dog-braedt-200g-2-2/p",
+    "productReference": "787746",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39185018",
+      "name": "Pack x3 Hot Dog Braedt 200g",
+      "measurementUnit": "un",
+      "ean": "7752346006071",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/355741/Hot-Dog-Braedt-Paquete-600-g-1-141245636.jpg?v=638180580779700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.17,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "946660",
+    "productName": "Hot Dog de Pollo Ahumado San Fernando 220g",
+    "brand": "San Fernando",
+    "linkText": "hot-dog-de-pollo-ahumado-san-fernando-220g-444191",
+    "link": "/hot-dog-de-pollo-ahumado-san-fernando-220g-444191/p",
+    "productReference": "444191",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39186870",
+      "name": "Hot Dog de Pollo Ahumado San Fernando 220g",
+      "measurementUnit": "un",
+      "ean": "7750946002530",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/562332/444191-01-60676.jpg?v=638696866374600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5.9,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "946146",
+    "productName": "Hot Dog de Pavita San Fernando paquete 250 g",
+    "brand": "San Fernando",
+    "linkText": "hot-dog-de-pavita-san-fernando-paquete-250-g-2",
+    "link": "/hot-dog-de-pavita-san-fernando-paquete-250-g-2/p",
+    "productReference": "399280",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39186380",
+      "name": "Hot Dog de Pavita San Fernando paquete 250 g",
+      "measurementUnit": "un",
+      "ean": "7750946001182",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/337822/frontal-3431.jpg?v=638180573943030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 7.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "944772",
+    "productName": "Hot Dog Suiza 400g",
+    "brand": "Suiza",
+    "linkText": "hot-dog-suiza-400g-445827-2",
+    "link": "/hot-dog-suiza-400g-445827-2/p",
+    "productReference": "445827",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39185012",
+      "name": "Hot Dog Suiza 400g",
+      "measurementUnit": "un",
+      "ean": "7750151002189",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/652970/445827-01-24125.jpg?v=639177574281700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1037521",
+    "productName": "Pack Hot Dog Vienesa Salchichería Alemana: 500g + 250g",
+    "brand": "Salchicheria Alemana",
+    "linkText": "pack-hot-dog-vienesa-salchicheria-alemana-500g-250g-1017211",
+    "link": "/pack-hot-dog-vienesa-salchicheria-alemana-500g-250g-1017211/p",
+    "productReference": "1017211",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39276483",
+      "name": "Pack Hot Dog Vienesa Salchichería Alemana: 500g + 250g",
+      "measurementUnit": "un",
+      "ean": "7750571003223",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/531589/Pack-Hot-Dog-Vienesa-Salchicher-a-Alemana-500g-250g-1-263881.jpg?v=638536485688030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 17.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "41311",
+    "productName": "Hot Dog con Pollo Suiza 200g",
+    "brand": "Suiza",
+    "linkText": "hot-dog-con-pollo-suiza-200g-2",
+    "link": "/hot-dog-con-pollo-suiza-200g-2/p",
+    "productReference": "355376",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "41197",
+      "name": "Hot Dog con Pollo Suiza 200g",
+      "measurementUnit": "un",
+      "ean": "7750151670609",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/295912/Hot-Dog-de-Pollo-Suiza-Paquete-200-g-1-37721.jpg?v=638179462897900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.9,
+         "ListPrice": 4.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "16063",
+    "productName": "Hot Dog Ahumado de Pollo San Fernando 440",
+    "brand": "San Fernando",
+    "linkText": "hot-dog-ahumado-de-pollo-san-fernando-440-2-2",
+    "link": "/hot-dog-ahumado-de-pollo-san-fernando-440-2-2/p",
+    "productReference": "477562001",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "18418",
+      "name": "Hot Dog Ahumado de Pollo San Fernando 440",
+      "measurementUnit": "un",
+      "ean": "7750946002912",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/257361/477562001-01-112562.jpg?v=638176284145870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.9,
+         "ListPrice": 10.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1059867",
+    "productName": "Hot Dog de Cerdo Cuisine & Co 250g",
+    "brand": "Cuisine & Co",
+    "linkText": "hot-dog-de-cerdo-cuisine-co-250g-1025888",
+    "link": "/hot-dog-de-cerdo-cuisine-co-250g-1025888/p",
+    "productReference": "1025888",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39298197",
+      "name": "Hot Dog de Cerdo Cuisine & Co 250g",
+      "measurementUnit": "un",
+      "ean": "7750571003520",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/549113/Hot-Dog-de-Cerdo-Cuisine-Co-250g-1-280625.jpg?v=638645673739600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 4.5,
+         "ListPrice": 5.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "958155",
+    "productName": "Super Hot Dog San Fernando 1kg",
+    "brand": "San Fernando",
+    "linkText": "super-hot-dog-san-fernando-1kg-2",
+    "link": "/super-hot-dog-san-fernando-1kg-2/p",
+    "productReference": "768569",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39196649",
+      "name": "Super Hot Dog San Fernando 1kg",
+      "measurementUnit": "un",
+      "ean": "7750946005814",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/376854/Super-Hot-Dog-San-Fernando-1kg-1-73751209.jpg?v=638180590579230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "999130",
+    "productName": "Hot Dog Ahumado Suiza 1kg",
+    "brand": "Suiza",
+    "linkText": "hot-dog-ahumado-suiza-1kg-2",
+    "link": "/hot-dog-ahumado-suiza-1kg-2/p",
+    "productReference": "753626",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39237743",
+      "name": "Hot Dog Ahumado Suiza 1kg",
+      "measurementUnit": "un",
+      "ean": "7750151004862",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/403354/Hot-Dog-Ahumado-Suiza-1kg-1-50392902.jpg?v=638181132692870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "566406",
+    "productName": "Hot Dog Vienesa Salchichería Alemana 250g",
+    "brand": "Salchicheria Alemana",
+    "linkText": "hot-dog-vienesa-salchicheria-alemana-250g-899736",
+    "link": "/hot-dog-vienesa-salchicheria-alemana-250g-899736/p",
+    "productReference": "899736",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39164214",
+      "name": "Hot Dog Vienesa Salchichería Alemana 250g",
+      "measurementUnit": "un",
+      "ean": "7750571002585",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/529559/899736-01-31861.jpg?v=638518451463870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9887",
+    "productName": "Hot Dog Braedt 200g",
+    "brand": "Braedt",
+    "linkText": "hot-dog-braedt-paquete-200-g-2-2",
+    "link": "/hot-dog-braedt-paquete-200-g-2-2/p",
+    "productReference": "299563",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "9899",
+      "name": "Hot Dog Braedt Paquete 200 g",
+      "measurementUnit": "un",
+      "ean": "7752346003766",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/245507/Hot-Dog-Braedt-Paquete-200-g-1-26338.jpg?v=638173940213470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.2,
+         "ListPrice": 7.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1059880",
+    "productName": "Hot Dog de Cerdo Cuisine & Co 500g",
+    "brand": "Cuisine & Co",
+    "linkText": "hot-dog-de-cerdo-cuisine-co-500g-1025889",
+    "link": "/hot-dog-de-cerdo-cuisine-co-500g-1025889/p",
+    "productReference": "1025889",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39298210",
+      "name": "Hot Dog de Cerdo Cuisine & Co 500g",
+      "measurementUnit": "un",
+      "ean": "7750571003537",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/549114/Hot-Dog-de-Cerdo-Cuisine-Co-500g-1-280637.jpg?v=638645673744130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "61437",
+    "productName": "Hot Dog Salchipapero Naranja La Segoviana Paquete 920 g",
+    "brand": "La Segoviana",
+    "linkText": "hot-dog-salchipapero-naranja-la-segoviana-paquete-920-g-2-2",
+    "link": "/hot-dog-salchipapero-naranja-la-segoviana-paquete-920-g-2-2/p",
+    "productReference": "81033",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39142047",
+      "name": "Hot Dog Salchipapero Naranja La Segoviana Paquete 920 g",
+      "measurementUnit": "un",
+      "ean": "7750302002655",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/412063/Hot-Dog-Salchipapero-Naranja-La-Segoviana-Paquete-920-g.jpg?v=638278972422700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "998413",
+    "productName": "Pack Hot Dog San Fernando 220g + 440g",
+    "brand": "San Fernando",
+    "linkText": "pack-hot-dog-san-fernando-220g-440g-2",
+    "link": "/pack-hot-dog-san-fernando-220g-440g-2/p",
+    "productReference": "976873",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39237025",
+      "name": "Pack Hot Dog San Fernando 220g + 440g",
+      "measurementUnit": "un",
+      "ean": "7750946006880",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/401035/Pack-Hot-Dog-San-Fernando-220g-440g-1-351635112.jpg?v=638181127055400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 16.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "41345",
+    "productName": "Hot Dog de Pollo Suiza Paquete 400 g",
+    "brand": "Suiza",
+    "linkText": "hot-dog-de-pollo-suiza-paquete-400-g-2",
+    "link": "/hot-dog-de-pollo-suiza-paquete-400-g-2/p",
+    "productReference": "445811",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "41235",
+      "name": "Hot Dog de Pollo Suiza Paquete 400g",
+      "measurementUnit": "un",
+      "ean": "7750151008587",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/627578/445811-01-85249.jpg?v=639040953753600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.5,
+         "ListPrice": 8.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1004832",
+    "productName": "Hot Dog de Pollo 250 g",
+    "brand": "Otto Kunz",
+    "linkText": "hot-dog-de-pollo-250-g-2",
+    "link": "/hot-dog-de-pollo-250-g-2/p",
+    "productReference": "888100",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39243577",
+      "name": "Hot Dog de Pollo 250 g",
+      "measurementUnit": "un",
+      "ean": "7750302001641",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/407113/HOT-DOG-DE-POLLO-OTTO-KUNZ-PQTX250GR-1-162748928.jpg?v=638181143000000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.5,
+         "ListPrice": 10.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1004833",
+    "productName": "Hot Dog de Pavo Braedt Balance 250g",
+    "brand": "Braedt",
+    "linkText": "hot-dog-de-pavo-braedt-balance-250g-2",
+    "link": "/hot-dog-de-pavo-braedt-balance-250g-2/p",
+    "productReference": "889673",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39243578",
+      "name": "Hot Dog de Pavo Braedt Balance 250g",
+      "measurementUnit": "un",
+      "ean": "7752346005951",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/407115/Hot-Dog-de-Pavo-Braedt-Balance-250g-1-167153398.jpg?v=638181143004570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.5,
+         "ListPrice": 11.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33656",
+    "productName": "Hot Dog Paquete 280 g",
+    "brand": "Razzeto",
+    "linkText": "hot-dog-paquete-280-g-2",
+    "link": "/hot-dog-paquete-280-g-2/p",
+    "productReference": "432233",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "33618",
+      "name": "Hot Dog Paquete 280 g",
+      "measurementUnit": "un",
+      "ean": "7756429003391",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/276547/Hot-Dog-Razzeto-Paquete-280-g-1-221003.jpg?v=638179303391800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.7,
+         "ListPrice": 9.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "50780",
+    "productName": "Hot Dog de Pollo Nino 900g",
+    "brand": "Nino",
+    "linkText": "hot-dog-de-pollo-nino-900g-734646-2",
+    "link": "/hot-dog-de-pollo-nino-900g-734646-2/p",
+    "productReference": "734646",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "50135",
+      "name": "Hot Dog de Pollo Nino 900g",
+      "measurementUnit": "un",
+      "ean": "7756429003469",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/310159/Hot-Dog-Nino-De-Pollo-Paquete-950-g-1-17193690.jpg?v=638179491697700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.9,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "999194",
+    "productName": "Hot Dog Razzeto 470 g",
+    "brand": "Razzeto",
+    "linkText": "hot-dog-razzeto-470-g-2",
+    "link": "/hot-dog-razzeto-470-g-2/p",
+    "productReference": "374922",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39237806",
+      "name": "Hot Dog Razzeto 470g",
+      "measurementUnit": "un",
+      "ean": "7756429005166",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/403432/HOT-DOG-RAZZETO-X-470-GR-1-239109.jpg?v=638181132907200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.5,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "974716",
+    "productName": "Hot Dog Vienesa Ahumado Salchichería Alemana 20un",
+    "brand": "Salchicheria Alemana",
+    "linkText": "hot-dog-vienesa-ahumado-salchicheria-alemana-20un-785396",
+    "link": "/hot-dog-vienesa-ahumado-salchicheria-alemana-20un-785396/p",
+    "productReference": "785396",
+    "categories": [
+     "/Embutidos y Fiambres/Embutidos/Salchichas/"
+    ],
+    "items": [
+     {
+      "itemId": "39213448",
+      "name": "Hot Dog Vienesa Ahumado Salchichería Alemana 20un",
+      "measurementUnit": "un",
+      "ean": "7750571001359",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://metroio.vtexassets.com/arquivos/ids/564303/Hot-Dog-Vienesa-Ahumado-Salchicher-a-Alemana-20un-1-118175.jpg?v=638712633670230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.5,
+         "ListPrice": 24.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

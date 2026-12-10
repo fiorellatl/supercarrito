@@ -46,10 +46,16 @@ export default function Privacidad() {
 
       <h2 style={s.h2}>Cuántas personas llegan a cada paso</h2>
       <p>
-        Para saber dónde se traba la gente, contamos siete pasos: abrir Listaza, anotar algo, decir dónde vives, ver
-        precios, comparar, abrir el carrito en el supermercado y volver otro día. Cada celular manda el nombre del
-        paso y un número al azar que no dice quién eres. No mandamos tu nombre, tu dirección ni lo que compras, y no
-        usamos cookies. Se guarda en Supabase.
+        Para saber dónde se traba la gente, contamos los pasos del camino: abrir Listaza, anotar algo (y si lo
+        escribiste, pegaste, dictaste o subiste una foto), decir dónde vives, ver precios, comparar, abrir el carrito en
+        el supermercado, contarnos si llegó todo y volver otro día. Cada celular manda el nombre del paso y un número al
+        azar que no dice quién eres. No mandamos tu nombre, tu dirección ni lo que compras, y no usamos cookies. Se
+        guarda en Supabase.
+      </p>
+      <p>
+        Cuando no encontramos algo que anotaste, guardamos esa palabra y el supermercado, para mejorar el buscador. Va
+        sola: sin el número de tu celular, sin tu nombre y sin el resto de tu lista, así que no se puede saber quién la
+        escribió.
       </p>
       <p>
         Si contestas la encuesta de prueba, guardamos tus respuestas tal como las escribes, sin tu nombre ni tu

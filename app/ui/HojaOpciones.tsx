@@ -36,6 +36,9 @@ export default function HojaOpciones({
   onElegirConCantidad,
   notaDe,
   aviso,
+  yaEnLista,
+  onSumarUno,
+  onOtroMas,
 }: {
   ingrediente: string;
   opciones: ProductoWong[];
@@ -59,6 +62,12 @@ export default function HojaOpciones({
   // la familia necesita evitar, decirlo arriba una vez.
   notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
   aviso?: React.ReactNode;
+  // Escrito otra vez (Alejandra, 2026-12-08): el que ya está va arriba, con
+  // «Sumar 1»; las opciones de abajo entran como otro renglón.
+  yaEnLista?: ProductoWong;
+  onSumarUno?: () => void;
+  // Desde «cambiar»: llevar este y además otro sabor o tamaño.
+  onOtroMas?: () => void;
 }) {
   const [pesando, setPesando] = useState<ProductoWong | null>(null);
   const tocar = (p: ProductoWong) => {
@@ -91,9 +100,11 @@ export default function HojaOpciones({
   );
   return (
     <Hoja
-      titulo={primeraVez ? `¿Cuál “${ingrediente}”?` : `Para “${ingrediente}”`}
+      titulo={yaEnLista ? `¿Otro “${ingrediente}”?` : primeraVez ? `¿Cuál “${ingrediente}”?` : `Para “${ingrediente}”`}
       sub={
-        primeraVez
+        yaEnLista
+          ? "Elige otro sabor o tamaño, o suma uno más del que ya tienes."
+          : primeraVez
           ? "Eliges tú esta vez; la próxima me acuerdo."
           : "Estas son las que encontré. Toca la que compras tú."
       }
@@ -115,6 +126,16 @@ export default function HojaOpciones({
           // Antes era una instrucción en letra chica («Ciérrala y escribe…»):
           // la salida abierta tiene que poder tocarse (revisión de tendencias,
           // 2026-12-05). Cierra la hoja y deja la palabra en la caja.
+          <span style={{ display: "flex", flexWrap: "wrap", gap: "0 18px" }}>
+          {onOtroMas && (
+            <button
+              type="button"
+              onClick={onOtroMas}
+              style={{ margin: 0, background: "none", border: 0, padding: 0, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", font: "inherit", fontSize: 15, fontWeight: 500, color: color.tinta, minHeight: 44 }}
+            >
+              Llevar también otro sabor o tamaño
+            </button>
+          )}
           <button
             type="button"
             onClick={onNinguno ?? onCerrar}
@@ -122,6 +143,7 @@ export default function HojaOpciones({
           >
             Ninguna es: la escribo yo
           </button>
+          </span>
         ))
       }
     >
@@ -129,6 +151,52 @@ export default function HojaOpciones({
         <p role="note" style={{ margin: "0 0 12px", fontSize: 14, lineHeight: 1.4, color: color.tinta }}>
           {aviso}
         </p>
+      )}
+      {yaEnLista && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 11,
+            padding: "10px 12px",
+            marginBottom: 14,
+            borderRadius: 15,
+            background: color.blanco,
+            border: `1px solid ${color.renglon}`,
+          }}
+        >
+          <Foto src={yaEnLista.imagen} alt={yaEnLista.nombre ?? ingrediente} />
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: "block", fontSize: 14, fontWeight: 500, color: color.tinta, lineHeight: 1.28 }}>
+              {yaEnLista.nombre ?? ingrediente}
+            </span>
+            <span style={{ display: "inline-block", marginTop: 5 }}>
+              <Sello tono="confirmado">ya está en tu lista</Sello>
+            </span>
+          </span>
+          {onSumarUno && (
+            <button
+              type="button"
+              onClick={onSumarUno}
+              className="sc-boton"
+              style={{
+                flex: "0 0 auto",
+                minHeight: 44,
+                padding: "0 14px",
+                borderRadius: 999,
+                border: `1.5px solid ${color.tinta}`,
+                background: color.blanco,
+                color: color.tinta,
+                font: "inherit",
+                fontSize: 14,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              Sumar 1
+            </button>
+          )}
+        </div>
       )}
       {agotado && (
         <Dice quien="pina">
