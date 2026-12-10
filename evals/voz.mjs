@@ -216,6 +216,60 @@ async function voz(browser, tamano) {
     await s.ctx.close();
   }
 
+  // 1b. De corrido, como escribe Chrome (sin comas), y corregir hablando (2026-12-08).
+  {
+    const t = "dictar de corrido y corregir";
+    const s = await abrir(browser, vp, {
+      modo: "ok",
+      frases: [
+        "eh agrégame dos kilos de papa un litro de aceite azúcar sal y 4 yogures de fresa y 2 de vainilla",
+        "saca el pollo y cambia el arroz por arroz integral",
+        "leche gloria pan",
+      ],
+    });
+    await hastaMiLista(s.page);
+    await toca(s.page, /Dictar tu lista/);
+    await s.page.waitForTimeout(800);
+    await toca(s.page, /^Listo$/);
+    await s.page.waitForTimeout(400);
+    const filas = await s.page.locator('[aria-label="Lo que entendí"] > li').count();
+    await revisar(t, tamano, `la frase sin comas dio ${filas} filas, se esperaban 6`, filas === 6);
+    await revisar(t, tamano, "el botón no dice «Agregar 6 a mi lista»", s.page.getByRole("button", { name: "Agregar 6 a mi lista" }).isVisible());
+    await foto(s.page, tamano, "4-de-corrido");
+    await sano(t + " (de corrido)", tamano, s);
+    await toca(s.page, /Agregar 6 a mi lista/);
+    const tras = await textosDeLista(s.page);
+    const esperadas = ["2 kg de papa", "1 l de aceite", "azúcar", "sal", "4 yogures de fresa", "2 yogures de vainilla"];
+    await revisar(t, tamano, "no entró lo dicho de corrido", Promise.resolve(esperadas.every((x) => tras.includes(x))), () => JSON.stringify(tras));
+
+    // Quitar y cambiar: se proponen; recién con el toque cambian la lista.
+    await toca(s.page, /Dictar tu lista/);
+    await s.page.waitForTimeout(800);
+    await toca(s.page, /^Listo$/);
+    await s.page.waitForTimeout(400);
+    await revisar(t, tamano, "no propone quitar el pollo", hay(s.page, "Quitar de tu lista"));
+    await revisar(t, tamano, "no propone cambiar el arroz", s.page.getByRole("radio", { name: /Cambiar a arroz integral/ }).isVisible());
+    await foto(s.page, tamano, "5-quitar-y-cambiar");
+    await sano(t + " (quitar y cambiar)", tamano, s);
+    await toca(s.page, /Guardar 2 cambios en mi lista/);
+    const final = await textosDeLista(s.page);
+    await revisar(t, tamano, "el pollo sigue o el arroz no cambió", Promise.resolve(!final.includes("pollo") && final.includes("arroz integral") && !final.includes("arroz")), () => JSON.stringify(final));
+
+    // Lo dudoso no se parte solo: «¿Son 2 cosas?» y se separa con un toque.
+    await toca(s.page, /Dictar tu lista/);
+    await s.page.waitForTimeout(800);
+    await toca(s.page, /^Listo$/);
+    await s.page.waitForTimeout(400);
+    await revisar(t, tamano, "no pregunta si son 2 cosas", hay(s.page, "¿Son 2 cosas?"));
+    await foto(s.page, tamano, "6-son-dos-cosas");
+    await toca(s.page, /^Separar/);
+    const separadas = await s.page.locator('[aria-label="Lo que entendí"] > li').count();
+    await revisar(t, tamano, `al separar quedaron ${separadas} filas, se esperaban 2`, separadas === 2);
+    await foto(s.page, tamano, "7-separado");
+    await sano(t + " (separar)", tamano, s);
+    await s.ctx.close();
+  }
+
   // 2. Sumar a lo que ya está y receta («lo que falta para…»).
   {
     const t = "sumar y receta";
