@@ -1,0 +1,398 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=menudencia&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T16:47:36.822Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "9253",
+    "productName": "Pollo Entero Fresco con Menudencia x kg",
+    "brand": "PLAZA VEA",
+    "linkText": "pollo-entero-fresco-con-menudencia-x-kg-135484",
+    "link": "/pollo-entero-fresco-con-menudencia-x-kg-135484/p",
+    "productReference": "135484",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pollo/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "9357",
+      "name": "Pollo Entero Fresco con Menudencia x kg",
+      "measurementUnit": "kg",
+      "ean": "125956",
+      "unitMultiplier": 2.2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/29694318/135484.jpg?v=639271546463870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 8.9,
+         "ListPrice": 8.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102049392",
+    "productName": "Pollo sin Menudencia SAN FERNANDO x kg",
+    "brand": "SAN FERNANDO",
+    "linkText": "pollo-sin-menudencia-san-fernando-x-kg-20215929",
+    "link": "/pollo-sin-menudencia-san-fernando-x-kg-20215929/p",
+    "productReference": "20215929",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pollo/Pollo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "12385649",
+      "name": "Pollo sin Menudencia SAN FERNANDO x kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 2,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34608084/20215929.jpg?v=639137903310800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.29,
+         "ListPrice": 11.29,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101944377",
+    "productName": "Gallina sin Menudencia SADIA x Kg",
+    "brand": "SADIA",
+    "linkText": "gallina-sin-menudencia-sadia-x-kg-20497844",
+    "link": "/gallina-sin-menudencia-sadia-x-kg-20497844/p",
+    "productReference": "20497844",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Gallina/"
+    ],
+    "items": [
+     {
+      "itemId": "12292014",
+      "name": "Gallina sin Menudencia SADIA x Kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 3.9,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34465156/20497844.jpg?v=639220840954700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 9.9,
+         "ListPrice": 9.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9310",
+    "productName": "Pavo Entero con Menudencia SAN FERNANDO Congelado xKg",
+    "brand": "SAN FERNANDO",
+    "linkText": "pavo-entero-con-menudencia-san-fernando-congelado",
+    "link": "/pavo-entero-con-menudencia-san-fernando-congelado/p",
+    "productReference": "31660",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Pavo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "78008",
+      "name": "De 6Kg Hasta 7Kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 7,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/28517087/31660.jpg?v=638374998282870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.8,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": [
+          {
+           "name": "Promo Oh-Pay",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "208,202,210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "78008"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "13.650"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Pay-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "78008"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "13.650"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "Promo-Tarjeta-Oh-Lurin-Oculto",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "4"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "78008"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "13.650"
+             }
+            ]
+           },
+           "generalValues": []
+          },
+          {
+           "name": "TARJETA OH - PVEA",
+           "conditions": {
+            "parameters": [
+             {
+              "name": "PaymentMethodId",
+              "value": "210"
+             }
+            ],
+            "minimumQuantity": 0
+           },
+           "effects": {
+            "parameters": [
+             {
+              "name": "PromotionalPriceTableItemsIds",
+              "value": "78008"
+             },
+             {
+              "name": "PromotionalPriceTableItemsDiscount",
+              "value": "13.650"
+             }
+            ]
+           },
+           "generalValues": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "99929519",
+    "productName": "Pack FELIX Paté de Pavo y Menudencias Lata 156g x 2un",
+    "brand": "FELIX",
+    "linkText": "pack-felix-pate-de-pavo-y-menudencias-lata-156g-x-2un",
+    "link": "/pack-felix-pate-de-pavo-y-menudencias-lata-156g-x-2un/p",
+    "productReference": "S000000457",
+    "categories": [
+     "/Packs/Packs Mascotas/"
+    ],
+    "items": [
+     {
+      "itemId": "10019825",
+      "name": "Pack FELIX Paté de Pavo y Menudencias Lata 156g x 2un",
+      "measurementUnit": "un",
+      "ean": "",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/359360/S000000457.jpg?v=637304441163770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10,
+         "ListPrice": 12,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102440591",
+    "productName": "Pavo Entero HOME CHEFF con Menudencia Congelado x Kg",
+    "brand": "HOME CHEF",
+    "linkText": "pavo-entero-home-cheff-con-menudencia-congelado-x-kg-20711741",
+    "link": "/pavo-entero-home-cheff-con-menudencia-congelado-x-kg-20711741/p",
+    "productReference": "20711741",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Pavo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "12679709",
+      "name": "De 6Kg Hasta 7Kg",
+      "measurementUnit": "kg",
+      "ean": "",
+      "unitMultiplier": 7,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36723257/20711741.jpg?v=639293165336230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101241667",
+    "productName": "Gallina con Menudencia SOMAVE x kg",
+    "brand": "SOMAVE",
+    "linkText": "gallina-con-menudencia-somave-x-kg-20281757",
+    "link": "/gallina-con-menudencia-somave-x-kg-20281757/p",
+    "productReference": "20281757",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Gallina/"
+    ],
+    "items": [
+     {
+      "itemId": "11618524",
+      "name": "Gallina con Menudencia SOMAVE x kg",
+      "measurementUnit": "kg",
+      "ean": "2200202817576",
+      "unitMultiplier": 3.3,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/30565268/20281757.jpg.jpg?v=638744607115930000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.9,
+         "ListPrice": 7.9,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "12944",
+    "productName": "Pavo con Menudencia LA FLORENCIA Congelado xKg",
+    "brand": "LA FLORENCIA",
+    "linkText": "pavo-con-menudencia-la-florencia-congelado",
+    "link": "/pavo-con-menudencia-la-florencia-congelado/p",
+    "productReference": "966004",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pavo, Pavita y Otras Aves/Pavo Entero/"
+    ],
+    "items": [
+     {
+      "itemId": "10058981",
+      "name": "Pavo con Menudencia LA FLORENCIA Congelado xKg",
+      "measurementUnit": "kg",
+      "ean": "129749",
+      "unitMultiplier": 7,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/30247039/966004.jpg?v=638681702699900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 12.5,
+         "ListPrice": 12.5,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

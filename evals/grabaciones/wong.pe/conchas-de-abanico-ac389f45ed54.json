@@ -1,0 +1,153 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=conchas%20de%20abanico&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T16:47:36.499Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "53398",
+    "productName": "Conchas de Abanico Sin Coral Azul Marino 500g",
+    "brand": "Seafrost",
+    "linkText": "conchas-de-abanico-sin-coral-azul-marino-500g-359697",
+    "link": "/conchas-de-abanico-sin-coral-azul-marino-500g-359697/p",
+    "productReference": "359697",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Mariscos Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39135665",
+      "name": "Conchas de Abanico Sin Coral Azul Marino 500g",
+      "measurementUnit": "un",
+      "ean": "7751950000741",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/544871/Conchas-de-Abanico-Sin-Coral-congeladas-Bolsa-500-g-1-16288.jpg?v=637884170042270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 62.5,
+         "ListPrice": 62.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "967738",
+    "productName": "Conchas de Abanico Media Valva Azul Marino 6un",
+    "brand": "Azul Marino",
+    "linkText": "conchas-de-abanico-media-valva-azul-marino-6un-961636",
+    "link": "/conchas-de-abanico-media-valva-azul-marino-6un-961636/p",
+    "productReference": "961636",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Mariscos Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39205584",
+      "name": "Conchas de Abanico Media Valva Azul Marino 6un",
+      "measurementUnit": "un",
+      "ean": "7751950001397",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/758308/Conchas-de-Abanico-Media-Valva-Congelada-Azul-Marino-6un-1-298301182.jpg?v=638775813690630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 23.9,
+         "ListPrice": 23.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1108316",
+    "productName": "Concha de Abanico Seafrost Congelada 300g",
+    "brand": "Seafrost",
+    "linkText": "concha-de-abanico-seafrost-congelada-300g-1064717",
+    "link": "/concha-de-abanico-seafrost-congelada-300g-1064717/p",
+    "productReference": "1064717",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Mariscos Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39343870",
+      "name": "Concha de Abanico Seafrost Congelada 300g",
+      "measurementUnit": "un",
+      "ean": "7751722002430",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/833621/Concha-de-Abanico-Seafrost-Congelada-300g-1-351722389.jpg?v=639159537931530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.5,
+         "ListPrice": 27.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1117878",
+    "productName": "Conchas de Abanico Media Valva UMI Foods 500g",
+    "brand": "Genérico",
+    "linkText": "conchas-de-abanico-media-valva-umi-foods-500g-1076832",
+    "link": "/conchas-de-abanico-media-valva-umi-foods-500g-1076832/p",
+    "productReference": "1076832",
+    "categories": [
+     "/Carnes, Aves y Pescados/Pescados y Mariscos/Mariscos Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "39353414",
+      "name": "Conchas de Abanico Media Valva UMI Foods 500g",
+      "measurementUnit": "un",
+      "ean": "7755577001679",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/853310/Conchas-de-Abanico-Media-Valva-UMI-Foods-500g-1-351731286.jpg?v=639270022071070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 31.5,
+         "ListPrice": 31.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

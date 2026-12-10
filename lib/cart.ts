@@ -279,7 +279,10 @@ function puntuarResultado(
 const UTENSILIO =
   /\b(cortador(?:a|es)?|rallador(?:a|es)?|molde(?:s)?|exprimidor(?:a|es)?|batidor(?:a|es)?|licuadora(?:s)?|pelador(?:a|es)?|mandolina(?:s)?|colador(?:es)?|escurridor(?:es)?|cocedor(?:a|es)?|hervidor(?:a|es)?|separador(?:a|es)?|sartenes?|sarten|olla(?:s)?|cuchillo(?:s)?|espatula(?:s)?|cucharon(?:es)?|batidora(?:s)?|tostadora(?:s)?|waflera(?:s)?|freidora(?:s)?|distribuidor(?:a|es)?|dispensador(?:a|es)?|dosificador(?:a|es)?|comederos?|bebederos?|palas?)\b/i;
 
-const MASCOTA = /\b(?:mascotas?|perros?|perritos?|gatos?|gatitos?|cachorros?|ricocan|ricocat)\b/;
+// Las marcas de comida de mascota también: Plaza Vea daba un paté Felix por
+// «menudencia» (2026-12-08).
+const MASCOTA_MARCA = /\b(?:felix|whiskas|pedigree|mimaskot|dog chow|cat chow|purina|ricocan|ricocat)\b/;
+const MASCOTA = /\b(?:mascotas?|perros?|perritos?|gatos?|gatitos?|cachorros?|ricocan|ricocat|felix|whiskas|pedigree|mimaskot|dog chow|cat chow|purina)\b/;
 // «Paquete 6un» es como Plaza Vea y Makro escriben un pack («Leche Gloria Lata
 // 390g Paquete 6un»): sin esto, «leche» salía con seis latas por defecto.
 // Solo si cada envase dice cuánto trae (g, ml…) y son hasta 12: «Huevos Paquete
@@ -488,8 +491,17 @@ function unaLetra(a: string, b: string): boolean {
   while (i < a.length && a[i] === b[i]) i++;
   return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
 }
+// Palabra entera (o su plural), no metida dentro de otra: «toyo» no es
+// «Toyota» (Plaza Vea y Wong daban un Lego Toyota por «toyo», 2026-12-08).
+// Una letra de más al final o al principio sí vale: «arros» → arroz, «2 leches»
+// → leche, «igienico» → higiénico.
+const esLaPalabra = (w: string, clave: string) =>
+  w === clave ||
+  raiz(w) === clave ||
+  (w.length - clave.length === 1 && (w.startsWith(clave) || w.endsWith(clave))) ||
+  (w.startsWith(clave) && w.slice(clave.length) === "es");
 function aparece(clave: string, texto: string, palabras: string[]): boolean {
-  if (texto.includes(clave)) return true;
+  if (palabras.some((w) => esLaPalabra(w, clave))) return true;
   if ((SINONIMOS[clave] ?? []).some((s) => texto.includes(s))) return true;
   return palabras.some((w) => unaLetra(w, clave));
 }
@@ -509,6 +521,8 @@ function seParece(consulta: string, p: ProductoWong): boolean {
         !nombre.split(" con ")[0].includes(k) &&
         nombre.split(" con ").slice(1).join(" ").includes(k));
   if (claves.some(soloAcompana)) return false;
+  // Comida de mascota solo si se pidió para la mascota.
+  if ((MASCOTA.test(ruta) || /^mascotas\b/.test(ruta) || MASCOTA_MARCA.test(nombre)) && !MASCOTA.test(pedido)) return false;
   const palabras = palabrasDe(nombre);
   const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
   if (enNombre / claves.length > 0.5) return true;
@@ -763,6 +777,10 @@ const COMO_LO_LLAMA_LA_TIENDA: [RegExp, string][] = [
   [/\b(?:leche\s+(?:de|en)\s+tarros?|tarros?\s+de\s+leche)\b/gi, "leche evaporada"],
   // Plaza Vea escribe «Beterraga»; con «betarraga» traía semillas.
   [/\bbetarragas?\b/gi, "beterraga"],
+  // Las tiendas dicen «pechuga»; «pecho de pollo» no traía nada (2026-12-08).
+  [/\bpechos?\s+de\s+pollo\b/gi, "pechuga de pollo"],
+  // «conchitas» son conchas de abanico; traía canchita y una taza.
+  [/\bconchitas?(?:\s+de\s+abanico)?\b/gi, "conchas de abanico"],
   // «pancito» es pan: así entra por el pan francés primero (palabras de la casa).
   [/\bpancitos?\b/gi, "pan"],
 ];

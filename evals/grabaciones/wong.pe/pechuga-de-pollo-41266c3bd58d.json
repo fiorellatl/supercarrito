@@ -1,0 +1,873 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=pechuga%20de%20pollo&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T16:47:36.392Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "3847",
+    "productName": "Filete de Pechuga de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-de-pollo-x-kg-227882-2",
+    "link": "/filete-de-pechuga-de-pollo-x-kg-227882-2/p",
+    "productReference": "227882",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3849",
+      "name": "Filete de Pechuga de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504380000004",
+      "unitMultiplier": 0.4,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535986/227882-01-2619.jpg?v=637847130423530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3850",
+    "productName": "Pechuga Especial de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "pechuga-especial-de-pollo-x-kg-227888",
+    "link": "/pechuga-especial-de-pollo-x-kg-227888/p",
+    "productReference": "227888",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3852",
+      "name": "Pechuga Especial de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504410000004",
+      "unitMultiplier": 0.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535984/227888-01-2617.jpg?v=637847128615630000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.5,
+         "ListPrice": 17.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563121",
+    "productName": "Filete de Pechuga Artisan x Kg.  Libre de Antibióticos",
+    "brand": "Artisan",
+    "linkText": "filete-de-pechuga-artisan-x-kg-libre-de-antibioticos-2",
+    "link": "/filete-de-pechuga-artisan-x-kg-libre-de-antibioticos-2/p",
+    "productReference": "903180",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39160939",
+      "name": "Filete de Pechuga Artisan x Kg.  Libre de Antibióticos",
+      "measurementUnit": "kg",
+      "ean": "2050043845746",
+      "unitMultiplier": 0.45,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/405070/Filete-de-Pechuga-Artisan-x-Kg-Libre-de-Antibi-ticos-1-184429618.jpg?v=637467816093500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 46.6,
+         "ListPrice": 46.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3848",
+    "productName": "Pechuga con Ala de Pollo x kg",
+    "brand": "Genérico",
+    "linkText": "pechuga-con-ala-de-pollo-x-kg-227883",
+    "link": "/pechuga-con-ala-de-pollo-x-kg-227883/p",
+    "productReference": "227883",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3850",
+      "name": "Pechuga con Ala de Pollo x kg",
+      "measurementUnit": "kg",
+      "ean": "2504390000001",
+      "unitMultiplier": 1.1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/535985/frontal-2618.jpg?v=637847130419230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029264",
+    "productName": "Filete de Pechuga de Pollo San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "filete-de-pechuga-de-pollo-san-fernando-x-kg-987004",
+    "link": "/filete-de-pechuga-de-pollo-san-fernando-x-kg-987004/p",
+    "productReference": "987004",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265022",
+      "name": "Filete de Pechuga de Pollo San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2578970000002",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623911/Filete-de-Pechuga-de-Pollo-Congelada-San-Fernando-x-kg-1-351645422.jpg?v=638151252140700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 26.7,
+         "ListPrice": 26.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "3851",
+    "productName": "Pechuga de Pollo Light x kg",
+    "brand": "Genérico",
+    "linkText": "pechuga-de-pollo-light-x-kg-227889",
+    "link": "/pechuga-de-pollo-light-x-kg-227889/p",
+    "productReference": "227889",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "3853",
+      "name": "Pechuga de Pollo Light x kg",
+      "measurementUnit": "kg",
+      "ean": "2504420000001",
+      "unitMultiplier": 0.8,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537281/227889-01-2616.jpg?v=637853287557470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.5,
+         "ListPrice": 19.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33631",
+    "productName": "Filete de Pechuga Importado x kg",
+    "brand": "Genérico",
+    "linkText": "filete-de-pechuga-importado-x-kg-542955",
+    "link": "/filete-de-pechuga-importado-x-kg-542955/p",
+    "productReference": "542955",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "33667",
+      "name": "Filete de Pechuga Importado x kg",
+      "measurementUnit": "kg",
+      "ean": "2506230000004",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537809/Filete-de-Pechuga-Importado-x-kg-2-182113.jpg?v=637853935649200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.79,
+         "ListPrice": 18.79,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1029263",
+    "productName": "Pechuga de Pollo con Alas San Fernando x kg",
+    "brand": "San Fernando",
+    "linkText": "pechuga-de-pollo-con-alas-san-fernando-x-kg-987003",
+    "link": "/pechuga-de-pollo-con-alas-san-fernando-x-kg-987003/p",
+    "productReference": "987003",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "39265021",
+      "name": "Pechuga de Pollo con Alas San Fernando x kg",
+      "measurementUnit": "kg",
+      "ean": "2580460000003",
+      "unitMultiplier": 0.95,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/623910/Pechuga-de-Pollo-con-Alas-Congelada-San-Fernando-x-kg-1-351645421.jpg?v=638151252138030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.3,
+         "ListPrice": 18.3,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "33461",
+    "productName": "Filete de Pechuga de Pollo Criollo Redondos Bolsa 4 Unid",
+    "brand": "Redondos",
+    "linkText": "filete-de-pechuga-de-pollo-criollo-redondos-bolsa-4-unid-2",
+    "link": "/filete-de-pechuga-de-pollo-criollo-redondos-bolsa-4-unid-2/p",
+    "productReference": "564225",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Preparados de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "33364",
+      "name": "Filete de Pechuga de Pollo Criollo Redondos Bolsa 4 Unid",
+      "measurementUnit": "un",
+      "ean": "7750571000710",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/324927/564225-01-84446.jpg?v=637072776633830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.4,
+         "ListPrice": 20.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "27531",
+    "productName": "Filete de Pechuga de Pollo Oriental Redondos Bolsa 4 Unid",
+    "brand": "Redondos",
+    "linkText": "filete-de-pechuga-de-pollo-oriental-redondos-bolsa-4-unid-2-2",
+    "link": "/filete-de-pechuga-de-pollo-oriental-redondos-bolsa-4-unid-2-2/p",
+    "productReference": "564226",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Preparados de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "26515",
+      "name": "Filete de Pechuga de Pollo Oriental Redondos Bolsa 4 Unid",
+      "measurementUnit": "un",
+      "ean": "7750571000697",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/324928/564226-01-84447.jpg?v=637072776636800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 20.4,
+         "ListPrice": 20.4,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37343",
+    "productName": "Pechuga Especial Importada x kg",
+    "brand": "Metro",
+    "linkText": "pechuga-especial-importada-x-kg-716171",
+    "link": "/pechuga-especial-importada-x-kg-716171/p",
+    "productReference": "716171",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Cortes de Pollo/"
+    ],
+    "items": [
+     {
+      "itemId": "37271",
+      "name": "Pechuga Especial Importada x kg",
+      "measurementUnit": "kg",
+      "ean": "2506390000005",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/537310/Pechuga-Especial-Importada-x-kg-1-219534.jpg?v=637853289440670000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "57493",
+    "productName": "Pechuga de Pollo Rellena de Jamón y Queso 250g",
+    "brand": "Wong",
+    "linkText": "pechuga-de-pollo-rellena-de-jamon-y-queso-250g-756661",
+    "link": "/pechuga-de-pollo-rellena-de-jamon-y-queso-250g-756661/p",
+    "productReference": "756661",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Otras Aves/"
+    ],
+    "items": [
+     {
+      "itemId": "39138848",
+      "name": "Pechuga de Pollo Rellena de Jamón y Queso 250g",
+      "measurementUnit": "un",
+      "ean": "614143801600",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/308870/Pechuga-de-Pollo-Rellena-de-Jamon-y-Queso-Bandeja-250-g-1-53529784.jpg?v=636996205522570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.2,
+         "ListPrice": 14.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "57494",
+    "productName": "Pechuga de Pollo Rellena de Tocino 250g",
+    "brand": "Wong",
+    "linkText": "pechuga-de-pollo-rellena-de-tocino-250g-756662",
+    "link": "/pechuga-de-pollo-rellena-de-tocino-250g-756662/p",
+    "productReference": "756662",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Otras Aves/"
+    ],
+    "items": [
+     {
+      "itemId": "39138849",
+      "name": "Pechuga de Pollo Rellena de Tocino 250g",
+      "measurementUnit": "un",
+      "ean": "614143801617",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/308871/Pechuga-de-Pollo-Rellena-de-Tocino-Bandeja-250-g-1-53529785.jpg?v=636996205533030000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.6,
+         "ListPrice": 14.6,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "57470",
+    "productName": "Pechuga de Pollo Rellena de Verduras 250g",
+    "brand": "Wong",
+    "linkText": "pechuga-de-pollo-rellena-de-verduras-250g-756663",
+    "link": "/pechuga-de-pollo-rellena-de-verduras-250g-756663/p",
+    "productReference": "756663",
+    "categories": [
+     "/Carnes, Aves y Pescados/Aves y Huevos/Otras Aves/"
+    ],
+    "items": [
+     {
+      "itemId": "39138825",
+      "name": "Pechuga de Pollo Rellena de Verduras 250g",
+      "measurementUnit": "un",
+      "ean": "614143801594",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/308872/Pechuga-de-Pollo-Rellena-de-Verduras-Bandeja-250-g-1-53529786.jpg?v=636996205536600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.2,
+         "ListPrice": 13.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37888",
+    "productName": "Tiras de Pechuga de Pollo Redondos 8un",
+    "brand": "Redondos",
+    "linkText": "tiras-de-pechuga-de-pollo-redondos-8un-723092",
+    "link": "/tiras-de-pechuga-de-pollo-redondos-8un-723092/p",
+    "productReference": "723092",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Milanesa y Apanados/"
+    ],
+    "items": [
+     {
+      "itemId": "37809",
+      "name": "Tiras de Pechuga de Pollo Redondos 8un",
+      "measurementUnit": "un",
+      "ean": "7750571000796",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/324939/Tiras-de-Pechuga-de-Pollo-Redondos-Bolsa-8-Unid-1-9142766.jpg?v=637072777323370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.2,
+         "ListPrice": 14.2,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1060189",
+    "productName": "Nuggets de Pechuga Pollo Oregon Foods 330g",
+    "brand": "Oregon Foods",
+    "linkText": "nuggets-de-pechuga-pollo-oregon-foods-330g-1023316",
+    "link": "/nuggets-de-pechuga-pollo-oregon-foods-330g-1023316/p",
+    "productReference": "1023316",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39296714",
+      "name": "Nuggets de Pechuga Pollo Oregon Foods 330g",
+      "measurementUnit": "un",
+      "ean": "7752460001563",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/753559/Nuggets-de-Pechuga-Pollo-Oregon-Foods-330g-1-351679030.jpg?v=638745147911430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.5,
+         "ListPrice": 15.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1091608",
+    "productName": "Nuggets de Pechuga de Pollo San Fernando 36un",
+    "brand": "San Fernando",
+    "linkText": "nuggets-de-pechuga-de-pollo-san-fernando-36un-1050057",
+    "link": "/nuggets-de-pechuga-de-pollo-san-fernando-36un-1050057/p",
+    "productReference": "1050057",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39327156",
+      "name": "Nuggets de Pechuga de Pollo San Fernando 36un",
+      "measurementUnit": "un",
+      "ean": "7750946007535",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/792619/Nuggets-de-Pechuga-de-Pollo-San-Fernando-36un-1-351706199.jpg?v=638949478019400000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.99,
+         "ListPrice": 14.99,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "576167",
+    "productName": "Nuggets de Pechuga de Pollo Redondos 36un",
+    "brand": "Redondos",
+    "linkText": "nuggets-de-pechuga-de-pollo-redondos-36un-934614",
+    "link": "/nuggets-de-pechuga-de-pollo-redondos-36un-934614/p",
+    "productReference": "934614",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39173814",
+      "name": "Nuggets de Pechuga de Pollo Redondos 36un",
+      "measurementUnit": "un",
+      "ean": "7750571002431",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/446823/Nuggets-de-Pechuga-de-Pollo-Redondos-Caja-36-Unid-1-213560998.jpg?v=637596330080000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.9,
+         "ListPrice": 15.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1107415",
+    "productName": "Nuggets de Pechuga de Pollo Braedt 330g",
+    "brand": "Braedt",
+    "linkText": "nuggets-de-pechuga-de-pollo-braedt-330g-1065791",
+    "link": "/nuggets-de-pechuga-de-pollo-braedt-330g-1065791/p",
+    "productReference": "1065791",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39342967",
+      "name": "Nuggets de Pechuga de Pollo Braedt 330g",
+      "measurementUnit": "un",
+      "ean": "7752346008365",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/823969/Nuggets-de-Pechuga-de-Pollo-Braedt-330g-1-351721523.jpg?v=639102405999770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.15,
+         "ListPrice": 14.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "945038",
+    "productName": "Tiras de Pechuga de Pollo San Fernando 300g",
+    "brand": "San Fernando",
+    "linkText": "tiras-de-pechuga-de-pollo-san-fernando-300g-935135",
+    "link": "/tiras-de-pechuga-de-pollo-san-fernando-300g-935135/p",
+    "productReference": "935135",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Milanesa y Apanados/"
+    ],
+    "items": [
+     {
+      "itemId": "39185545",
+      "name": "Tiras de Pechuga de Pollo San Fernando 300g",
+      "measurementUnit": "un",
+      "ean": "7750946007009",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/748264/Tiras-de-Pechuga-de-Pollo-Bolsa-300-g-1-214976796.jpg?v=638724843608330000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.7,
+         "ListPrice": 17.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "945041",
+    "productName": "Nuggets de Pechuga de Pollo con Chía Vive Bien 550g",
+    "brand": "San Fernando",
+    "linkText": "nuggets-de-pechuga-de-pollo-con-chia-vive-bien-550g-935138",
+    "link": "/nuggets-de-pechuga-de-pollo-con-chia-vive-bien-550g-935138/p",
+    "productReference": "935138",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39185548",
+      "name": "Nuggets de Pechuga de Pollo con Chía Vive Bien 550g",
+      "measurementUnit": "un",
+      "ean": "7750946006835",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/492952/Nuggets-de-Pechuga-de-Pollo-con-Ch-a-Vive-Bien-Caja-550-g-1-214976799.jpg?v=637716779572600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.5,
+         "ListPrice": 16.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563756",
+    "productName": "Nuggets de Pechuga de Pollo Redondos 23un 350g",
+    "brand": "Redondos",
+    "linkText": "nuggets-de-pechuga-de-pollo-redondos-23un-350g-906103",
+    "link": "/nuggets-de-pechuga-de-pollo-redondos-23un-350g-906103/p",
+    "productReference": "906103",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39161572",
+      "name": "Nuggets de Pechuga de Pollo Redondos 23un 350g",
+      "measurementUnit": "un",
+      "ean": "2050043859262",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/404262/Nuggets-de-Pechuga-de-Pollo-Redondos-x-23-Unid-350-g-1-188372962.jpg?v=637463592714070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.9,
+         "ListPrice": 11.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "37887",
+    "productName": "Deditos de Pechuga de Pollo Redondos 15un",
+    "brand": "Redondos",
+    "linkText": "deditos-de-pechuga-de-pollo-redondos-15un-723091",
+    "link": "/deditos-de-pechuga-de-pollo-redondos-15un-723091/p",
+    "productReference": "723091",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Milanesa y Apanados/"
+    ],
+    "items": [
+     {
+      "itemId": "37811",
+      "name": "Deditos de Pechuga de Pollo Redondos 15un",
+      "measurementUnit": "un",
+      "ean": "7750571000802",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/324938/Deditos-de-Pechuga-de-Pollo-Redondos-Bolsa-15-Unid-1-9142765.jpg?v=637072777320830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.5,
+         "ListPrice": 13.5,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "563755",
+    "productName": "Nuggets de Pechuga de Pollo Redondos 12un",
+    "brand": "Redondos",
+    "linkText": "nuggets-de-pechuga-de-pollo-redondos-12un-906102",
+    "link": "/nuggets-de-pechuga-de-pollo-redondos-12un-906102/p",
+    "productReference": "906102",
+    "categories": [
+     "/Carnes, Aves y Pescados/Hamburguesas y Apanados/Nuggets/"
+    ],
+    "items": [
+     {
+      "itemId": "39161570",
+      "name": "Nuggets de Pechuga de Pollo Redondos 12un",
+      "measurementUnit": "un",
+      "ean": "7750571002417",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/404261/Nuggets-de-Pechuga-de-Pollo-Redondos-x-12-Unid-180-g-1-188372961.jpg?v=637463592711230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 6.7,
+         "ListPrice": 6.7,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
