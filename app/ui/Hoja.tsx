@@ -19,7 +19,10 @@ export default function Hoja({
   children,
   pie,
   paso,
+  ancha,
 }: {
+  // Para elegir en cuadrícula: más columnas en pantallas grandes.
+  ancha?: boolean;
   paso?: string; // «1 de 3»: en qué decisión va la familia
   titulo: string;
   sub?: string;
@@ -56,7 +59,7 @@ export default function Hoja({
         aria-modal="true"
         aria-label={titulo}
         tabIndex={-1}
-        className="sc-sube"
+        className={ancha ? "sc-sube sc-hoja-ancha" : "sc-sube"}
         onClick={(e) => e.stopPropagation()}
         style={{
           width: "100%",

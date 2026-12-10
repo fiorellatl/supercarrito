@@ -2260,6 +2260,88 @@
    "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
   },
   {
+   "id": "B-115",
+   "titulo": "«pecho de pollo» es pechuga",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pecho de pollo"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pechuga"
+     }
+    ]
+   },
+   "por_que": "Pruebas tras el feedback de Alejandra (2026-12-08): palabras de casa que las tiendas no entienden o que calzan dentro de otra palabra."
+  },
+  {
+   "id": "B-116",
+   "titulo": "«conchitas» son conchas de abanico, no canchita",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "conchitas"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "conchas de abanico",
+      "noNombre": "canchita"
+     }
+    ]
+   },
+   "por_que": "Pruebas tras el feedback de Alejandra (2026-12-08): palabras de casa que las tiendas no entienden o que calzan dentro de otra palabra."
+  },
+  {
+   "id": "B-117",
+   "titulo": "«menudencia» nunca trae comida de gato",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "menudencia",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "felix|gato"
+     }
+    ]
+   },
+   "por_que": "Pruebas tras el feedback de Alejandra (2026-12-08): palabras de casa que las tiendas no entienden o que calzan dentro de otra palabra."
+  },
+  {
+   "id": "B-118",
+   "titulo": "«toyo» no es un Lego Toyota",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "toyo"
+   },
+   "esperado": {
+    "items": [
+     {
+      "noNombre": "lego|toyota"
+     }
+    ]
+   },
+   "por_que": "Pruebas tras el feedback de Alejandra (2026-12-08): palabras de casa que las tiendas no entienden o que calzan dentro de otra palabra."
+  },
+  {
    "id": "B-119",
    "titulo": "Otra opción: también otro pan de tu marca (Bimbo blanco por el artesano), nunca uno integral ni de semillas ni el mismo",
    "capa": "funciones",

@@ -233,7 +233,10 @@ const NUMERO = String.raw`\d+(?:[.,]\d+)?|1\/2|medio|media|un|una|dos|tres|cuatr
 // que se cuentan («dos tarritos», «una lata») son piezas. «una bolsa» NO está:
 // una bolsa de pan no dice cuántos panes, y eso se pregunta.
 const ENVASE = String.raw`tarritos?|tarros?|latas?|latitas?|botellas?|frascos?|potes?|cajas?|cajitas?|paquetes?|sobres?|unidades?|unid|und`;
-const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${ENVASE}`;
+// Litros y mililitros se QUITAN de lo que se busca («1 l de aceite» se buscaba
+// como «l de aceite» y traía aceite de oliva; 2026-12-08), pero no se leen como
+// cantidad: ver el aviso de `cantidadEscrita`.
+const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${ENVASE}|litros?|lts?|l|mililitros?|ml`;
 // «leche gloria x2», como se escribe en WhatsApp. Solo números chicos: «x24»
 // suele ser el pack, no cuántos.
 const SUFIJO_X = /\s+x\s*([1-9]|1[0-2])\s*$/i;

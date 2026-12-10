@@ -913,6 +913,7 @@ nav,
 .sc-listo-mas { margin-top: 4px; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; font-weight: 500; color: #141414; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
 .sc-listo-suma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-top: 8px; color: #3D3A36; }
 .sc-listo-suma .sc-listo-total { font-size: 18px; font-weight: 700; color: #141414; padding-top: 4px; }
+.sc-listo-suma .sc-listo-como { grid-column: 1 / -1; margin: -2px 0 4px; font-size: 12px; line-height: 1.4; color: #5F5B55; }
 .sc-listo-ahorro { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #141414; color: #fff; font-weight: 700; }
 .sc-listo-ahorro small { display: block; font-weight: 400; font-size: 12px; color: #D6D3CB; }
 .sc-listo-ahorro b { color: #FF8A73; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 17px; }
@@ -982,3 +983,12 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ── Elegir en cuadrícula, como el catálogo (PO, 2026-12-10) ──────────────── */
+.sc-elige-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .sc-elige-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .sc-elige-rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.sc-hoja-ancha { max-width: 520px; }
+@media (min-width: 560px) { .sc-hoja-ancha { max-width: 640px !important; } }
+@media (min-width: 900px) { .sc-hoja-ancha { max-width: 880px !important; } }
+@media (hover: hover) { .sc-elige-tarjeta:hover { border-color: #141414 !important; } }

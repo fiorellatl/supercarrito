@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { color, lapiz, soles, nombreVt } from "@/app/ui/sistema";
+import { color, lapiz, soles } from "@/app/ui/sistema";
 import { etiquetaUnitaria } from "@/lib/cantidades";
 import { ElegirCantidad } from "@/app/ui/HojaCantidad";
 import type { ProductoWong } from "@/lib/catalog";
@@ -9,7 +9,7 @@ import Foto from "@/app/ui/Foto";
 import Hoja from "@/app/ui/Hoja";
 import Sello from "@/app/ui/Sello";
 import { Dice } from "@/app/ui/Elenco";
-import EligeAqui, { NotaOpcion, Precio } from "@/app/ui/EligeAqui";
+import EligeAqui from "@/app/ui/EligeAqui";
 
 // "Prefiero otra". Es la única puerta al aprendizaje del producto: si nadie
 // entra aquí, el perfil nunca aprende nada.
@@ -110,6 +110,7 @@ export default function HojaOpciones({
       }
       onCerrar={onCerrar}
       paso={paso}
+      ancha
       pie={
         piePeso || (
         // 🚪 La salida abierta de esta pregunta: si ninguna es, la familia no
@@ -205,72 +206,18 @@ export default function HojaOpciones({
       )}
       {/* Primera vez: muchas opciones a la vista, en rejilla, de a una pregunta
           por hoja (auditoría, 2026-12-03: antes se apilaban todas en la lista). */}
-      {primeraVez && (
-        <EligeAqui
-          enHoja
-          ingrediente={ingrediente}
-          opciones={opciones}
-          onElegir={tocar}
-          marcadaSku={pesando?.sku}
-          onNinguno={onNinguno ?? onCerrar}
-          notaDe={notaDe}
-        />
-      )}
-      {!primeraVez && opciones.map((o) => {
-        const esta = pesando ? o.sku === pesando.sku : o.sku === elegidaSku;
-        const agotado = o.disponible === false;
-        return (
-          <button
-            key={o.sku ?? o.nombre}
-            onClick={() => tocar(o)}
-            className="sc-boton"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 11,
-              width: "100%",
-              textAlign: "left",
-              padding: "10px 12px",
-              marginBottom: 9,
-              borderRadius: 15,
-              background: color.blanco,
-              border: `1px solid ${esta ? color.pino : color.renglon}`,
-              boxShadow: esta ? `0 0 0 1.5px ${color.pino}` : "none",
-              cursor: "pointer",
-              font: "inherit",
-              minHeight: 44,
-            }}
-          >
-            <Foto src={o.imagen} alt={o.nombre ?? ingrediente} grande apagada={agotado} vt={o.sku === elegidaSku ? nombreVt(ingrediente) : undefined} />
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span
-                style={{
-                  display: "block",
-                  fontSize: 14,
-                  fontWeight: 500,
-                  color: color.tinta,
-                  lineHeight: 1.28,
-                }}
-              >
-                {o.nombre ?? o.marca}
-              </span>
-              <span style={{ ...lapiz, display: "block", fontSize: 11.5, marginTop: 2 }}>
-                {[o.marca, o.presentacion].filter(Boolean).join(" · ") || " "}
-              </span>
-              {(esta || agotado) && (
-                <span style={{ display: "inline-block", marginTop: 5 }}>
-                  {agotado ? (
-                    <Sello tono="problema">hoy no hay</Sello>
-                  ) : (
-                    <Sello tono="confirmado">la que tienes puesta</Sello>
-                  )}
-                </span>
-              )}
-            </span>
-            <Precio o={o} />
-          </button>
-        );
-      })}
+      {/* Primera vez y «cambiar», la misma cuadrícula (PO, 2026-12-10). */}
+      <EligeAqui
+        enHoja
+        ingrediente={ingrediente}
+        opciones={opciones}
+        onElegir={tocar}
+        marcadaSku={pesando?.sku}
+        puestaSku={primeraVez || pesando ? undefined : elegidaSku}
+        onNinguno={onNinguno ?? onCerrar}
+        sinNinguno={!primeraVez}
+        notaDe={notaDe}
+      />
     </Hoja>
   );
 }
