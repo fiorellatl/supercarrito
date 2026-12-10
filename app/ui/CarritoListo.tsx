@@ -196,16 +196,12 @@ export default function CarritoListo({
             {/* Al entrar, la tienda junta este carrito con el que la cuenta ya
                 tenía guardado (Fiore, 2026-12-10: limpiando lo viejo borró el
                 queso de hoy). No podemos vaciar ni separar su carrito desde
-                aquí: se dice cuáles son los de hoy y cómo reponer uno. */}
+                aquí: se avisa con las palabras de Fiore. */}
             <li>
               <span>Entra con tu cuenta.</span>
               <small className="sc-listo-ojo">
-                Si tenías cosas guardadas en {e.cadena}, aparecen junto a {n === 1 ? "este" : `estos ${n}`}. Los de hoy son
-                los de la boleta; si borras uno sin querer,{" "}
-                <a href={e.url} target="_blank" rel="noopener noreferrer">
-                  vuelve a llenarlo
-                </a>
-                .
+                Puede que haya otros productos guardados en tu carrito de {e.cadena}, agregados antes. Si no los
+                borras, aparecerán junto a esta nueva lista.
               </small>
             </li>
             {e.tienda && (
