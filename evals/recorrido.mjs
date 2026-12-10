@@ -173,10 +173,18 @@ async function recorrido(browser, tamano) {
     await s.page.getByRole("link", { name: /Abrir mi carrito/ }).click({ timeout: 5000 }).catch(() => {});
     await s.page.waitForTimeout(1200);
     for (const p of s.ctx.pages()) if (p !== s.page) await p.close();
+    // El carrito se puede compartir y guardar desde la pantalla final (PO, 2026-12-10).
+    await revisar(t, tamano, "la pantalla final no ofrece «Compartir carrito»", s.page.getByRole("button", { name: "Compartir carrito" }).count().then((n) => n === 1));
+    await toca(s.page, "Guardar lista");
+    await s.page.locator("[role=dialog] input").fill("Compra del recorrido");
+    await s.page.locator("[role=dialog]").getByRole("button", { name: "Guardar" }).click({ timeout: 5000 });
+    await s.page.waitForTimeout(700);
+    await revisar(t, tamano, "guardar el carrito no lo marca como guardado", s.page.getByRole("button", { name: /Guardado como lista «Compra del recorrido»/ }).count().then((n) => n === 1));
     await toca(s.page, /Volver a mi lista/);
     await toca(s.page, /^Compras/);
     const anidados = await s.page.evaluate(() => document.querySelectorAll("button button, a button button").length);
     await revisar(t, tamano, `hay ${anidados} botones dentro de otro botón en Mis compras`, anidados === 0);
+    await revisar(t, tamano, "el carrito guardado no aparece en Compras", s.page.getByText("Compra del recorrido").count().then((n) => n > 0));
     await s.page.getByRole("button", { name: /^Hoy/ }).first().click({ timeout: 5000 });
     await s.page.waitForTimeout(700);
     await revisar(t, tamano, "la compra no ofrece «Repetir esta compra»", s.page.getByRole("button", { name: "Repetir esta compra" }).count().then((n) => n === 1));

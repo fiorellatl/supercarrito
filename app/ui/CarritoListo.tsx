@@ -9,6 +9,8 @@
 //   │    el horario y pagar.            │
 //   │ [ Ir a mi carrito en Wong ]       │  ← no vuelve a sumar nada
 //   │   ¿Lo ves vacío? Llénalo de nuevo │  ← el enlace que lo llena
+//   │ [ Compartir carrito ][Guardar lista]│  ← PO 2026-12-10: «no hay opción para
+//   │                                   │    guardar ni para compartir»
 //   ├───────────────────────────────────┤
 //   │ BOLETA (borde dentado)            │  ← lo que cruzó, con su cuenta
 //   │ Wong Aurora        5 dic, 9:32    │
@@ -34,6 +36,7 @@ import { useState } from "react";
 import type { CompraCerrada } from "@/lib/perfil-store";
 import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
+import Hoja from "@/app/ui/Hoja";
 import { color, soles } from "@/app/ui/sistema";
 
 export type CarritoEntregado = {
@@ -59,20 +62,56 @@ function cuando(ts: number) {
 
 const VISIBLES = 5;
 
+// Lo que llega por WhatsApp: la misma boleta de la pantalla, con su cuenta
+// (cantidad × precio), y el enlace que llena ESTE carrito en el supermercado
+// de quien lo recibe. Es un carrito, no una compra: todavía nadie pagó.
+export function textoParaCompartir(e: CarritoEntregado): string {
+  const { compra } = e;
+  const cobroEnvio = e.envio && !e.envio.gratis ? e.envio.precio : 0;
+  const total = Math.round((compra.total + cobroEnvio) * 100) / 100;
+  return [
+    `Mi carrito de ${e.tienda ?? e.cadena} (${cuando(compra.ts)}):`,
+    "",
+    ...compra.lineas.map((l) => `• ${l.nombre}: ${l.cuenta} = ${soles(l.monto)}`),
+    "",
+    `Productos: ${soles(compra.total)}`,
+    ...(e.envio ? [`Envío a ${e.envio.distrito}: ${e.envio.gratis ? "gratis" : soles(e.envio.precio)}`] : []),
+    `Total aprox.: ${soles(total)}${e.envio ? "" : ", sin envío"} (el total final lo cobra ${e.cadena})`,
+    "",
+    `Para tener este mismo carrito en tu ${e.cadena}: ${e.url}`,
+    "",
+    "Lo armé con Listaza.",
+  ].join("\n");
+}
+
+function compartir(e: CarritoEntregado) {
+  const texto = textoParaCompartir(e);
+  if (navigator.share) void navigator.share({ title: `Mi carrito de ${e.cadena}`, text: texto }).catch(() => {});
+  else window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+}
+
 export default function CarritoListo({
   e,
   onCopiar,
   copiado,
   onLista,
   onGastos,
+  guardada,
+  nombreSugerido,
+  onGuardar,
 }: {
   e: CarritoEntregado;
   onCopiar: () => void;
   copiado: boolean;
   onLista: () => void;
   onGastos: () => void;
+  guardada?: string; // el nombre, si este carrito ya se guardó como lista
+  nombreSugerido?: string; // el de la lista de la que salió, si tenía
+  onGuardar: (nombre: string) => void;
 }) {
   const [todas, setTodas] = useState(false);
+  const [nombrando, setNombrando] = useState(false);
+  const [nombre, setNombre] = useState("");
   const { compra } = e;
   const n = compra.lineas.length;
   const lineas = todas ? compra.lineas : compra.lineas.slice(0, VISIBLES);
@@ -113,6 +152,22 @@ export default function CarritoListo({
               {copiado ? "enlace copiado" : "copia el enlace"}
             </button>
           </p>
+        </div>
+        {/* Compartir y guardar: secundarios al carrito, pero a la vista. */}
+        <div className="sc-listo-acciones">
+          <Boton variante="fantasma" onClick={() => compartir(e)}>
+            Compartir carrito
+          </Boton>
+          <Boton
+            variante="fantasma"
+            aria-label={guardada ? `Guardado como lista «${guardada}». Cambiar el nombre` : undefined}
+            onClick={() => {
+              setNombre(guardada ?? nombreSugerido ?? "");
+              setNombrando(true);
+            }}
+          >
+            {guardada ? "✓ Lista guardada" : "Guardar lista"}
+          </Boton>
         </div>
       </section>
 
@@ -219,6 +274,38 @@ export default function CarritoListo({
           Volver a mi lista
         </Boton>
       </div>
+
+      {nombrando && (
+        <Hoja
+          titulo="¿Cómo la llamamos?"
+          sub="Queda en Compras, para pedirla otra vez igual o cambiándola."
+          onCerrar={() => setNombrando(false)}
+        >
+          <form
+            onSubmit={(ev) => {
+              ev.preventDefault();
+              if (!nombre.trim()) return;
+              onGuardar(nombre.trim());
+              setNombrando(false);
+            }}
+            style={{ display: "grid", gap: 12, paddingBottom: 8 }}
+          >
+            <input
+              autoFocus
+              aria-label="Nombre de la lista"
+              value={nombre}
+              onChange={(ev) => setNombre(ev.target.value)}
+              placeholder="Compra semanal"
+              maxLength={40}
+              className="sc-campo"
+              style={{ font: "inherit", fontSize: 17, padding: "13px 14px", borderRadius: 14, border: `2px solid ${color.tinta}`, background: color.blanco }}
+            />
+            <Boton variante="lleno" disabled={!nombre.trim()} style={{ width: "100%" }}>
+              {guardada ? "Cambiar el nombre" : "Guardar"}
+            </Boton>
+          </form>
+        </Hoja>
+      )}
     </div>
   );
 }
