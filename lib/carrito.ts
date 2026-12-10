@@ -50,6 +50,10 @@ export type ItemResuelto = {
   // carrito son la misma pantalla: cada línea se resuelve sola al anotarla, y
   // quitar o corregir la línea quita o rehace exactamente sus productos.
   lineaId?: string;
+  // Escrito otra vez cuando ya estaba (2026-12-08): la familia quiere otro
+  // sabor, otro tamaño o uno más. Guarda el `ingrediente` del que ya estaba.
+  // Lo que se elija aquí no cambia lo que la app recuerda para ese término.
+  otroDe?: string;
 };
 
 export type CarritoGuardado = { version: 1; items: ItemResuelto[] };
@@ -85,4 +89,51 @@ export function soloLoNuevo<T extends { ingrediente: string; elegido?: { sku?: s
   const nombres = new Set(yaEstan.map((x) => igual(x.ingrediente)));
   const skus = new Set(yaEstan.map((x) => x.elegido?.sku).filter(Boolean));
   return nuevos.filter((n) => !nombres.has(igual(n.ingrediente)) && !(n.elegido?.sku && skus.has(n.elegido.sku)));
+}
+
+// Lo mismo escrito otra vez, solo en su línea (Alejandra, 2026-12-08: quería un
+// yogurt Vakimu de fresa y otro de arándano, y la app decía «ya está en tu
+// lista» sin salida). Quien escribe de nuevo algo que ya tiene quiere otro:
+// otro sabor, otro tamaño o uno más del mismo.
+//   - «otro»: la tienda trajo más opciones. La línea pide elegir cuál, sin las
+//     que ya están en la lista; la hoja ofrece sumar uno al que ya está.
+//   - «mismo»: no hay otra opción. «Ya lo tienes» y «Sumar 1».
+//   - null: lo que ya estaba aún no se eligió; no hay con qué comparar.
+// Lo que ya estaba no se toca, y la memoria («la próxima me acuerdo») sigue con
+// el primero que eligió: esta línea lleva otro nombre interno.
+export function otraVez(
+  yaEstan: ItemResuelto[],
+  nuevo: ItemResuelto,
+  // Desde qué renglón se pidió «otro sabor o tamaño», si fue desde uno.
+  desde?: string
+): { tipo: "otro"; item: ItemResuelto } | { tipo: "mismo"; ya: ItemResuelto } | null {
+  const igual = (t: string) => clave(t.replace(/ · \d+$/, ""));
+  const elegidos = yaEstan.filter((x) => !x.porElegir && x.elegido?.encontrado);
+  const ya = (desde ? elegidos.find((x) => x.ingrediente === desde && igual(x.ingrediente) === igual(nuevo.ingrediente)) : undefined) ?? elegidos.find(
+    (x) => igual(x.ingrediente) === igual(nuevo.ingrediente) || (!!nuevo.elegido?.sku && x.elegido?.sku === nuevo.elegido.sku)
+  );
+  if (!ya) return null;
+  const enLista = new Set(elegidos.map((x) => x.elegido?.sku).filter(Boolean));
+  const otras = nuevo.candidatos.filter((c) => c.encontrado && !!c.sku && !enLista.has(c.sku));
+  if (otras.length === 0) return { tipo: "mismo", ya };
+  const usados = new Set(yaEstan.map((x) => clave(x.ingrediente)));
+  let n = 2;
+  while (usados.has(clave(`${nuevo.ingrediente} · ${n}`))) n++;
+  return {
+    tipo: "otro",
+    item: {
+      ...nuevo,
+      ingrediente: `${nuevo.ingrediente} · ${n}`,
+      otroDe: ya.ingrediente,
+      candidatos: otras,
+      elegido: otras[0],
+      porElegir: true,
+      porPerfil: false,
+    },
+  };
+}
+
+// Cómo se llama para la familia: sin el número interno de «otro».
+export function nombreDeLinea(ingrediente: string): string {
+  return ingrediente.replace(/ · \d+$/, "");
 }

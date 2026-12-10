@@ -1,0 +1,229 @@
+{
+ "url": "https://www.plazavea.com.pe/api/catalog_system/pub/products/search?fq=C%3A%2F493%2F&ft=frances&_from=0&_to=9",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:19.908Z",
+ "cuerpo": [
+  {
+   "productId": "100495401",
+   "productName": "Pan Francés x und.",
+   "brand": "PLAZA VEA",
+   "linkText": "pan-frances-x-un",
+   "link": "https://www.plazavea.com.pe/pan-frances-x-un/p",
+   "productReference": "20202029",
+   "categories": [
+    "/Panadería y Pastelería/Pan de la Casa/Pan a Granel/"
+   ],
+   "items": [
+    {
+     "itemId": "10712551",
+     "name": "Pan Francés x und.",
+     "measurementUnit": "kg",
+     "ean": "2200202020297",
+     "unitMultiplier": 0.08,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/18784057/20202029.jpg?v=638001515172200000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 7.9,
+        "ListPrice": 7.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 99994,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100930414",
+   "productName": "Croissants Francés LA FLORENCIA Bolsa 4un",
+   "brand": "LA FLORENCIA",
+   "linkText": "croissants-frances-la-florencia-bolsa-4un-20391419",
+   "link": "https://www.plazavea.com.pe/croissants-frances-la-florencia-bolsa-4un-20391419/p",
+   "productReference": "20391419",
+   "categories": [
+    "/Panadería y Pastelería/Pan Envasado/Pan Especial/"
+   ],
+   "items": [
+    {
+     "itemId": "11289430",
+     "name": "Croissants Francés LA FLORENCIA Bolsa 4un",
+     "measurementUnit": "un",
+     "ean": "2200203914199",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36442275/20391419.jpg?v=639276844243700000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 8.9,
+        "ListPrice": 8.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 73,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100810385",
+   "productName": "Pan Francés Refrigerado LA FLORENCIA Bolsa 6un",
+   "brand": "PLAZA VEA",
+   "linkText": "pan-frances-refrigerado-bolsa-6un",
+   "link": "https://www.plazavea.com.pe/pan-frances-refrigerado-bolsa-6un/p",
+   "productReference": "20281237",
+   "categories": [
+    "/Panadería y Pastelería/Pan Envasado/Pan Especial/"
+   ],
+   "items": [
+    {
+     "itemId": "11104437",
+     "name": "Pan Francés Refrigerado LA FLORENCIA Bolsa 6un",
+     "measurementUnit": "un",
+     "ean": "2200202812373",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/34425990/20281237.jpg?v=639126490596630000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6.5,
+        "ListPrice": 6.5,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 224,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100810389",
+   "productName": "Pan Mini Francés LA FLORENCIA Bolsa 550g",
+   "brand": "LA FLORENCIA",
+   "linkText": "pan-mini-frances-la-florencia-bolsa-550g-20325912",
+   "link": "https://www.plazavea.com.pe/pan-mini-frances-la-florencia-bolsa-550g-20325912/p",
+   "productReference": "20325912",
+   "categories": [
+    "/Panadería y Pastelería/Pan Envasado/Pan Especial/"
+   ],
+   "items": [
+    {
+     "itemId": "11104441",
+     "name": "Pan Mini Francés LA FLORENCIA Bolsa 550g",
+     "measurementUnit": "un",
+     "ean": "2200203259122",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/37022635/20325912.jpg?v=639319284607900000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 6.9,
+        "ListPrice": 6.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 66,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "9918",
+   "productName": "Pan Francés x und.",
+   "brand": "PLAZA VEA",
+   "linkText": "pan-frances-x-un-pvc",
+   "link": "https://www.plazavea.com.pe/pan-frances-x-un-pvc/p",
+   "productReference": "880718",
+   "categories": [
+    "/Panadería y Pastelería/Pan de la Casa/Pan a Granel/"
+   ],
+   "items": [
+    {
+     "itemId": "10728",
+     "name": "Pan Francés x und.",
+     "measurementUnit": "kg",
+     "ean": "107396",
+     "unitMultiplier": 0.08,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/309332/880718.jpg?v=637207667007430000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 7.9,
+        "ListPrice": 7.9,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "69845",
+   "productName": "Croissant Francés x und.",
+   "brand": "PLAZA VEA",
+   "linkText": "croissant-mantequilla",
+   "link": "https://www.plazavea.com.pe/croissant-mantequilla/p",
+   "productReference": "20188046",
+   "categories": [
+    "/Panadería y Pastelería/Pan de la Casa/Pan Especial y Bollería Fina/"
+   ],
+   "items": [
+    {
+     "itemId": "72777",
+     "name": "Croissant Francés x und.",
+     "measurementUnit": "un",
+     "ean": "2200201880465",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/29164763/20188046.jpg?v=638540035445430000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 1.2,
+        "ListPrice": 1.2,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

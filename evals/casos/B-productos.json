@@ -2113,6 +2113,151 @@
     "valor": null
    },
    "por_que": "Cubrir no es llevar más del doble de lo que se pide."
+  },
+  {
+   "id": "B-108",
+   "titulo": "«hotdog» junto en Wong trae hot dogs",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "hotdog"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "hot dog"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-109",
+   "titulo": "«hot dogs» en plural en Metro trae hot dogs",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "hot dogs",
+    "cadena": "metro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "hot dog"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-110",
+   "titulo": "«chela» es cerveza, no el limpiador Chema",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "chela"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cerveza",
+      "noNombre": "limpiador"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-111",
+   "titulo": "«papitas» son papas fritas de bolsa",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papitas"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "papas fritas"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-112",
+   "titulo": "«leche de tarro» es leche evaporada",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "leche de tarro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "evaporada"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-113",
+   "titulo": "«betarraga» en Plaza Vea es beterraga, no semillas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "betarraga",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "beterraga",
+      "noNombre": "semillas"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
+  },
+  {
+   "id": "B-114",
+   "titulo": "«pancito» es pan francés primero",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "texto": "pancito",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "pan franc"
+     }
+    ]
+   },
+   "por_que": "Alejandra (usuaria real, 2026-12-08) escribió «hot dog» y no le salió nada; con «salchicha» sí. Se busca con el nombre que usa la tienda y la línea guarda lo escrito."
   }
  ]
 }

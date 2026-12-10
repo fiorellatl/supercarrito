@@ -1,0 +1,9 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20congelado&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-08T12:31:20.185Z",
+ "cuerpo": {
+  "redirect": "/busca/?fq=C:210/994/1047&ft=pan%20congelado",
+  "products": []
+ }
+}
