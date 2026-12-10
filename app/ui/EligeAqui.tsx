@@ -15,10 +15,9 @@
 import { useState } from "react";
 import { color, lapiz, plata, soles } from "@/app/ui/sistema";
 import type { ProductoWong } from "@/lib/catalog";
-import Foto from "@/app/ui/Foto";
 import Boton from "@/app/ui/Boton";
 import Sello from "@/app/ui/Sello";
-import { masBarataPorMedida, precioComparable, referenciaDe } from "@/lib/presentacion";
+import { loQueLaDistingue, masBarataPorMedida, precioComparable, referenciaDe } from "@/lib/presentacion";
 
 export default function EligeAqui({
   ingrediente,
@@ -29,6 +28,8 @@ export default function EligeAqui({
   onQuitar,
   enHoja,
   marcadaSku,
+  puestaSku,
+  sinNinguno,
   notaDe,
 }: {
   ingrediente: string;
@@ -41,6 +42,10 @@ export default function EligeAqui({
   enHoja?: boolean;
   // La que se tocó y espera el peso abajo: se ve marcada.
   marcadaSku?: string;
+  // Desde «cambiar»: la que ya está en la lista.
+  puestaSku?: string;
+  // Si el pie de la hoja ya trae su salida abierta, no se repite aquí.
+  sinNinguno?: boolean;
   // Lo que la familia nos contó (Mis preferencias): «Tu marca», «Lleva gluten».
   notaDe?: (o: ProductoWong) => { texto: string; tono: "bien" | "fuera" } | undefined;
 }) {
@@ -73,16 +78,25 @@ export default function EligeAqui({
         </div>
       </div>}
 
-      {/* En renglones, no en rejilla (revisión «de plantilla», 2026-12-05): la
-          rejilla de tres cortaba los nombres en tres líneas, como una tienda
-          online cualquiera. En renglón se lee el nombre entero y, a la derecha,
-          el precio y cuánto sale el kilo, el litro o la unidad. */}
-      <div role="list" style={{ display: "grid", gap: 6, padding: enHoja ? "0 0 2px" : "10px 12px 2px" }}>
+      {/* En cuadrícula, como el catálogo de los supermercados (PO, 2026-12-10:
+          «me cansa más que ver los productos en filas y columnas»). La rejilla
+          de tres del 2026-12-05 cortaba los nombres; esta es de dos en el
+          celular y de cuatro en la computadora, y en vez del nombre entero
+          dice lo que distingue a cada una («Frutos rojos»), porque lo pedido
+          ya está en el título de la hoja. */}
+      <div role="list" className="sc-elige-rejilla" style={{ padding: enHoja ? "0 0 2px" : "10px 12px 2px" }}>
         {visibles.map((o) => {
           const agotado = o.disponible === false;
           const marcada = !!marcadaSku && o.sku === marcadaSku;
+          const puesta = !!puestaSku && o.sku === puestaSku;
           const barata = !agotado && !!o.sku && o.sku === masBarata;
           const comparable = barata ? precioComparable(o) : undefined;
+          const ref = referenciaDe(o);
+          // La marca solo si no la escribió ya la familia: si pidió «laive»,
+          // las doce dicen Laive y repetirlo es ruido.
+          const marca = o.marca?.trim() && !quitarTildes(ingrediente).includes(quitarTildes(o.marca.trim())) ? o.marca.trim() : undefined;
+          const distingue = loQueLaDistingue(o.nombre ?? o.marca, ingrediente, marca);
+          const oferta = o.precioAntes != null && o.precio != null && o.precioAntes > o.precio;
           return (
             <button
               key={o.sku ?? o.nombre}
@@ -90,57 +104,96 @@ export default function EligeAqui({
               type="button"
               onClick={() => onElegir(o)}
               aria-pressed={marcadaSku ? marcada : undefined}
-              className="sc-boton"
-              aria-label={`${marcaAparte(o) ? `${marcaAparte(o)}, ` : ""}${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${agotado ? ", hoy no hay" : ""}`}
+              title={o.nombre}
+              className="sc-boton sc-elige-tarjeta"
+              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${puesta ? ", la que tienes puesta" : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
                 display: "flex",
-                alignItems: "center",
-                gap: 12,
+                flexDirection: "column",
                 width: "100%",
-                padding: "8px 12px 8px 8px",
-                borderRadius: 12,
+                padding: 0,
+                borderRadius: 14,
+                overflow: "hidden",
                 background: color.blanco,
-                border: `1px solid ${marcada ? color.tinta : color.renglon}`,
-                boxShadow: marcada ? `0 0 0 1.5px ${color.tinta}` : "none",
+                border: `1px solid ${marcada || puesta ? color.tinta : color.renglon}`,
+                boxShadow: marcada || puesta ? `0 0 0 1.5px ${color.tinta}` : "none",
                 cursor: "pointer",
                 font: "inherit",
                 textAlign: "left",
                 minWidth: 0,
-                minHeight: 64,
-                opacity: agotado ? 0.55 : 1,
               }}
             >
-              <Foto src={o.imagen} alt={o.nombre ?? ingrediente} apagada={agotado} />
-              <span style={{ flex: 1, minWidth: 0, display: "grid", gap: 2 }}>
+              {/* La foto manda, como en el catálogo: cuadrada, en blanco, con el
+                  tamaño apoyado abajo y la etiqueta de «más barato» arriba. */}
+              <span style={{ position: "relative", display: "block", aspectRatio: "6 / 5", background: color.blanco, borderBottom: `1px solid ${color.renglon}` }}>
+                {o.imagen ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={o.imagen}
+                    alt=""
+                    loading="lazy"
+                    style={{ position: "absolute", inset: 10, width: "calc(100% - 20px)", height: "calc(100% - 20px)", objectFit: "contain", opacity: agotado ? 0.45 : 1, filter: agotado ? "grayscale(1)" : "none" }}
+                  />
+                ) : (
+                  <span style={{ ...lapiz, position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 12 }}>sin foto</span>
+                )}
                 {barata && comparable && (
-                  <span style={{ fontSize: 12, fontWeight: 700, color: color.ladrillo }}>
-                    ★ Más barato {comparable.u === "unidad" ? "por unidad" : `por ${comparable.u === "kg" ? "kilo" : "litro"}`}
+                  <span style={{ position: "absolute", top: 8, left: 8, padding: "3px 7px", borderRadius: 6, background: color.tinta, color: color.blanco, fontSize: 11.5, fontWeight: 700, lineHeight: 1.2 }}>
+                    ★ Más barato {comparable.u === "unidad" ? "c/u" : `el ${comparable.u === "kg" ? "kilo" : "litro"}`}
                   </span>
                 )}
-                {/* La marca primero: es lo que la familia reconoce (crítica 2026-12-07).
-                    Si el nombre de la tienda ya la trae, no se repite. */}
-                {marcaAparte(o) && (
-                  <span style={{ fontSize: 14, fontWeight: 700, color: color.tinta, lineHeight: 1.25 }}>{marcaAparte(o)}</span>
+                {puesta && !barata && (
+                  <span style={{ position: "absolute", top: 8, left: 8, padding: "3px 7px", borderRadius: 6, background: color.tinta, color: color.blanco, fontSize: 11.5, fontWeight: 700, lineHeight: 1.2 }}>
+                    La que tienes
+                  </span>
+                )}
+                {ref.tamano && (
+                  <span style={{ position: "absolute", right: 8, bottom: 8, padding: "2px 7px", borderRadius: 6, background: color.fondo, color: color.tinta, fontSize: 12.5, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                    {ref.tamano}
+                  </span>
+                )}
+              </span>
+              <span style={{ display: "flex", flexDirection: "column", gap: 3, padding: "9px 10px 11px", flex: 1, minWidth: 0 }}>
+                {marca && (
+                  <span style={{ fontSize: 12, fontWeight: 700, color: color.lapiz, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{marca}</span>
                 )}
                 <span
                   style={{
                     fontSize: 14,
-                    fontWeight: marcaAparte(o) ? 400 : 500,
+                    fontWeight: 600,
                     color: color.tinta,
-                    lineHeight: 1.3,
+                    lineHeight: 1.25,
                     display: "-webkit-box",
                     WebkitLineClamp: 2,
                     WebkitBoxOrient: "vertical",
                     overflow: "hidden",
                     wordBreak: "break-word",
+                    minHeight: "2.5em",
                   }}
                 >
-                  {o.nombre ?? o.marca}
+                  {distingue}
                 </span>
                 <NotaOpcion nota={notaDe?.(o)} />
-              </span>
-              <span style={{ flex: "0 0 auto" }}>
-                {agotado ? <Sello tono="problema">hoy no hay</Sello> : <Precio o={o} alDerecho />}
+                <span style={{ marginTop: "auto", paddingTop: 4, display: "grid", gap: 1 }}>
+                  {agotado ? (
+                    <span><Sello tono="problema">hoy no hay</Sello></span>
+                  ) : (
+                    <>
+                      <span style={{ display: "flex", alignItems: "baseline", gap: 6, flexWrap: "wrap" }}>
+                        <span style={{ ...plata, fontSize: 18, fontWeight: 800, letterSpacing: "-0.01em", color: oferta ? color.rojo : color.tinta }}>
+                          {o.precio != null ? soles(o.precio) : "—"}
+                          {o.unidadVenta === "kg" && <span style={{ ...lapiz, fontSize: 12, fontWeight: 500 }}> el kg</span>}
+                        </span>
+                        {oferta && (
+                          <span style={{ ...lapiz, fontSize: 12 }}>
+                            <s>{soles(o.precioAntes!)}</s>
+                          </span>
+                        )}
+                      </span>
+                      {ref.porUnidad && <span style={{ ...lapiz, fontSize: 12 }}>{ref.porUnidad}</span>}
+                    </>
+                  )}
+                </span>
               </span>
             </button>
           );
@@ -154,7 +207,7 @@ export default function EligeAqui({
         </div>
       )}
 
-      <div style={{ display: "flex", gap: 16, padding: enHoja ? "10px 0 0" : "6px 12px 0", fontSize: 13 }}>
+      {!sinNinguno && <div style={{ display: "flex", gap: 16, padding: enHoja ? "10px 0 0" : "6px 12px 0", fontSize: 13 }}>
         <button type="button" onClick={onNinguno} style={enlace}>
           Ninguno de estos
         </button>
@@ -163,7 +216,7 @@ export default function EligeAqui({
             Quitar
           </button>
         )}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -223,10 +276,4 @@ export function NotaOpcion({ nota }: { nota?: { texto: string; tono: "bien" | "f
   );
 }
 
-// La marca va en su renglón solo si el nombre no la dice ya («Leche Gloria…»).
-function marcaAparte(o: { nombre?: string; marca?: string }): string | undefined {
-  const marca = o.marca?.trim();
-  if (!marca) return undefined;
-  const limpio = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  return o.nombre && limpio(o.nombre).includes(limpio(marca)) ? undefined : marca;
-}
+const quitarTildes = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

@@ -982,3 +982,12 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ── Elegir en cuadrícula, como el catálogo (PO, 2026-12-10) ──────────────── */
+.sc-elige-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .sc-elige-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .sc-elige-rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.sc-hoja-ancha { max-width: 520px; }
+@media (min-width: 560px) { .sc-hoja-ancha { max-width: 640px !important; } }
+@media (min-width: 900px) { .sc-hoja-ancha { max-width: 880px !important; } }
+@media (hover: hover) { .sc-elige-tarjeta:hover { border-color: #141414 !important; } }
