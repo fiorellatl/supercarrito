@@ -2884,6 +2884,75 @@
     ]
    },
    "por_que": "Medido en las 5 cadenas (2026-12-08, hilo «Probar pedidos normales»): las tiendas no entienden el diminutivo, la falta de ortografía ni el tamaño dicho con palabras. Se le pregunta con la palabra de siempre; la línea guarda lo escrito."
+  },
+  {
+   "id": "B-141",
+   "titulo": "«huevos rosados» en Wong son huevos pardos, no un Kinder Joy",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "huevos rosados",
+    "cadena": "wong"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "huevo",
+      "noNombre": "kinder"
+     }
+    ]
+   },
+   "por_que": "Quedaron abiertas tras medir 44 frases en las 5 cadenas (2026-12-10); Fiore pidió arreglarlas."
+  },
+  {
+   "id": "B-142",
+   "titulo": "«8 panes» en Flora y Fauna (solo pan de molde) pregunta cuántos: no son 8 bolsas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "8 panes",
+    "cadena": "florayfauna"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "molde",
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Quedaron abiertas tras medir 44 frases en las 5 cadenas (2026-12-10); Fiore pidió arreglarlas."
+  },
+  {
+   "id": "B-143",
+   "titulo": "«2 panes de molde» sí son 2 bolsas",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "productos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 panes de molde",
+    "cadena": "florayfauna"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "molde",
+      "cantidad": 2
+     }
+    ]
+   },
+   "por_que": "Quedaron abiertas tras medir 44 frases en las 5 cadenas (2026-12-10); Fiore pidió arreglarlas."
   }
  ]
 }

@@ -1,0 +1,477 @@
+{
+ "url": "https://www.florayfauna.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20de%20molde&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T18:22:03.323Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "4762",
+    "productName": "Pan de Molde Yema Evita 500 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-yema-500gr-evita",
+    "link": "/pan-de-molde-yema-500gr-evita/p",
+    "productReference": "41664",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "4760",
+      "name": "Pan De Molde Yema 500gr Evita",
+      "measurementUnit": "un",
+      "ean": "7759234000197",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165608/Pan-De-Molde-Yema-Evita-500-G.jpg?v=639056648131430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4760",
+    "productName": "Pan de Molde Linaza Evita 500 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-linaza-500gr-evita",
+    "link": "/pan-de-molde-linaza-500gr-evita/p",
+    "productReference": "41663",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "4758",
+      "name": "Pan De Molde Linaza 500gr Evita",
+      "measurementUnit": "un",
+      "ean": "7759234000159",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165602/Pan-De-Molde-Linaza-Evita-500-G.jpg?v=639135296272600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4763",
+    "productName": "Pan de Molde Kiwicha Evita 500 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-kiwicha-500gr-evita",
+    "link": "/pan-de-molde-kiwicha-500gr-evita/p",
+    "productReference": "41665",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "4761",
+      "name": "Pan De Molde Kiwicha 500gr Evita",
+      "measurementUnit": "un",
+      "ean": "7759234000203",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165610/Pan-De-Molde-Kiwicha-Evita-500-G.jpg?v=639135294915470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9245",
+    "productName": "Pan de molde multisemillas sin gluten La Purita 760 g",
+    "brand": "LA PURITA",
+    "linkText": "pan-de-molde-multisemillas-sin-gluten-la-purita-760-g",
+    "link": "/pan-de-molde-multisemillas-sin-gluten-la-purita-760-g/p",
+    "productReference": "61996",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "9235",
+      "name": "Pan de Molde Multisemillas sin Gluten La Purita 760 g",
+      "measurementUnit": "un",
+      "ean": "752541006934",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164795/Pan-de-Molde-Multisemillas-sin-Gluten-La-Purita-760-g.jpg?v=639199063640300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.17,
+         "ListPrice": 15.17,
+         "Tax": 2.73,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10090",
+    "productName": "Pan Molde vegano multisemilla 380 g Calypso Bakery",
+    "brand": "CALYPSO",
+    "linkText": "pan-molde-vegano-multisemilla-380-g-calypso-bakery",
+    "link": "/pan-molde-vegano-multisemilla-380-g-calypso-bakery/p",
+    "productReference": "76036",
+    "categories": [
+     "/Abarrotes/Panadería/Pan De Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10097",
+      "name": "Pan Mold Vegano Multisemilla 380 Calypso",
+      "measurementUnit": "un",
+      "ean": "6141443180820",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165984/Pan-Molde-Vegano-Multisemilla-380-G-Calypso-Bakery.jpg?v=639012061447570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0.9,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9246",
+    "productName": "Pan de molde sin gluten La Purita 710 g",
+    "brand": "LA PURITA",
+    "linkText": "pan-de-molde-sin-gluten-la-purita-710-g",
+    "link": "/pan-de-molde-sin-gluten-la-purita-710-g/p",
+    "productReference": "61995",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "9236",
+      "name": "Pan de Molde sin Gluten La Purita 710 g",
+      "measurementUnit": "un",
+      "ean": "752541006927",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/164750/Pan-de-Molde-sin-Gluten-La-Purita-710-g.jpg?v=639093674772070000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 15.17,
+         "ListPrice": 15.17,
+         "Tax": 2.73,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4766",
+    "productName": "Pan de Molde de Yema sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-yema-300gr-evita",
+    "link": "/pan-de-molde-yema-300gr-evita/p",
+    "productReference": "41668",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4764",
+      "name": "Pan de Molde de Yema sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000296",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165640/Pan-De-Molde-De-Yema-Sin-Gluten-Evita-300-G.jpg?v=639032376271300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4765",
+    "productName": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-linaza-300gr-evita",
+    "link": "/pan-de-molde-linaza-300gr-evita/p",
+    "productReference": "41667",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4763",
+      "name": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+      "measurementUnit": "un",
+      "ean": "7759234000272",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165638/Pan-De-Molde--Linaza-Sin-Gluten-Evita-300-GR.jpg?v=639084978152470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10089",
+    "productName": "Pan Molde vegano avena 380 g Calypso Bakary",
+    "brand": "CALYPSO",
+    "linkText": "pan-molde-vegano-avena-380-g-calypso-bakary",
+    "link": "/pan-molde-vegano-avena-380-g-calypso-bakary/p",
+    "productReference": "76037",
+    "categories": [
+     "/Abarrotes/Panadería/Pan De Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10096",
+      "name": "Pan Molde vegano avena 380 g Calypso Bakary",
+      "measurementUnit": "un",
+      "ean": "6141443180707",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165062/Pan-Molde-Vegano-Avena-380-G-Calypso-Bakary.jpg?v=639135278358370000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 5,
+         "ListPrice": 5,
+         "Tax": 0.9,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4746",
+    "productName": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-kiwicha-300gr-evita",
+    "link": "/pan-de-molde-kiwicha-300gr-evita/p",
+    "productReference": "41669",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4744",
+      "name": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000302",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165642/Pan-De-Molde-De-Kiwicha-Sin-Gluten-Evita-300-G.jpg?v=639084977849570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10848",
+    "productName": "Pan de molde de masa madre con salvado de trigo Orno 600g",
+    "brand": "ORNO",
+    "linkText": "pan-de-molde-de-masa-madre-con-salvado-de-trigo-orno-600g",
+    "link": "/pan-de-molde-de-masa-madre-con-salvado-de-trigo-orno-600g/p",
+    "productReference": "86767",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Artesanal/"
+    ],
+    "items": [
+     {
+      "itemId": "10857",
+      "name": "Pan de molde de masa madre con salvado de trigo Orno 600g",
+      "measurementUnit": "un",
+      "ean": "7750489250061",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/167862/Pan-De-Molde-De-Masa-Madre-Con-Salvado-De-Trigo-Orno-600g.jpg?v=639135282302800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.98,
+         "ListPrice": 13.98,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10527",
+    "productName": "Pan molde de Camote Orno 600g",
+    "brand": "ORNO",
+    "linkText": "pan-molde-de-camote-orno-600g",
+    "link": "/pan-molde-de-camote-orno-600g/p",
+    "productReference": "81206",
+    "categories": [
+     "/Abarrotes/Panadería/Pan De Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10535",
+      "name": "Pan molde de Camote Orno 600g",
+      "measurementUnit": "un",
+      "ean": "7750489250030",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/166503/Pan-Molde-De-Camote-Orno-600g.jpg?v=639012062707500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.47,
+         "ListPrice": 13.47,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10526",
+    "productName": "Pan molde de Avena Orno 600g",
+    "brand": "ORNO",
+    "linkText": "pan-molde-de-avena-orno-600g",
+    "link": "/pan-molde-de-avena-orno-600g/p",
+    "productReference": "81207",
+    "categories": [
+     "/Abarrotes/Panadería/Pan De Molde/"
+    ],
+    "items": [
+     {
+      "itemId": "10534",
+      "name": "Pan molde de Avena Orno 600g",
+      "measurementUnit": "un",
+      "ean": "7750489250023",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/166463/Pan-Molde-De-Avena-Orno-600g.jpg?v=639135291885300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 13.47,
+         "ListPrice": 13.47,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

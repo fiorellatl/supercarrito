@@ -1,0 +1,873 @@
+{
+ "url": "https://www.florayfauna.pe/api/io/_v/api/intelligent-search/product_search/?query=pan%20frances&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-10T18:22:03.318Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "7422",
+    "productName": "Pan de Masa Madre Pain de Mie Victors Dou 1 und",
+    "brand": "VICTORSDOU",
+    "linkText": "pan-de-masa-madre-pain-de-mie-und-victor",
+    "link": "/pan-de-masa-madre-pain-de-mie-und-victor/p",
+    "productReference": "50642",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Artesanal/"
+    ],
+    "items": [
+     {
+      "itemId": "7420",
+      "name": "Pan De Masa Madre Pain De Mie Und Victor",
+      "measurementUnit": "un",
+      "ean": "076208340377",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/156332/PAN-DE-MASA-MADRE-PAIN-DE-MIE-UND-VICTOR-1-7399.jpg?v=639240705423800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.71,
+         "ListPrice": 17.71,
+         "Tax": 3.19,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10079",
+    "productName": "Pan sin gluten zanahoria Glutn Free by Green",
+    "brand": "GLUTEN FREE",
+    "linkText": "pan-sin-gluten-zanahoria-glutn-free-by-green",
+    "link": "/pan-sin-gluten-zanahoria-glutn-free-by-green/p",
+    "productReference": "75836",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10085",
+      "name": "Pan sin gluten zanahoria Glutn Free by Green",
+      "measurementUnit": "un",
+      "ean": "0781100167748",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165094/Pan-Sin-Gluten-Zanahoria-Glutn-Free-By-Green.jpg?v=639099751303500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 18.22,
+         "ListPrice": 18.22,
+         "Tax": 3.28,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4766",
+    "productName": "Pan de Molde de Yema sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-yema-300gr-evita",
+    "link": "/pan-de-molde-yema-300gr-evita/p",
+    "productReference": "41668",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4764",
+      "name": "Pan de Molde de Yema sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000296",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165640/Pan-De-Molde-De-Yema-Sin-Gluten-Evita-300-G.jpg?v=639032376271300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11622",
+    "productName": "Pan buns de avena y quinua Picky Tummies 240g",
+    "brand": "PICKY TUMMIES",
+    "linkText": "pan-buns-de-avena-y-quinua-picky-tummies-240g",
+    "link": "/pan-buns-de-avena-y-quinua-picky-tummies-240g/p",
+    "productReference": "91596",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11629",
+      "name": "Pan buns de avena y quinua Picky Tummies 240g",
+      "measurementUnit": "un",
+      "ean": "610985584855",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/170279/91596-1.jpg.jpg?v=639262097360470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.32,
+         "ListPrice": 14.32,
+         "Tax": 2.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9858",
+    "productName": "Pan Gluten Free x16 und Live Lowcarb und",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-gluten-free-x16-und-live-lowcarb-und",
+    "link": "/pan-gluten-free-x16-und-live-lowcarb-und/p",
+    "productReference": "61946",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9851",
+      "name": "Pan Gluten Free x16 und Live Lowcarb und",
+      "measurementUnit": "un",
+      "ean": "781100167823",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165532/Pan-Gluten-Free-x16-und-Live-Lowcarb-und.jpg?v=639135309253570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.34,
+         "ListPrice": 25.34,
+         "Tax": 4.56,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10082",
+    "productName": "Pan hot dog keto friendly live lowcarb",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-hot-dog-keto-friendly-live-lowcarb",
+    "link": "/pan-hot-dog-keto-friendly-live-lowcarb/p",
+    "productReference": "75832",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "10088",
+      "name": "Pan hot dog keto friendly live lowcarb",
+      "measurementUnit": "un",
+      "ean": "765066755911",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165083/Pan-Hot-Dog-Keto-Friendly-Live-Lowcarb.jpg?v=639027250684770000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25,
+         "ListPrice": 25,
+         "Tax": 4.5,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11624",
+    "productName": "Pan buns de zanahoria Picky Tummies 240g",
+    "brand": "PICKY TUMMIES",
+    "linkText": "pan-buns-de-zanahoria-picky-tummies-240g",
+    "link": "/pan-buns-de-zanahoria-picky-tummies-240g/p",
+    "productReference": "91598",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "11631",
+      "name": "Pan buns de zanahoria Picky Tummies 240g",
+      "measurementUnit": "un",
+      "ean": "610985584848",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/170283/91598-01.jpg.jpg?v=639262099865470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.32,
+         "ListPrice": 14.32,
+         "Tax": 2.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4765",
+    "productName": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-linaza-300gr-evita",
+    "link": "/pan-de-molde-linaza-300gr-evita/p",
+    "productReference": "41667",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4763",
+      "name": "Pan de Molde Linaza sin Gluten Evita 300 gr",
+      "measurementUnit": "un",
+      "ean": "7759234000272",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165638/Pan-De-Molde--Linaza-Sin-Gluten-Evita-300-GR.jpg?v=639084978152470000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4746",
+    "productName": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-kiwicha-300gr-evita",
+    "link": "/pan-de-molde-kiwicha-300gr-evita/p",
+    "productReference": "41669",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "4744",
+      "name": "Pan de Molde de Kiwicha sin Gluten Evita 300 g",
+      "measurementUnit": "un",
+      "ean": "7759234000302",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165642/Pan-De-Molde-De-Kiwicha-Sin-Gluten-Evita-300-G.jpg?v=639084977849570000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.83,
+         "ListPrice": 14.83,
+         "Tax": 2.67,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "5730",
+    "productName": "Pan de semillas 450gr Fika",
+    "brand": "FIKA",
+    "linkText": "pan-natural-sin-gluten-450gr-fika",
+    "link": "/pan-natural-sin-gluten-450gr-fika/p",
+    "productReference": "46187",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "5728",
+      "name": "Pan de semillas 450gr Fika",
+      "measurementUnit": "un",
+      "ean": "0726798327036",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165834/Pan-Natural-Sin-Gluten-Fika-450-G.jpg?v=639135302502870000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.71,
+         "ListPrice": 17.71,
+         "Tax": 3.19,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9419",
+    "productName": "Pan pita fibra fika 275 g",
+    "brand": "FIKA",
+    "linkText": "pan-pita-3-semillas-fika-275-g",
+    "link": "/pan-pita-3-semillas-fika-275-g/p",
+    "productReference": "64845",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9415",
+      "name": "Pan pita fibra fika 275 g",
+      "measurementUnit": "un",
+      "ean": "731416380911",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165840/Pan-Pita-3-semillas-Fika-275-g.jpg?v=639135243647130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.02,
+         "ListPrice": 16.02,
+         "Tax": 2.88,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9859",
+    "productName": "Pan Burger Gluten Free Live Low Carb 4 und",
+    "brand": "LIVE LOWCARB",
+    "linkText": "pan-burger-gluten-free-live-low-carb-4-und",
+    "link": "/pan-burger-gluten-free-live-low-carb-4-und/p",
+    "productReference": "64924",
+    "categories": [
+     "/Congelados/Panes, Masas & Pizzas/Panes Congelados/"
+    ],
+    "items": [
+     {
+      "itemId": "9852",
+      "name": "Pan Burger Gluten Free Live Low Carb 4 und",
+      "measurementUnit": "un",
+      "ean": "736372137906",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165530/Pan-Burger-Gluten-Free-Live-Low-Carb-4-Und.jpg?v=639011708829530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 25.42,
+         "ListPrice": 25.42,
+         "Tax": 4.58,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7997",
+    "productName": "Pan de Camote Vegano Yoy Superfoods 420 g 12 und",
+    "brand": "YOY SUPERFOODS",
+    "linkText": "pan-de-camote-vegano-x-12-und-yoy-superf",
+    "link": "/pan-de-camote-vegano-x-12-und-yoy-superf/p",
+    "productReference": "52147",
+    "categories": [
+     "/Abarrotes/Panadería/Panes Planos/"
+    ],
+    "items": [
+     {
+      "itemId": "7995",
+      "name": "Pan de Camote Vegano Yoy Superfoods 420 g 12 und",
+      "measurementUnit": "un",
+      "ean": "0781159458316",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/160046/PAN-DE-CAMOTE-VEGANO-X-12-UND-YOY-SUPERF-1-8001.jpg?v=637668921802270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 16.2,
+         "ListPrice": 20.25,
+         "Tax": 2.92,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8907",
+    "productName": "Pan de Poro Veda",
+    "brand": "VEDA",
+    "linkText": "pan-de-poro-veda",
+    "link": "/pan-de-poro-veda/p",
+    "productReference": "53284",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "8904",
+      "name": "Pan De Poro Veda",
+      "measurementUnit": "un",
+      "ean": "7757423000164",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/163231/Pan-De-Poro-Veda.jpg?v=639103270611530000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.41,
+         "ListPrice": 19.41,
+         "Tax": 3.49,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "10574",
+    "productName": "Pan Focaccia Veda 550g",
+    "brand": "VEDA",
+    "linkText": "pan-focaccia-veda-550g",
+    "link": "/pan-focaccia-veda-550g/p",
+    "productReference": "81916",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "10582",
+      "name": "Pan Focaccia Veda 550g",
+      "measurementUnit": "un",
+      "ean": "7757423000324",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/166840/Pan-Focaccia-Veda-550g.png?v=639124158528970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.41,
+         "ListPrice": 19.41,
+         "Tax": 3.49,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9510",
+    "productName": "PAN DE SEMILLAS VEDA",
+    "brand": "VEDA",
+    "linkText": "pan-de-semillas-veda",
+    "link": "/pan-de-semillas-veda/p",
+    "productReference": "65895",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "9507",
+      "name": "Pan De Semillas Veda",
+      "measurementUnit": "un",
+      "ean": "7757423000195",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/163280/PAN-DE-SEMILLAS-VEDA.jpg?v=639109149891270000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.41,
+         "ListPrice": 19.41,
+         "Tax": 3.49,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "7421",
+    "productName": "Pan de Masa Madre Multigrano Victors Dou 750 g",
+    "brand": "VICTORSDOU",
+    "linkText": "pan-de-masa-madre-multigrano-und-victor",
+    "link": "/pan-de-masa-madre-multigrano-und-victor/p",
+    "productReference": "50641",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Artesanal/"
+    ],
+    "items": [
+     {
+      "itemId": "7419",
+      "name": "Pan De Masa Madre Multigrano Und Victor",
+      "measurementUnit": "un",
+      "ean": "079919294555",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/156331/PAN-DE-MASA-MADRE-MULTIGRANO-UND-VICTOR-1-7398.jpg?v=639240704807970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 17.71,
+         "ListPrice": 17.71,
+         "Tax": 3.19,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9282",
+    "productName": "Pan De Camote Flora & Fauna 10 ud",
+    "brand": "FLORA & FAUNA",
+    "linkText": "pan-de-camote-flora-fauna-500-g",
+    "link": "/pan-de-camote-flora-fauna-500-g/p",
+    "productReference": "63062",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Artesanal/"
+    ],
+    "items": [
+     {
+      "itemId": "9272",
+      "name": "Pan De Camote Flora & Fauna 10 ud",
+      "measurementUnit": "un",
+      "ean": "9925049640",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/162495/Pan-De-Camote-Flora-Fauna-500-g-PAN-DE-CAMOTE-500-G-FLORA-FAUNA-UND-1-9854.jpg?v=638170041693730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 22.63,
+         "ListPrice": 22.63,
+         "Tax": 4.07,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4762",
+    "productName": "Pan de Molde Yema Evita 500 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-yema-500gr-evita",
+    "link": "/pan-de-molde-yema-500gr-evita/p",
+    "productReference": "41664",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "4760",
+      "name": "Pan De Molde Yema 500gr Evita",
+      "measurementUnit": "un",
+      "ean": "7759234000197",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165608/Pan-De-Molde-Yema-Evita-500-G.jpg?v=639056648131430000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8632",
+    "productName": "Pan De Camote Vegano Yoy Superfoods 6 und",
+    "brand": "YOY SUPERFOODS",
+    "linkText": "pan-de-camote-vegano-yoy-superfoods-6-und",
+    "link": "/pan-de-camote-vegano-yoy-superfoods-6-und/p",
+    "productReference": "56580",
+    "categories": [
+     "/Abarrotes/Panadería/Panes Planos/"
+    ],
+    "items": [
+     {
+      "itemId": "8627",
+      "name": "Pan De Camote Vegano Yoy Superfoods 6 und",
+      "measurementUnit": "un",
+      "ean": "737186792206",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165753/Pan-De-Camote-Vegano-Yoy-Superfoods-6-Und.jpg?v=639135261317800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 10.78,
+         "ListPrice": 13.47,
+         "Tax": 1.94,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "11080",
+    "productName": "Pan Molido Sin gluten",
+    "brand": "EVITA",
+    "linkText": "pan-molido-sin-gluten",
+    "link": "/pan-molido-sin-gluten/p",
+    "productReference": "90846",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Sin Gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "11055",
+      "name": "Pan Molido Sin gluten",
+      "measurementUnit": "un",
+      "ean": "7759234000463",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/168611/90846-01.png?v=639051270624230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 11.02,
+         "ListPrice": 11.02,
+         "Tax": 1.98,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "4760",
+    "productName": "Pan de Molde Linaza Evita 500 g",
+    "brand": "EVITA",
+    "linkText": "pan-de-molde-linaza-500gr-evita",
+    "link": "/pan-de-molde-linaza-500gr-evita/p",
+    "productReference": "41663",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "4758",
+      "name": "Pan De Molde Linaza 500gr Evita",
+      "measurementUnit": "un",
+      "ean": "7759234000159",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165602/Pan-De-Molde-Linaza-Evita-500-G.jpg?v=639135296272600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 21.1,
+         "ListPrice": 21.1,
+         "Tax": 3.8,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "8906",
+    "productName": "Pan de Linaza Veda",
+    "brand": "VEDA",
+    "linkText": "pan-integral-veda",
+    "link": "/pan-integral-veda/p",
+    "productReference": "53285",
+    "categories": [
+     "/Frescos/Panadería/Pan sin gluten/"
+    ],
+    "items": [
+     {
+      "itemId": "8903",
+      "name": "Pan De Linaza Veda",
+      "measurementUnit": "un",
+      "ean": "7757423000157",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/163279/Pan-Integral-Veda.jpg?v=639061872080000000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 19.41,
+         "ListPrice": 19.41,
+         "Tax": 3.49,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "9181",
+    "productName": "Pan de Masa Madre Multisemillas Calypso Bakery 655 G",
+    "brand": "CALYPSO",
+    "linkText": "pan-de-masa-madre-multisemillas-calypso-bakery-655-g",
+    "link": "/pan-de-masa-madre-multisemillas-calypso-bakery-655-g/p",
+    "productReference": "62334",
+    "categories": [
+     "/Abarrotes/Panadería/Pan Artesanal/"
+    ],
+    "items": [
+     {
+      "itemId": "9178",
+      "name": "Pan de Masa Madre Multisemillas Calypso Bakery 655 G",
+      "measurementUnit": "un",
+      "ean": "6141443175642",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://florayfauna.vtexassets.com/arquivos/ids/165990/Pan-de-Masa-Madre-Multisemillas-Calypso-Bakery-380-g.jpg?v=639135298160130000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 7.54,
+         "ListPrice": 7.54,
+         "Tax": 1.36,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

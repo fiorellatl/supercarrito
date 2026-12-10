@@ -178,6 +178,10 @@ export type Pedido = { producto: string; cantidad?: number; unidad?: "kg" | "un"
 function cantidadAplicable(p: ProductoWong, pedido: Pedido): number | undefined {
   const unidad = p.unidadVenta ?? "un";
   if (pedido.envase) return undefined;
+  // «8 panes» son ocho panes sueltos; si la tienda solo tiene pan de molde (Flora y
+  // Fauna, 2026-12-10), no son 8 bolsas: la línea pregunta cuántos.
+  const pidio = limpiar(terminoDeBusqueda(pedido.producto));
+  if (pedido.cantidad && pedido.cantidad > 1 && /^pan(?:es|cito|citos)?$/.test(pidio) && /\bmolde\b/.test(limpiar(p.nombre ?? ""))) return undefined;
   // Pedido con su unidad: la misma regla que la pantalla (lib/cantidades.ts).
   if (pedido.cantidad && pedido.unidad) return cantidadSegunVenta(p, pedido.cantidad, pedido.unidad, pedido.producto).cantidad;
   return unidad === "un" ? (pedido.cantidad && !pedido.unidad ? pedido.cantidad : 1) : undefined;
@@ -538,6 +542,9 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   // médico por «lehe» (2026-12-08). No se parece, salvo que la sección lo diga.
   const departamento = ruta.split("/").filter(Boolean)[0] ?? "";
   if (FUERA_DEL_SUPER.test(departamento) && claves.some((k) => esProductoConocido(k)) && !claves.some((k) => ruta.includes(k))) return false;
+  // Y el huevo de chocolate no es un huevo: Wong daba un Kinder Joy por «huevos
+  // rosados» (2026-12-10).
+  if (claves.some((k) => raiz(k) === "huevo") && /chocolat|golosin|confiter/.test(ruta) && !/chocolat|sorpresa|kinder/.test(pedido)) return false;
   const palabras = palabrasDe(nombre);
   const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
   if (enNombre / claves.length > 0.5) return true;
@@ -553,7 +560,8 @@ function seParece(consulta: string, p: ProductoWong): boolean {
 const OTRA_PALABRA: Record<string, string> = { comida: "alimento", chancho: "cerdo", manteca: "mantequilla" };
 // Lo mismo con otro nombre, frase entera: si la tienda no vende «hot dog» con
 // ese nombre, se le pregunta por «salchicha» (Flora y Fauna, 2026-12-08).
-const OTRA_FRASE: Record<string, string> = { "hot dog": "salchicha" };
+// «huevos rosados» son los pardos: Wong no los llama rosados (2026-12-10).
+const OTRA_FRASE: Record<string, string> = { "hot dog": "salchicha", "huevos rosados": "huevos pardos", "huevo rosado": "huevos pardos" };
 function reescrituras(texto: string): string[] {
   const base = terminoDeBusqueda(texto).toLowerCase().trim();
   const frase = OTRA_FRASE[limpiar(base)];
