@@ -4,7 +4,29 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
-## ▶️ El logo lleva al inicio (2026-12-11, opción A aprobada por la PO; en PR)
+## ▶️ Auditoría integral y sus 46 mejoras (2026-12-11, PO: «ejecutemos las mejoras, todas»)
+
+**Visto** (auditoría con la app real en las 5 cadenas y en producción; resumen claude.ai/artifact/Qz8YbAS95dcLsWUnveU8eL,
+11 documentos en la carpeta del proyecto `audit-listaza/`): «Dónde te conviene» recomendaba otra cadena con 2 de 5
+productos; «Repetir» volvía a preguntar marca y cantidad; sin clave el lector de fotos devolvía una lista de muestra;
+la lista pegada se perdía si se cerraba en la dirección; casi sin uso real (1 viaje completo desde los conteos v2).
+**Hecho** en tres PR:
+- PR 81: otra cadena solo «conviene» con la lista entera y ≥ S/ 5 y ≥ 3% (`lib/conviene.ts`); Repetir guarda SKU y
+  cantidad (`conLoComprado`); en producción sin clave el lector dice que no está configurado (`lib/lector.ts`); la
+  caja y lo pendiente se guardan (`lib/borrador.ts`); Next 15.5; topes por minuto y 80 líneas (`lib/limites.ts`).
+- PR 82: sin marca se propone una de precio medio («lo elegí yo · precio medio», `deGamaMedia`); «carrito» hasta
+  que la familia dice que la compró; hoja de cantidad sobre lo pedido; «no contestó» aparte con Reintentar y
+  reintento al volver la red; jaba, «un sol de», «entera»/«en polvo» no son otro tamaño. B-05: la PO confirmó que
+  después de la dirección **nada viene marcado**.
+- Paquete 4: «Repetir este carrito» va directo a Revisar y pedir («Repetir y cambiar algo» a la lista); «¿Cuánto
+  pagaste?» opcional después de «Sí, todo»; el carrito compartido trae un enlace que abre la lista en Listaza
+  (`llego_carrito`); invitación única a la Lista de la casa tras el primer carrito (`casa_desde_carrito`); vigía
+  diario de las cadenas (`npm run vigilar`, `.github/workflows/vigia.yml`, abre un aviso si una cadena encuentra
+  < 7 de 10); topes diarios en las funciones públicas de Supabase; íconos PNG 192/512. SQL al final de
+  `supabase/esquema.sql` (la PO lo pega).
+**Por aprender:** el plan de la auditoría es 4 semanas sin funciones nuevas: lo siguiente son las 5 familias.
+
+## ▶️ El logo lleva al inicio (2026-12-11, opción A aprobada por la PO; PR 80 en main)
 
 **Visto** (revisión de navegación con journey-mapping, claude.ai/artifact/Ppr8o3WzVRCFkuswq1Qdq4): no había
 un toque que llevara al inicio; solo «atrás» 1–3 veces o reabrir el enlace. El logo salía en 4 de 9 pantallas y
