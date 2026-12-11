@@ -31,6 +31,23 @@ export function enlaceDeLista(lista: ListaGuardada, origen: string): string {
   return `${origen}/?lista=${aBase64Url(JSON.stringify(paquete))}`;
 }
 
+// El carrito compartido por WhatsApp (auditoría 2026-12-11, F-02) también trae
+// a Listaza: quien lo recibe puede llenar el carrito tal cual en su
+// supermercado, o abrir la lista en Listaza y comparar en el suyo. Viaja lo
+// mismo que en una lista guardada (nombre, cantidad, unidad) y `de=carrito`
+// para contar cuántos llegan así. Nada de precios, tienda ni dirección.
+export function enlaceDeCarrito(
+  compra: { lineas: { nombre: string; cantidad?: number; unidad?: "kg" | "un" }[] },
+  nombre: string,
+  origen: string
+): string {
+  const lista = {
+    nombre,
+    lineas: compra.lineas.map((l) => ({ nombre: l.nombre, cantidad: l.cantidad, unidad: l.unidad, activa: true })),
+  } as unknown as ListaGuardada;
+  return `${enlaceDeLista(lista, origen)}&de=carrito`;
+}
+
 // Un enlace roto o manipulado no rompe nada: devuelve null y la app sigue.
 export function listaDeEnlace(valor: string): Omit<ListaGuardada, "id" | "creada"> | null {
   try {

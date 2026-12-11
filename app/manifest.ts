@@ -28,6 +28,11 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: "/icono.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/icono-recortable.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
+      // Android y algunos navegadores solo instalan con PNG de 192 y 512 (auditoría G-06).
+      { src: "/icono-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icono-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icono-recortable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/icono-recortable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

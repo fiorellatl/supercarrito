@@ -41,6 +41,7 @@ import { LadyYapa } from "@/app/ui/Elenco";
 import Boton from "@/app/ui/Boton";
 import Hoja from "@/app/ui/Hoja";
 import { color, soles } from "@/app/ui/sistema";
+import { enlaceDeCarrito } from "@/lib/compartir";
 
 export type CarritoEntregado = {
   compra: CompraCerrada;
@@ -71,7 +72,7 @@ const VISIBLES = 5;
 // Lo que llega por WhatsApp: la misma boleta de la pantalla, con su cuenta
 // (cantidad × precio), y el enlace que llena ESTE carrito en el supermercado
 // de quien lo recibe. Es un carrito, no una compra: todavía nadie pagó.
-export function textoParaCompartir(e: CarritoEntregado): string {
+export function textoParaCompartir(e: CarritoEntregado, origen?: string): string {
   const { compra } = e;
   const cobroEnvio = e.envio && !e.envio.gratis ? e.envio.precio : 0;
   const total = Math.round((compra.total + cobroEnvio) * 100) / 100;
@@ -85,13 +86,14 @@ export function textoParaCompartir(e: CarritoEntregado): string {
     `Total aprox.: ${soles(total)}${e.envio ? "" : ", sin envío"} (el total final lo cobra ${e.cadena})`,
     "",
     `Para tener este mismo carrito en tu ${e.cadena}: ${e.url}`,
-    "",
-    "Lo armé con Listaza.",
+    ...(origen
+      ? ["", `Lo armé con Listaza. Para ver en qué supermercado te sale mejor: ${enlaceDeCarrito(compra, `Carrito de ${e.cadena}`, origen)}`]
+      : ["", "Lo armé con Listaza."]),
   ].join("\n");
 }
 
 function compartir(e: CarritoEntregado) {
-  const texto = textoParaCompartir(e);
+  const texto = textoParaCompartir(e, window.location.origin);
   if (navigator.share) void navigator.share({ title: `Mi carrito de ${e.cadena}`, text: texto }).catch(() => {});
   else window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 }
@@ -105,6 +107,7 @@ export default function CarritoListo({
   guardada,
   nombreSugerido,
   onGuardar,
+  invitarCasa,
 }: {
   e: CarritoEntregado;
   onCopiar: () => void;
@@ -114,6 +117,8 @@ export default function CarritoListo({
   guardada?: string; // el nombre, si este carrito ya se guardó como lista
   nombreSugerido?: string; // el de la lista de la que salió, si tenía
   onGuardar: (nombre: string) => void;
+  // Solo después del primer carrito, una vez en la vida (auditoría D-02).
+  invitarCasa?: { onCrear: () => void; onAhoraNo: () => void };
 }) {
   const [todas, setTodas] = useState(false);
   const [nombrando, setNombrando] = useState(false);
@@ -283,6 +288,23 @@ export default function CarritoListo({
             Cuando vuelvas te pregunto si llegó todo. En Compras vas a ver qué cambió de precio desde hoy.
           </p>
         </section>
+
+        {invitarCasa && (
+          <section className="sc-listo-casa" aria-label="Lista de la casa">
+            <p>
+              <b>¿En tu casa compran entre varios?</b>
+              <span>Con la Lista de la casa cada uno anota desde su celular lo que falta, y la próxima vez lo traes de un toque.</span>
+            </p>
+            <div>
+              <Boton variante="fantasma" onClick={invitarCasa.onCrear}>
+                Armar la Lista de la casa
+              </Boton>
+              <button type="button" className="sc-listo-casa-no" onClick={invitarCasa.onAhoraNo}>
+                Ahora no
+              </button>
+            </div>
+          </section>
+        )}
 
         {e.mes && (
           <button type="button" className="sc-listo-gastos" onClick={onGastos}>

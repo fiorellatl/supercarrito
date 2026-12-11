@@ -943,6 +943,11 @@ nav,
 .sc-listo-ojo a { color: #141414; text-decoration: underline; text-underline-offset: 3px; }
 .sc-listo-yapa { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
 .sc-listo-yapa p { margin: 0; flex: 1; background: #FFD23F; color: #141414; border-radius: 16px 16px 16px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.sc-listo-casa { display: grid; gap: 12px; background: #fff; border: 1px solid #E2E1DB; border-radius: 16px; padding: 14px 16px; }
+.sc-listo-casa p { margin: 0; display: grid; gap: 4px; font-size: 14px; line-height: 1.4; color: #5F5B55; }
+.sc-listo-casa p b { font-size: 16px; color: #141414; }
+.sc-listo-casa > div { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sc-listo-casa-no { background: none; border: 0; font: inherit; font-size: 14px; color: #5F5B55; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 8px; cursor: pointer; }
 .sc-listo-gastos { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid #E2E1DB; border-radius: 16px; padding: 14px 16px; font: inherit; color: #141414; cursor: pointer; min-height: 44px; }
 .sc-listo-gastos > span:first-child { display: grid; gap: 2px; }
 .sc-listo-gastos small { font-size: 13px; color: #5F5B55; }

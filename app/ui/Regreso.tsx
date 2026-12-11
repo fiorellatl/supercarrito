@@ -61,12 +61,15 @@ export default function Regreso({
   cuandoUltima?: string; // «Ayer», «La semana pasada»
   preguntar: boolean; // ¿se pregunta si llegó todo de la última compra?
   onSeguir: () => void;
-  onRepetir: (c: CompraCerrada) => void;
+  onRepetir: (c: CompraCerrada, directo?: boolean) => void; // directo: «tal cual», a Revisar y pedir
   onCierre: (c: CompraCerrada, cierre: CierreDeCompra) => void;
   onNueva: () => void;
 }) {
   const [faltoAlgo, setFaltoAlgo] = useState(false);
   const [marcados, setMarcados] = useState<string[]>([]);
+  // «¿Cuánto pagaste?» (D-03): opcional, después de «Sí, todo». Alimenta Mis
+  // gastos con lo pagado de verdad y deja ver si la boleta cuadró.
+  const [cuanto, setCuanto] = useState<string | null>(null);
   const muestra = lista.slice(0, 3).join(" · ") + (lista.length > 3 ? ` y ${lista.length - 3} más` : "");
 
   return (
@@ -112,22 +115,60 @@ export default function Regreso({
                 <span style={{ color: color.lapiz }}> y {ultima.lineas.length - 4} más</span>
               )}
             </span>
-            <Boton variante={lista.length > 0 ? "fantasma" : "lleno"} style={{ marginTop: 6 }} onClick={() => onRepetir(ultima)}>
+            {/* «Lo de siempre» (auditoría 2026-12-11, D-01): tal cual va directo
+                a Revisar y pedir; «y cambiar algo», a la lista. */}
+            <Boton variante={lista.length > 0 ? "fantasma" : "lleno"} style={{ marginTop: 6 }} onClick={() => onRepetir(ultima, true)}>
               {confirmada ? "Repetir esta compra" : "Repetir este carrito"}
             </Boton>
+            <button type="button" style={{ ...enlace, alignSelf: "center" }} onClick={() => onRepetir(ultima)}>
+              Repetir y cambiar algo
+            </button>
           </section>
         )}
 
         {ultima && preguntar && (
           <section aria-label="¿Llegó todo?" style={{ ...tarjeta, borderColor: color.tinta }}>
-            {!faltoAlgo ? (
+            {cuanto !== null ? (
+              <>
+                <b style={{ fontSize: 17, color: color.tinta }}>¿Cuánto pagaste?</b>
+                <span style={{ ...lapiz, fontSize: 13.5 }}>
+                  Si quieres. Armaste {soles(ultima.total)}; con esto «Mis gastos» cuenta lo que de verdad pagaste.
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginTop: 4 }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15, color: color.tinta }}>
+                    S/
+                    <input
+                      inputMode="decimal"
+                      className="sc-campo"
+                      aria-label="Cuánto pagaste, en soles"
+                      value={cuanto}
+                      onChange={(e) => setCuanto(e.target.value)}
+                      placeholder={ultima.total.toFixed(2)}
+                      style={{ width: 110, minHeight: 44, padding: "8px 12px", borderRadius: 12, border: `1px solid ${color.renglon}`, font: "inherit" }}
+                    />
+                  </label>
+                  <Boton
+                    variante="lleno"
+                    onClick={() => {
+                      const n = Number(cuanto.replace(",", "."));
+                      onCierre(ultima, { llego: "todo", cuando: Date.now(), ...(Number.isFinite(n) && n > 0 ? { pagado: Math.round(n * 100) / 100 } : {}) });
+                    }}
+                  >
+                    Listo
+                  </Boton>
+                  <button type="button" style={enlace} onClick={() => onCierre(ultima, { llego: "todo", cuando: Date.now() })}>
+                    Prefiero no decir
+                  </button>
+                </div>
+              </>
+            ) : !faltoAlgo ? (
               <>
                 <b style={{ fontSize: 17, color: color.tinta }}>
                   ¿Llegó todo de tu compra{ultima.tienda ? ` en ${ultima.tienda}` : ""}?
                 </b>
                 <span style={{ ...lapiz, fontSize: 13.5 }}>Me ayuda a que «Mis gastos» cuente lo que de verdad compraste.</span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
-                  <Boton variante="fantasma" onClick={() => onCierre(ultima, { llego: "todo", cuando: Date.now() })}>
+                  <Boton variante="fantasma" onClick={() => setCuanto("")}>
                     Sí, todo
                   </Boton>
                   <Boton variante="fantasma" onClick={() => setFaltoAlgo(true)}>
