@@ -192,7 +192,7 @@ async function recorrido(browser, tamano) {
     await revisar(t, tamano, "el carrito guardado no aparece en Compras", s.page.getByText("Compra del recorrido").count().then((n) => n > 0));
     await s.page.getByRole("button", { name: /^Hoy/ }).first().click({ timeout: 5000 });
     await s.page.waitForTimeout(700);
-    await revisar(t, tamano, "la compra no ofrece «Repetir esta compra»", s.page.getByRole("button", { name: "Repetir esta compra" }).count().then((n) => n === 1));
+    await revisar(t, tamano, "la compra no ofrece «Repetir este carrito»", s.page.getByRole("button", { name: /^Repetir est[ea] (compra|carrito)$/ }).count().then((n) => n === 1));
     await atras(s.page);
     await revisar(t, tamano, "«atrás» en la compra no volvió a Mis compras", ve(s.page, /Tus compras/), () => lista(s.page));
     await atras(s.page);

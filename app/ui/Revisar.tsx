@@ -1243,6 +1243,17 @@ export function TottusCard({
   const suyo = conCmr && totalCmr != null ? totalCmr : total;
   const diferencia = redondo(origen.total - suyo);
 
+  // Sin toda la lista, un total de menos productos no se pone al lado del tuyo
+  // (auditoría 2026-12-11, B-02 y C-01): una línea, sin caja grande.
+  if (fuera.length > 0)
+    return (
+      <div style={{ ...tarjeta(false), display: "flex", gap: 10, alignItems: "center" }}>
+        <Punto on={false} />
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
+        <span style={{ ...lapiz, fontSize: 13 }}>no tiene {fuera.length} · solo para comparar</span>
+      </div>
+    );
+
   return (
     <>
       <div style={tarjeta(false)}>

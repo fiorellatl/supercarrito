@@ -56,7 +56,10 @@ import {
   repositorioMisPreferencias,
   type CompraCerrada,
   type ListaGuardada,
+  comoSeLlama,
+  esCompraConfirmada,
 } from "@/lib/perfil-store";
+import { deGamaMedia } from "@/lib/homologar";
 import { conLoComprado, nombreDeLinea, otraVez, soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
@@ -231,9 +234,21 @@ function resolver(data: CarritoApi, perfil: Perfil, prefs: MisPreferencias = pre
     const preguntarMarca = dijoLaMarca && deLaMarca.length > 1 && !unoNombrado;
     // Si ninguna sirve para lo que necesita evitar, nada se pone solo.
     // Y si se sacó alguna, la familia elige igual: ve por qué y decide ella.
-    const porElegir =
+    let porElegir =
       opciones.ningunaSirve ||
       (!porPerfil && (((encontrados.length > 1 || opciones.fuera.length > 0) && !dijoLaMarca) || preguntarMarca));
+    // La primera vez, sin marca y sin memoria: uno de precio medio, dicho, en
+    // vez de preguntar (PO, 2026-12-11, B-04). Solo si nada se sacó por Mis
+    // preferencias y no es una marca con varios productos.
+    let propuesto = false;
+    if (porElegir && !opciones.ningunaSirve && opciones.fuera.length === 0 && !preguntarMarca && !dijoLaMarca) {
+      const medio = deGamaMedia(encontrados);
+      if (medio) {
+        elegido = medio;
+        porElegir = false;
+        propuesto = true;
+      }
+    }
 
     if (porPerfil && candidatos.length > 1) evitadas++;
 
@@ -247,6 +262,7 @@ function resolver(data: CarritoApi, perfil: Perfil, prefs: MisPreferencias = pre
       elegido,
       porPerfil: opciones.ningunaSirve ? false : porPerfil,
       porElegir,
+      ...(propuesto ? { propuesto: true } : {}),
       cantidadPedida: it.cantidadPedida,
       unidadPedida: it.unidadPedida,
       envasePedido: it.envasePedido,
@@ -382,6 +398,8 @@ function confianzaDe(
   if (estado === "sin-resultado") return undefined;
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
   if (it.recienElegido) return { tono: "confirmado", texto: "lo acabas de elegir" };
+  // Lo propuso Listaza (B-04): se dice, y «Ver otras» queda a un toque.
+  if (it.propuesto) return { tono: "sabido", texto: "elegí uno de precio medio · toca para ver otros" };
   if (it.porPerfil) {
     const veces = preferenciaDe(perfil, it.ingrediente)?.vecesConfirmada ?? 0;
     return veces >= 3
@@ -780,7 +798,11 @@ export default function App() {
   // cambiar de producto o de cantidad sí, repintar no.
   const firmaValorar = useMemo(
     () =>
-      [...aCobrar, ...aTantear].map((l) => `${l.sku}:${l.unidades}`).join("|"),
+      // Con el grupo: el queso que pasa de «sin cantidad» (tanteo, 1 unidad) a
+      // 100 g (cobro, también 1 unidad de venta) cambia el total aunque sus
+      // unidades no cambien. Sin la letra no se volvía a preguntar y el total
+      // de la tienda quedaba sin ese producto (auditoría 2026-12-11, B-02).
+      [...aCobrar.map((l) => `c${l.sku}:${l.unidades}`), ...aTantear.map((l) => `t${l.sku}:${l.unidades}`)].join("|"),
     [aCobrar, aTantear]
   );
 
@@ -2544,6 +2566,7 @@ export default function App() {
           lista={lineasCompra.map((l) => l.texto)}
           tienda={perfil.tienda?.nombre}
           ultima={ultima}
+          confirmada={!!ultima && esCompraConfirmada(cierres[String(ultima.ts)])}
           cuandoUltima={ultima ? cuando(ultima.ts).toLowerCase() : undefined}
           preguntar={preguntarLlego}
           onSeguir={() => {
@@ -3090,6 +3113,13 @@ export default function App() {
                   borde rojo que empujaba la lista bajo el pliegue y repetía lo que
                   cada renglón ya dice. Si otro supermercado sí lo tiene, la línea
                   entera lleva a cambiar de supermercado. */}
+              {/* Mientras busca, se dice cuánto falta (auditoría 2026-12-11, C-02):
+                  antes eran 20 s de «?» sin decir que estaba buscando. */}
+              {!vacia && buscandoIds.size > 0 && (
+                <p className="sc-pulso" role="status" style={{ ...lapiz, margin: "4px 0 6px", fontSize: 13.5 }}>
+                  Buscando en {tuCadena}… {Math.max(0, lineasCompra.length - buscandoIds.size)} de {lineasCompra.length} listos
+                </p>
+              )}
               {!vacia && buscandoIds.size === 0 && sinEncontrar.length + agotados.length > 0 && (() => {
                 const faltan = [...sinEncontrar, ...agotados];
                 const otras = faltan.map((i) => enOtraDe(i.ingrediente)).filter(Boolean);
@@ -3433,7 +3463,8 @@ export default function App() {
                   const c = compras[0];
                   return (
                     <div style={{ background: color.papel, border: `2px solid ${color.tinta}`, borderRadius: 18, padding: "14px 16px 16px", marginTop: 6 }}>
-                      <div style={{ ...lapiz, fontWeight: 700 }}>Tu última compra</div>
+                      {/* «Carrito» hasta que la familia diga que le llegó (B-01). */}
+                      <div style={{ ...lapiz, fontWeight: 700 }}>{comoSeLlama(cierres[String(c.ts)]) === "compra" ? "Tu última compra" : "Tu último carrito"}</div>
                       <button
                         type="button"
                         onClick={() => {
@@ -3451,7 +3482,7 @@ export default function App() {
                         </span>
                       </button>
                       <Boton variante="lleno" style={{ width: "100%" }} onClick={() => repetir(c)}>
-                        Repetir esta compra
+                        {comoSeLlama(cierres[String(c.ts)]) === "compra" ? "Repetir esta compra" : "Repetir este carrito"}
                       </Boton>
                     </div>
                   );
@@ -3459,7 +3490,7 @@ export default function App() {
 
                 {compras.length > 1 && (
                   <>
-                    <Seccion>Compras anteriores</Seccion>
+                    <Seccion>Anteriores</Seccion>
                     {/* La fila (ver la compra) y «Repetir» van lado a lado: un
                         botón dentro de otro es HTML inválido y un lector de
                         pantalla los anuncia como uno solo. */}
@@ -3828,7 +3859,7 @@ export default function App() {
               </div>
               {/* Viendo la compra es justo cuando dan ganas de repetirla. */}
               <Boton variante="lleno" style={{ width: "100%", marginTop: 12 }} onClick={() => repetir(verCompra)}>
-                Repetir esta compra
+                {comoSeLlama(cierres[String(verCompra.ts)]) === "compra" ? "Repetir esta compra" : "Repetir este carrito"}
               </Boton>
             </>
           }
@@ -4055,6 +4086,8 @@ export default function App() {
           onCerrar={cerrarHoja}
           paso={pasoCola}
           nota={propuestaDe(itemHoja)?.explicacion ?? (itemHoja.envasePedido ? `pediste ${itemHoja.envasePedido}` : undefined)}
+          recomendada={propuestaDe(itemHoja)?.cantidad}
+          tienda={tuCadena}
         />
       )}
 

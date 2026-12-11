@@ -2953,6 +2953,76 @@
     ]
    },
    "por_que": "Quedaron abiertas tras medir 44 frases en las 5 cadenas (2026-12-10); Fiore pidió arreglarlas."
+  },
+  {
+   "id": "B-144",
+   "titulo": "Azúcar sin marca: uno de precio medio, no el más caro",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "gamaMedia",
+    "args": [
+     [
+      {
+       "nombre": "Azúcar Rubia Orgánica Premium 1kg",
+       "precio": 9.9,
+       "encontrado": true
+      },
+      {
+       "nombre": "Azúcar Rubia Dulfina 1kg",
+       "precio": 4.6,
+       "encontrado": true
+      },
+      {
+       "nombre": "Azúcar Rubia Cartavio 1kg",
+       "precio": 4.9,
+       "encontrado": true
+      },
+      {
+       "nombre": "Azúcar Rubia Bells 1kg",
+       "precio": 3.9,
+       "encontrado": true
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": "Azúcar Rubia Dulfina 1kg"
+   },
+   "por_que": "Auditoría QA-05/QA-10: nunca premium primero sin pedirlo; no preguntar 5 de 5.",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "B-145",
+   "titulo": "Con menos de 3 comparables se sigue preguntando",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "gamaMedia",
+    "args": [
+     [
+      {
+       "nombre": "Vino Tinto Malbec 750ml",
+       "precio": 59.9,
+       "encontrado": true
+      },
+      {
+       "nombre": "Vino Tinto Borgoña 750ml",
+       "precio": 19.9,
+       "encontrado": true
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Sin suficiente para saber qué es «precio medio», elige la familia.",
+   "capa": "funciones",
+   "alcance": "hoy"
   }
  ]
 }
