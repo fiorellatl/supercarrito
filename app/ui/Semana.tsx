@@ -22,7 +22,7 @@ import BuscadorRecetas from "@/app/ui/BuscadorRecetas";
 import IconoPlato from "@/app/ui/IconoPlato";
 import FotoPlato, { Miniatura } from "@/app/ui/FotoPlato";
 import { fotoDe } from "@/lib/fotos-platos";
-import { MarcaCheck } from "@/app/ui/Logo";
+import { LogoInicio, MarcaCheck } from "@/app/ui/Logo";
 import { color, fuente, fuenteBoleta, lapiz, plata, rotulo } from "@/app/ui/sistema";
 import { repositorioRecetas, repositorioSemana } from "@/lib/recetas-store";
 import {
@@ -84,7 +84,10 @@ export default function Semana({
   conCuenta = false,
   onEntrar,
   hogar,
+  onInicio,
 }: {
+  // El logo lleva al inicio, como en las demás pantallas (PO, 2026-12-11).
+  onInicio?: () => void;
   lugar: LugarSemana;
   onLugar: (l: LugarSemana) => void;
   // Con sesión, las recetas propias y la semana también viven en la cuenta.
@@ -216,20 +219,30 @@ export default function Semana({
           app. En el escritorio baja el contenido para que el menú no lo tape. */}
       <header className="sc-semana-cabeza" style={{ position: "sticky", top: 0, zIndex: 2 }}>
         <div style={{ background: color.papaya, padding: "calc(10px + env(safe-area-inset-top, 0px)) 0 4px" }}>
-          <div style={{ maxWidth: 760, margin: "0 auto", padding: "0 16px" }}>
+          <div className="sc-semana-col" style={{ maxWidth: 760, margin: "0 auto", padding: "0 22px" }}>
             {vista === "necesito" ? (
               <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 0 8px" }}>
                 <BotonRedondo etiqueta="Volver a los platos" onClick={() => setVista("elegir")}>←</BotonRedondo>
                 <h1 style={{ flex: 1, margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: "-0.035em", color: "#fff" }}>Para tu semana.</h1>
               </div>
             ) : (
-              <Pestanas lugar={lugar} onLugar={onLugar} />
+              // Misma cabecera que Mi lista y Compras (PO, 2026-12-11): logo y
+              // título. Semana y Recetas ya están en la barra; las pestañas
+              // grandes de aquí arriba las repetían.
+              <>
+                <div style={{ display: "flex", alignItems: "center", minHeight: 44 }}>
+                  <LogoInicio onInicio={onInicio} />
+                </div>
+                <h1 style={{ margin: "6px 0 8px", fontSize: 28, fontWeight: 800, letterSpacing: "-0.035em", lineHeight: 1.1, color: "#fff" }}>
+                  {lugar === "semana" ? "Tu semana." : "Recetas."}
+                </h1>
+              </>
             )}
           </div>
         </div>
         <div className="sc-toldo" aria-hidden />
       </header>
-      <div style={{ maxWidth: 760, margin: "0 auto", padding: "8px 16px 120px" }}>
+      <div className="sc-semana-col sc-semana-cuerpo" style={{ maxWidth: 760, margin: "0 auto", padding: "8px 22px 120px" }}>
 
         {vista === "necesito" ? (
           <Necesito
@@ -402,44 +415,6 @@ export default function Semana({
           onBorrar={editor.id && propias.some((p) => p.id === editor.id) ? () => void borrarReceta(editor.id!) : undefined}
         />
       )}
-    </div>
-  );
-}
-
-// --- Las dos pestañas -------------------------------------------------------------
-
-function Pestanas({ lugar, onLugar }: { lugar: LugarSemana; onLugar: (l: LugarSemana) => void }) {
-  return (
-    <div role="tablist" aria-label="Semana o recetas" style={{ display: "flex", gap: 22, margin: 0 }}>
-      {(["semana", "recetas"] as const).map((l) => {
-        const activa = lugar === l;
-        return (
-          <button
-            key={l}
-            role="tab"
-            aria-selected={activa}
-            onClick={() => onLugar(l)}
-            className="sc-boton"
-            style={{
-              border: 0,
-              background: "none",
-              padding: "4px 0 6px",
-              font: "inherit",
-              fontSize: 28,
-              fontWeight: activa ? 800 : 600,
-              letterSpacing: "-0.035em",
-              // Sobre el rojo del toldo: la activa en blanco con su raya; la otra,
-              // más delgada y sin raya. Al 62 % quedaba en ~2:1 de contraste y no
-              // se leía (crítica de diseño, 2026-12-07): al 90 % pasa 3:1.
-              color: activa ? "#fff" : "rgba(255,255,255,.9)",
-              borderBottom: `3px solid ${activa ? "#fff" : "transparent"}`,
-              cursor: "pointer",
-            }}
-          >
-            {l === "semana" ? "Semana" : "Recetas"}
-          </button>
-        );
-      })}
     </div>
   );
 }

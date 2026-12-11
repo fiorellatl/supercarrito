@@ -4,6 +4,20 @@
 > hay que leer para retomar**; el resto es la historia de ciclos y decisiones,
 > que se consulta cuando hace falta. Estrategia y competencia: `PRODUCT_CONTEXT.md`.
 
+## ▶️ El logo lleva al inicio (2026-12-11, opción A aprobada por la PO; en PR)
+
+**Visto** (revisión de navegación con journey-mapping, claude.ai/artifact/Ppr8o3WzVRCFkuswq1Qdq4): no había
+un toque que llevara al inicio; solo «atrás» 1–3 veces o reabrir el enlace. El logo salía en 4 de 9 pantallas y
+en ninguna se tocaba. «Tu carrito» (final) tenía flecha a una lista ya vacía y no tenía barra; «Empezar una lista
+nueva» mandaba al inicio que explica Listaza; Semana/Recetas repetían la barra con pestañas grandes.
+**Hecho:** logo arriba a la izquierda en Mi lista, la pregunta de la tienda, Semana, Recetas, Compras y Tu
+carrito; al tocarlo, «Hola de nuevo» o «Pásame tu lista» (la lista no se toca; `lib/navegacion.ts` alInicio).
+Los pasos con flecha (Revisar y pedir, una compra, una lista) no lo llevan. Tu carrito: sin flecha, con barra.
+«Empezar una lista nueva» → Mi lista, y no se ofrece si hay lista a medias. Semana/Recetas: logo + «Tu semana.» /
+«Recetas.», columna alineada con Mi lista en escritorio. Conteo `toco_logo` (SQL al final de
+`supabase/esquema.sql`). Evals J-024…J-027, Q-027; recorrido «logo → inicio».
+**Por aprender:** si la gente toca el logo o le basta la barra.
+
 ## ▶️ Cantidades, tamaños y palabras como se escriben (2026-12-10, bloques B y C aprobados por la PO; PR 78 en main)
 
 Medido con 44 frases en las 5 cadenas (como la app: libreta → aPedidos → comprarLibreta): de 83 a 196 bien de 220.

@@ -33,6 +33,7 @@ export const PASOS = [
   "anoto_escribio", "anoto_pego", "anoto_foto", "anoto_voz", "anoto_receta", "anoto_repitio",
   "no_encontro",
   "cierre_todo", "cierre_falto", "cierre_no_compro",
+  "toco_logo", // tocó el logo para volver al inicio (PO, 2026-12-11)
 ] as const;
 export type Paso = (typeof PASOS)[number];
 
@@ -210,6 +211,7 @@ const ETAPAS: { paso: Paso; texto: string; detalle?: [Paso, string][] }[] = [
     detalle: [["cierre_todo", "llegó todo"], ["cierre_falto", "faltó algo"], ["cierre_no_compro", "no la compró"]],
   },
   { paso: "volvio", texto: "Volvió entre 1 y 14 días después" },
+  { paso: "toco_logo", texto: "Tocó el logo para volver al inicio" },
 ];
 
 export function embudo(pasos: Partial<Record<string, number>>): FilaEmbudo[] {

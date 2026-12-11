@@ -178,9 +178,13 @@ export default function Regreso({
           </section>
         )}
 
-        <button type="button" style={{ ...enlace, marginTop: 4 }} onClick={onNueva}>
-          Empezar una lista nueva
-        </button>
+        {/* Con una lista a medias ya está «Seguir con mi lista»: dos botones que
+            llevan al mismo lugar confunden (PO, 2026-12-11). */}
+        {lista.length === 0 && (
+          <button type="button" style={{ ...enlace, marginTop: 4 }} onClick={onNueva}>
+            Empezar una lista nueva
+          </button>
+        )}
       </div>
     </div>
   );

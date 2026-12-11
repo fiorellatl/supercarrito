@@ -1,6 +1,7 @@
 "use client";
 
 import { color, lapiz } from "@/app/ui/sistema";
+import { LogoInicio } from "@/app/ui/Logo";
 
 // El armazón de cualquier lugar de la aplicación: cabecera, cuerpo que respira,
 // y un pie que no se mueve.
@@ -20,7 +21,12 @@ export function Pantalla({
   pie,
   sentido = "adelante",
   accion,
+  onInicio,
 }: {
+  // Lugares de la barra y finales (PO, 2026-12-11): arriba el logo, que lleva
+  // al inicio, y debajo el título. Los pasos (con flecha) no lo llevan: son una
+  // decisión a la vez y el inicio queda a un «atrás».
+  onInicio?: () => void;
   // Lo que va en la esquina derecha del toldo (tu cuenta). Si no hay, la casa o la papa.
   accion?: React.ReactNode;
   titulo?: string;
@@ -52,13 +58,22 @@ export function Pantalla({
       <div
         style={{
           display: "flex",
+          flexWrap: onInicio ? "wrap" : undefined,
           alignItems: "center",
           gap: 10,
           background: color.papaya,
           color: "#fff",
-          padding: "calc(14px + env(safe-area-inset-top, 0px)) 22px 12px",
+          padding: onInicio
+            ? "calc(12px + env(safe-area-inset-top, 0px)) 22px 12px"
+            : "calc(14px + env(safe-area-inset-top, 0px)) 22px 12px",
         }}
       >
+        {onInicio && (
+          <div style={{ flex: "1 0 100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 44 }}>
+            <LogoInicio onInicio={onInicio} />
+            {accion}
+          </div>
+        )}
         {onVolver && (
           // 44 px de zona tocable con 34 px de dibujo dentro.
           <button
@@ -114,7 +129,7 @@ export function Pantalla({
           {titulo}
         </h1>
 
-        {accion ? (
+        {onInicio ? null : accion ? (
           accion
         ) : casa ? (
           <button

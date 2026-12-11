@@ -402,3 +402,17 @@ end;
 $$;
 revoke all on function public.ver_no_encontrados(int) from public, anon;
 grant execute on function public.ver_no_encontrados(int) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- El logo lleva al inicio (2026-12-11, aprobado por la PO). Ver lib/conteos.ts.
+-- Un paso nuevo, «tocó el logo», para saber si la gente busca el inicio o le
+-- basta la barra. Mismo dato que los demás: el paso y el número al azar.
+alter table public.conteos drop constraint if exists conteos_paso_check;
+alter table public.conteos add constraint conteos_paso_check check (paso in (
+  'abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio',
+  'llego_enlace', 'llego_casa',
+  'anoto_escribio', 'anoto_pego', 'anoto_foto', 'anoto_voz', 'anoto_receta', 'anoto_repitio',
+  'no_encontro',
+  'cierre_todo', 'cierre_falto', 'cierre_no_compro',
+  'toco_logo'
+));

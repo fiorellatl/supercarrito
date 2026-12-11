@@ -159,3 +159,34 @@ export default function Logo({
     </span>
   );
 }
+
+// El logo que lleva al inicio (revisión de navegación, PO 2026-12-11): en toda
+// pantalla de la barra, tocar el logo te deja en la portada («Hola de nuevo» si
+// ya compraste, «Pásame tu lista» si no). Tu lista no se toca: sigue en Mi lista.
+// Sin `onInicio` es solo el dibujo (en el inicio mismo no hay adónde ir).
+export function LogoInicio({ onInicio }: { onInicio?: () => void }) {
+  if (!onInicio) return <Logo tamano="chico" claro />;
+  return (
+    <button
+      type="button"
+      onClick={onInicio}
+      aria-label="Ir al inicio"
+      title="Ir al inicio"
+      className="sc-boton sc-logo-inicio"
+      style={{
+        border: 0,
+        background: "none",
+        color: "inherit",
+        padding: "0 6px",
+        margin: "0 -6px",
+        minHeight: 44,
+        display: "inline-flex",
+        alignItems: "center",
+        cursor: "pointer",
+        borderRadius: 10,
+      }}
+    >
+      <Logo tamano="chico" claro />
+    </button>
+  );
+}

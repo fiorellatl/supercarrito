@@ -750,7 +750,8 @@
           "comparo | 8 | 20 | ",
           "carrito | 4 | 10 | ",
           "cierre_todo | 3 | 8 | llegó todo 2 · faltó algo 1",
-          "volvio | 3 | 8 | "
+          "volvio | 3 | 8 | ",
+          "toco_logo | 0 | 0 | "
         ]
       },
       "capa": "funciones",
@@ -778,7 +779,8 @@
           "comparo | 0 |  | ",
           "carrito | 0 |  | ",
           "cierre_todo | 0 |  | ",
-          "volvio | 0 |  | "
+          "volvio | 0 |  | ",
+          "toco_logo | 0 |  | "
         ]
       },
       "capa": "funciones",
@@ -786,6 +788,46 @@
       "dimensiones": [
         "contexto"
       ]
+    },
+    {
+      "id": "Q-027",
+      "titulo": "Tocar el logo se cuenta una vez por día, como los demás pasos",
+      "entrada": {
+        "funcion": "conteos",
+        "args": [
+          [
+            [
+              "abrio",
+              "2026-12-11"
+            ],
+            [
+              "toco_logo",
+              "2026-12-11"
+            ],
+            [
+              "toco_logo",
+              "2026-12-11"
+            ],
+            [
+              "toco_logo",
+              "2026-12-12"
+            ]
+          ]
+        ]
+      },
+      "esperado": {
+        "valor": [
+          "2026-12-11 abrio",
+          "2026-12-11 toco_logo",
+          "2026-12-12 toco_logo"
+        ]
+      },
+      "capa": "funciones",
+      "alcance": "hoy",
+      "dimensiones": [
+        "contexto"
+      ],
+      "por_que": "Saber si la gente busca el inicio o le basta la barra (PO, 2026-12-11)."
     }
   ]
 }

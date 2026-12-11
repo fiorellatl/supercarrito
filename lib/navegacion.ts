@@ -50,13 +50,21 @@ export function volver(e: EstadoNav): EstadoNav | "fuera" {
   return { ...e, abriendo: true };
 }
 
+/**
+ * Tocar el logo (revisión de navegación, PO 2026-12-11): desde cualquier
+ * pantalla de la barra, al inicio en un toque. Es lo mismo que «atrás» hasta
+ * el fondo, sin salir de Listaza. La lista no se toca: Mi lista la sigue
+ * teniendo y la tienda ya elegida no se vuelve a pedir.
+ */
+export const alInicio = (e: EstadoNav): EstadoNav => ({ ...e, lugar: "lista", abriendo: true });
+
 /** Un recorrido entero: las vistas que la familia va viendo, una por toque. */
-export function recorrer(inicio: EstadoNav, toques: (Lugar | "atras")[]): Vista[] {
+export function recorrer(inicio: EstadoNav, toques: (Lugar | "atras" | "logo")[]): Vista[] {
   let e: EstadoNav | "fuera" = inicio;
   const vistas: Vista[] = [vistaDe(inicio)];
   for (const t of toques) {
     if (e === "fuera") break;
-    e = t === "atras" ? volver(e) : tocar(e, t);
+    e = t === "atras" ? volver(e) : t === "logo" ? alInicio(e) : tocar(e, t);
     vistas.push(e === "fuera" ? "fuera" : vistaDe(e));
   }
   return vistas;
