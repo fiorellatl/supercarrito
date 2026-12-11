@@ -420,20 +420,11 @@ export default function EligeTienda({
   }, [almacenes, tiendas]);
   // Primero el supermercado, que lo elige la familia (PO, 2026-12-05: «le
   // tenemos que dejar decidir dónde quiere comprar»; antes la app proponía un
-  // Wong a 2 km a quien tiene un Plaza Vea a dos cuadras). Desde el 2026-12-11
-  // viene marcado uno que SÍ despacha a la dirección, y se cambia de un toque.
+  // Wong a 2 km a quien tiene un Plaza Vea a dos cuadras). Nada viene marcado
+  // (confirmado por la PO el 2026-12-11, B-05 de la auditoría).
   // Después, de ese supermercado, la tienda que él dice que despacha o, si no
   // lo dice, la más cerca; se cambia con un toque.
   const [cadenaElegida, setCadenaElegida] = useState<string | null>(null);
-  // Viene marcado el primero que dice que te despacha (auditoría 2026-12-11,
-  // B-05): un toque en «Ver mi lista» o se cambia aquí mismo. Si la familia ya
-  // tocó uno, no se le cambia.
-  const tocoCadena = useRef(false);
-  useEffect(() => {
-    if (tocoCadena.current || cadenaElegida || despachan.length === 0) return;
-    const primero = SUPERMERCADOS.find((sp) => despachan.some((t) => (t.cadena ?? "wong") === sp.id));
-    if (primero) setCadenaElegida(primero.id);
-  }, [despachan, cadenaElegida]);
   const marcada = useMemo(() => {
     if (!cadenaElegida || !lugar || !tiendas) return null;
     const suya = despachan.find((t) => (t.cadena ?? "wong") === cadenaElegida);
@@ -615,10 +606,7 @@ export default function EligeTienda({
                         role="radio"
                         aria-checked={on}
                         aria-label={sp.nombre}
-                        onClick={() => {
-                          tocoCadena.current = true;
-                          setCadenaElegida(sp.id);
-                        }}
+                        onClick={() => setCadenaElegida(sp.id)}
                         className="sc-boton"
                         style={{
                           gridColumn: i === SUPERMERCADOS.length - 1 && SUPERMERCADOS.length % 2 === 1 ? "1 / -1" : undefined,
