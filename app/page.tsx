@@ -576,6 +576,17 @@ export default function App() {
   const tuCadena = cadenaDe(perfil.tienda?.cadena).nombre;
   const perfilRef = useRef(perfil);
   perfilRef.current = perfil;
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  const libretaRef = useRef(libreta);
+  libretaRef.current = libreta;
+  // Al volver la conexión, lo que la tienda no contestó se vuelve a preguntar (A-08).
+  useEffect(() => {
+    const alVolver = () => reintentarCaidas();
+    window.addEventListener("online", alVolver);
+    return () => window.removeEventListener("online", alVolver);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // --- Persistencia. El trabajo no se pierde jamás: se guarda en cada cambio.
   useEffect(() => {
@@ -1355,6 +1366,14 @@ export default function App() {
   // Una línea, una pregunta a Wong. Cada línea sabe qué productos salieron de
   // ella (`lineaId`): así quitarla o corregirla toca exactamente lo suyo, y un
   // menú que se abre en seis ingredientes sigue siendo una sola línea.
+  // Volver a preguntar lo que la tienda no contestó: con el botón, al abrir y
+  // al volver la conexión (auditoría 2026-12-11, A-08, QA-12: tras un «no
+  // contestó» la lista no se recuperaba sola aunque la red volviera).
+  function reintentarCaidas() {
+    const ids = new Set((itemsRef.current ?? []).filter((i) => !i.elegido?.encontrado && i.elegido?.degradado).map((i) => i.lineaId));
+    for (const l of libretaRef.current.lineas) if (ids.has(l.id)) void resolverLinea(l);
+  }
+
   async function resolverLinea(l: Linea) {
     if (enVuelo.current.has(l.id)) return;
     enVuelo.current.add(l.id);
@@ -2007,10 +2026,14 @@ export default function App() {
   const vivos = (items ?? []).filter((i) => !i.fuera && i.elegido?.encontrado);
   // Lo que espera una decisión de la familia: cuánto lleva, o qué lleva en vez
   // de lo que hoy no hay. Ni una cosa más: la marca ya la propusimos nosotros.
-  const porDecidir = vivos.filter((it) => {
-    const e = estadoDe(it, subtotalDe(it, perfil));
-    return e === "pendiente" || e === "agotado";
-  });
+  // En el orden de la lista, no en el que contestó la tienda (QA-16).
+  const ordenLinea = new Map(libreta.lineas.map((l, i) => [l.id, i]));
+  const porDecidir = vivos
+    .filter((it) => {
+      const e = estadoDe(it, subtotalDe(it, perfil));
+      return e === "pendiente" || e === "agotado";
+    })
+    .sort((a, b) => (ordenLinea.get(a.lineaId ?? "") ?? 1e9) - (ordenLinea.get(b.lineaId ?? "") ?? 1e9));
   const siguiente = porDecidir[0];
 
   // Antes de pedir: cuatro condiciones que se pueden comprobar
@@ -2020,7 +2043,9 @@ export default function App() {
     lista.length === 1 ? lista[0].ingrediente : `${lista.length} cosas`;
   const activos = (items ?? []).filter((i) => !i.fuera);
   // Lo repetido no falta en ninguna tienda: ya está en la lista.
-  const sinEncontrar = activos.filter((i) => !i.elegido?.encontrado && i.elegido?.motivo !== "ya está en tu lista");
+  // Lo que la tienda no contestó va aparte: no es que no exista (A-07).
+  const caidas = activos.filter((i) => !i.elegido?.encontrado && i.elegido?.degradado);
+  const sinEncontrar = activos.filter((i) => !i.elegido?.encontrado && !i.elegido?.degradado && i.elegido?.motivo !== "ya está en tu lista");
   const agotados = vivos.filter((i) => !i.porElegir && i.elegido?.disponible === false);
   const sinCantidad = vivos.filter((i) => estadoDe(i, subtotalDe(i, perfil)) === "pendiente");
   const sinElegir = sinCantidad.filter((i) => i.porElegir);
@@ -3119,6 +3144,18 @@ export default function App() {
                 <p className="sc-pulso" role="status" style={{ ...lapiz, margin: "4px 0 6px", fontSize: 13.5 }}>
                   Buscando en {tuCadena}… {Math.max(0, lineasCompra.length - buscandoIds.size)} de {lineasCompra.length} listos
                 </p>
+              )}
+              {/* Si la tienda no contestó, no es que «no esté» (A-07, QA-11). */}
+              {!vacia && buscandoIds.size === 0 && caidas.length > 0 && (
+                <button
+                  type="button"
+                  onClick={reintentarCaidas}
+                  style={{ marginTop: 14, minHeight: 44, width: "100%", display: "flex", alignItems: "center", gap: 6, padding: "0 2px", border: 0, background: "none", font: "inherit", fontSize: 15, textAlign: "left", color: color.tinta, cursor: "pointer" }}
+                >
+                  <b>{tuCadena} no contestó {caidas.length === 1 ? "por 1" : `por ${caidas.length}`}</b>
+                  <span style={{ ...lapiz, fontSize: 15 }}>·</span>
+                  <span style={{ color: color.rojo, fontWeight: 700 }}>Reintentar ›</span>
+                </button>
               )}
               {!vacia && buscandoIds.size === 0 && sinEncontrar.length + agotados.length > 0 && (() => {
                 const faltan = [...sinEncontrar, ...agotados];
