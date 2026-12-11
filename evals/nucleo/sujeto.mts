@@ -39,6 +39,7 @@ import { anotar as anotarVoz, libretaVacia as libretaVaciaVoz } from "../../lib/
 import { aplicarPropuesta, buscarRecetas, entenderBusqueda, entenderParaLista, fichas, seAgrega, textoDeLinea } from "../../lib/voz.ts";
 import { aplicar as aplicarEnCasa, claveDeEnlace, opAnotar, opsAlComprar, porComprar, yaComprado } from "../../lib/lista-casa.ts";
 import { juntarPorId, enlaceDeCarrito, listaDeEnlace } from "../../lib/compartir.ts";
+import { ofertaHastaDe } from "../../lib/catalog.ts";
 import { embudo, queContar, seCuentaAqui, textoNoEncontrado, PASO_POR_ORIGEN, type MemoriaConteos, type Paso } from "../../lib/conteos.ts";
 import { faltan as faltanEncuesta, limpiar as limpiarEncuesta, resumir as resumirEncuesta } from "../../lib/encuesta.ts";
 import { juntarPreferencias, marcaParaSugerir, opcionesCon, parecidoMasBarato, sanearPreferencias, veredicto, type MisPreferencias } from "../../lib/mis-preferencias.ts";
@@ -383,6 +384,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
         const l = listaDeEnlace(q.get("lista") ?? "");
         return [`de=${q.get("de")}`, l?.nombre ?? "", ...(l?.lineas ?? []).map((x) => `${x.nombre}${x.cantidad ? ` ${x.cantidad} ${x.unidad}` : ""}`)];
       },
+      // Hasta cuándo dura una oferta (E-06): solo fechas creíbles, en hora de Lima.
+      ofertaHasta: (fechas: string[], ahora: string) => fechas.map((f) => ofertaHastaDe(f, Date.parse(ahora)) ?? "precio de hoy"),
       juntarPorId: (celular, cuenta) => juntarPorId(celular, cuenta).map((x: { id: string; nombre?: string }) => `${x.id}:${x.nombre ?? ""}`),
       // Mis preferencias (lib/mis-preferencias.ts): lo que se excluye, lo que
       // va primero, el parecido más barato y la marca que se nota sola.

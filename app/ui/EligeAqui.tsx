@@ -106,7 +106,7 @@ export default function EligeAqui({
               aria-pressed={marcadaSku ? marcada : undefined}
               title={o.nombre}
               className="sc-boton sc-elige-tarjeta"
-              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}` : ""}${barata ? ", la más barata por medida" : ""}${puesta ? ", la que tienes puesta" : ""}${agotado ? ", hoy no hay" : ""}`}
+              aria-label={`${o.nombre ?? o.marca ?? ingrediente}${o.precio != null ? `, ${soles(o.precio)}` : ""}${o.precioAntes ? `, en oferta, antes ${soles(o.precioAntes)}${o.ofertaHasta ? `, hasta el ${o.ofertaHasta}` : ""}` : ""}${barata ? ", la más barata por medida" : ""}${puesta ? ", la que tienes puesta" : ""}${agotado ? ", hoy no hay" : ""}`}
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -187,6 +187,7 @@ export default function EligeAqui({
                         {oferta && (
                           <span style={{ ...lapiz, fontSize: 12 }}>
                             <s>{soles(o.precioAntes!)}</s>
+                            {o.ofertaHasta && ` · hasta el ${o.ofertaHasta}`}
                           </span>
                         )}
                       </span>
@@ -248,7 +249,7 @@ export function Precio({ o, alDerecho = false }: { o: ProductoWong; alDerecho?: 
       )}
       {oferta && (
         <span style={{ fontSize: 12, fontWeight: 700, color: color.rojo, letterSpacing: "0.02em" }}>
-          Oferta
+          {o.ofertaHasta ? `Oferta hasta el ${o.ofertaHasta}` : "Oferta"}
         </span>
       )}
       <span style={{ ...plata, fontSize: 13.5, color: oferta ? color.rojo : color.tinta }}>

@@ -14,7 +14,7 @@
 // caído) LANZA un error; el dispatcher (lib/wong.ts) lo captura y usa FakeWong.
 // Una respuesta válida pero vacía NO es un fallo: se devuelve "no encontrado".
 
-import type { ProductoWong } from "@/lib/catalog";
+import { ofertaHastaDe, type ProductoWong } from "@/lib/catalog";
 import { CADENA_POR_DEFECTO, type Cadena } from "@/lib/cadenas";
 import { preciosConTarjeta, teasersDeIS } from "@/lib/tarjetas";
 const TIMEOUT_MS = 8000;
@@ -26,6 +26,7 @@ type VtexOffer = {
   Tax?: number; // Flora y Fauna: el IGV aparte, por unidad
   IsAvailable?: boolean;
   AvailableQuantity?: number;
+  PriceValidUntil?: string;
   teasers?: Parameters<typeof teasersDeIS>[0];
 };
 type VtexItem = {
@@ -225,6 +226,7 @@ export function mapear(ingrediente: string, p: VtexProduct, cadena: Cadena): Pro
     imagen: item?.images?.[0]?.imageUrl,
     precio,
     precioAntes,
+    ofertaHasta: precioAntes ? ofertaHastaDe(oferta?.PriceValidUntil, Date.now()) : undefined,
     unidadVenta,
     cantidadMinima,
     presentacion,

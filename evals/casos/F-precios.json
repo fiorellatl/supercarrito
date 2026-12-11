@@ -863,6 +863,40 @@
    "por_que": "Auditoría QA-23.",
    "capa": "funciones",
    "alcance": "hoy"
+  },
+  {
+   "id": "F-034",
+   "titulo": "La oferta dice hasta cuándo solo si la tienda da una fecha creíble",
+   "entrada": {
+    "funcion": "ofertaHasta",
+    "args": [
+     [
+      "2026-12-14T14:00:00Z",
+      "2099-12-31T00:00:00Z",
+      "2027-12-11T19:37:44Z",
+      "2026-12-11T10:00:00Z",
+      "2026-12-16T03:00:00Z",
+      ""
+     ],
+     "2026-12-11T19:40:00Z"
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "14 dic",
+     "precio de hoy",
+     "precio de hoy",
+     "precio de hoy",
+     "15 dic",
+     "precio de hoy"
+    ]
+   },
+   "dimensiones": [
+    "alucinacion"
+   ],
+   "por_que": "Auditoría E-06: VTEX rellena PriceValidUntil con 2099 o con un año desde hoy; eso no es una fecha de fin. Las 3 a. m. UTC del 16 son el 15 en Lima.",
+   "capa": "funciones",
+   "alcance": "hoy"
   }
  ]
 }
