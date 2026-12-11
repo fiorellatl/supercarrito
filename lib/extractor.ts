@@ -5,26 +5,18 @@
 //   EXTRACTOR_PROVIDER=muestra  -> ExtractorDeMuestra (sin red, sin costo)
 //   EXTRACTOR_PROVIDER=claude   -> ExtractorClaude (modelo multimodal real)
 //
-// Por defecto usamos "muestra" si no hay credencial configurada: así el
-// proyecto sigue arrancando y demostrándose sin clave, igual que arranca sin
-// conexión a Wong. La degradación nunca rompe la experiencia.
+// Sin preferencia explícita: el real si hay credencial. Sin credencial, la
+// muestra solo en desarrollo: en la web publicada una foto NUNCA devuelve la
+// lista de muestra (auditoría 2026-12-11, A-03: una foto con papa, leche, arroz
+// y huevos devolvía tomate, plátano y palta). Ahí el lector dice que no está.
 
 import { ExtractorClaude } from "@/lib/extractor-claude";
 import { ExtractorDeMuestra } from "@/lib/extractor-muestra";
 import type { ExtractorDeEvidencia } from "@/lib/evidencia";
+import { elegirProveedor } from "@/lib/lector";
 
-function elegirProveedor(): "claude" | "muestra" {
-  const pedido = (process.env.EXTRACTOR_PROVIDER ?? "").toLowerCase();
-  if (pedido === "claude") return "claude";
-  if (pedido === "muestra") return "muestra";
-  // Sin preferencia explícita: real si hay credencial, muestra si no.
-  return process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN
-    ? "claude"
-    : "muestra";
-}
-
-export function extractorActivo(): ExtractorDeEvidencia {
-  return elegirProveedor() === "claude"
-    ? new ExtractorClaude()
-    : new ExtractorDeMuestra();
+// null = no hay lector en este servidor: la ruta lo dice, no inventa.
+export function extractorActivo(): ExtractorDeEvidencia | null {
+  const p = elegirProveedor();
+  return p === "claude" ? new ExtractorClaude() : p === "muestra" ? new ExtractorDeMuestra() : null;
 }

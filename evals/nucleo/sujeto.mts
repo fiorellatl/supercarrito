@@ -17,7 +17,7 @@ import {
   type Libreta,
   sacar,
 } from "../../lib/libreta.ts";
-import { otraVez, soloLoNuevo, type ItemResuelto } from "../../lib/carrito.ts";
+import { conLoComprado, otraVez, soloLoNuevo, type ItemResuelto } from "../../lib/carrito.ts";
 import { comprarLibreta, comoLoLlamaLaTienda, extraerNumeroMenu, subtotalDe, terminoDeBusqueda, type ItemCarrito } from "../../lib/cart.ts";
 import { cadenaDe } from "../../lib/cadenas.ts";
 import { cantidadSegunVenta, formatearCantidad, opcionesDeCantidad } from "../../lib/cantidades.ts";
@@ -27,6 +27,9 @@ import { readFileSync } from "node:fs";
 import { leerIngrediente } from "../../lib/receta-importada.ts";
 import { preciosConTarjeta } from "../../lib/tarjetas.ts";
 import { primeEnEnvio } from "../../lib/prime.ts";
+import { convieneCambiar } from "../../lib/conviene.ts";
+import { elegirProveedor } from "../../lib/lector.ts";
+import { cuentaPedido, MAX_LINEAS } from "../../lib/limites.ts";
 import { mapear } from "../../lib/wongvtex.ts";
 import { envasesParaCubrir, otrasMarcasDelMismoTipo, parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
@@ -203,6 +206,21 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       formatearCantidad,
       opcionesDeCantidad,
       preciosConTarjeta,
+      // ¿Se recomienda otro supermercado? (auditoría 2026-12-11, A-01)
+      convieneCambiar: (c) => convieneCambiar(c),
+      // «Repetir esta compra» (A-02): con el producto comprado, cuál va y si se pregunta.
+      repetirYElegir: (item, sku, cantidad) => {
+        const r = conLoComprado(item, sku, cantidad ?? undefined);
+        return { sku: r.elegido?.sku ?? null, porElegir: !!r.porElegir, cantidad: r.cantidadElegida ?? null, pedida: r.cantidadPedida ?? null };
+      },
+      // El lector de fotos en la web publicada sin clave: no hay lector, no hay muestra (A-03).
+      proveedorLector: (env) => elegirProveedor(env),
+      // Límites de la API (G-03): cuántos pasan de n pedidos seguidos en un minuto.
+      limitePorMinuto: (quien, n, tope) => {
+        let pasan = 0;
+        for (let i = 0; i < n; i++) if (cuentaPedido(quien, "chat", 1_000_000 + i, tope)) pasan++;
+        return { pasan, maxLineas: MAX_LINEAS };
+      },
       primeEnEnvio: (...a) => primeEnEnvio(...(a as Parameters<typeof primeEnEnvio>)) ?? null,
       mapear: (ing, producto, cadena) => {
         const p = mapear(ing, producto, cadenaDe(cadena)) as Record<string, unknown>;

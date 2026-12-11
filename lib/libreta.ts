@@ -24,6 +24,10 @@ export type Linea = {
   // sin preguntar nada. El texto libre nunca sabe cuánto.
   cantidad?: number;
   unidad?: "kg" | "un" | "l";
+  // Viene de «Repetir esta compra» (2026-12-11): el producto que se compró y
+  // cuántos, en la unidad de la tienda. Se usa al resolver y no se pregunta.
+  sku?: string;
+  cantidadVenta?: number;
   // Sobrevivió a una compra anterior. Se dice en lápiz, sin fecha y sin reproche.
   quedo?: boolean;
   // El veredicto de la familia sobre una línea dudosa. `undefined` = todavía no
@@ -106,7 +110,7 @@ export function anotar(
   libreta: Libreta,
   texto: string,
   origen: OrigenLinea = "escrita",
-  extra?: { cantidad?: number; unidad?: "kg" | "un" | "l" }
+  extra?: { cantidad?: number; unidad?: "kg" | "un" | "l"; sku?: string; cantidadVenta?: number }
 ): Libreta {
   const nuevas = partir(texto).map((t) => ({
     id: nuevoId(),

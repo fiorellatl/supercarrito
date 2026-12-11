@@ -31,6 +31,7 @@ import { CADENA_POR_DEFECTO, cadenasDisponibles } from "@/lib/cadenas";
 import { PRIME_EN_LA_COMPRA, primeEnEnvio, type ConPrime } from "@/lib/prime";
 import { Dice } from "@/app/ui/Elenco";
 import { Circulo, Tachado } from "@/app/ui/Lapiz";
+import { convieneCambiar } from "@/lib/conviene";
 
 export const OTRO_DISTRITO = "Otro distrito";
 
@@ -477,6 +478,16 @@ export function cuentaConOtra(origen: Lado, destino: Lado, conDistrito: boolean,
   return { conEnvio, prime, total, diferencia: redondo(total(origen) - total(destino)) };
 }
 
+// ¿Se recomienda pedir allá? Solo con la lista completa y un ahorro de verdad
+// (lib/conviene.ts, auditoría 2026-12-11). La misma regla para la tarjeta de
+// «Dónde te conviene», la fila y la barra de Mi lista.
+export function convieneOtra(e: EstadoComparar, conDistrito: boolean, tarjetas?: string[]): boolean {
+  if (e.tipo !== "listo" || !comparable(e)) return false;
+  const cubiertos = e.comparados + (e.parecidos?.length ?? 0) + (e.otrasMarcas?.length ?? 0);
+  const { total, diferencia } = cuentaConOtra(e.origen, e.destino, conDistrito, tarjetas);
+  return convieneCambiar({ cubiertos, todos: cubiertos + e.fuera.length, diferencia, totalAca: total(e.origen) });
+}
+
 // --- La otra cadena: tocarla es pedir allá ------------------------------------
 
 export function OtraTienda({
@@ -541,12 +552,19 @@ export function OtraTienda({
     prime(l)?.aplica && l.envio!.precio! > 0 ? "gratis con Prime" : l.envio!.precio! > 0 ? soles(l.envio!.precio!) : "gratis";
   const todos = comparados + parecidos.length + otrasMarcas.length + fuera.length;
 
-  const etiqueta = masBarata
-    ? // Con parecidos no es la misma compra: se dice «menos», no «ahorras».
-      parecidos.length || otrasMarcas.length ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`
-    : diferencia === 0
-      ? "Igual"
-      : `+${soles(-diferencia)}`;
+  // Un total de menos productos no se pone al lado del tuyo con un «+» o un
+  // «menos» (auditoría 2026-12-11, A-01 y B-02): se dice cuántos no tiene.
+  const conviene = convieneOtra(estado, conDistrito, tarjetas);
+  const faltanAlla = fuera.length;
+  const etiqueta =
+    faltanAlla > 0
+      ? `no tiene ${faltanAlla}`
+      : masBarata
+        ? // Con parecidos no es la misma compra: se dice «menos», no «ahorras».
+          parecidos.length || otrasMarcas.length || !conviene ? `${soles(diferencia)} menos` : `Ahorras ${soles(diferencia)}`
+        : diferencia === 0
+          ? "Igual"
+          : `${soles(-diferencia)} más`;
 
   const sinComparar = fuera.length > 0 && (
     <div style={{ paddingTop: 6 }}>
@@ -886,10 +904,10 @@ export function OtraTienda({
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontSize: 16, fontWeight: 700 }}>{destino.tienda.nombre}</span>
             {/* El «menos» dice de dónde sale: si trae cambios, cuántos (crítica 2026-12-07). */}
-            {masBarata && conCambios && <span style={{ ...lapiz, display: "block", fontSize: 13 }}>{conCambios}</span>}
+            {conviene && conCambios && <span style={{ ...lapiz, display: "block", fontSize: 13 }}>{conCambios}</span>}
           </span>
           {/* Lo que conviene, encerrado a lápiz como en una boleta (2026-12-05). */}
-          {masBarata ? (
+          {conviene ? (
             <Circulo>
               <span style={{ fontSize: 14, fontWeight: 700, color: color.tinta, whiteSpace: "nowrap" }}>{etiqueta}</span>
             </Circulo>
@@ -933,8 +951,8 @@ export function OtraTienda({
         <span style={{ fontSize: 15, fontWeight: 700, color: color.tinta, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {destino.tienda.nombre}
         </span>
-        <span style={{ fontSize: 15, color: color.tinta }}>{soles(total(destino))}</span>
-        <span style={{ fontSize: 13, fontWeight: 700, color: masBarata ? color.tinta : color.lapiz, minWidth: 52, textAlign: "right" }}>
+        <span style={{ fontSize: 15, color: faltanAlla > 0 ? color.lapiz : color.tinta }}>{faltanAlla > 0 ? "" : soles(total(destino))}</span>
+        <span style={{ fontSize: 13, fontWeight: 700, color: conviene ? color.tinta : color.lapiz, minWidth: 52, textAlign: "right" }}>
           {etiqueta}
         </span>
         <span aria-hidden style={{ ...lapiz, display: "inline-block", transform: abierta ? "rotate(90deg)" : undefined }}>›</span>
@@ -943,10 +961,10 @@ export function OtraTienda({
         <div style={{ paddingBottom: 12 }}>
           {cuenta}
           {sinComparar}
-          {masBarata && (
+          {(masBarata || faltanAlla > 0) && (
             <div style={{ marginTop: 10 }}>
               <Boton variante="fantasma" chico onClick={pedir}>
-                Pedir en {otra}
+                {faltanAlla > 0 ? `Pedir en ${otra} sin ${faltanAlla === 1 ? "1 producto" : `${faltanAlla} productos`}` : `Pedir en ${otra}`}
               </Boton>
             </div>
           )}
