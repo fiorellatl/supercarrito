@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { demasiadas, frenar } from "@/lib/limites";
 import { comparar, type LineaAComparar } from "@/lib/comparar";
 import { cadenaDe, cadenasDisponibles } from "@/lib/cadenas";
 import type { Tienda } from "@/lib/tienda";
@@ -8,6 +9,8 @@ import { sanearPreferencias } from "@/lib/mis-preferencias";
 // La misma compra en otra cadena (una por llamada; la pantalla pregunta a cada una). Ver lib/comparar.ts: solo el MISMO
 // producto, y los dos totales los da cada tienda.
 export async function POST(req: Request) {
+  const frenado = frenar(req, "comparar");
+  if (frenado) return frenado;
   try {
     const { tienda, lineas, distrito, punto, destino: idDestino, prefs } = (await req.json()) as {
       prefs?: unknown; // Mis preferencias: eligen la otra marca cuando la tuya no está
@@ -17,6 +20,8 @@ export async function POST(req: Request) {
       distrito?: string;
       punto?: { lat: number; lon: number }; // «Mi casa», si la familia dio su ubicación
     };
+    const muchas = demasiadas(Array.isArray(lineas) ? lineas.length : 0);
+    if (muchas) return muchas;
     if (!tienda?.lon || !tienda?.lat || !Array.isArray(lineas) || lineas.length === 0) {
       return NextResponse.json({ ok: false, motivo: "faltan la tienda o las líneas" });
     }

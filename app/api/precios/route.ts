@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { demasiadas, frenar } from "@/lib/limites";
 import { catalogoDeLaTienda, type LineaAValorar, type Tienda } from "@/lib/tienda";
 
 // Precio y disponibilidad reales de la tienda de la familia, para la compra
@@ -8,11 +9,15 @@ import { catalogoDeLaTienda, type LineaAValorar, type Tienda } from "@/lib/tiend
 // el enlace—, no las cantidades pedidas. Así el total que devuelve Wong es
 // exactamente el que la familia va a ver en su carrito cinco segundos después.
 export async function POST(req: Request) {
+  const frenado = frenar(req, "precios");
+  if (frenado) return frenado;
   try {
     const { tienda, lineas } = (await req.json()) as {
       tienda?: Tienda;
       lineas?: LineaAValorar[];
     };
+    const muchas = demasiadas(Array.isArray(lineas) ? lineas.length : 0);
+    if (muchas) return muchas;
 
     if (!tienda?.lon || !tienda?.lat || !Array.isArray(lineas)) {
       return NextResponse.json({ ok: false, motivo: "faltan la tienda o las líneas" });

@@ -1,8 +1,11 @@
 import { cadenaDe } from "@/lib/cadenas";
 import { NextResponse } from "next/server";
+import { demasiadas, frenar } from "@/lib/limites";
 import { comprarIntencion, comprarLibreta, comprarLista } from "@/lib/cart";
 
 export async function POST(req: Request) {
+  const frenado = frenar(req, "chat");
+  if (frenado) return frenado;
   const { mensaje, lista, lineas, titulo, cadena: idCadena } = await req.json();
   // La cadena de la tienda que eligió la familia. Sin ella, o sin verificar, Wong.
   const cadena = cadenaDe(idCadena);
@@ -19,6 +22,9 @@ export async function POST(req: Request) {
   const pedidos = Array.isArray(lista)
     ? lista.map((x) => (typeof x === "string" ? { producto: x } : x))
     : null;
+
+  const muchas = demasiadas(Array.isArray(lineas) ? lineas.length : Array.isArray(lista) ? lista.length : 0);
+  if (muchas) return muchas;
 
   const carrito = Array.isArray(lineas)
     ? await comprarLibreta(

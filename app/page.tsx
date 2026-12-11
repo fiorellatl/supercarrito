@@ -42,6 +42,7 @@ import {
   type Perfil,
   type Preferencia,
 } from "@/lib/preferencias";
+import { guardarPendiente, olvidarInicio, pendienteGuardado } from "@/lib/borrador";
 import { alCentimo, cantidadSegunVenta, etiquetaUnitaria, formatearCantidad } from "@/lib/cantidades";
 import {
   repositorioCarrito,
@@ -56,7 +57,7 @@ import {
   type CompraCerrada,
   type ListaGuardada,
 } from "@/lib/perfil-store";
-import { nombreDeLinea, otraVez, soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
+import { conLoComprado, nombreDeLinea, otraVez, soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
   anotar,
@@ -125,6 +126,7 @@ import {
   TottusCard,
   comparable,
   cuentaConOtra,
+  convieneOtra,
   TuTienda,
   type EstadoComparar,
   type EstadoTottus,
@@ -1158,10 +1160,19 @@ export default function App() {
 
   // Lo anotado en el inicio entra a Mi lista recién cuando ya hay tienda (o la
   // familia decidió seguir sin ella): antes no hay precios que buscar.
+  // Si la familia cerró en la pregunta de la dirección, lo que había mandado
+  // vuelve a esperar aquí (A-04, 2026-12-11).
+  useEffect(() => {
+    if (!perfilListo || pendiente) return;
+    const guardado = pendienteGuardado();
+    if (guardado) setPendiente(guardado);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [perfilListo]);
   useEffect(() => {
     if (!pendiente || !perfilListo || pideTienda) return;
     const entrada = pendiente;
     setPendiente(null);
+    olvidarInicio();
     if (entrada.tipo === "texto") {
       if (entrada.pegada) pegarConversacion(entrada.texto);
       else anotarTexto(entrada.texto);
@@ -1231,8 +1242,9 @@ export default function App() {
       });
       const data = await res.json();
       if (!data.ok || !data.reconocida || !data.lineas?.length) {
-        // El producto asume la falla en primera persona y no borra nada.
-        setAviso({ texto: "No pude leerla. Prueba con otra captura." });
+        // El producto asume la falla en primera persona y no borra nada. Si el
+        // lector no está en este servidor, se dice eso (A-03, 2026-12-11).
+        setAviso({ texto: data.sinLector ? data.motivo : "No pude leerla. Prueba con otra captura." });
         return;
       }
       const lineas = data.lineas as LineaExtraida[];
@@ -1352,7 +1364,11 @@ export default function App() {
         ];
       } else {
         const r = resolver(data as CarritoApi, perfilRef.current, misPrefsRef.current);
-        nuevos = r.items.map((it) => ({ ...it, lineaId: l.id }));
+        // Una línea de «Repetir» trae el producto que se compró: va ese (A-02).
+        nuevos = r.items.map((it) => ({
+          ...(l.sku && r.items.length === 1 ? conLoComprado(it, l.sku, l.cantidadVenta) : it),
+          lineaId: l.id,
+        }));
         // Conteo «no lo encontré»: el texto que buscó, sin quién (lib/conteos.ts).
         // Si la tienda no contestó (degradado) no es que no exista: no se cuenta.
         for (const it of r.items)
@@ -1452,7 +1468,7 @@ export default function App() {
   // «Repetir esta compra»: lo que cruzó la última vez vuelve a la lista con su
   // cantidad, como líneas nuevas. Se busca por el nombre exacto del producto,
   // que es la búsqueda que mejor acierta en Wong.
-  function repetir(c: { lineas: { nombre: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] }) {
+  function repetir(c: { lineas: { nombre: string; sku?: string; cantidad?: number; unidad?: "kg" | "un" | "l" }[] }) {
     const ya = new Set(libreta.lineas.map((l) => clave(quitarCantidadInicial(l.texto))));
     const nuevas = c.lineas.filter((x) => !ya.has(clave(x.nombre)));
     if (nuevas.length === 0) {
@@ -1460,6 +1476,10 @@ export default function App() {
       ir("lista");
       return;
     }
+    // Con el producto ya elegido (A-02, 2026-12-11): lo que trae SKU vuelve
+    // como lo eligió la familia, con su cantidad en la unidad de la tienda, y
+    // no se vuelve a preguntar (resolverLinea, conLoComprado). Lo que no lo
+    // trae (listas escritas a mano) se anota con su cantidad, como antes.
     setLibreta((lb) =>
       nuevas.reduce(
         (acc, x) =>
@@ -1467,7 +1487,11 @@ export default function App() {
             acc,
             x.nombre,
             "repetida",
-            x.cantidad != null ? { cantidad: x.cantidad, unidad: x.unidad } : undefined
+            x.sku
+              ? { sku: x.sku, ...(x.cantidad != null ? { cantidadVenta: x.cantidad } : {}) }
+              : x.cantidad != null
+                ? { cantidad: x.cantidad, unidad: x.unidad }
+                : undefined
           ),
         lb
       )
@@ -1661,6 +1685,8 @@ export default function App() {
       lineas: compra.lineas.map((l) => ({
         nombre: l.nombre,
         ...(l.cantidad != null ? { cantidad: l.cantidad, unidad: l.unidad ?? ("un" as const) } : {}),
+        // El producto exacto, para repetirla sin volver a preguntar (A-02).
+        ...(l.sku ? { sku: l.sku, ...(l.marca ? { marca: l.marca } : {}) } : {}),
         activa: true,
       })),
     };
@@ -2570,6 +2596,7 @@ export default function App() {
               setSemanaAbierta(true);
             } else {
               setPendiente(entrada);
+              if (entrada.tipo === "texto") guardarPendiente(entrada);
               irA("lista");
             }
             entrar();
@@ -2652,7 +2679,8 @@ export default function App() {
             : ahorroDe(e);
         const ordenadas = [...comparaciones].sort((x, y) => ahorro(y.estado) - ahorro(x.estado));
         const conCuenta = ordenadas.filter((c) => comparable(c.estado));
-        const mejor = conCuenta.find((c) => ahorro(c.estado) > 0);
+        // Solo con la lista completa y un ahorro de verdad (A-01, 2026-12-11).
+        const mejor = conCuenta.find((c) => convieneOtra(c.estado, conEnvioReal, perfil.pago?.tarjetas));
         const filas = conCuenta.filter((c) => c !== mejor);
         const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
         // Tottus va en la misma línea cuando no hay nada que mostrar de él.
@@ -3282,7 +3310,7 @@ export default function App() {
                   const conDistrito =
                     !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO && misPrefs.donde?.entrega !== "recojo";
                   const mejor = comparaciones
-                    .filter((c) => comparable(c.estado))
+                    .filter((c) => convieneOtra(c.estado, conDistrito, perfil.pago?.tarjetas))
                     .map((c) => {
                       const e = c.estado as Extract<EstadoComparar, { tipo: "listo" }>;
                       return { id: c.id, ...cuentaConOtra(e.origen, e.destino, conDistrito, perfil.pago?.tarjetas) };

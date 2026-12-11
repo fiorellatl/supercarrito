@@ -22,6 +22,7 @@
 // de servir. Lo de abajo es una demostración (PO, 2026-11-29: sin «Es un ejemplo»).
 
 import { useEffect, useRef, useState } from "react";
+import { cajaGuardada, guardarCaja } from "@/lib/borrador";
 import { Listaza } from "@/app/ui/Logo";
 import { useDictarEnCaja } from "@/app/ui/DictarEnCaja";
 import { color, fuente, soles } from "@/app/ui/sistema";
@@ -444,6 +445,12 @@ export default function Bienvenida({
   botonCuenta?: React.ReactNode; // en la cenefa del toldo, a la derecha
 }) {
   const [lista, setLista] = useState("");
+  // Lo escrito sobrevive a cerrar la app antes de dar la dirección (A-04).
+  useEffect(() => {
+    const antes = cajaGuardada();
+    if (antes) setLista((l) => l || antes);
+  }, []);
+  useEffect(() => guardarCaja(lista), [lista]);
   const [pista, setPista] = useState("");
   const [pegada, setPegada] = useState(false);
   const campoRef = useRef<HTMLTextAreaElement>(null);

@@ -519,6 +519,141 @@
     "nItems": 3,
     "sinDuplicados": true
    }
+  },
+  {
+   "id": "G-014",
+   "titulo": "Repetir: la leche vuelve con la misma lata, sin preguntar",
+   "dimensiones": [
+    "contexto"
+   ],
+   "entrada": {
+    "funcion": "repetirYElegir",
+    "args": [
+     {
+      "ingrediente": "Leche Reconstituida Gloria Lata 390g",
+      "porElegir": true,
+      "porPerfil": false,
+      "elegido": {
+       "sku": "111",
+       "nombre": "Leche Gloria Six Pack",
+       "encontrado": true
+      },
+      "candidatos": [
+       {
+        "sku": "111",
+        "nombre": "Leche Gloria Six Pack",
+        "encontrado": true
+       },
+       {
+        "sku": "222",
+        "nombre": "Leche Reconstituida Gloria Lata 390g",
+        "encontrado": true
+       }
+      ],
+      "cantidadPedida": 390,
+      "unidadPedida": "un"
+     },
+     "222",
+     6
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "sku": "222",
+     "porElegir": false,
+     "cantidad": 6,
+     "pedida": null
+    }
+   },
+   "por_que": "Auditoría QA-03: Repetir volvía a «falta elegir cuál».",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "G-015",
+   "titulo": "Repetir: los huevos vuelven como 1 bandeja, no 1 huevo",
+   "dimensiones": [
+    "contexto",
+    "cantidades"
+   ],
+   "entrada": {
+    "funcion": "repetirYElegir",
+    "args": [
+     {
+      "ingrediente": "Huevos Pardos 30un",
+      "porPerfil": false,
+      "elegido": {
+       "sku": "900",
+       "nombre": "Huevos Pardos 30un",
+       "encontrado": true
+      },
+      "candidatos": [
+       {
+        "sku": "900",
+        "nombre": "Huevos Pardos 30un",
+        "encontrado": true
+       }
+      ],
+      "cantidadPedida": 1,
+      "unidadPedida": "un"
+     },
+     "900",
+     1
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "sku": "900",
+     "porElegir": false,
+     "cantidad": 1,
+     "pedida": null
+    }
+   },
+   "por_que": "Auditoría QA-03: «pediste 1; viene de 12».",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "G-016",
+   "titulo": "Repetir en otra tienda sin ese producto: se pregunta",
+   "dimensiones": [
+    "contexto"
+   ],
+   "entrada": {
+    "funcion": "repetirYElegir",
+    "args": [
+     {
+      "ingrediente": "Azúcar Rubia Wong 5 kg",
+      "porElegir": true,
+      "porPerfil": false,
+      "elegido": {
+       "sku": "1",
+       "nombre": "Azúcar Rubia Bells 5kg",
+       "encontrado": true
+      },
+      "candidatos": [
+       {
+        "sku": "1",
+        "nombre": "Azúcar Rubia Bells 5kg",
+        "encontrado": true
+       }
+      ]
+     },
+     "999",
+     1
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "sku": "1",
+     "porElegir": true,
+     "cantidad": null,
+     "pedida": null
+    }
+   },
+   "por_que": "Nunca se pone otro producto como si fuera el comprado.",
+   "capa": "funciones",
+   "alcance": "hoy"
   }
  ]
 }

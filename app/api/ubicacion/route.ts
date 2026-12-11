@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { demasiadas, frenar } from "@/lib/limites";
 import { distritoDe } from "@/lib/ubicacion";
 import { buscadorDeDirecciones } from "@/lib/direcciones";
 
@@ -8,6 +9,8 @@ import { buscadorDeDirecciones } from "@/lib/direcciones";
 //   ?q=texto    → direcciones de Lima que se parecen a lo escrito
 // Los límites pesan ~120 KB: viven aquí, no en el celular.
 export async function GET(req: Request) {
+  const frenado = frenar(req, "ubicacion");
+  if (frenado) return frenado;
   const p = new URL(req.url).searchParams;
   const q = (p.get("q") ?? "").trim().slice(0, 120);
   if (q) {

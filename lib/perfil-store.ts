@@ -283,6 +283,10 @@ export type ListaGuardada = {
     nombre: string;
     cantidad?: number;
     unidad?: "kg" | "un";
+    // El producto que se compró (desde el 2026-12-11): «Repetir» lo pone tal
+    // cual. Las listas escritas a mano no lo traen.
+    sku?: string;
+    marca?: string;
     // Desmarcada: sigue en la lista, pero no se pone en la libreta. Así se
     // «edita» sin perder lo que alguna vez se compró.
     activa: boolean;

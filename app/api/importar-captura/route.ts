@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { demasiadas, frenar } from "@/lib/limites";
 import { extractorActivo } from "@/lib/extractor";
 import type { Evidencia } from "@/lib/evidencia";
 
@@ -6,12 +7,15 @@ import type { Evidencia } from "@/lib/evidencia";
 export const runtime = "nodejs";
 
 // La ruta no conoce ningún proveedor: pide el activo y habla con la interfaz.
-const extractor = extractorActivo();
+// Se pide en cada foto, no al cargar: una clave nueva no espera otro arranque.
+const SIN_LECTOR = "El lector de fotos no está disponible ahora. Escribe o pega tu lista y yo la ordeno.";
 
 const TIPOS_OK = ["image/png", "image/jpeg", "image/webp", "image/gif"] as const;
 const MAX_BYTES = 8 * 1024 * 1024; // una captura de móvil no llega ni de lejos
 
 export async function POST(req: Request) {
+  const frenado = frenar(req, "foto");
+  if (frenado) return frenado;
   let cuerpo: { mediaType?: string; base64?: string };
   try {
     cuerpo = await req.json();
@@ -41,6 +45,11 @@ export async function POST(req: Request) {
     mediaType: mediaType as Evidencia["mediaType"],
     base64,
   };
+
+  const extractor = extractorActivo();
+  if (!extractor) {
+    return NextResponse.json({ ok: false, sinLector: true, motivo: SIN_LECTOR }, { status: 503 });
+  }
 
   try {
     const resultado = await extractor.extraer(evidencia);

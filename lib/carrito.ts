@@ -137,3 +137,23 @@ export function otraVez(
 export function nombreDeLinea(ingrediente: string): string {
   return ingrediente.replace(/ · \d+$/, "");
 }
+
+// «Repetir esta compra» (auditoría 2026-12-11, A-02): lo que ya se compró
+// vuelve con el MISMO producto y la misma cantidad, sin preguntar marca ni
+// cuántos. Antes se anotaba el nombre y se buscaba de nuevo: la leche volvía a
+// «falta elegir cuál» y los huevos a «pediste 1; viene de 12». Si ese producto
+// ya no sale en la tienda, la línea queda como la dejó la búsqueda y se pregunta.
+export function conLoComprado(it: ItemResuelto, sku: string, cantidad?: number): ItemResuelto {
+  const mismo = [it.elegido, ...it.candidatos].find((c) => c?.encontrado && c.sku === sku);
+  if (!mismo) return it;
+  return {
+    ...it,
+    elegido: mismo,
+    porPerfil: true,
+    porElegir: false,
+    cantidadPedida: undefined,
+    unidadPedida: undefined,
+    envasePedido: undefined,
+    ...(cantidad != null && cantidad > 0 ? { cantidadElegida: cantidad } : {}),
+  };
+}

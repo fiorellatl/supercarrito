@@ -712,6 +712,131 @@
     }
    },
    "por_que": "Bajo 3% no se dice."
+  },
+  {
+   "id": "F-028",
+   "titulo": "2 de 5 con S/ 2 menos no se recomienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "convieneCambiar",
+    "args": [
+     {
+      "cubiertos": 2,
+      "todos": 5,
+      "diferencia": 2,
+      "totalAca": 60
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Auditoría QA-01: Metro con 3 productos fuera salía «Dónde te conviene»."
+  },
+  {
+   "id": "F-029",
+   "titulo": "4 de 5 aunque ahorre mucho no se recomienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "convieneCambiar",
+    "args": [
+     {
+      "cubiertos": 4,
+      "todos": 5,
+      "diferencia": 20,
+      "totalAca": 120
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Pedir allá dejaría un producto fuera: no es la misma compra."
+  },
+  {
+   "id": "F-030",
+   "titulo": "5 de 5 con S/ 8 de 120 sí se recomienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "convieneCambiar",
+    "args": [
+     {
+      "cubiertos": 5,
+      "todos": 5,
+      "diferencia": 8,
+      "totalAca": 120
+     }
+    ]
+   },
+   "esperado": {
+    "valor": true
+   },
+   "por_que": "Lista completa, más de S/ 5 y más de 3%."
+  },
+  {
+   "id": "F-031",
+   "titulo": "5 de 5 con S/ 4 no vale el cambio",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "convieneCambiar",
+    "args": [
+     {
+      "cubiertos": 5,
+      "todos": 5,
+      "diferencia": 4,
+      "totalAca": 60
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "Menos de S/ 5: no se pide cambiar de supermercado."
+  },
+  {
+   "id": "F-032",
+   "titulo": "5 de 5 con S/ 6 de 300 es menos del 3%",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "calculos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "convieneCambiar",
+    "args": [
+     {
+      "cubiertos": 5,
+      "todos": 5,
+      "diferencia": 6,
+      "totalAca": 300
+     }
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "por_que": "S/ 6 en S/ 300 es 2%: no se recomienda."
   }
  ]
 }

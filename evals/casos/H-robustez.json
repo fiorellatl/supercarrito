@@ -394,6 +394,94 @@
     ]
    },
    "por_que": "Capturas de la PO (2026-12-05): un 500 de Wong mostraba «¿Cuál Pan?» con todos los panes."
+  },
+  {
+   "id": "H-023",
+   "titulo": "Publicado y sin clave: no hay lector (nunca la muestra)",
+   "dimensiones": [
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "proveedorLector",
+    "args": [
+     {
+      "NODE_ENV": "production"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "ninguno"
+   },
+   "por_que": "Auditoría QA-18: en producción cualquier foto devolvía la lista de muestra.",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "H-024",
+   "titulo": "En desarrollo sin clave sigue la muestra",
+   "dimensiones": [
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "proveedorLector",
+    "args": [
+     {
+      "NODE_ENV": "development"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "muestra"
+   },
+   "por_que": "Para desarrollar sin red ni costo.",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "H-025",
+   "titulo": "Con clave, el lector real",
+   "dimensiones": [
+    "alucinacion"
+   ],
+   "entrada": {
+    "funcion": "proveedorLector",
+    "args": [
+     {
+      "NODE_ENV": "production",
+      "ANTHROPIC_API_KEY": "x"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": "claude"
+   },
+   "por_que": "La clave enciende el lector.",
+   "capa": "funciones",
+   "alcance": "hoy"
+  },
+  {
+   "id": "H-026",
+   "titulo": "La API frena al que pide de más en un minuto",
+   "dimensiones": [
+    "robustez"
+   ],
+   "entrada": {
+    "funcion": "limitePorMinuto",
+    "args": [
+     "1.2.3.4",
+     70,
+     60
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "pasan": 60,
+     "maxLineas": 80
+    }
+   },
+   "por_que": "Auditoría QA-19: 120 líneas pasaban sin límite.",
+   "capa": "funciones",
+   "alcance": "hoy"
   }
  ]
 }
