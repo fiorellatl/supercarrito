@@ -429,8 +429,6 @@ export default function App() {
   const [verCompra, setVerCompra] = useState<CompraCerrada | null>(null);
   // Lo que la familia dijo de cada compra después del supermercado (W4).
   const [cierres, setCierres] = useState<Record<string, CierreDeCompra>>({});
-  // Quien vuelve ve su portada; «Empezar una lista nueva» abre el inicio largo (W3).
-  const [verInicio, setVerInicio] = useState(false);
   // Listas con nombre (pedido de la PO, 2026-11-27). El nombre se pregunta
   // DESPUÉS del salto a Wong, sobre la compra que acaba de cruzar.
   const [listas, setListas] = useState<ListaGuardada[]>([]);
@@ -2480,6 +2478,17 @@ export default function App() {
   });
   useCapa(listo && !enInicio && (ruta === "boleta" || ruta === "milista" || ruta === "listacasa"), () => ir("casa"));
 
+  // El logo lleva al inicio (revisión de navegación, PO 2026-12-11): lo mismo
+  // que «atrás» hasta el fondo, en un toque. Tu lista no se borra; la portada
+  // es «Hola de nuevo» si ya compraste o «Pásame tu lista» si no.
+  const irAlInicio = () => {
+    contar("toco_logo");
+    setSemanaAbierta(false);
+    ir("lista");
+    setAbriendo(true);
+    window.scrollTo(0, 0);
+  };
+
   if (!listo) return <main className="sc-papel sc-marco" style={marco} />;
 
   // La puerta. Solo la ve quien nunca ha entrado aquí.
@@ -2501,7 +2510,7 @@ export default function App() {
     !cierres[String(ultima.ts)] &&
     Date.now() - ultima.ts > 3 * 3_600_000 &&
     Date.now() - ultima.ts < 21 * 86_400_000;
-  if (enInicio && !verInicio && !recibida && (lineasCompra.length > 0 || compras.length > 0))
+  if (enInicio && !recibida && (lineasCompra.length > 0 || compras.length > 0))
     return (
       <main className="sc-papel sc-marco" style={marco}>
         <Regreso
@@ -2529,7 +2538,12 @@ export default function App() {
               repetir({ lineas: c.lineas.filter((l) => cierre.faltaron!.includes(l.nombre)) });
             }
           }}
-          onNueva={() => setVerInicio(true)}
+          // «Empezar una lista nueva» te deja en Mi lista, lista para escribir,
+          // no en el inicio que explica Listaza (PO, 2026-12-11).
+          onNueva={() => {
+            irA("lista");
+            entrar();
+          }}
         />
         {hojasDeCasa}
         {!invitacion && !invitacionFallida && (
@@ -2608,6 +2622,7 @@ export default function App() {
             })();
           }}
           onSeguirSin={() => setSinTiendaPorAhora(true)}
+          onInicio={irAlInicio}
         />
         {/* La tienda solo la pide Mi lista: desde aquí se puede ir a
             Semana, Recetas o Compras sin contestarla. */}
@@ -2839,6 +2854,7 @@ export default function App() {
               }
               cadena={tuCadena}
               onTienda={abrirTienda}
+              onInicio={irAlInicio}
               guardada={listas.find((x) => x.id === listaActualId)?.nombre}
               // «Guardar lista» bajó al pie de la lista: el toldo queda con la
               // tienda y «Tú» (crítica de diseño, 2026-12-07).
@@ -3335,7 +3351,10 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo="Tu carrito"
-          onVolver={() => volverAtras(() => ir("lista"))}
+          // Es el final del viaje, no un paso (PO, 2026-12-11): sin flecha, con
+          // el logo y la barra. «Atrás» del celular sigue llevando a Mi lista.
+          onInicio={irAlInicio}
+          navegacion={<Navegacion cuantos={vivos.length || undefined} onIr={irA} />}
           cuerpo={
             <CarritoListo
               e={entregado}
@@ -3356,6 +3375,7 @@ export default function App() {
           sentido={sentido}
           accion={botonCuenta}
           titulo={casa.nombre.trim() ? `Tus compras · ${casa.nombre}` : "Tus compras."}
+          onInicio={irAlInicio}
           // Sin flecha: Compras es una pestaña de la barra, no un paso (2026-12-05).
           // «Atrás» del navegador sigue volviendo como antes.
           navegacion={
@@ -3935,6 +3955,7 @@ export default function App() {
 
       {semanaAbierta && (
         <Semana
+          onInicio={irAlInicio}
           lugar={pestanaSemana}
           onLugar={setPestanaSemana}
           conCuenta={!!sesion}

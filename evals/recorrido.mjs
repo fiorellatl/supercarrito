@@ -180,6 +180,11 @@ async function recorrido(browser, tamano) {
     await s.page.locator("[role=dialog]").getByRole("button", { name: "Guardar" }).click({ timeout: 5000 });
     await s.page.waitForTimeout(700);
     await revisar(t, tamano, "guardar el carrito no lo marca como guardado", s.page.getByRole("button", { name: /Guardado como lista «Compra del recorrido»/ }).count().then((n) => n === 1));
+    // La pantalla final es un final, no un paso (PO, 2026-12-11): sin flecha,
+    // con el logo y la barra.
+    await revisar(t, tamano, "la pantalla final todavía tiene la flecha «Volver»", s.page.getByRole("button", { name: "Volver", exact: true }).count().then((n) => n === 0));
+    await revisar(t, tamano, "la pantalla final no tiene el logo que lleva al inicio", s.page.getByRole("button", { name: "Ir al inicio" }).count().then((n) => n === 1));
+    await revisar(t, tamano, "la pantalla final no tiene la barra", s.page.locator("nav[aria-label=Listaza]").count().then((n) => n === 1));
     await toca(s.page, /Volver a mi lista/);
     await toca(s.page, /^Compras/);
     const anidados = await s.page.evaluate(() => document.querySelectorAll("button button, a button button").length);
@@ -238,8 +243,34 @@ async function recorrido(browser, tamano) {
     await s.page.goto(BASE);
     await s.page.waitForTimeout(1500);
     await revisar(t, tamano, "al volver con lista no se ve «Hola de nuevo»", ve(s.page, /Hola de nuevo/), () => lista(s.page));
-    await toca(s.page, /Empezar una lista nueva/);
-    await revisar(t, tamano, "«Empezar una lista nueva» no lleva al inicio", ve(s.page, /Pásame/), () => lista(s.page));
+    // Con una lista a medias no se ofrece «Empezar una lista nueva»: ya está
+    // «Seguir con mi lista» (PO, 2026-12-11).
+    await revisar(t, tamano, "con lista a medias sigue «Empezar una lista nueva»", s.page.getByRole("button", { name: /Empezar una lista nueva/ }).count().then((n) => n === 0));
+    await toca(s.page, /Seguir con mi lista/);
+    await revisar(t, tamano, "«Seguir con mi lista» no lleva a Mi lista", ve(s.page, /Tu lista/), () => lista(s.page));
+    await sano(t, tamano, s);
+    await s.ctx.close();
+  }
+
+  // 5b. El logo lleva al inicio desde cualquier pantalla de la barra, y la
+  //     lista sigue en Mi lista (revisión de navegación, PO 2026-12-11).
+  {
+    const t = "logo → inicio";
+    const s = await abrir(browser, vp);
+    await hastaMiLista(s.page);
+    for (const lugar of ["Compras", "Semana", "Recetas", "Mi lista"]) {
+      await toca(s.page, new RegExp(`^${lugar}`));
+      // Semana y Recetas se abren encima de Mi lista: su logo es el último.
+      const logo = s.page.getByRole("button", { name: "Ir al inicio" }).last();
+      await revisar(t, tamano, `${lugar} no tiene el logo que lleva al inicio`, logo.isVisible());
+      if (!(await logo.count())) continue;
+      await logo.click({ timeout: 5000 });
+      await s.page.waitForTimeout(700);
+      await revisar(t, tamano, `el logo en ${lugar} no llevó a «Hola de nuevo»`, ve(s.page, /Hola de nuevo/), () => lista(s.page));
+      await revisar(t, tamano, `el logo en ${lugar} sacó de Listaza`, enApp(s.page));
+    }
+    await toca(s.page, /Seguir con mi lista/);
+    await revisar(t, tamano, "después del logo la lista ya no estaba", s.page.getByText(/pollo/i).count().then((n) => n > 0), () => lista(s.page));
     await sano(t, tamano, s);
     await s.ctx.close();
   }

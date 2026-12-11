@@ -8,7 +8,7 @@
 // paso del flujo, y así la lista empieza un renglón más arriba.
 
 import { useEffect, useState } from "react";
-import Logo from "@/app/ui/Logo";
+import { LogoInicio } from "@/app/ui/Logo";
 import { color, fuente, soles } from "@/app/ui/sistema";
 import { PRIME } from "@/lib/prime";
 
@@ -26,7 +26,10 @@ export default function Cabecera({
   onMarchaBlanca,
   cuenta,
   botonCuenta,
+  onInicio,
 }: {
+  // Tocar el logo lleva al inicio (PO, 2026-12-11).
+  onInicio?: () => void;
   // Tu cuenta (si está encendida): ocupa la esquina del monograma.
   botonCuenta?: React.ReactNode;
   cuenta?: number; // productos en la lista: el carrito del logo los cuenta
@@ -107,7 +110,7 @@ export default function Cabecera({
             {/* v2 (2026-12-03): sin contador junto al logo (ya lo lleva «Mi lista» en
                 la barra de abajo) ni el botón «marcha blanca»: la cabecera solo
                 dice dónde estás y de qué tienda son los precios. */}
-            <Logo tamano="chico" claro />
+            <LogoInicio onInicio={onInicio} />
           </span>
           {botonCuenta ?? (
           <button

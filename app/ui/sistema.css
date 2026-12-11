@@ -722,6 +722,9 @@ nav,
 /* El número de la lista en papel y tinta, no en rojo: el rojo se leía como
    aviso o error (crítica de diseño, 2026-12-07). */
 .sc-nav-lugar b { position: absolute; top: 0; left: calc(50% + 6px); font: 700 10px/15px 'Space Mono', ui-monospace, Menlo, monospace; color: #141414; background: #FFFDF6; border-radius: 999px; padding: 0 5px; min-width: 15px; box-sizing: border-box; }
+/* El logo que lleva al inicio (PO, 2026-12-11): se nota que se toca sin parecer botón. */
+.sc-logo-inicio:hover { opacity: .85; }
+.sc-logo-inicio:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .sc-nav-lugar:focus-visible { outline: 2px solid #E8412C; outline-offset: -2px; border-radius: 10px; }
 @media (max-width: 899px) {
   /* Una pantalla que entra deslizándose no debe ensanchar la página: el
@@ -748,7 +751,13 @@ nav,
   .sc-nav-on { background: #FFFDF6; color: #141414; }
   .sc-nav-check { display: none; }
   /* Semana y Recetas: el menú fijo va arriba, sobre el toldo; el título baja (2026-12-05). */
-  .sc-semana-cabeza > div:first-child { padding-top: 64px !important; }
+  /* Semana y Recetas: logo a la izquierda a la altura del menú, y la columna
+     alineada con la de Mi lista y Compras (PO, 2026-12-11). */
+  .sc-semana-cabeza > div:first-child { padding-top: 12px !important; }
+  .sc-semana-col { max-width: 1000px !important; padding: 0 !important; margin: 0 0 0 max(40px, calc(50vw - 500px)) !important; }
+  .sc-semana-cabeza .sc-semana-col { padding-bottom: 4px !important; }
+  .sc-semana-cuerpo { padding-top: 8px !important; padding-bottom: 120px !important; }
+  .sc-semana-cuerpo > * { max-width: 760px; }
   .sc-nav-lugar b { position: static; font-size: 11px; }
   .sc-nav-on b { background: #141414; color: #FFFDF6; }
   /* En el inicio la barra va centrada en la cenefa del toldo, no sobre las franjas. */

@@ -9,7 +9,7 @@
 // la familia. Puede reintentar o seguir con precios referenciales, dicho así.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Logo from "@/app/ui/Logo";
+import { LogoInicio } from "@/app/ui/Logo";
 import { color, fuente, lapiz } from "@/app/ui/sistema";
 import distritos from "@/data/distritos.json";
 import { tiendaDelAlmacen, type Tienda } from "@/lib/tienda";
@@ -333,7 +333,9 @@ export default function EligeTienda({
   onDistrito,
   onReintentar,
   onSeguirSin,
+  onInicio,
 }: {
+  onInicio?: () => void; // el logo lleva al inicio (PO, 2026-12-11)
   recibida?: { nombre: string; cosas: string[] }; // la lista que te pasaron por enlace
   tiendas: Tienda[] | null;
   onElegir: (t: Tienda) => void;
@@ -453,7 +455,7 @@ export default function EligeTienda({
     <div className="sc-bienvenida" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <div className="sc-bv-letrero" style={{ margin: "0 -22px" }}>
         <div style={{ background: color.papaya, color: "#fff", padding: "calc(22px + env(safe-area-inset-top, 0px)) 22px 20px" }}>
-          <Logo tamano="chico" claro />
+          <LogoInicio onInicio={onInicio} />
           <h1
             style={{
               fontFamily: fuente,

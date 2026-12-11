@@ -718,6 +718,122 @@
      "fuera"
     ]
    }
+  },
+  {
+   "id": "J-024",
+   "titulo": "Desde Compras, el logo lleva al inicio en un toque",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "casa"
+     },
+     [
+      "logo"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "casa",
+     "inicio"
+    ]
+   }
+  },
+  {
+   "id": "J-025",
+   "titulo": "Desde Semana, el logo lleva al inicio; desde ahí, «atrás» sale de Listaza",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "semana"
+     },
+     [
+      "logo",
+      "atras"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "semana",
+     "inicio",
+     "fuera"
+    ]
+   }
+  },
+  {
+   "id": "J-026",
+   "titulo": "Logo y después Mi lista: la lista sigue ahí, sin volver a pedir la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": true,
+      "lugar": "recetas"
+     },
+     [
+      "logo",
+      "lista"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "recetas",
+     "inicio",
+     "lista"
+    ]
+   }
+  },
+  {
+   "id": "J-027",
+   "titulo": "Sin tienda, el logo desde Recetas lleva al inicio, no a la pregunta de la tienda",
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "navegacion"
+   ],
+   "entrada": {
+    "funcion": "navegar",
+    "args": [
+     {
+      "conCasa": true,
+      "conTienda": false,
+      "lugar": "recetas"
+     },
+     [
+      "logo"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "recetas",
+     "inicio"
+    ]
+   }
   }
  ]
 }
