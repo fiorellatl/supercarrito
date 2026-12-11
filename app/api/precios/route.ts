@@ -12,9 +12,10 @@ export async function POST(req: Request) {
   const frenado = frenar(req, "precios");
   if (frenado) return frenado;
   try {
-    const { tienda, lineas } = (await req.json()) as {
+    const { tienda, lineas, punto } = (await req.json()) as {
       tienda?: Tienda;
       lineas?: LineaAValorar[];
+      punto?: { lat?: number; lon?: number };
     };
     const muchas = demasiadas(Array.isArray(lineas) ? lineas.length : 0);
     if (muchas) return muchas;
@@ -25,7 +26,9 @@ export async function POST(req: Request) {
 
     const precios = await catalogoDeLaTienda(tienda).precios(
       lineas.filter((l) => l?.sku && l.unidades > 0),
-      tienda
+      tienda,
+      // La casa (si se sabe): el stock que vale es el del almacén que despacha allá.
+      Number.isFinite(punto?.lat) && Number.isFinite(punto?.lon) ? { lat: punto!.lat!, lon: punto!.lon! } : undefined
     );
     return NextResponse.json({ ok: true, ...precios });
   } catch {

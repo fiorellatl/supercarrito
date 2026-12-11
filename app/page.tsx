@@ -979,7 +979,7 @@ export default function App() {
           fetch("/api/precios", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ tienda: perfil.tienda, lineas }),
+            body: JSON.stringify({ tienda: perfil.tienda, lineas, punto: perfil.envio?.punto }),
           }).then((r) => r.json());
 
         // Las dos preguntas van en paralelo: la del total y la de tanteo.
@@ -2001,7 +2001,7 @@ export default function App() {
     fetch("/api/precios", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })) }),
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })), punto: perfil.envio?.punto }),
     })
       .then((r) => r.json())
       .then((d) => {

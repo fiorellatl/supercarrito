@@ -81,7 +81,8 @@ export type Lugar = { lon: number; lat: number; codigoPostal?: string };
 
 export interface CatalogoDeTienda {
   tiendas(): Promise<Tienda[]>;
-  precios(lineas: LineaAValorar[], tienda: Tienda): Promise<PreciosDeTienda>;
+  // `punto`: la casa de la familia, si se sabe. Ver `precios` abajo.
+  precios(lineas: LineaAValorar[], tienda: Tienda, punto?: { lat: number; lon: number }): Promise<PreciosDeTienda>;
   envio(lineas: LineaAValorar[], lugar: Lugar): Promise<EnvioDeTienda>;
   // Qué tienda despacha a esa dirección, según la propia cadena (PO, 2026-12-03:
   // «con tu ubicación se elige el supermercado que abastece tu dirección»).
@@ -226,8 +227,15 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
     return tiendas;
   },
 
-  async precios(lineas, tienda) {
+  async precios(lineas, tienda, punto) {
     if (lineas.length === 0) return { tienda: tienda.nombre, lineas: [] };
+    // ¿Hay o no hay? Lo dice el almacén que despacha a la CASA, no el de la
+    // tienda (auditoría 2026-12-11, A-05): Metro San Juan de Miraflores, con sus
+    // coordenadas, decía «no hay» arroz Valle Norte y pollo entero; con las de
+    // una casa en Surco, el mismo pedido salía disponible (lo despacha otro
+    // almacén). Solo en las cadenas que ubican por coordenadas (Wong, Metro);
+    // Plaza Vea necesita el código postal de la tienda.
+    const donde = punto && zona === "coordenadas" ? { ...tienda, lat: punto.lat, lon: punto.lon } : tienda;
     // La simulación trae las promociones de tarjeta, pero sin decir de qué
     // producto son. El catálogo sí las da por producto: se le pregunta a la vez,
     // y si no contesta, el precio de siempre sigue valiendo.
@@ -239,7 +247,7 @@ export function catalogoDeTienda(cadena: Cadena): CatalogoDeTienda {
       body: JSON.stringify({
         items: lineas.map((l) => ({ id: l.sku, quantity: l.unidades, seller })),
         country: "PER",
-        ...zonaDe(tienda),
+        ...zonaDe(donde),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
