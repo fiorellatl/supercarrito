@@ -46,6 +46,7 @@ export default function Regreso({
   tienda,
   ultima,
   cuandoUltima,
+  confirmada,
   preguntar,
   onSeguir,
   onRepetir,
@@ -56,6 +57,7 @@ export default function Regreso({
   lista: string[]; // lo que quedó en Mi lista, como lo escribió
   tienda?: string;
   ultima?: CompraCerrada;
+  confirmada?: boolean; // la familia dijo que le llegó: recién ahí es «compra»
   cuandoUltima?: string; // «Ayer», «La semana pasada»
   preguntar: boolean; // ¿se pregunta si llegó todo de la última compra?
   onSeguir: () => void;
@@ -96,8 +98,8 @@ export default function Regreso({
         )}
 
         {ultima && (
-          <section aria-label="Tu última compra" style={tarjeta}>
-            <span style={rotuloChico}>Tu última compra{cuandoUltima ? ` · ${cuandoUltima}` : ""}</span>
+          <section aria-label={confirmada ? "Tu última compra" : "Tu último carrito"} style={tarjeta}>
+            <span style={rotuloChico}>{confirmada ? "Tu última compra" : "Tu último carrito"}{cuandoUltima ? ` · ${cuandoUltima}` : ""}</span>
             <b style={{ fontSize: 18, color: color.tinta }}>
               {ultima.lineas.length === 1 ? "1 producto" : `${ultima.lineas.length} productos`} · {soles(ultima.total)}
             </b>
@@ -111,7 +113,7 @@ export default function Regreso({
               )}
             </span>
             <Boton variante={lista.length > 0 ? "fantasma" : "lleno"} style={{ marginTop: 6 }} onClick={() => onRepetir(ultima)}>
-              Repetir esta compra
+              {confirmada ? "Repetir esta compra" : "Repetir este carrito"}
             </Boton>
           </section>
         )}

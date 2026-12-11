@@ -28,6 +28,8 @@ export default function HojaCantidad({
   onCerrar,
   paso: etapa,
   nota,
+  recomendada,
+  tienda,
 }: {
   ingrediente: string;
   producto: ProductoWong;
@@ -37,6 +39,9 @@ export default function HojaCantidad({
   // Por qué se pregunta, cuando lo pedido no calza con el envase
   // («pediste 3 kg; viene de 5 kg»).
   nota?: string;
+  // La cantidad que conviene marcar (la más cercana a lo pedido, por arriba).
+  recomendada?: number;
+  tienda?: string; // «Wong lo vende de 400 en 400 g»
 }) {
   const unidad = producto.unidadVenta ?? "un";
   const enGramos = unidad === "kg";
@@ -48,6 +53,12 @@ export default function HojaCantidad({
         )} g`
       : "";
 
+  // «pediste 500 g; se vende de 400 en 400 g»: lo pedido va al título.
+  const pedida = nota && /^pediste /i.test(nota) ? nota.split(";")[0].trim() : undefined;
+  const venta = paso
+    ? paso.replace(/^ · /, "")
+    : nota?.includes(";") ? nota.split(";").slice(1).join(";").trim().replace(/^se vende /, "").replace(/^viene /, "en envases ") : "así";
+  const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   // «de 400 en 400 g» ya está dicho: la nota no lo repite.
   const notaSinRepetir = paso && nota ? nota.replace(/;\s*(?:se vende de|lo mínimo es).*$/, "") : nota;
 
@@ -86,14 +97,20 @@ export default function HojaCantidad({
       >
         <Foto src={producto.imagen} alt={producto.nombre ?? ingrediente} grande />
         <div>
+          {/* Si se pide por lo que la familia escribió, el título habla de ESTA
+              compra, no de «normalmente» (auditoría 2026-12-11, B-03). */}
           <div style={{ fontSize: 15, fontWeight: 500, color: color.tinta, letterSpacing: "-0.01em" }}>
-            ¿Cuánto compras normalmente?
+            {pedida ? `${mayuscula(pedida)}.` : "¿Cuánto compras normalmente?"}
           </div>
-          <div style={{ ...lapiz, marginTop: 3 }}>Lo recordaré y no te lo vuelvo a preguntar.</div>
+          <div style={{ ...lapiz, marginTop: 3 }}>
+            {pedida
+              ? `${tienda ?? "El supermercado"} lo vende ${venta}. ${recomendada != null ? "Te marco la más cercana." : "Elige cuánto llevas."}`
+              : "Lo recordaré y no te lo vuelvo a preguntar."}
+          </div>
         </div>
       </div>
 
-      <ElegirCantidad producto={producto} onResponder={onResponder} />
+      <ElegirCantidad producto={producto} onResponder={onResponder} recomendada={recomendada} />
     </Hoja>
   );
 }
@@ -104,9 +121,11 @@ export default function HojaCantidad({
 export function ElegirCantidad({
   producto,
   onResponder,
+  recomendada,
 }: {
   producto: ProductoWong;
   onResponder: (cantidad: number) => void;
+  recomendada?: number;
 }) {
   const [abierta, setAbierta] = useState(false);
   const [texto, setTexto] = useState("");
@@ -164,11 +183,18 @@ export function ElegirCantidad({
           gap: 9,
         }}
       >
-        {opciones.map((c) => (
-          <Boton key={c} variante="fantasma" onClick={() => onResponder(c)}>
-            {formatearCantidad(c, unidad)}
-          </Boton>
-        ))}
+        {(recomendada != null && !opciones.some((c) => Math.abs(c - recomendada) < 1e-6)
+          ? [...opciones, recomendada].sort((a, b) => a - b)
+          : opciones
+        ).map((c) => {
+          const marcada = recomendada != null && Math.abs(c - recomendada) < 1e-6;
+          return (
+            <Boton key={c} variante={marcada ? "lleno" : "fantasma"} onClick={() => onResponder(c)}>
+              {formatearCantidad(c, unidad)}
+              {marcada ? " · la más cercana" : ""}
+            </Boton>
+          );
+        })}
         <Boton
           variante="fantasma"
           onClick={() => setAbierta(true)}

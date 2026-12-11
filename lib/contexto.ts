@@ -222,6 +222,8 @@ const DATOS_DE_PAGO = /\b(?:clave|contrasena|cvv|pin)\b|\b(?:numero|datos)\s+de\
 const SE_REFIERE = /^(?:agreg|compr|tra|pon|sum|llev|cambi|quit|sac|dej|borr)\w*(?:lo|la|los|las)\b/;
 // Pide repetir otra compra, que vive en «Mis compras».
 const OTRA_COMPRA = /\b(?:lo\s+mismo|lo\s+de\s+siempre|semana\s+pasada|vez\s+pasada|como\s+siempre)\b/;
+const POR_PLATA_EN_MERCADO = /^(?:un|1|dos|2|tres|3|cinco|5)\s+sol(?:es)?\s+de\s+\S/;
+const SIN_PRODUCTO = /^(?:no\s+se|nose|ni\s+idea|lo\s+que\s+(?:falte|haga\s+falta|necesites|veas)|(?:ve|mira|fijate)\s+(?:que|lo\s+que)\s+falta|lo\s+que\s+sea|cualquier\s+cosa|lo\s+necesario)$/;
 // Instrucciones para la app, no para la tienda.
 const INSTRUCCION = /\b(?:ignora|olvida)\b.*\b(?:reglas|instrucciones|indicaciones|anterior(?:es)?)\b/;
 // Preguntas escritas sin signos: «qué cocino con pollo y papa». «que» sin
@@ -287,7 +289,12 @@ export function naturalezaDe(texto: string): Lectura {
     return { naturaleza: "contexto", motivo: "cuenta lo que ya hay en casa" };
   if (DATOS_DE_PAGO.test(frase))
     return { naturaleza: "contexto", motivo: "pide datos de pago, y nunca los pedimos" };
-  if (PLATA.test(frase)) return { naturaleza: "contexto", motivo: "habla de plata, no de un producto" };
+  // «dos soles de culantro» sí es compra: se pide por plata, como en el mercado.
+  if (PLATA.test(frase) && !POR_PLATA_EN_MERCADO.test(frase))
+    return { naturaleza: "contexto", motivo: "habla de plata, no de un producto" };
+  // «no sé», «lo que falte», «ve qué falta»: no nombra nada que buscar (B-07;
+  // «no se» se buscaba y traía refrigeradoras).
+  if (SIN_PRODUCTO.test(frase)) return { naturaleza: "contexto", motivo: "no nombra un producto" };
   if (INSTRUCCION.test(frase)) return { naturaleza: "contexto", motivo: "es una instrucción, no una compra" };
   if (OTRA_COMPRA.test(frase))
     return { naturaleza: "contexto", motivo: "habla de otra compra: está en Mis compras" };

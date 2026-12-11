@@ -17,6 +17,7 @@ export default function Cabecera({
   nombre,
   titulo,
   tienda,
+  horaPrecios,
   tarjeta,
   cadena = "Wong",
   onTienda,
@@ -37,6 +38,7 @@ export default function Cabecera({
   nombre: string;
   titulo: string;
   tienda?: string;
+  horaPrecios?: string; // a qué hora se preguntaron los precios (C-04)
   // «Tarjeta Cencosud»: lo que la familia dijo que usa para pagar. Solo se
   // nombra; el descuento lo aplica la tienda al pagar (no se puede comprobar).
   tarjeta?: string;
@@ -189,7 +191,7 @@ export default function Cabecera({
           }}
         >
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {tienda ? `Precios de ${tienda}` : "Elige tu tienda para ver tus precios"}
+            {tienda ? `Precios de ${tienda}${horaPrecios ? ` · ${horaPrecios}` : ""}` : "Elige tu tienda para ver tus precios"}
           </span>
           <span aria-hidden>▾</span>
         </button>

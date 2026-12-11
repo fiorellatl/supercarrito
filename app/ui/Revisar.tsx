@@ -116,9 +116,13 @@ export function franja(desde?: string, hasta?: string): string | null {
     const hora = (Number(iso.slice(11, 13)) + 1) % 24;
     return `${iso.slice(0, 11)}${String(hora).padStart(2, "0")}:00${iso.slice(16)}`;
   };
-  return hasta
-    ? `${cuando} ${h(desde)}–${h(fin(hasta))} ${pm(fin(hasta))}`
-    : `${cuando} ${h(desde)} ${pm(desde)}`;
+  // Si la franja cruza el mediodía, cada hora con lo suyo: «11 am–12 m», no
+  // «11–12 pm» (auditoría 2026-12-11, QA-06). Las 12 en punto son «m».
+  const sufijo = (iso: string) => (iso.slice(11, 16) === "12:00" ? "m" : pm(iso));
+  if (!hasta) return `${cuando} ${h(desde)} ${sufijo(desde)}`;
+  const a = sufijo(desde);
+  const b = sufijo(fin(hasta));
+  return a === b ? `${cuando} ${h(desde)}–${h(fin(hasta))} ${b}` : `${cuando} ${h(desde)} ${a}–${h(fin(hasta))} ${b}`;
 }
 
 // --- Piezas ---------------------------------------------------------------
@@ -1242,6 +1246,17 @@ export function TottusCard({
 
   const suyo = conCmr && totalCmr != null ? totalCmr : total;
   const diferencia = redondo(origen.total - suyo);
+
+  // Sin toda la lista, un total de menos productos no se pone al lado del tuyo
+  // (auditoría 2026-12-11, B-02 y C-01): una línea, sin caja grande.
+  if (fuera.length > 0)
+    return (
+      <div style={{ ...tarjeta(false), display: "flex", gap: 10, alignItems: "center" }}>
+        <Punto on={false} />
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
+        <span style={{ ...lapiz, fontSize: 13 }}>no tiene {fuera.length} · solo para comparar</span>
+      </div>
+    );
 
   return (
     <>

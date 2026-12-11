@@ -280,7 +280,7 @@ export default function CarritoListo({
         <section className="sc-listo-yapa">
           <LadyYapa px={34} />
           <p>
-            Cuando vuelvas te pregunto si llegó todo. Y si algo de esta boleta cambia de precio, te aviso.
+            Cuando vuelvas te pregunto si llegó todo. En Compras vas a ver qué cambió de precio desde hoy.
           </p>
         </section>
 

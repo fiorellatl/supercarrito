@@ -263,7 +263,7 @@ const ENVASE = String.raw`tarritos?|tarros?|latas?|latitas?|botellas?|frascos?|p
 // Litros y mililitros se QUITAN de lo que se busca («1 l de aceite» se buscaba
 // como «l de aceite» y traía aceite de oliva; 2026-12-08), pero no se leen como
 // cantidad: ver el aviso de `cantidadEscrita`.
-const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|cuartos?|${ENVASE}|litros?|lts?|l|mililitros?|ml`;
+const UNIDAD = String.raw`kg|kgs|kilos?|k|g|gr|grs|gramos|docenas?|jabas?|cuartos?|${ENVASE}|litros?|lts?|l|mililitros?|ml`;
 // «leche gloria x2», como se escribe en WhatsApp. Solo números chicos: «x24»
 // suele ser el pack, no cuántos.
 const SUFIJO_X = /\s+x\s*([1-9]|1[0-2])\s*$/i;
@@ -313,7 +313,16 @@ const PREFIJO = new RegExp(
 const PALABRAS: Record<string, number> = { "1/2": 0.5, medio: 0.5, media: 0.5, ...CON_LETRA };
 
 // Lo que se busca en la tienda, sin la cantidad del principio.
+// «un sol de perejil», «S/ 2 de culantro»: en el mercado se pide por plata. No
+// es una cantidad que podamos convertir: se busca el producto y se pregunta
+// cuánto (QA-09, 2026-12-11). Antes se buscaba «un sol de perejil».
+const POR_PLATA = /^\s*(?:(?:un|1|dos|2|tres|3|cinco|5)\s+sol(?:es)?|s\/\s*\d+(?:[.,]\d+)?)\s+(?:de\s+)?(?=\S)/i;
+export function porPlata(texto: string): boolean {
+  return POR_PLATA.test(texto);
+}
+
 export function quitarCantidadInicial(texto: string): string {
+  if (POR_PLATA.test(texto)) return texto.replace(POR_PLATA, "");
   const sinPrefijo = texto.replace(BOLSA, "").replace(PREFIJO, "");
   // El número del final solo se quita si se leyó como cantidad (y si no había
   // ya una al principio: «2 leche gloria 6» no se adivina).
@@ -332,7 +341,7 @@ export function envaseSinCuenta(texto: string): string | undefined {
 }
 
 export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg" | "un" | "l" } | undefined {
-  if (envaseSinCuenta(texto)) return undefined;
+  if (envaseSinCuenta(texto) || POR_PLATA.test(texto)) return undefined;
   const m = texto.trim().toLowerCase().match(PREFIJO);
   if (!m) {
     const kg = sufijoPeso(texto);
@@ -353,6 +362,8 @@ export function cantidadEscrita(texto: string): { cantidad: number; unidad: "kg"
     return l > 0 && l <= 50 ? { cantidad: l, unidad: "l" } : undefined;
   }
   if (u && /^docena/.test(u)) return { cantidad: (n + extra) * 12, unidad: "un" };
+  // «una jaba de huevos» = 30, como se vende en el mercado (QA-09, 2026-12-11).
+  if (u && /^jaba/.test(u)) return { cantidad: (n + extra) * 30, unidad: "un" };
   if (u && /^cuarto/.test(u)) return { cantidad: (n + extra) * 0.25, unidad: "kg" };
   if (u && new RegExp(`^(?:${ENVASE})$`).test(u)) {
     if (yMedio || !Number.isInteger(n) || n > 60) return undefined;

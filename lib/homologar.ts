@@ -155,7 +155,9 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
   const tamanoCercano =
     mismoTamano ||
     (ta && tb && ta.unidad === tb.unidad && tb.valor <= ta.valor * 5 && tb.valor * 5 >= ta.valor);
-  if (tamanoCercano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.5) return "parecido";
+  // «Otro tamaño» es el mismo producto en otro envase: Gloria entera no es
+  // otro tamaño de Gloria reconstituida (auditoría 2026-12-11, A-06, QA-23).
+  if (tamanoCercano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.5 && mismasVariantes(nuestro.nombre, otro.nombre)) return "parecido";
   return null;
 }
 
@@ -231,7 +233,7 @@ const EXCLUYENTES: string[][] = [
   ["extra", "superior", "familiar", "corriente", "popular"],
   ["extra virgen", "puro", "pomace"],
   ["polvo", "liquido", "gel", "barra", "capsulas"],
-  ["evaporada", "reconstituida", "concentrada", "diluir", "uht", "fresca", "condensada"],
+  ["evaporada", "reconstituida", "entera", "concentrada", "diluir", "uht", "fresca", "condensada", "en polvo"],
   ["rubia", "blanca", "impalpable"],
   ["con sal", "sin sal"],
 ];
@@ -406,4 +408,27 @@ export function nombreCorto(p: Producto, sinPalabras: string[] = [...tipoDe(p), 
 export function tituloDeTipo(p: Producto): string {
   const t = consultaDeTipo(p) ?? "";
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+}
+
+// La propuesta por defecto la primera vez (PO, 2026-12-11, B-04: «propuesta por
+// defecto»). Escrito sin marca y sin memoria, antes se preguntaba siempre: 5 de 5
+// productos pedían elegir antes del primer total. Ahora se pone uno de precio
+// medio y se dice («elegí uno de precio medio»), con «Ver otras» a un toque.
+// Cuál: entre las primeras opciones de la tienda (su orden de relevancia), el
+// primero cuyo precio por kilo, litro o unidad cae a ±15% de la mediana. Nunca
+// el más caro de la lista ni uno sin precio comparable; si no hay al menos 3
+// comparables en la misma medida, se sigue preguntando.
+export function deGamaMedia<T extends Candidato & { nombre?: string; encontrado?: boolean }>(candidatos: T[], cuantas = 8): T | undefined {
+  const vivos = candidatos.filter((c) => c.encontrado !== false && c.disponible !== false && c.precio != null).slice(0, cuantas);
+  const medidos = vivos
+    .map((c) => ({ c, m: porMedida(c.nombre, c.precio) }))
+    .filter((x): x is { c: T; m: PorMedida } => !!x.m);
+  if (medidos.length < 3) return undefined;
+  const medida = medidos[0].m.medida;
+  const misma = medidos.filter((x) => x.m.medida === medida);
+  if (misma.length < 3) return undefined;
+  const precios = misma.map((x) => x.m.precio).sort((a, b) => a - b);
+  const mediana = precios.length % 2 ? precios[(precios.length - 1) / 2] : (precios[precios.length / 2 - 1] + precios[precios.length / 2]) / 2;
+  const maximo = precios[precios.length - 1];
+  return misma.find((x) => Math.abs(x.m.precio - mediana) <= mediana * 0.15 && x.m.precio < maximo)?.c;
 }
