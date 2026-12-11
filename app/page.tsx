@@ -380,7 +380,7 @@ function confianzaDe(
   it: ItemResuelto,
   perfil: Perfil,
   estado: EstadoLinea
-): { tono: "confirmado" | "sabido" | "pendiente" | "problema"; texto: string } | undefined {
+): { tono: "confirmado" | "sabido" | "pendiente" | "problema"; texto: string; aLaVista?: boolean } | undefined {
   // Un producto agotado se nombra con la tienda que lo dijo. "No hay" a secas es
   // una limitación nuestra; "no hay en tu Wong de Óvalo Gutiérrez" es un dato
   // del mundo, y además explica por qué su compra no suma lo que esperaba.
@@ -399,7 +399,7 @@ function confianzaDe(
   if (it.cantidadElegida != null) return { tono: "confirmado", texto: "lo acabas de confirmar" };
   if (it.recienElegido) return { tono: "confirmado", texto: "lo acabas de elegir" };
   // Lo propuso Listaza (B-04): se dice, y «Ver otras» queda a un toque.
-  if (it.propuesto) return { tono: "sabido", texto: "elegí uno de precio medio · toca para ver otros" };
+  if (it.propuesto) return { tono: "sabido", texto: "lo elegí yo · precio medio", aLaVista: true };
   if (it.porPerfil) {
     const veces = preferenciaDe(perfil, it.ingrediente)?.vecesConfirmada ?? 0;
     return veces >= 3
@@ -2924,6 +2924,7 @@ export default function App() {
               titulo={vacia ? "Arma tu lista." : saludo(casa) ? `Tu lista, ${saludo(casa)}.` : "Tu lista."}
               cuenta={vivos.length || undefined}
               tienda={perfil.tienda?.nombre}
+              horaPrecios={horaPrecios ? hora(horaPrecios) : undefined}
               tarjeta={
                 [...(perfil.pago?.tarjetas ?? []).filter((t) => t !== "Ninguna"), ...(perfil.pago?.otra ? [perfil.pago.otra] : [])]
                   .join(" · ") || undefined

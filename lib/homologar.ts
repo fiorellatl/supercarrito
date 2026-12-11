@@ -155,7 +155,9 @@ export function parentesco(nuestro: Producto, otro: Producto): Parentesco {
   const tamanoCercano =
     mismoTamano ||
     (ta && tb && ta.unidad === tb.unidad && tb.valor <= ta.valor * 5 && tb.valor * 5 >= ta.valor);
-  if (tamanoCercano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.5) return "parecido";
+  // «Otro tamaño» es el mismo producto en otro envase: Gloria entera no es
+  // otro tamaño de Gloria reconstituida (auditoría 2026-12-11, A-06, QA-23).
+  if (tamanoCercano && cubre(a, b) >= 0.75 && cubre(b, a) >= 0.5 && mismasVariantes(nuestro.nombre, otro.nombre)) return "parecido";
   return null;
 }
 
@@ -231,7 +233,7 @@ const EXCLUYENTES: string[][] = [
   ["extra", "superior", "familiar", "corriente", "popular"],
   ["extra virgen", "puro", "pomace"],
   ["polvo", "liquido", "gel", "barra", "capsulas"],
-  ["evaporada", "reconstituida", "concentrada", "diluir", "uht", "fresca", "condensada"],
+  ["evaporada", "reconstituida", "entera", "concentrada", "diluir", "uht", "fresca", "condensada", "en polvo"],
   ["rubia", "blanca", "impalpable"],
   ["con sal", "sin sal"],
 ];

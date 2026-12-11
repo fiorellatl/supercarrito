@@ -837,6 +837,32 @@
     "valor": false
    },
    "por_que": "S/ 6 en S/ 300 es 2%: no se recomienda."
+  },
+  {
+   "id": "F-033",
+   "titulo": "Gloria entera no es otro tamaño de Gloria reconstituida",
+   "dimensiones": [
+    "productos"
+   ],
+   "entrada": {
+    "funcion": "parentesco",
+    "args": [
+     {
+      "nombre": "Leche Reconstituida Gloria Lata 390g",
+      "marca": "Gloria"
+     },
+     {
+      "nombre": "Leche Entera Gloria Lata 400g",
+      "marca": "Gloria"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": null
+   },
+   "por_que": "Auditoría QA-23.",
+   "capa": "funciones",
+   "alcance": "hoy"
   }
  ]
 }

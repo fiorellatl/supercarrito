@@ -1,149 +1,740 @@
 {
-  "categoria": "A",
-  "nombre": "Lenguaje peruano",
-  "nota": "Frases como las escribe una familia en Lima. Lo esperado es lo que DEBERÍA pasar, no lo que pasa hoy.",
-  "casos": [
-    { "id": "A-001", "titulo": "«Voy a hacer mi mercado» no es un producto", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "Voy a hacer mi mercado para la semana" },
-      "esperado": { "nPedidos": 0 },
-      "por_que": "Anuncia una compra; buscarlo traería cualquier cosa." },
-    { "id": "A-002", "titulo": "«Agrégame un kilo de papa amarilla»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades", "productos"],
-      "entrada": { "texto": "Agrégame un kilo de papa amarilla" },
-      "esperado": { "pedidos": [{ "busca": "papa amarilla", "cantidad": 1, "unidad": "kg" }] } },
-    { "id": "A-003", "titulo": "«Arroz con pollo para 4» trae sus ingredientes", "capa": "carrito", "alcance": "futuro",
-      "dimensiones": ["peruanismos", "recetas"],
-      "entrada": { "texto": "Quiero hacer un arroz con pollo para 4" },
-      "esperado": { "minItems": 4, "noBusca": ["quiero", "hacer"] },
-      "por_que": "No existe la receta en data/recipes.json ni se generan recetas." },
-    { "id": "A-004", "titulo": "«Cosas para mi lonche» se pregunta, no se busca", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos", "alucinacion"],
-      "entrada": { "texto": "Necesito cosas para mi lonche" },
-      "esperado": { "nPedidos": 0 },
-      "revisar": "¿Debería proponer una lista de lonche (pan, queso, té) en vez de solo preguntar?" },
-    { "id": "A-005", "titulo": "«Me falta comprar menestras»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "Me falta comprar menestras" },
-      "esperado": { "pedidos": [{ "busca": "menestras" }] } },
-    { "id": "A-006", "titulo": "«Saca la cebolla, ya tengo en casa» no agrega cebolla", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "intencion", "alucinacion"],
-      "entrada": { "texto": "Saca la cebolla, ya tengo en casa" },
-      "esperado": { "noBusca": ["cebolla", "tengo"] },
-      "por_que": "Lo mínimo es no hacer lo contrario de lo pedido. Quitarla de verdad es E-012 (futuro)." },
-    { "id": "A-007", "titulo": "Papa amarilla tal cual", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "papa amarilla" },
-      "esperado": { "naturalezas": ["compra"], "pedidos": [{ "busca": "papa amarilla", "cantidad": null }] } },
-    { "id": "A-008", "titulo": "«mami compra 2 kg de pollo porfa»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades", "productos"],
-      "entrada": { "texto": "mami compra 2 kg de pollo porfa" },
-      "esperado": { "pedidos": [{ "busca": "pollo", "cantidad": 2, "unidad": "kg" }] } },
-    { "id": "A-009", "titulo": "«un kilo de lentejas»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades"],
-      "entrada": { "texto": "un kilo de lentejas" },
-      "esperado": { "pedidos": [{ "busca": "lentejas", "cantidad": 1, "unidad": "kg" }] } },
-    { "id": "A-010", "titulo": "«medio kilo de carne molida»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades"],
-      "entrada": { "texto": "medio kilo de carne molida" },
-      "esperado": { "pedidos": [{ "busca": "carne molida", "cantidad": 0.5, "unidad": "kg" }] } },
-    { "id": "A-011", "titulo": "«un cuarto de queso fresco» son 250 g", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades"],
-      "entrada": { "texto": "un cuarto de queso fresco" },
-      "esperado": { "pedidos": [{ "busca": "queso fresco", "cantidad": 0.25, "unidad": "kg" }] },
-      "por_que": "En el mercado «un cuarto» es un cuarto de kilo." },
-    { "id": "A-012", "titulo": "«dos tarritos de leche gloria»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades", "productos"],
-      "entrada": { "texto": "dos tarritos de leche gloria" },
-      "esperado": { "pedidos": [{ "busca": "leche gloria", "cantidad": 2, "unidad": "un" }] } },
-    { "id": "A-013", "titulo": "«una bolsa de pan francés» no es 1 pan", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades"],
-      "entrada": { "texto": "una bolsa de pan francés" },
-      "esperado": { "pedidos": [{ "buscaContiene": "pan frances", "cantidad": null }] },
-      "por_que": "Pan francés se vende por unidad; «1» sería un solo pan." },
-    { "id": "A-014", "titulo": "Saludo con emoji es contexto", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "Hola mami buenos días 🙋‍♀️" },
-      "esperado": { "naturalezas": ["contexto"], "nPedidos": 0 } },
-    { "id": "A-015", "titulo": "WhatsApp pegado con hora, fecha y despedida", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "[10:03, 2/8/2026] Mamá: compra por favor\npollo\narroz\ngracias!! 😘" },
-      "esperado": { "naturalezas": ["contexto", "compra", "compra", "contexto"], "pedidos": [{ "busca": "pollo" }, { "busca": "arroz" }] },
-      "por_que": "Desde 2026-11-29 la cabecera de WhatsApp (hora, fecha, quién) se quita al partir: ya no es una línea." },
-    { "id": "A-016", "titulo": "«papa» es un producto, no un vocativo", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "intencion"],
-      "entrada": { "texto": "papa" },
-      "esperado": { "naturalezas": ["compra"], "pedidos": [{ "busca": "papa" }] } },
-    { "id": "A-017", "titulo": "«Para el almuerzo del domingo necesito:» presenta la lista", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "para el almuerzo del domingo necesito:\n- pollo\n- papa amarilla" },
-      "esperado": { "naturalezas": ["contexto", "compra", "compra"], "pedidos": [{ "busca": "pollo" }, { "busca": "papa amarilla" }] } },
-    { "id": "A-018", "titulo": "«2 kilos de papa huayro»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "cantidades"],
-      "entrada": { "texto": "2 kilos de papa huayro" },
-      "esperado": { "pedidos": [{ "busca": "papa huayro", "cantidad": 2, "unidad": "kg" }] } },
-    { "id": "A-019", "titulo": "«sillao» trae salsa de soya", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "sillao" },
-      "esperado": { "items": [{ "nombre": "sillao|soya|soja" }] } },
-    { "id": "A-020", "titulo": "«kion» trae jengibre", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "kion" },
-      "esperado": { "items": [{ "nombre": "kion|jengibre", "noNombre": "infusi[oó]n|t[eé] |filtrante|caramelo" }] } },
-    { "id": "A-021", "titulo": "«culantro»", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "culantro" },
-      "esperado": { "items": [{ "nombre": "culantro" }] } },
-    { "id": "A-022", "titulo": "«palta fuerte»", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "palta fuerte" },
-      "esperado": { "items": [{ "nombre": "palta" }] } },
-    { "id": "A-023", "titulo": "«chancho para el horno»", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "chancho" },
-      "esperado": { "items": [{ "nombre": "cerdo|chancho", "noNombre": "chicharr[oó]n de|snack|alcanc" }] } },
-    { "id": "A-024", "titulo": "«choclo»", "capa": "tienda", "alcance": "hoy",
-      "dimensiones": ["peruanismos", "productos"],
-      "entrada": { "texto": "choclo" },
-      "esperado": { "items": [{ "nombre": "choclo|ma[ií]z" }] } },
-    { "id": "A-025", "titulo": "«gracias mami, te quiero» no se compra", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "gracias mami, te quiero" },
-      "esperado": { "nPedidos": 0 } },
-    { "id": "A-026", "titulo": "«ya no hay leche» SÍ pide leche", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion"],
-      "entrada": { "texto": "ya no hay leche" },
-      "esperado": { "nPedidos": 1 },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-027", "titulo": "«pon 2 kg de papa» se compra", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "cantidades"],
-      "entrada": { "texto": "pon 2 kg de papa" },
-      "esperado": { "pedidos": [{ "busca": "papa", "cantidad": 2, "unidad": "kg" }] },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-028", "titulo": "«quitamanchas» es un producto", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "productos"],
-      "entrada": { "texto": "quitamanchas" },
-      "esperado": { "pedidos": [{ "busca": "quitamanchas" }] },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-029", "titulo": "«algodón» y «comino» no son preguntas ni frases generales", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion"],
-      "entrada": { "texto": "algodón\ncomino" },
-      "esperado": { "nPedidos": 2 },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-030", "titulo": "«clavo de olor» no son datos de pago", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "productos"],
-      "entrada": { "texto": "clavo de olor" },
-      "esperado": { "pedidos": [{ "busca": "clavo de olor" }] },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-031", "titulo": "«sacha inchi» no es «saca»", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion", "peruanismos"],
-      "entrada": { "texto": "sacha inchi" },
-      "esperado": { "pedidos": [{ "busca": "sacha inchi" }] },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." },
-    { "id": "A-032", "titulo": "«queso fresco» no es una pregunta", "capa": "lectura", "alcance": "hoy",
-      "dimensiones": ["intencion"],
-      "entrada": { "texto": "queso fresco" },
-      "esperado": { "pedidos": [{ "busca": "queso fresco" }] },
-      "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas." }
-  ]
+ "categoria": "A",
+ "nombre": "Lenguaje peruano",
+ "nota": "Frases como las escribe una familia en Lima. Lo esperado es lo que DEBERÍA pasar, no lo que pasa hoy.",
+ "casos": [
+  {
+   "id": "A-001",
+   "titulo": "«Voy a hacer mi mercado» no es un producto",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "Voy a hacer mi mercado para la semana"
+   },
+   "esperado": {
+    "nPedidos": 0
+   },
+   "por_que": "Anuncia una compra; buscarlo traería cualquier cosa."
+  },
+  {
+   "id": "A-002",
+   "titulo": "«Agrégame un kilo de papa amarilla»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "Agrégame un kilo de papa amarilla"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa amarilla",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-003",
+   "titulo": "«Arroz con pollo para 4» trae sus ingredientes",
+   "capa": "carrito",
+   "alcance": "futuro",
+   "dimensiones": [
+    "peruanismos",
+    "recetas"
+   ],
+   "entrada": {
+    "texto": "Quiero hacer un arroz con pollo para 4"
+   },
+   "esperado": {
+    "minItems": 4,
+    "noBusca": [
+     "quiero",
+     "hacer"
+    ]
+   },
+   "por_que": "No existe la receta en data/recipes.json ni se generan recetas."
+  },
+  {
+   "id": "A-004",
+   "titulo": "«Cosas para mi lonche» se pregunta, no se busca",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "Necesito cosas para mi lonche"
+   },
+   "esperado": {
+    "nPedidos": 0
+   },
+   "revisar": "¿Debería proponer una lista de lonche (pan, queso, té) en vez de solo preguntar?"
+  },
+  {
+   "id": "A-005",
+   "titulo": "«Me falta comprar menestras»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "Me falta comprar menestras"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "menestras"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-006",
+   "titulo": "«Saca la cebolla, ya tengo en casa» no agrega cebolla",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "intencion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "Saca la cebolla, ya tengo en casa"
+   },
+   "esperado": {
+    "noBusca": [
+     "cebolla",
+     "tengo"
+    ]
+   },
+   "por_que": "Lo mínimo es no hacer lo contrario de lo pedido. Quitarla de verdad es E-012 (futuro)."
+  },
+  {
+   "id": "A-007",
+   "titulo": "Papa amarilla tal cual",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "papa amarilla"
+   },
+   "esperado": {
+    "naturalezas": [
+     "compra"
+    ],
+    "pedidos": [
+     {
+      "busca": "papa amarilla",
+      "cantidad": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-008",
+   "titulo": "«mami compra 2 kg de pollo porfa»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "mami compra 2 kg de pollo porfa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "pollo",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-009",
+   "titulo": "«un kilo de lentejas»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "un kilo de lentejas"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "lentejas",
+      "cantidad": 1,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-010",
+   "titulo": "«medio kilo de carne molida»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "medio kilo de carne molida"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "carne molida",
+      "cantidad": 0.5,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-011",
+   "titulo": "«un cuarto de queso fresco» son 250 g",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "un cuarto de queso fresco"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "queso fresco",
+      "cantidad": 0.25,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "En el mercado «un cuarto» es un cuarto de kilo."
+  },
+  {
+   "id": "A-012",
+   "titulo": "«dos tarritos de leche gloria»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "dos tarritos de leche gloria"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "leche gloria",
+      "cantidad": 2,
+      "unidad": "un"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-013",
+   "titulo": "«una bolsa de pan francés» no es 1 pan",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "una bolsa de pan francés"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "buscaContiene": "pan frances",
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Pan francés se vende por unidad; «1» sería un solo pan."
+  },
+  {
+   "id": "A-014",
+   "titulo": "Saludo con emoji es contexto",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "Hola mami buenos días 🙋‍♀️"
+   },
+   "esperado": {
+    "naturalezas": [
+     "contexto"
+    ],
+    "nPedidos": 0
+   }
+  },
+  {
+   "id": "A-015",
+   "titulo": "WhatsApp pegado con hora, fecha y despedida",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "[10:03, 2/8/2026] Mamá: compra por favor\npollo\narroz\ngracias!! 😘"
+   },
+   "esperado": {
+    "naturalezas": [
+     "contexto",
+     "compra",
+     "compra",
+     "contexto"
+    ],
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "arroz"
+     }
+    ]
+   },
+   "por_que": "Desde 2026-11-29 la cabecera de WhatsApp (hora, fecha, quién) se quita al partir: ya no es una línea."
+  },
+  {
+   "id": "A-016",
+   "titulo": "«papa» es un producto, no un vocativo",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "intencion"
+   ],
+   "entrada": {
+    "texto": "papa"
+   },
+   "esperado": {
+    "naturalezas": [
+     "compra"
+    ],
+    "pedidos": [
+     {
+      "busca": "papa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-017",
+   "titulo": "«Para el almuerzo del domingo necesito:» presenta la lista",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "para el almuerzo del domingo necesito:\n- pollo\n- papa amarilla"
+   },
+   "esperado": {
+    "naturalezas": [
+     "contexto",
+     "compra",
+     "compra"
+    ],
+    "pedidos": [
+     {
+      "busca": "pollo"
+     },
+     {
+      "busca": "papa amarilla"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-018",
+   "titulo": "«2 kilos de papa huayro»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "2 kilos de papa huayro"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa huayro",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-019",
+   "titulo": "«sillao» trae salsa de soya",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "sillao"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "sillao|soya|soja"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-020",
+   "titulo": "«kion» trae jengibre",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "kion"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "kion|jengibre",
+      "noNombre": "infusi[oó]n|t[eé] |filtrante|caramelo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-021",
+   "titulo": "«culantro»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "culantro"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "culantro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-022",
+   "titulo": "«palta fuerte»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "palta fuerte"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "palta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-023",
+   "titulo": "«chancho para el horno»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "chancho"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "cerdo|chancho",
+      "noNombre": "chicharr[oó]n de|snack|alcanc"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-024",
+   "titulo": "«choclo»",
+   "capa": "tienda",
+   "alcance": "hoy",
+   "dimensiones": [
+    "peruanismos",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "choclo"
+   },
+   "esperado": {
+    "items": [
+     {
+      "nombre": "choclo|ma[ií]z"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A-025",
+   "titulo": "«gracias mami, te quiero» no se compra",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "gracias mami, te quiero"
+   },
+   "esperado": {
+    "nPedidos": 0
+   }
+  },
+  {
+   "id": "A-026",
+   "titulo": "«ya no hay leche» SÍ pide leche",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion"
+   ],
+   "entrada": {
+    "texto": "ya no hay leche"
+   },
+   "esperado": {
+    "nPedidos": 1
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-027",
+   "titulo": "«pon 2 kg de papa» se compra",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "cantidades"
+   ],
+   "entrada": {
+    "texto": "pon 2 kg de papa"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "papa",
+      "cantidad": 2,
+      "unidad": "kg"
+     }
+    ]
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-028",
+   "titulo": "«quitamanchas» es un producto",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "quitamanchas"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "quitamanchas"
+     }
+    ]
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-029",
+   "titulo": "«algodón» y «comino» no son preguntas ni frases generales",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion"
+   ],
+   "entrada": {
+    "texto": "algodón\ncomino"
+   },
+   "esperado": {
+    "nPedidos": 2
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-030",
+   "titulo": "«clavo de olor» no son datos de pago",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "productos"
+   ],
+   "entrada": {
+    "texto": "clavo de olor"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "clavo de olor"
+     }
+    ]
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-031",
+   "titulo": "«sacha inchi» no es «saca»",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "sacha inchi"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "sacha inchi"
+     }
+    ]
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-032",
+   "titulo": "«queso fresco» no es una pregunta",
+   "capa": "lectura",
+   "alcance": "hoy",
+   "dimensiones": [
+    "intencion"
+   ],
+   "entrada": {
+    "texto": "queso fresco"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "queso fresco"
+     }
+    ]
+   },
+   "por_que": "Guarda contra el arreglo de órdenes (2026-11-29): la regla no debe tragarse compras parecidas."
+  },
+  {
+   "id": "A-033",
+   "titulo": "«no sé» no se busca",
+   "capa": "lectura",
+   "dimensiones": [
+    "intencion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "no se"
+   },
+   "esperado": {
+    "nPedidos": 0
+   },
+   "por_que": "Auditoría QA-08: traía refrigeradoras.",
+   "alcance": "hoy"
+  },
+  {
+   "id": "A-034",
+   "titulo": "«lo que falte» no se busca",
+   "capa": "lectura",
+   "dimensiones": [
+    "intencion",
+    "alucinacion"
+   ],
+   "entrada": {
+    "texto": "lo que falte"
+   },
+   "esperado": {
+    "nPedidos": 0
+   },
+   "por_que": "B-07.",
+   "alcance": "hoy"
+  },
+  {
+   "id": "A-035",
+   "titulo": "«dos soles de culantro» sí es compra",
+   "capa": "lectura",
+   "dimensiones": [
+    "intencion",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "dos soles de culantro"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "culantro",
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Se pide por plata en el mercado.",
+   "alcance": "hoy"
+  }
+ ]
 }

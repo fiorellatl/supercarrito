@@ -1326,6 +1326,74 @@
     }
    },
    "por_que": "Medido en las 5 cadenas (2026-12-08): «ocho panes» daba un panetón, «tomates 1kg» no encontraba nada, en «arroz y 2 leches» el 2 se perdía y «2 kg de papa y cebolla» traía Inka Chips. Bloque B aprobado por la PO (2026-12-10)."
+  },
+  {
+   "id": "C-059",
+   "titulo": "«una jaba de huevos» son 30",
+   "capa": "lectura",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "una jaba de huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 30,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Auditoría QA-09.",
+   "alcance": "hoy"
+  },
+  {
+   "id": "C-060",
+   "titulo": "«un sol de perejil» busca perejil y pregunta cuánto",
+   "capa": "lectura",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "un sol de perejil"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "perejil",
+      "cantidad": null
+     }
+    ]
+   },
+   "por_que": "Auditoría QA-09: se buscaba «un sol de perejil».",
+   "alcance": "hoy"
+  },
+  {
+   "id": "C-061",
+   "titulo": "«2 jabas de huevos» son 60",
+   "capa": "lectura",
+   "dimensiones": [
+    "cantidades",
+    "peruanismos"
+   ],
+   "entrada": {
+    "texto": "2 jabas de huevos"
+   },
+   "esperado": {
+    "pedidos": [
+     {
+      "busca": "huevos",
+      "cantidad": 60,
+      "unidad": "un"
+     }
+    ]
+   },
+   "por_que": "Auditoría QA-09.",
+   "alcance": "hoy"
   }
  ]
 }
