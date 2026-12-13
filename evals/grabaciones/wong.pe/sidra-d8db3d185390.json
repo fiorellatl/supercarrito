@@ -1,0 +1,261 @@
+{
+ "url": "https://www.wong.pe/api/io/_v/api/intelligent-search/product_search/?query=sidra&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-11T19:48:51.502Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "939436",
+    "productName": "Vinagre de Sidra de Manzana Orgánico Bragg Botella 946 ml",
+    "brand": "Bragg",
+    "linkText": "vinagre-de-sidra-de-manzana-organico-bragg-botella-946-ml",
+    "link": "/vinagre-de-sidra-de-manzana-organico-bragg-botella-946-ml/p",
+    "productReference": "928616",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39180099",
+      "name": "Vinagre de Sidra de Manzana Orgánico Bragg Botella 946 ml",
+      "measurementUnit": "un",
+      "ean": "74305001321",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/492012/Vinagre-de-Sidra-de-Manzana-Org-nico-Bragg-Botella-946-ml-1-204854051.jpg?v=637715689500600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 41.9,
+         "ListPrice": 41.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "572632",
+    "productName": "Vinagre de Sidra de Manzana Orgánico De Nigris Botella 500 ml",
+    "brand": "De Nigris",
+    "linkText": "vinagre-de-sidra-de-manzana-organico-de-nigris-botella-500-ml-2",
+    "link": "/vinagre-de-sidra-de-manzana-organico-de-nigris-botella-500-ml-2/p",
+    "productReference": "865345",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39170453",
+      "name": "Vinagre de Sidra de Manzana Orgánico De Nigris Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "8032754439227",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/434029/Vinagre-de-Sidra-de-Manzana-Org-nico-De-Nigris-Botella-500-ml-1-157256705.jpg?v=637553320554170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939435",
+    "productName": "Vinagre de Sidra de Manzana Orgánico Bragg Botella 473 ml",
+    "brand": "Bragg",
+    "linkText": "vinagre-de-sidra-de-manzana-organico-bragg-botella-473-ml",
+    "link": "/vinagre-de-sidra-de-manzana-organico-bragg-botella-473-ml/p",
+    "productReference": "928615",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39180098",
+      "name": "Vinagre de Sidra de Manzana Orgánico Bragg Botella 473 ml",
+      "measurementUnit": "un",
+      "ean": "74305001161",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/492011/Vinagre-de-Sidra-de-Manzana-Org-nico-Bragg-Botella-473-ml-1-204854050.jpg?v=637715689462100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 27.9,
+         "ListPrice": 27.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939452",
+    "productName": "Vinagre de Sidra de Manzana con Miel y Cúrcuma Botella 500 ml",
+    "brand": "De Nigris",
+    "linkText": "vinagre-de-sidra-de-manzana-con-miel-y-curcuma-botella-500-ml-2",
+    "link": "/vinagre-de-sidra-de-manzana-con-miel-y-curcuma-botella-500-ml-2/p",
+    "productReference": "865347",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39184784",
+      "name": "Vinagre de Sidra de Manzana con Miel y Cúrcuma Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "8052049271363",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489887/Vinagre-de-Sidra-de-Manzana-con-Miel-y-C-rcuma-Botella-500-ml-1-228336720.jpg?v=637708138190500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1105012",
+    "productName": "Vinagre de Sidra de Manzana con Madre Olivos del Sur 500g",
+    "brand": "Olivos del Sur",
+    "linkText": "vinagre-de-sidra-de-manzana-con-madre-olivos-del-sur-500g-1063302",
+    "link": "/vinagre-de-sidra-de-manzana-con-madre-olivos-del-sur-500g-1063302/p",
+    "productReference": "1063302",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39340573",
+      "name": "Vinagre de Sidra de Manzana con Madre Olivos del Sur 500g",
+      "measurementUnit": "un",
+      "ean": "7750262002276",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/820148/Vinagre-de-Sidra-de-Manzana-con-Madre-Olivos-del-Sur-500g-1-351719171.jpg?v=639078105862170000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 14.9,
+         "ListPrice": 14.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "939453",
+    "productName": "Vinagre de Sidra de Manzana con Miel y Arándanos Botella 500 ml",
+    "brand": "De Nigris",
+    "linkText": "vinagre-de-sidra-de-manzana-con-miel-y-arandanos-botella-500-ml-2",
+    "link": "/vinagre-de-sidra-de-manzana-con-miel-y-arandanos-botella-500-ml-2/p",
+    "productReference": "865348",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Vinagres Balsámicos y Especiales/"
+    ],
+    "items": [
+     {
+      "itemId": "39184785",
+      "name": "Vinagre de Sidra de Manzana con Miel y Arándanos Botella 500 ml",
+      "measurementUnit": "un",
+      "ean": "8052049271387",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/489888/Vinagre-de-Sidra-de-Manzana-con-Miel-y-Ar-ndanos-Botella-500-ml-1-228336721.jpg?v=637708138210200000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "1119422",
+    "productName": "Salsa Dulce Sidra y Menta Mackays 235g",
+    "brand": "Mackays",
+    "linkText": "salsa-dulce-sidra-y-menta-mackays-235g-1078535",
+    "link": "/salsa-dulce-sidra-y-menta-mackays-235g-1078535/p",
+    "productReference": "1078535",
+    "categories": [
+     "/Abarrotes/Condimentos, Vinagres y Comida Instantánea/Salsas para Cocinar y Tucos/"
+    ],
+    "items": [
+     {
+      "itemId": "39354958",
+      "name": "Salsa Dulce Sidra y Menta Mackays 235g",
+      "measurementUnit": "un",
+      "ean": "637793045101",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://wongio.vtexassets.com/arquivos/ids/859048/Salsa-Dulce-Sidra-y-Menta-Mackays-235g-1-351732919.jpg?v=639289030072830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 24.9,
+         "ListPrice": 24.9,
+         "Tax": 0,
+         "AvailableQuantity": 10000,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

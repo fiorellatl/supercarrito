@@ -545,6 +545,10 @@ function seParece(consulta: string, p: ProductoWong): boolean {
   // Y el huevo de chocolate no es un huevo: Wong daba un Kinder Joy por «huevos
   // rosados» (2026-12-10).
   if (claves.some((k) => raiz(k) === "huevo") && /chocolat|golosin|confiter/.test(ruta) && !/chocolat|sorpresa|kinder/.test(pedido)) return false;
+  // «Sidra» en Navidad es la bebida, y la bebida se llama «Sidra …». El vinagre
+  // de sidra, sus cápsulas, una salsa de sidra y menta o la mesa «Isidra» no lo
+  // son (canasta navideña, 2026-12-11): mejor «no lo encontré».
+  if (claves.includes("sidra") && !/^sidra\b/.test(nombre) && !/\bvinagre\b/.test(pedido)) return false;
   const palabras = palabrasDe(nombre);
   const enNombre = claves.filter((k) => aparece(k, nombre, palabras)).length;
   if (enNombre / claves.length > 0.5) return true;

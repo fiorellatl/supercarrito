@@ -18,7 +18,8 @@
     "evals:compare": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/comparar.mts",
     "recorrido": "node evals/recorrido.mjs",
     "recorrido:voz": "node evals/voz.mjs",
-    "evals:reporte": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/reporte.mts"
+    "evals:reporte": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs evals/reporte.mts",
+    "vigilar": "node --experimental-strip-types --no-warnings --import ./evals/nucleo/alias.mjs scripts/vigilar-cadenas.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

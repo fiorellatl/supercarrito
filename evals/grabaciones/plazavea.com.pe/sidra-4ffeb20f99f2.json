@@ -1,0 +1,858 @@
+{
+ "url": "https://www.plazavea.com.pe/api/catalog_system/pub/products/search?ft=sidra&_from=0&_to=23",
+ "status": 200,
+ "grabado": "2026-12-11T19:48:21.939Z",
+ "cuerpo": [
+  {
+   "productId": "102467513",
+   "productName": "SHAKRA Vinagre De Sidra De Manzana 24000 Mg 240 Cápsulas",
+   "brand": "SHAKRA",
+   "linkText": "shakra-vinagre-de-sidra-de-manzana-24000-mg-240-capsulas-102467513",
+   "link": "https://www.plazavea.com.pe/shakra-vinagre-de-sidra-de-manzana-24000-mg-240-capsulas-102467513/p",
+   "productReference": "810232250254",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Vitaminas/"
+   ],
+   "items": [
+    {
+     "itemId": "12700740",
+     "name": "SHAKRA Vinagre De Sidra De Manzana 24000 Mg 240 Cápsulas",
+     "measurementUnit": "un",
+     "ean": "810232250254",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36867089/imageUrl_1.jpg?v=639306691451830000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 69,
+        "ListPrice": 105,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 500,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102176676",
+   "productName": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+   "brand": "GOLI",
+   "linkText": "vinagre-de-sidra-de-manzana-goli-60-gomitas-102176676",
+   "link": "https://www.plazavea.com.pe/vinagre-de-sidra-de-manzana-goli-60-gomitas-102176676/p",
+   "productReference": "627987249620",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "12469694",
+     "name": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+     "measurementUnit": "un",
+     "ean": "627987249620",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/35300897/Image-1.jpg?v=639192205799730000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 58.9,
+        "ListPrice": 69,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 200,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102176673",
+   "productName": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+   "brand": "GOLI",
+   "linkText": "vinagre-de-sidra-de-manzana-goli-60-gomitas-102176673",
+   "link": "https://www.plazavea.com.pe/vinagre-de-sidra-de-manzana-goli-60-gomitas-102176673/p",
+   "productReference": "627987249620",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "12469691",
+     "name": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+     "measurementUnit": "un",
+     "ean": "627987249620",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/35300573/Image-1.jpg?v=639192122903100000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 58.9,
+        "ListPrice": 69,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 200,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102176675",
+   "productName": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+   "brand": "GOLI",
+   "linkText": "vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176675",
+   "link": "https://www.plazavea.com.pe/vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176675/p",
+   "productReference": "55840405492",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "12469693",
+     "name": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+     "measurementUnit": "un",
+     "ean": "55840405492",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/35300920/Image-1.jpg?v=639192218443500000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 67.9,
+        "ListPrice": 79,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 200,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102176674",
+   "productName": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+   "brand": "GOLI",
+   "linkText": "vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176674",
+   "link": "https://www.plazavea.com.pe/vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176674/p",
+   "productReference": "55840405492",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "12469692",
+     "name": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+     "measurementUnit": "un",
+     "ean": "55840405492",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/35300582/Image-1.jpg?v=639192125165800000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 67.9,
+        "ListPrice": 79,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 200,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102356800",
+   "productName": "TOP BÁSICO CON BOTONES FRONTALES DE ALGODÓN PIMA ISIDRA",
+   "brand": "BANATY",
+   "linkText": "top-basico-con-botones-frontales-de-algodon-pima-isidra-102356800",
+   "link": "https://www.plazavea.com.pe/top-basico-con-botones-frontales-de-algodon-pima-isidra-102356800/p",
+   "productReference": "BANATYSAC-1789073416572",
+   "categories": [
+    "/Vestuario/Ropa Mujer/Polos y Blusas Mujer/"
+   ],
+   "items": [
+    {
+     "itemId": "12604052",
+     "name": "TOP BÁSICO CON BOTONES FRONTALES DE ALGODÓN PIMA ISIDRA M Verde",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36248835/image-0.jpg?v=639258866504000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 89,
+        "ListPrice": 89,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 2,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102358196",
+   "productName": "TOP BÁSICO CON BOTONES DE ALGODÓN PIMA PARA MUJER ISIDRA",
+   "brand": "BANATY",
+   "linkText": "top-basico-con-botones-de-algodon-pima-para-mujer-isidra-102358196",
+   "link": "https://www.plazavea.com.pe/top-basico-con-botones-de-algodon-pima-para-mujer-isidra-102358196/p",
+   "productReference": "BANATYSAC-1789073286161",
+   "categories": [
+    "/Vestuario/Ropa Mujer/Polos y Blusas Mujer/"
+   ],
+   "items": [
+    {
+     "itemId": "12604192",
+     "name": "TOP BÁSICO CON BOTONES DE ALGODÓN PIMA PARA MUJER ISIDRA L Perla",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/36249553/image-0.jpg?v=639258867782270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 89,
+        "ListPrice": 89,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 1,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "102088091",
+   "productName": "VINAGRE DE SIDRA DE MANZANA",
+   "brand": "SANTA NATURA",
+   "linkText": "vinagre-de-sidra-de-manzana-102088091",
+   "link": "https://www.plazavea.com.pe/vinagre-de-sidra-de-manzana-102088091/p",
+   "productReference": "123823547",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "12411559",
+     "name": "VINAGRE DE SIDRA DE MANZANA",
+     "measurementUnit": "un",
+     "ean": "123823547",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/34812748/imageUrl_1.jpg?v=639160634346300000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 27.2,
+        "ListPrice": 32,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 12,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101540006",
+   "productName": "Goli Nutrition Gomitas de vinagre de sidra de manzana",
+   "brand": "GOLI NUTRITION",
+   "linkText": "goli-nutrition-gomitas-de-vinagre-de-sidra-de-manzana-101540006",
+   "link": "https://www.plazavea.com.pe/goli-nutrition-gomitas-de-vinagre-de-sidra-de-manzana-101540006/p",
+   "productReference": "627987249620",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "11915684",
+     "name": "Goli Nutrition Gomitas de vinagre de sidra de manzana",
+     "measurementUnit": "un",
+     "ean": "627987249620",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31745870/imageUrl_1.jpg?v=638878989214700000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 230,
+        "ListPrice": 230,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 26,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101481390",
+   "productName": "Sábanas queen verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+   "brand": "Lima Tienda",
+   "linkText": "sabanas-queen-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481390",
+   "link": "https://www.plazavea.com.pe/sabanas-queen-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481390/p",
+   "productReference": "45676088",
+   "categories": [
+    "/Dormitorio/Ropa de Cama/Sábanas/"
+   ],
+   "items": [
+    {
+     "itemId": "11856790",
+     "name": "Sábanas queen verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+     "measurementUnit": "un",
+     "ean": "45676088",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31506348/imageUrl_1.jpg?v=638857388065600000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 292,
+        "ListPrice": 379,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101481305",
+   "productName": "Sábanas king verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+   "brand": "Lima Tienda",
+   "linkText": "sabanas-king-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481305",
+   "link": "https://www.plazavea.com.pe/sabanas-king-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481305/p",
+   "productReference": "45676089",
+   "categories": [
+    "/Dormitorio/Ropa de Cama/Sábanas/"
+   ],
+   "items": [
+    {
+     "itemId": "11856705",
+     "name": "Sábanas king verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+     "measurementUnit": "un",
+     "ean": "45676089",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31506261/imageUrl_1.jpg?v=638857388011730000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 323,
+        "ListPrice": 420,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101482376",
+   "productName": "Sábanas 2 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+   "brand": "Lima Tienda",
+   "linkText": "sabanas-2-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101482376",
+   "link": "https://www.plazavea.com.pe/sabanas-2-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101482376/p",
+   "productReference": "45676087",
+   "categories": [
+    "/Dormitorio/Ropa de Cama/Sábanas/"
+   ],
+   "items": [
+    {
+     "itemId": "11857771",
+     "name": "Sábanas 2 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+     "measurementUnit": "un",
+     "ean": "45676087",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31509465/imageUrl_1.jpg?v=638857388795900000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 262,
+        "ListPrice": 340,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 99,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101481309",
+   "productName": "Sábanas 1.5 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+   "brand": "Lima Tienda",
+   "linkText": "sabanas-1-5-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481309",
+   "link": "https://www.plazavea.com.pe/sabanas-1-5-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481309/p",
+   "productReference": "45676086",
+   "categories": [
+    "/Dormitorio/Ropa de Cama/Sábanas/"
+   ],
+   "items": [
+    {
+     "itemId": "11856709",
+     "name": "Sábanas 1.5 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+     "measurementUnit": "un",
+     "ean": "45676086",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31506265/imageUrl_1.jpg?v=638857388012970000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 235,
+        "ListPrice": 305,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100968621",
+   "productName": "Gummies Vinagre de Manzana Te Verde Fitosana - Gomitas Funcionales 200g",
+   "brand": "FITOSANA",
+   "linkText": "capsulas-vinagre-sidra-de-manzana-fitosana-100u-100968621",
+   "link": "https://www.plazavea.com.pe/capsulas-vinagre-sidra-de-manzana-fitosana-100u-100968621/p",
+   "productReference": "FITOSANA-1708551420144",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+   ],
+   "items": [
+    {
+     "itemId": "11337478",
+     "name": "Gummies Vinagre de Manzana Te Verde Fitosana - Gomitas Funcionales 200g",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/32707165/Gummies-Vinagre-de-Manzana-Te-Verde---Gomitas-Funcionales-con-Vinagre-Sidra-Manzana-Te-Verde-200g.jpg?v=638968372746930000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 34.95,
+        "ListPrice": 69.9,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 48,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100909324",
+   "productName": "Mesa de Centro Moderna Isidra color Negro TU MESITA",
+   "brand": "CC.COM",
+   "linkText": "mesa-de-centro-moderna-isidra-color-negro-tu-mesita-100909324",
+   "link": "https://www.plazavea.com.pe/mesa-de-centro-moderna-isidra-color-negro-tu-mesita-100909324/p",
+   "productReference": "BusinessCorp-1701891048542",
+   "categories": [
+    "/Muebles/Muebles de Sala/Mesas de Centro y Auxiliares/"
+   ],
+   "items": [
+    {
+     "itemId": "11266370",
+     "name": "Mesa de Centro Moderna Isidra color Negro TU MESITA",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/28524768/imageUrl_1.jpg?v=638375512292700000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 689.99,
+        "ListPrice": 1379.98,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100909326",
+   "productName": "Mesa de Centro Moderna Isidra color Negro/Haya TU MESITA",
+   "brand": "CC.COM",
+   "linkText": "mesa-de-centro-moderna-isidra-color-negro-haya-tu-mesita-100909326",
+   "link": "https://www.plazavea.com.pe/mesa-de-centro-moderna-isidra-color-negro-haya-tu-mesita-100909326/p",
+   "productReference": "BusinessCorp-1701891542638",
+   "categories": [
+    "/Muebles/Muebles de Sala/Mesas de Centro y Auxiliares/"
+   ],
+   "items": [
+    {
+     "itemId": "11266372",
+     "name": "Mesa de Centro Moderna Isidra color Negro/Haya TU MESITA",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/28524770/imageUrl_1.jpg?v=638375512365300000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 689.99,
+        "ListPrice": 1379.98,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100909325",
+   "productName": "Mesa de Centro Moderna Isidra color Negro/Duna TU MESITA",
+   "brand": "CC.COM",
+   "linkText": "mesa-de-centro-moderna-isidra-color-negro-duna-tu-mesita-100909325",
+   "link": "https://www.plazavea.com.pe/mesa-de-centro-moderna-isidra-color-negro-duna-tu-mesita-100909325/p",
+   "productReference": "BusinessCorp-1701891277222",
+   "categories": [
+    "/Muebles/Muebles de Sala/Mesas de Centro y Auxiliares/"
+   ],
+   "items": [
+    {
+     "itemId": "11266371",
+     "name": "Mesa de Centro Moderna Isidra color Negro/Duna TU MESITA",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/28524769/imageUrl_1.jpg?v=638375512330400000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 689.99,
+        "ListPrice": 1379.98,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100909323",
+   "productName": "Mesa de Centro Moderna Isidra color Blanco/Negro TU MESITA",
+   "brand": "CC.COM",
+   "linkText": "mesa-de-centro-moderna-isidra-color-blanco-negro-tu-mesita-100909323",
+   "link": "https://www.plazavea.com.pe/mesa-de-centro-moderna-isidra-color-blanco-negro-tu-mesita-100909323/p",
+   "productReference": "BusinessCorp-1701890825477",
+   "categories": [
+    "/Muebles/Muebles de Sala/Mesas de Centro y Auxiliares/"
+   ],
+   "items": [
+    {
+     "itemId": "11266369",
+     "name": "Mesa de Centro Moderna Isidra color Blanco/Negro TU MESITA",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/28524767/imageUrl_1.jpg?v=638375512255570000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 689.99,
+        "ListPrice": 1379.98,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100909327",
+   "productName": "Mesa de Centro Moderna Isidra color Negro/Marrón TU MESITA",
+   "brand": "CC.COM",
+   "linkText": "mesa-de-centro-moderna-isidra-color-negro-marron-tu-mesita-100909327",
+   "link": "https://www.plazavea.com.pe/mesa-de-centro-moderna-isidra-color-negro-marron-tu-mesita-100909327/p",
+   "productReference": "BusinessCorp-1701891761064",
+   "categories": [
+    "/Muebles/Muebles de Sala/Mesas de Centro y Auxiliares/"
+   ],
+   "items": [
+    {
+     "itemId": "11266373",
+     "name": "Mesa de Centro Moderna Isidra color Negro/Marrón TU MESITA",
+     "measurementUnit": "un",
+     "ean": "",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/28524771/imageUrl_1.jpg?v=638375512392600000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 689.99,
+        "ListPrice": 1379.98,
+        "Tax": 0,
+        "IsAvailable": true,
+        "AvailableQuantity": 100,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101481344",
+   "productName": "Sábanas 1 plaza verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+   "brand": "Lima Tienda",
+   "linkText": "sabanas-1-plaza-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481344",
+   "link": "https://www.plazavea.com.pe/sabanas-1-plaza-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481344/p",
+   "productReference": "45676085",
+   "categories": [
+    "/Dormitorio/Ropa de Cama/Sábanas/"
+   ],
+   "items": [
+    {
+     "itemId": "11856744",
+     "name": "Sábanas 1 plaza verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+     "measurementUnit": "un",
+     "ean": "45676085",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31506301/imageUrl_1.jpg?v=638857388031100000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 0,
+        "ListPrice": 0,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "100706962",
+   "productName": "Cafetera DELONGHI 1.25L Clessidra ICM 17210 Gris",
+   "brand": "DELONGHI",
+   "linkText": "cafetera-delonghi-1-25l-clessidra-icm-17210-gris",
+   "link": "https://www.plazavea.com.pe/cafetera-delonghi-1-25l-clessidra-icm-17210-gris/p",
+   "productReference": "20355526",
+   "categories": [
+    "/Electrohogar/Electrodomésticos de Cocina/Cafeteras/"
+   ],
+   "items": [
+    {
+     "itemId": "10962113",
+     "name": "Cafetera DELONGHI 1.25L Clessidra ICM 17210 Gris",
+     "measurementUnit": "un",
+     "ean": "8004399333253",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/26624378/20355526.jpg?v=638218948626000000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 749,
+        "ListPrice": 749,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101582887",
+   "productName": "Goli vinagre de sidra de manzana -60 gomitas",
+   "brand": "GENÉRICO",
+   "linkText": "goli-vinagre-de-sidra-de-manzana-60-gomitas-101582887",
+   "link": "https://www.plazavea.com.pe/goli-vinagre-de-sidra-de-manzana-60-gomitas-101582887/p",
+   "productReference": "89844001004",
+   "categories": [
+    "/Cuidado Personal y Salud/Vitaminas y Nutrición/Vitaminas/"
+   ],
+   "items": [
+    {
+     "itemId": "11958511",
+     "name": "Goli vinagre de sidra de manzana -60 gomitas",
+     "measurementUnit": "un",
+     "ean": "89844001004",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/31952136/imageUrl_1.jpg?v=638917868022230000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 0,
+        "ListPrice": 0,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productId": "101253251",
+   "productName": "Escritorio Moderno Sidrao 3 Cajones 1 Puerta Blanco R&R MUEBLES",
+   "brand": "R&R MUEBLES",
+   "linkText": "escritorio-moderno-sidrao-3-cajones-1-puerta-blanco-r-r-muebles-101253251",
+   "link": "https://www.plazavea.com.pe/escritorio-moderno-sidrao-3-cajones-1-puerta-blanco-r-r-muebles-101253251/p",
+   "productReference": "72361561851",
+   "categories": [
+    "/Muebles/Muebles de Oficina/Escritorios/"
+   ],
+   "items": [
+    {
+     "itemId": "11630061",
+     "name": "Escritorio Moderno Sidrao 3 Cajones 1 Puerta Blanco R&R MUEBLES",
+     "measurementUnit": "un",
+     "ean": "72361561851",
+     "unitMultiplier": 1,
+     "images": [
+      {
+       "imageUrl": "https://plazavea.vteximg.com.br/arquivos/ids/30616299/imageUrl_1.jpg?v=638754571861270000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 0,
+        "ListPrice": 0,
+        "Tax": 0,
+        "IsAvailable": false,
+        "AvailableQuantity": 0,
+        "PromotionTeasers": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

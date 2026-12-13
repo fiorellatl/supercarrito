@@ -234,6 +234,7 @@ export const repositorioCompras: RepositorioCompras = new ComprasLocalStorage();
 export type CierreDeCompra = {
   llego: "todo" | "falto" | "no-compre" | "ahora-no";
   faltaron?: string[]; // nombres de producto, si dijo «Faltó algo»
+  pagado?: number; // lo que dice que pagó, si quiso decirlo (D-03, 2026-12-11)
   cuando: number;
 };
 

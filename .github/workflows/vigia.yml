@@ -1,0 +1,36 @@
+# Vigía diario de los supermercados (auditoría 2026-12-11, E-04). Cada mañana
+# pregunta a cada cadena por 10 productos de todos los días (scripts/vigilar-cadenas.mts).
+# Si una encuentra menos de 7, abre un aviso (issue) para revisarla antes de
+# que una familia se tope con «no lo encontré». Solo lee las webs públicas: sin claves.
+name: Vigía de supermercados
+on:
+  schedule:
+    - cron: "0 12 * * *" # 7:00 a. m. en Lima
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Preguntar a las cadenas
+        id: vigia
+        run: npm run --silent vigilar 2>&1 | tee vigia.txt
+        shell: bash -o pipefail {0}
+      - name: Abrir aviso si alguna falló
+        if: failure() && steps.vigia.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Vigía: un supermercado no respondió bien ($(date -u +%F))"
+          abiertos=$(gh issue list --state open --search "Vigía: in:title" --json number --jq length)
+          if [ "$abiertos" = "0" ]; then
+            gh issue create --title "$titulo" --body "$(printf 'Resultado del vigía de hoy:\n\n```\n%s\n```\n\nCorrida: %s' "$(cat vigia.txt)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
+          fi

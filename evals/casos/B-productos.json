@@ -3023,6 +3023,40 @@
    "por_que": "Sin suficiente para saber qué es «precio medio», elige la familia.",
    "capa": "funciones",
    "alcance": "hoy"
+  },
+  {
+   "id": "B-146",
+   "titulo": "«sidra» en Wong no trae vinagre de sidra",
+   "capa": "tienda",
+   "entrada": {
+    "texto": "sidra",
+    "cadena": "wong"
+   },
+   "esperado": {
+    "noNombre": "vinagre|sábana|sabana"
+   },
+   "dimensiones": [
+    "productos"
+   ],
+   "por_que": "Canasta navideña (2026-12-11): la sidra es la bebida; Wong no la tiene y daba vinagre de sidra Bragg a S/ 41.90.",
+   "alcance": "hoy"
+  },
+  {
+   "id": "B-147",
+   "titulo": "«sidra» en Plaza Vea no trae cápsulas de vinagre ni sábanas verde sidra",
+   "capa": "tienda",
+   "entrada": {
+    "texto": "sidra",
+    "cadena": "plazavea"
+   },
+   "esperado": {
+    "noNombre": "vinagre|sábana|sabana"
+   },
+   "dimensiones": [
+    "productos"
+   ],
+   "por_que": "Plaza Vea daba cápsulas de vinagre de sidra a S/ 69.",
+   "alcance": "hoy"
   }
  ]
 }

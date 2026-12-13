@@ -1,0 +1,469 @@
+{
+ "url": "https://www.plazavea.com.pe/api/io/_v/api/intelligent-search/product_search/?query=sidra&count=24&page=1&locale=es-PE",
+ "status": 200,
+ "grabado": "2026-12-11T19:48:21.865Z",
+ "cuerpo": {
+  "products": [
+   {
+    "productId": "102467513",
+    "productName": "SHAKRA Vinagre De Sidra De Manzana 24000 Mg 240 Cápsulas",
+    "brand": "SHAKRA",
+    "linkText": "shakra-vinagre-de-sidra-de-manzana-24000-mg-240-capsulas-102467513",
+    "link": "/shakra-vinagre-de-sidra-de-manzana-24000-mg-240-capsulas-102467513/p",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Vitaminas/"
+    ],
+    "items": [
+     {
+      "itemId": "12700740",
+      "name": "SHAKRA Vinagre De Sidra De Manzana 24000 Mg 240 Cápsulas",
+      "measurementUnit": "un",
+      "ean": "810232250254",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/36867089/imageUrl_1.jpg?v=639306691451830000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102176676",
+    "productName": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+    "brand": "GOLI",
+    "linkText": "vinagre-de-sidra-de-manzana-goli-60-gomitas-102176676",
+    "link": "/vinagre-de-sidra-de-manzana-goli-60-gomitas-102176676/p",
+    "productReference": "",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "12469694",
+      "name": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+      "measurementUnit": "un",
+      "ean": "627987249620",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35300897/Image-1.jpg?v=639192205799730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102176675",
+    "productName": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+    "brand": "GOLI",
+    "linkText": "vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176675",
+    "link": "/vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176675/p",
+    "productReference": "",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "12469693",
+      "name": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+      "measurementUnit": "un",
+      "ean": "55840405492",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35300920/Image-1.jpg?v=639192218443500000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102176674",
+    "productName": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+    "brand": "GOLI",
+    "linkText": "vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176674",
+    "link": "/vinagre-de-sidra-de-manzana-sin-azucar-goli-60-gomitas-102176674/p",
+    "productReference": "",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "12469692",
+      "name": "Vinagre de Sidra de Manzana Sin Azucar - Goli - 60 Gomitas",
+      "measurementUnit": "un",
+      "ean": "55840405492",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35300582/Image-1.jpg?v=639192125165800000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102176673",
+    "productName": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+    "brand": "GOLI",
+    "linkText": "vinagre-de-sidra-de-manzana-goli-60-gomitas-102176673",
+    "link": "/vinagre-de-sidra-de-manzana-goli-60-gomitas-102176673/p",
+    "productReference": "",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "12469691",
+      "name": "Vinagre de Sidra de Manzana - Goli - 60 Gomitas",
+      "measurementUnit": "un",
+      "ean": "627987249620",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/35300573/Image-1.jpg?v=639192122903100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "102088091",
+    "productName": "VINAGRE DE SIDRA DE MANZANA",
+    "brand": "SANTA NATURA",
+    "linkText": "vinagre-de-sidra-de-manzana-102088091",
+    "link": "/vinagre-de-sidra-de-manzana-102088091/p",
+    "productReference": "",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "12411559",
+      "name": "VINAGRE DE SIDRA DE MANZANA",
+      "measurementUnit": "un",
+      "ean": "123823547",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/34812748/imageUrl_1.jpg?v=639160634346300000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101540006",
+    "productName": "Goli Nutrition Gomitas de vinagre de sidra de manzana",
+    "brand": "GOLI NUTRITION",
+    "linkText": "goli-nutrition-gomitas-de-vinagre-de-sidra-de-manzana-101540006",
+    "link": "/goli-nutrition-gomitas-de-vinagre-de-sidra-de-manzana-101540006/p",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Complementos y Suplementos/"
+    ],
+    "items": [
+     {
+      "itemId": "11915684",
+      "name": "Goli Nutrition Gomitas de vinagre de sidra de manzana",
+      "measurementUnit": "un",
+      "ean": "627987249620",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31745870/imageUrl_1.jpg?v=638878989214700000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101482376",
+    "productName": "Sábanas 2 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+    "brand": "Lima Tienda",
+    "linkText": "sabanas-2-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101482376",
+    "link": "/sabanas-2-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101482376/p",
+    "categories": [
+     "/Dormitorio/Ropa de Cama/Sábanas/"
+    ],
+    "items": [
+     {
+      "itemId": "11857771",
+      "name": "Sábanas 2 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+      "measurementUnit": "un",
+      "ean": "45676087",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31509465/imageUrl_1.jpg?v=638857388795900000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101481390",
+    "productName": "Sábanas queen verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+    "brand": "Lima Tienda",
+    "linkText": "sabanas-queen-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481390",
+    "link": "/sabanas-queen-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481390/p",
+    "categories": [
+     "/Dormitorio/Ropa de Cama/Sábanas/"
+    ],
+    "items": [
+     {
+      "itemId": "11856790",
+      "name": "Sábanas queen verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+      "measurementUnit": "un",
+      "ean": "45676088",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31506348/imageUrl_1.jpg?v=638857388065600000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101481344",
+    "productName": "Sábanas 1 plaza verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+    "brand": "Lima Tienda",
+    "linkText": "sabanas-1-plaza-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481344",
+    "link": "/sabanas-1-plaza-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481344/p",
+    "categories": [
+     "/Dormitorio/Ropa de Cama/Sábanas/"
+    ],
+    "items": [
+     {
+      "itemId": "11856744",
+      "name": "Sábanas 1 plaza verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+      "measurementUnit": "un",
+      "ean": "45676085",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31506301/imageUrl_1.jpg?v=638857388031100000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101481309",
+    "productName": "Sábanas 1.5 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+    "brand": "Lima Tienda",
+    "linkText": "sabanas-1-5-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481309",
+    "link": "/sabanas-1-5-plazas-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481309/p",
+    "categories": [
+     "/Dormitorio/Ropa de Cama/Sábanas/"
+    ],
+    "items": [
+     {
+      "itemId": "11856709",
+      "name": "Sábanas 1.5 plazas verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+      "measurementUnit": "un",
+      "ean": "45676086",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31506265/imageUrl_1.jpg?v=638857388012970000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101481305",
+    "productName": "Sábanas king verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+    "brand": "Lima Tienda",
+    "linkText": "sabanas-king-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481305",
+    "link": "/sabanas-king-verde-sidra-100-algodon-bramante-200-hilos-lima-tienda-101481305/p",
+    "categories": [
+     "/Dormitorio/Ropa de Cama/Sábanas/"
+    ],
+    "items": [
+     {
+      "itemId": "11856705",
+      "name": "Sábanas king verde sidra 100 % algodón bramante 200 hilos Lima Tienda",
+      "measurementUnit": "un",
+      "ean": "45676089",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31506261/imageUrl_1.jpg?v=638857388011730000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "productId": "101582887",
+    "productName": "Goli vinagre de sidra de manzana -60 gomitas",
+    "brand": "GENÉRICO",
+    "linkText": "goli-vinagre-de-sidra-de-manzana-60-gomitas-101582887",
+    "link": "/goli-vinagre-de-sidra-de-manzana-60-gomitas-101582887/p",
+    "categories": [
+     "/Cuidado Personal y Salud/Vitaminas y Nutrición/Vitaminas/"
+    ],
+    "items": [
+     {
+      "itemId": "11958511",
+      "name": "Goli vinagre de sidra de manzana -60 gomitas",
+      "measurementUnit": "un",
+      "ean": "89844001004",
+      "unitMultiplier": 1,
+      "images": [
+       {
+        "imageUrl": "https://plazavea.vtexassets.com/arquivos/ids/31952136/imageUrl_1.jpg?v=638917868022230000"
+       }
+      ],
+      "sellers": [
+       {
+        "commertialOffer": {
+         "Price": 0,
+         "ListPrice": 0,
+         "Tax": 0,
+         "AvailableQuantity": 0,
+         "teasers": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -539,6 +539,10 @@ export default function App() {
   const [casaMia, setCasaMia] = useState<MiListaDeCasa | null>(null);
   const [casaSinRed, setCasaSinRed] = useState(false);
   const [hojaInvitar, setHojaInvitar] = useState(false);
+  // Invitar a la Lista de la casa al terminar el PRIMER carrito, una sola vez
+  // (auditoría 2026-12-11, D-02). Se marca al mostrarla: no vuelve a salir.
+  const [invitoCasa, setInvitoCasa] = useState(false);
+  const casaDesdeCarrito = useRef(false);
   const [invitacion, setInvitacion] = useState<{ clave: string; lista: ListaDeCasa } | null>(null);
   // Un enlace que no abre se dice en una hoja: puede llegar antes de que haya
   // ninguna pantalla con avisos (quien abre Listaza por primera vez).
@@ -580,6 +584,9 @@ export default function App() {
   itemsRef.current = items;
   const libretaRef = useRef(libreta);
   libretaRef.current = libreta;
+  // «Repetir tal cual» (D-01): cuando todo tiene precio, directo a Revisar y
+  // pedir. Si algo espera una decisión, se queda en la lista.
+  const irAPedirAlTerminar = useRef(false);
   // Al volver la conexión, lo que la tienda no contestó se vuelve a preguntar (A-08).
   useEffect(() => {
     const alVolver = () => reintentarCaidas();
@@ -631,9 +638,10 @@ export default function App() {
       // en Mi lista; el enlace se limpia para que recargar no la duplique.
       const valor = new URLSearchParams(window.location.search).get("lista");
       const recibida = valor ? listaDeEnlace(valor) : null;
+      const deCarrito = new URLSearchParams(window.location.search).get("de") === "carrito";
       if (valor) window.history.replaceState(null, "", window.location.pathname);
       if (!recibida) return setListas(ls);
-      contar("llego_enlace");
+      contar(deCarrito ? "llego_carrito" : "llego_enlace");
       // Abrir el mismo enlace dos veces no la duplica: se reconoce por nombre y líneas.
       const ya = ls.find((l) => huellaDeLista(l) === huellaDeLista(recibida));
       if (ya) {
@@ -971,7 +979,7 @@ export default function App() {
           fetch("/api/precios", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ tienda: perfil.tienda, lineas }),
+            body: JSON.stringify({ tienda: perfil.tienda, lineas, punto: perfil.envio?.punto }),
           }).then((r) => r.json());
 
         // Las dos preguntas van en paralelo: la del total y la de tanteo.
@@ -1646,6 +1654,8 @@ export default function App() {
       pendientes: [],
     };
     if (!(await tiendaCasa.crear(mia))) return null;
+    if (casaDesdeCarrito.current) contar("casa_desde_carrito");
+    casaDesdeCarrito.current = false;
     setCasaMia(mia);
     // La hoja se cierra y queda la lista abierta: al volver de WhatsApp, la
     // familia está donde va a anotar.
@@ -1912,6 +1922,16 @@ export default function App() {
     setLibreta(nueva);
     setUltimaCompra({ n: comprados.length, quedaron: nueva.lineas.length });
     setEntregado(fotoDeLaEntrega(compra, nueva));
+    if (tiendaCasa.listaDeCasaDisponible && !casaMia) {
+      try {
+        if (!localStorage.getItem("listaza:casa-invitada")) {
+          localStorage.setItem("listaza:casa-invitada", "1");
+          setInvitoCasa(true);
+        }
+      } catch {
+        /* sin almacenamiento, sin invitación */
+      }
+    }
 
     // Lo que se compró queda «Ya comprado» en la Lista de la casa, para todos:
     // así nadie lo compra dos veces.
@@ -1981,7 +2001,7 @@ export default function App() {
     fetch("/api/precios", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })) }),
+      body: JSON.stringify({ tienda: perfil.tienda, lineas: faltan.map((sku) => ({ sku, unidades: 1 })), punto: perfil.envio?.punto }),
     })
       .then((r) => r.json())
       .then((d) => {
@@ -2035,6 +2055,14 @@ export default function App() {
     })
     .sort((a, b) => (ordenLinea.get(a.lineaId ?? "") ?? 1e9) - (ordenLinea.get(b.lineaId ?? "") ?? 1e9));
   const siguiente = porDecidir[0];
+  useEffect(() => {
+    if (!irAPedirAlTerminar.current || ruta !== "lista" || buscandoIds.size > 0 || esperandoTienda) return;
+    const todas = libreta.lineas.filter((l) => lecturaDe(l).naturaleza === "compra");
+    if (todas.some((l) => !(items ?? []).some((i) => i.lineaId === l.id))) return;
+    irAPedirAlTerminar.current = false;
+    if (porDecidir.length === 0 && (items ?? []).some((i) => i.elegido?.encontrado)) ir("pedir");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, buscandoIds, ruta, esperandoTienda, libreta]);
 
   // Antes de pedir: cuatro condiciones que se pueden comprobar
   // con lo que ya sabemos; ninguna promete ahorro. Mientras Wong esté contestando
@@ -2522,7 +2550,10 @@ export default function App() {
         <HojaInvitar
           mia={casaMia}
           onCrear={crearListaDeCasa}
-          onCerrar={() => setHojaInvitar(false)}
+          onCerrar={() => {
+            casaDesdeCarrito.current = false;
+            setHojaInvitar(false);
+          }}
           avisar={(texto) => setAviso({ texto })}
         />
       )}
@@ -2598,9 +2629,10 @@ export default function App() {
             irA("lista");
             entrar();
           }}
-          onRepetir={(c) => {
+          onRepetir={(c, directo) => {
             entrar();
             repetir(c);
+            irAPedirAlTerminar.current = !!directo;
           }}
           onCierre={(c, cierre) => {
             setCierres((m) => ({ ...m, [String(c.ts)]: cierre }));
@@ -3461,6 +3493,18 @@ export default function App() {
               guardada={listas.find((l) => l.desdeCompra === entregado.compra.ts)?.nombre}
               nombreSugerido={listas.find((x) => x.id === listaActualId)?.nombre}
               onGuardar={(nombre) => guardarCarrito(entregado.compra, nombre)}
+              invitarCasa={
+                invitoCasa && !casaMia
+                  ? {
+                      onCrear: () => {
+                        casaDesdeCarrito.current = true;
+                        setInvitoCasa(false);
+                        setHojaInvitar(true);
+                      },
+                      onAhoraNo: () => setInvitoCasa(false),
+                    }
+                  : undefined
+              }
             />
           }
         />
@@ -3895,6 +3939,11 @@ export default function App() {
                   {soles(verCompra.total)}
                 </span>
               </div>
+              {cierres[String(verCompra.ts)]?.pagado != null && (
+                <p style={{ ...lapiz, margin: "4px 0 0", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+                  Dijiste que pagaste {soles(cierres[String(verCompra.ts)]!.pagado!)}
+                </p>
+              )}
               {/* Viendo la compra es justo cuando dan ganas de repetirla. */}
               <Boton variante="lleno" style={{ width: "100%", marginTop: 12 }} onClick={() => repetir(verCompra)}>
                 {comoSeLlama(cierres[String(verCompra.ts)]) === "compra" ? "Repetir esta compra" : "Repetir este carrito"}

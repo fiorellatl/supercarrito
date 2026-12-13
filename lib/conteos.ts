@@ -34,6 +34,9 @@ export const PASOS = [
   "no_encontro",
   "cierre_todo", "cierre_falto", "cierre_no_compro",
   "toco_logo", // tocó el logo para volver al inicio (PO, 2026-12-11)
+  // Auditoría 2026-12-11 (F-02, D-02): ¿el carrito compartido trae gente?
+  // ¿la invitación a la Lista de la casa después del primer carrito sirve?
+  "llego_carrito", "casa_desde_carrito",
 ] as const;
 export type Paso = (typeof PASOS)[number];
 
@@ -192,7 +195,7 @@ export type FilaEmbudo = {
 };
 
 const ETAPAS: { paso: Paso; texto: string; detalle?: [Paso, string][] }[] = [
-  { paso: "abrio", texto: "Abrió Listaza", detalle: [["llego_enlace", "por una lista que le pasaron"], ["llego_casa", "por la Lista de la casa"]] },
+  { paso: "abrio", texto: "Abrió Listaza", detalle: [["llego_enlace", "por una lista que le pasaron"], ["llego_casa", "por la Lista de la casa"], ["llego_carrito", "por un carrito que le pasaron"]] },
   {
     paso: "anoto",
     texto: "Anotó algo",
@@ -204,7 +207,7 @@ const ETAPAS: { paso: Paso; texto: string; detalle?: [Paso, string][] }[] = [
   { paso: "direccion", texto: "Dio su dirección" },
   { paso: "precios", texto: "Vio precios", detalle: [["no_encontro", "le salió «no lo encontré»"]] },
   { paso: "comparo", texto: "Comparó supermercados" },
-  { paso: "carrito", texto: "Abrió su carrito en el supermercado" },
+  { paso: "carrito", texto: "Abrió su carrito en el supermercado", detalle: [["casa_desde_carrito", "armó la Lista de la casa al terminar"]] },
   {
     paso: "cierre_todo",
     texto: "Contestó «¿Llegó todo?»",

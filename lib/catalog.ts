@@ -31,6 +31,9 @@ export type ProductoWong = {
   // «precio regular» tachado). Solo si es al menos 3% más; nunca lo
   // calculamos nosotros (PO, 2026-12-05: «Buena oferta» en las opciones).
   precioAntes?: number;
+  // Hasta cuándo dice la tienda que dura esa oferta («14 dic»), si lo dice y es
+  // pronto (auditoría 2026-12-11, E-06). Si no, es «precio de hoy».
+  ofertaHasta?: string;
 
   presentacion?: string; // "500 g", "Pack x6"… solo para productos envasados
   categoria?: string; // hoja legible: "Arroz Extra y Superior"
@@ -63,3 +66,16 @@ export type ProductoWong = {
 
 // Función de un proveedor de catálogo. Misma firma para FakeWong y WongVTEX.
 export type Proveedor = (ingrediente: string) => Promise<ProductoWong>;
+
+// La tienda publica `PriceValidUntil`. Casi siempre es relleno (2099, o un año
+// desde hoy); solo se cree si cae entre mañana y 45 días. Hora de Lima.
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
+export function ofertaHastaDe(validoHasta: string | undefined, ahora: number): string | undefined {
+  if (!validoHasta) return undefined;
+  const t = Date.parse(validoHasta);
+  if (!Number.isFinite(t)) return undefined;
+  const dias = (t - ahora) / 86_400_000;
+  if (dias < 0.5 || dias > 45) return undefined;
+  const lima = new Date(t - 5 * 3_600_000);
+  return `${lima.getUTCDate()} ${MESES[lima.getUTCMonth()]}`;
+}

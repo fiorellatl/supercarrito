@@ -416,3 +416,76 @@ alter table public.conteos add constraint conteos_paso_check check (paso in (
   'cierre_todo', 'cierre_falto', 'cierre_no_compro',
   'toco_logo'
 ));
+
+-- ---------------------------------------------------------------------------
+-- Auditoría 2026-12-11 (F-02, D-02, G-05). PEGAR ESTE BLOQUE ENTERO.
+-- 1) Dos pasos nuevos: «llegó por un carrito que le pasaron» y «armó la Lista
+--    de la casa al terminar el carrito». Mismo dato de siempre: paso y número al azar.
+alter table public.conteos drop constraint if exists conteos_paso_check;
+alter table public.conteos add constraint conteos_paso_check check (paso in (
+  'abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio',
+  'llego_enlace', 'llego_casa',
+  'anoto_escribio', 'anoto_pego', 'anoto_foto', 'anoto_voz', 'anoto_receta', 'anoto_repitio',
+  'no_encontro',
+  'cierre_todo', 'cierre_falto', 'cierre_no_compro',
+  'toco_logo',
+  'llego_carrito', 'casa_desde_carrito'
+));
+
+-- 2) Freno a las funciones que cualquiera puede llamar sin cuenta. Un tope por
+--    día para todos juntos (no se guarda IP ni nada del celular): si alguien
+--    las llama en bucle, se dejan de guardar filas ese día y la app sigue igual.
+--    Topes muy por encima del uso real (≈50 celulares por día).
+create index if not exists conteos_dia on public.conteos (dia);
+create index if not exists no_encontrados_dia on public.no_encontrados (dia);
+create or replace function public.contar_paso(p_paso text, p_visitante uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from public.conteos
+      where dia = (now() at time zone 'America/Lima')::date) >= 20000 then
+    return;
+  end if;
+  insert into public.conteos (paso, visitante)
+  values (p_paso, p_visitante)
+  on conflict do nothing;
+end;
+$$;
+revoke all on function public.contar_paso(text, uuid) from public;
+grant execute on function public.contar_paso(text, uuid) to anon, authenticated;
+
+create or replace function public.guardar_encuesta(p_respuestas jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from public.encuestas where creada > now() - interval '1 day') >= 300 then
+    return;
+  end if;
+  insert into public.encuestas (respuestas) values (p_respuestas);
+end;
+$$;
+revoke all on function public.guardar_encuesta(jsonb) from public;
+grant execute on function public.guardar_encuesta(jsonb) to anon, authenticated;
+
+create or replace function public.anotar_no_encontrado(p_cadena text, p_texto text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from public.no_encontrados
+      where dia = (now() at time zone 'America/Lima')::date) >= 3000 then
+    return;
+  end if;
+  insert into public.no_encontrados (cadena, texto) values (p_cadena, left(lower(trim(p_texto)), 60));
+end;
+$$;
+revoke all on function public.anotar_no_encontrado(text, text) from public;
+grant execute on function public.anotar_no_encontrado(text, text) to anon, authenticated;

@@ -1,833 +1,867 @@
 {
-  "categoria": "Q",
-  "nombre": "Conteos anónimos y encuesta",
-  "nota": "Siete pasos, a lo más uno por día y por celular; «volvió» = abrió otra vez entre 1 y 14 días después de la primera vez (lib/conteos.ts).",
-  "casos": [
-    {
-      "id": "Q-001",
-      "titulo": "Primera vez: se cuenta «abrió» y nada más",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-09"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-09 abrio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+ "categoria": "Q",
+ "nombre": "Conteos anónimos y encuesta",
+ "nota": "Siete pasos, a lo más uno por día y por celular; «volvió» = abrió otra vez entre 1 y 14 días después de la primera vez (lib/conteos.ts).",
+ "casos": [
+  {
+   "id": "Q-001",
+   "titulo": "Primera vez: se cuenta «abrió» y nada más",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-09"
       ]
-    },
-    {
-      "id": "Q-002",
-      "titulo": "Abrir dos veces el mismo día cuenta una",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-09"
-            ],
-            [
-              "abrio",
-              "2026-12-09"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-09 abrio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-09 abrio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-002",
+   "titulo": "Abrir dos veces el mismo día cuenta una",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-09"
       ],
-      "por_que": "Recargar la página no es otra visita."
-    },
-    {
-      "id": "Q-003",
-      "titulo": "El viaje entero en un día: cada paso una vez",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-09"
-            ],
-            [
-              "anoto",
-              "2026-12-09"
-            ],
-            [
-              "anoto",
-              "2026-12-09"
-            ],
-            [
-              "direccion",
-              "2026-12-09"
-            ],
-            [
-              "precios",
-              "2026-12-09"
-            ],
-            [
-              "precios",
-              "2026-12-09"
-            ],
-            [
-              "comparo",
-              "2026-12-09"
-            ],
-            [
-              "carrito",
-              "2026-12-09"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-09 abrio",
-          "2026-12-09 anoto",
-          "2026-12-09 direccion",
-          "2026-12-09 precios",
-          "2026-12-09 comparo",
-          "2026-12-09 carrito"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+      [
+       "abrio",
+       "2026-12-09"
       ]
-    },
-    {
-      "id": "Q-004",
-      "titulo": "Abre al día siguiente: volvió",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-09"
-            ],
-            [
-              "abrio",
-              "2026-12-10"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-09 abrio",
-          "2026-12-10 abrio",
-          "2026-12-10 volvio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-005",
-      "titulo": "A los 14 días todavía cuenta como volvió",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-01"
-            ],
-            [
-              "abrio",
-              "2026-12-15"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-01 abrio",
-          "2026-12-15 abrio",
-          "2026-12-15 volvio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-006",
-      "titulo": "A los 15 días ya no cuenta como volvió",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-01"
-            ],
-            [
-              "abrio",
-              "2026-12-16"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-01 abrio",
-          "2026-12-16 abrio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-09 abrio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Recargar la página no es otra visita."
+  },
+  {
+   "id": "Q-003",
+   "titulo": "El viaje entero en un día: cada paso una vez",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-09"
       ],
-      "por_que": "La pregunta es si vuelve dentro de dos semanas; después es otra cosa."
-    },
-    {
-      "id": "Q-007",
-      "titulo": "«Volvió» se cuenta una sola vez",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-01"
-            ],
-            [
-              "abrio",
-              "2026-12-02"
-            ],
-            [
-              "abrio",
-              "2026-12-03"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-01 abrio",
-          "2026-12-02 abrio",
-          "2026-12-02 volvio",
-          "2026-12-03 abrio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-008",
-      "titulo": "Fin de año: del 31 al 2 son 2 días",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-31"
-            ],
-            [
-              "abrio",
-              "2027-01-02"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-31 abrio",
-          "2027-01-02 abrio",
-          "2027-01-02 volvio"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-009",
-      "titulo": "Solo abrir otra vez cuenta como volver",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-09"
-            ],
-            [
-              "anoto",
-              "2026-12-10"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-09 abrio",
-          "2026-12-10 anoto"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-010",
-      "titulo": "Encuesta vacía: faltan las dos obligatorias",
-      "entrada": {
-        "funcion": "encuestaFalta",
-        "args": [
-          {}
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "carrito",
-          "facil"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "robustez"
-      ]
-    },
-    {
-      "id": "Q-011",
-      "titulo": "Con las dos obligatorias ya se puede mandar",
-      "entrada": {
-        "funcion": "encuestaFalta",
-        "args": [
-          {
-            "carrito": "Sí, y lo pagué",
-            "facil": "6"
-          }
-        ]
-      },
-      "esperado": {
-        "valor": []
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "robustez"
-      ]
-    },
-    {
-      "id": "Q-012",
-      "titulo": "Solo viajan las preguntas de la encuesta, sin espacios ni vacíos",
-      "entrada": {
-        "funcion": "encuestaViaja",
-        "args": [
-          {
-            "carrito": " No, me quedé antes ",
-            "facil": "3",
-            "confuso": "  ",
-            "correo": "x@y.com"
-          }
-        ]
-      },
-      "esperado": {
-        "valor": {
-          "carrito": "No, me quedé antes",
-          "facil": "3"
-        }
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "robustez"
+      [
+       "anoto",
+       "2026-12-09"
       ],
-      "por_que": "Nada que la pantalla no haya preguntado sale del celular."
-    },
-    {
-      "id": "Q-013",
-      "titulo": "Un texto muy largo se corta en 1000 letras",
-      "entrada": {
-        "funcion": "encuestaViaja",
-        "args": [
-          {
-            "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-          }
-        ]
-      },
-      "esperado": {
-        "valor": {
-          "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        }
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "robustez"
+      [
+       "anoto",
+       "2026-12-09"
+      ],
+      [
+       "direccion",
+       "2026-12-09"
+      ],
+      [
+       "precios",
+       "2026-12-09"
+      ],
+      [
+       "precios",
+       "2026-12-09"
+      ],
+      [
+       "comparo",
+       "2026-12-09"
+      ],
+      [
+       "carrito",
+       "2026-12-09"
       ]
-    },
-    {
-      "id": "Q-014",
-      "titulo": "Leer la encuesta: la fila de prueba no cuenta",
-      "entrada": {
-        "funcion": "encuestaResumen",
-        "args": [
-          [
-            {
-              "creada": "2026-12-05T16:31:07Z",
-              "respuestas": {
-                "carrito": "Sí, y lo pagué",
-                "facil": "7",
-                "nombre_web": "prueba-claude"
-              }
-            }
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": {
-          "total": 0,
-          "carrito": [
-            [
-              "Sí, y lo pagué",
-              0
-            ],
-            [
-              "Sí, pero no lo pagué",
-              0
-            ],
-            [
-              "No, me quedé antes",
-              0
-            ]
-          ],
-          "facil": {
-            "conteo": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "promedio": null
-          },
-          "util": [],
-          "confuso": [],
-          "nombre_web": [],
-          "recomendar": []
-        }
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-09 abrio",
+     "2026-12-09 anoto",
+     "2026-12-09 direccion",
+     "2026-12-09 precios",
+     "2026-12-09 comparo",
+     "2026-12-09 carrito"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-004",
+   "titulo": "Abre al día siguiente: volvió",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-09"
       ],
-      "por_que": "La fila que dejamos al probar no es de una familia: contarla inventa una respuesta."
-    },
-    {
-      "id": "Q-015",
-      "titulo": "Leer la encuesta: ceros a la vista, promedio explicable y el nombre como lo escribieron",
-      "entrada": {
-        "funcion": "encuestaResumen",
-        "args": [
-          [
-            {
-              "creada": "2026-12-07T10:00:00Z",
-              "respuestas": {
-                "carrito": "Sí, y lo pagué",
-                "facil": "6",
-                "nombre_web": "Listaza",
-                "util": "Que pegué la lista de WhatsApp"
-              }
-            },
-            {
-              "creada": "2026-12-08T10:00:00Z",
-              "respuestas": {
-                "carrito": "No, me quedé antes",
-                "facil": "3",
-                "nombre_web": "listaza ",
-                "confuso": "No encontré mi distrito"
-              }
-            },
-            {
-              "creada": "2026-12-09T10:00:00Z",
-              "respuestas": {
-                "carrito": "Sí, y lo pagué",
-                "facil": "5",
-                "nombre_web": "Listasa"
-              }
-            }
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": {
-          "total": 3,
-          "carrito": [
-            [
-              "Sí, y lo pagué",
-              2
-            ],
-            [
-              "Sí, pero no lo pagué",
-              0
-            ],
-            [
-              "No, me quedé antes",
-              1
-            ]
-          ],
-          "facil": {
-            "conteo": [
-              0,
-              0,
-              1,
-              0,
-              1,
-              1,
-              0
-            ],
-            "promedio": 4.7
-          },
-          "util": [
-            "2026-12-07T10:00:00Z Que pegué la lista de WhatsApp"
-          ],
-          "confuso": [
-            "2026-12-08T10:00:00Z No encontré mi distrito"
-          ],
-          "nombre_web": [
-            [
-              "listaza",
-              2
-            ],
-            [
-              "Listasa",
-              1
-            ]
-          ],
-          "recomendar": []
-        }
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ],
-      "por_que": "Una opción que nadie eligió también es dato; «Listasa» no se junta con «Listaza» porque cómo lo escriben es lo que mide la prueba del nombre."
-    },
-    {
-      "id": "Q-016",
-      "titulo": "Solo se cuenta en la web publicada",
-      "entrada": {
-        "funcion": "seCuenta",
-        "args": [
-          "listaza.netlify.app",
-          false
-        ]
-      },
-      "esperado": {
-        "valor": true
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ],
-      "por_que": "Contar es para personas reales en la web de verdad."
-    },
-    {
-      "id": "Q-017",
-      "titulo": "Una vista previa de un PR no se cuenta",
-      "entrada": {
-        "funcion": "seCuenta",
-        "args": [
-          "deploy-preview-70--listaza.netlify.app",
-          false
-        ]
-      },
-      "esperado": {
-        "valor": false
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ],
-      "por_que": "Del 5 al 8 dic, 49 de 53 «celulares» solo abrieron: eran vistas previas y capturas."
-    },
-    {
-      "id": "Q-018",
-      "titulo": "Un navegador automático no se cuenta, ni en la web publicada",
-      "entrada": {
-        "funcion": "seCuenta",
-        "args": [
-          "listaza.netlify.app",
-          true
-        ]
-      },
-      "esperado": {
-        "valor": false
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ],
-      "por_que": "Las capturas y los robots no son familias."
-    },
-    {
-      "id": "Q-019",
-      "titulo": "En local no se cuenta",
-      "entrada": {
-        "funcion": "seCuenta",
-        "args": [
-          "localhost",
-          false
-        ]
-      },
-      "esperado": {
-        "valor": false
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+      [
+       "abrio",
+       "2026-12-10"
       ]
-    },
-    {
-      "id": "Q-020",
-      "titulo": "«No lo encontré» viaja en minúsculas y sin espacios de más",
-      "entrada": {
-        "funcion": "noEncontradoViaja",
-        "args": [
-          "  Hotdog   Otto Kunz "
-        ]
-      },
-      "esperado": {
-        "valor": "hotdog otto kunz"
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-021",
-      "titulo": "Un teléfono o un correo pegado no viaja",
-      "entrada": {
-        "funcion": "noEncontradoViaja",
-        "args": [
-          "llamar a 987 654 321 o a ana@gmail.com"
-        ]
-      },
-      "esperado": {
-        "valor": "llamar a o a"
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-09 abrio",
+     "2026-12-10 abrio",
+     "2026-12-10 volvio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-005",
+   "titulo": "A los 14 días todavía cuenta como volvió",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-01"
       ],
-      "por_que": "Lo que se guarda no debe poder decir quién lo escribió."
-    },
-    {
-      "id": "Q-022",
-      "titulo": "«No lo encontré» viaja recortado a 60 letras",
-      "entrada": {
-        "funcion": "noEncontradoViaja",
-        "args": [
-          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        ]
-      },
-      "esperado": {
-        "valor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+      [
+       "abrio",
+       "2026-12-15"
       ]
-    },
-    {
-      "id": "Q-023",
-      "titulo": "Lo dictado se cuenta como voz",
-      "entrada": {
-        "funcion": "pasoDeOrigen",
-        "args": [
-          "dictada"
-        ]
-      },
-      "esperado": {
-        "valor": "anoto_voz"
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-024",
-      "titulo": "Lo pegado de WhatsApp se cuenta como pegado",
-      "entrada": {
-        "funcion": "pasoDeOrigen",
-        "args": [
-          "pegada"
-        ]
-      },
-      "esperado": {
-        "valor": "anoto_pego"
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
-      ]
-    },
-    {
-      "id": "Q-025",
-      "titulo": "El embudo dice cuántos de cada 100 llegan y el detalle de cada etapa",
-      "entrada": {
-        "funcion": "embudo",
-        "args": [
-          {
-            "abrio": 40,
-            "llego_enlace": 5,
-            "anoto": 20,
-            "anoto_pego": 12,
-            "anoto_voz": 3,
-            "direccion": 15,
-            "precios": 12,
-            "no_encontro": 4,
-            "comparo": 8,
-            "carrito": 4,
-            "cierre_todo": 2,
-            "cierre_falto": 1,
-            "volvio": 3
-          }
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "abrio | 40 | 100 | por una lista que le pasaron 5",
-          "anoto | 20 | 50 | pegó un WhatsApp 12 · dictó 3",
-          "direccion | 15 | 38 | ",
-          "precios | 12 | 30 | le salió «no lo encontré» 4",
-          "comparo | 8 | 20 | ",
-          "carrito | 4 | 10 | ",
-          "cierre_todo | 3 | 8 | llegó todo 2 · faltó algo 1",
-          "volvio | 3 | 8 | ",
-          "toco_logo | 0 | 0 | "
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-01 abrio",
+     "2026-12-15 abrio",
+     "2026-12-15 volvio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-006",
+   "titulo": "A los 15 días ya no cuenta como volvió",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-01"
       ],
-      "por_que": "Cada número se explica: personas y de cada 100 que abrieron."
-    },
-    {
-      "id": "Q-026",
-      "titulo": "Sin nadie que abrió, el embudo no inventa porcentajes",
-      "entrada": {
-        "funcion": "embudo",
-        "args": [
-          {}
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "abrio | 0 |  | ",
-          "anoto | 0 |  | ",
-          "direccion | 0 |  | ",
-          "precios | 0 |  | ",
-          "comparo | 0 |  | ",
-          "carrito | 0 |  | ",
-          "cierre_todo | 0 |  | ",
-          "volvio | 0 |  | ",
-          "toco_logo | 0 |  | "
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+      [
+       "abrio",
+       "2026-12-16"
       ]
-    },
-    {
-      "id": "Q-027",
-      "titulo": "Tocar el logo se cuenta una vez por día, como los demás pasos",
-      "entrada": {
-        "funcion": "conteos",
-        "args": [
-          [
-            [
-              "abrio",
-              "2026-12-11"
-            ],
-            [
-              "toco_logo",
-              "2026-12-11"
-            ],
-            [
-              "toco_logo",
-              "2026-12-11"
-            ],
-            [
-              "toco_logo",
-              "2026-12-12"
-            ]
-          ]
-        ]
-      },
-      "esperado": {
-        "valor": [
-          "2026-12-11 abrio",
-          "2026-12-11 toco_logo",
-          "2026-12-12 toco_logo"
-        ]
-      },
-      "capa": "funciones",
-      "alcance": "hoy",
-      "dimensiones": [
-        "contexto"
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-01 abrio",
+     "2026-12-16 abrio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "La pregunta es si vuelve dentro de dos semanas; después es otra cosa."
+  },
+  {
+   "id": "Q-007",
+   "titulo": "«Volvió» se cuenta una sola vez",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-01"
       ],
-      "por_que": "Saber si la gente busca el inicio o le basta la barra (PO, 2026-12-11)."
+      [
+       "abrio",
+       "2026-12-02"
+      ],
+      [
+       "abrio",
+       "2026-12-03"
+      ]
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-01 abrio",
+     "2026-12-02 abrio",
+     "2026-12-02 volvio",
+     "2026-12-03 abrio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-008",
+   "titulo": "Fin de año: del 31 al 2 son 2 días",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-31"
+      ],
+      [
+       "abrio",
+       "2027-01-02"
+      ]
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-31 abrio",
+     "2027-01-02 abrio",
+     "2027-01-02 volvio"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-009",
+   "titulo": "Solo abrir otra vez cuenta como volver",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-09"
+      ],
+      [
+       "anoto",
+       "2026-12-10"
+      ]
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-09 abrio",
+     "2026-12-10 anoto"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-010",
+   "titulo": "Encuesta vacía: faltan las dos obligatorias",
+   "entrada": {
+    "funcion": "encuestaFalta",
+    "args": [
+     {}
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "carrito",
+     "facil"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ]
+  },
+  {
+   "id": "Q-011",
+   "titulo": "Con las dos obligatorias ya se puede mandar",
+   "entrada": {
+    "funcion": "encuestaFalta",
+    "args": [
+     {
+      "carrito": "Sí, y lo pagué",
+      "facil": "6"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": []
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ]
+  },
+  {
+   "id": "Q-012",
+   "titulo": "Solo viajan las preguntas de la encuesta, sin espacios ni vacíos",
+   "entrada": {
+    "funcion": "encuestaViaja",
+    "args": [
+     {
+      "carrito": " No, me quedé antes ",
+      "facil": "3",
+      "confuso": "  ",
+      "correo": "x@y.com"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "carrito": "No, me quedé antes",
+     "facil": "3"
     }
-  ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ],
+   "por_que": "Nada que la pantalla no haya preguntado sale del celular."
+  },
+  {
+   "id": "Q-013",
+   "titulo": "Un texto muy largo se corta en 1000 letras",
+   "entrada": {
+    "funcion": "encuestaViaja",
+    "args": [
+     {
+      "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "confuso": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "robustez"
+   ]
+  },
+  {
+   "id": "Q-014",
+   "titulo": "Leer la encuesta: la fila de prueba no cuenta",
+   "entrada": {
+    "funcion": "encuestaResumen",
+    "args": [
+     [
+      {
+       "creada": "2026-12-05T16:31:07Z",
+       "respuestas": {
+        "carrito": "Sí, y lo pagué",
+        "facil": "7",
+        "nombre_web": "prueba-claude"
+       }
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "total": 0,
+     "carrito": [
+      [
+       "Sí, y lo pagué",
+       0
+      ],
+      [
+       "Sí, pero no lo pagué",
+       0
+      ],
+      [
+       "No, me quedé antes",
+       0
+      ]
+     ],
+     "facil": {
+      "conteo": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "promedio": null
+     },
+     "util": [],
+     "confuso": [],
+     "nombre_web": [],
+     "recomendar": []
+    }
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "La fila que dejamos al probar no es de una familia: contarla inventa una respuesta."
+  },
+  {
+   "id": "Q-015",
+   "titulo": "Leer la encuesta: ceros a la vista, promedio explicable y el nombre como lo escribieron",
+   "entrada": {
+    "funcion": "encuestaResumen",
+    "args": [
+     [
+      {
+       "creada": "2026-12-07T10:00:00Z",
+       "respuestas": {
+        "carrito": "Sí, y lo pagué",
+        "facil": "6",
+        "nombre_web": "Listaza",
+        "util": "Que pegué la lista de WhatsApp"
+       }
+      },
+      {
+       "creada": "2026-12-08T10:00:00Z",
+       "respuestas": {
+        "carrito": "No, me quedé antes",
+        "facil": "3",
+        "nombre_web": "listaza ",
+        "confuso": "No encontré mi distrito"
+       }
+      },
+      {
+       "creada": "2026-12-09T10:00:00Z",
+       "respuestas": {
+        "carrito": "Sí, y lo pagué",
+        "facil": "5",
+        "nombre_web": "Listasa"
+       }
+      }
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": {
+     "total": 3,
+     "carrito": [
+      [
+       "Sí, y lo pagué",
+       2
+      ],
+      [
+       "Sí, pero no lo pagué",
+       0
+      ],
+      [
+       "No, me quedé antes",
+       1
+      ]
+     ],
+     "facil": {
+      "conteo": [
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      "promedio": 4.7
+     },
+     "util": [
+      "2026-12-07T10:00:00Z Que pegué la lista de WhatsApp"
+     ],
+     "confuso": [
+      "2026-12-08T10:00:00Z No encontré mi distrito"
+     ],
+     "nombre_web": [
+      [
+       "listaza",
+       2
+      ],
+      [
+       "Listasa",
+       1
+      ]
+     ],
+     "recomendar": []
+    }
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Una opción que nadie eligió también es dato; «Listasa» no se junta con «Listaza» porque cómo lo escriben es lo que mide la prueba del nombre."
+  },
+  {
+   "id": "Q-016",
+   "titulo": "Solo se cuenta en la web publicada",
+   "entrada": {
+    "funcion": "seCuenta",
+    "args": [
+     "listaza.netlify.app",
+     false
+    ]
+   },
+   "esperado": {
+    "valor": true
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Contar es para personas reales en la web de verdad."
+  },
+  {
+   "id": "Q-017",
+   "titulo": "Una vista previa de un PR no se cuenta",
+   "entrada": {
+    "funcion": "seCuenta",
+    "args": [
+     "deploy-preview-70--listaza.netlify.app",
+     false
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Del 5 al 8 dic, 49 de 53 «celulares» solo abrieron: eran vistas previas y capturas."
+  },
+  {
+   "id": "Q-018",
+   "titulo": "Un navegador automático no se cuenta, ni en la web publicada",
+   "entrada": {
+    "funcion": "seCuenta",
+    "args": [
+     "listaza.netlify.app",
+     true
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Las capturas y los robots no son familias."
+  },
+  {
+   "id": "Q-019",
+   "titulo": "En local no se cuenta",
+   "entrada": {
+    "funcion": "seCuenta",
+    "args": [
+     "localhost",
+     false
+    ]
+   },
+   "esperado": {
+    "valor": false
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-020",
+   "titulo": "«No lo encontré» viaja en minúsculas y sin espacios de más",
+   "entrada": {
+    "funcion": "noEncontradoViaja",
+    "args": [
+     "  Hotdog   Otto Kunz "
+    ]
+   },
+   "esperado": {
+    "valor": "hotdog otto kunz"
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-021",
+   "titulo": "Un teléfono o un correo pegado no viaja",
+   "entrada": {
+    "funcion": "noEncontradoViaja",
+    "args": [
+     "llamar a 987 654 321 o a ana@gmail.com"
+    ]
+   },
+   "esperado": {
+    "valor": "llamar a o a"
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Lo que se guarda no debe poder decir quién lo escribió."
+  },
+  {
+   "id": "Q-022",
+   "titulo": "«No lo encontré» viaja recortado a 60 letras",
+   "entrada": {
+    "funcion": "noEncontradoViaja",
+    "args": [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+   },
+   "esperado": {
+    "valor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-023",
+   "titulo": "Lo dictado se cuenta como voz",
+   "entrada": {
+    "funcion": "pasoDeOrigen",
+    "args": [
+     "dictada"
+    ]
+   },
+   "esperado": {
+    "valor": "anoto_voz"
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-024",
+   "titulo": "Lo pegado de WhatsApp se cuenta como pegado",
+   "entrada": {
+    "funcion": "pasoDeOrigen",
+    "args": [
+     "pegada"
+    ]
+   },
+   "esperado": {
+    "valor": "anoto_pego"
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-025",
+   "titulo": "El embudo dice cuántos de cada 100 llegan y el detalle de cada etapa",
+   "entrada": {
+    "funcion": "embudo",
+    "args": [
+     {
+      "abrio": 40,
+      "llego_enlace": 5,
+      "anoto": 20,
+      "anoto_pego": 12,
+      "anoto_voz": 3,
+      "direccion": 15,
+      "precios": 12,
+      "no_encontro": 4,
+      "comparo": 8,
+      "carrito": 4,
+      "cierre_todo": 2,
+      "cierre_falto": 1,
+      "volvio": 3
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "abrio | 40 | 100 | por una lista que le pasaron 5",
+     "anoto | 20 | 50 | pegó un WhatsApp 12 · dictó 3",
+     "direccion | 15 | 38 | ",
+     "precios | 12 | 30 | le salió «no lo encontré» 4",
+     "comparo | 8 | 20 | ",
+     "carrito | 4 | 10 | ",
+     "cierre_todo | 3 | 8 | llegó todo 2 · faltó algo 1",
+     "volvio | 3 | 8 | ",
+     "toco_logo | 0 | 0 | "
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Cada número se explica: personas y de cada 100 que abrieron."
+  },
+  {
+   "id": "Q-026",
+   "titulo": "Sin nadie que abrió, el embudo no inventa porcentajes",
+   "entrada": {
+    "funcion": "embudo",
+    "args": [
+     {}
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "abrio | 0 |  | ",
+     "anoto | 0 |  | ",
+     "direccion | 0 |  | ",
+     "precios | 0 |  | ",
+     "comparo | 0 |  | ",
+     "carrito | 0 |  | ",
+     "cierre_todo | 0 |  | ",
+     "volvio | 0 |  | ",
+     "toco_logo | 0 |  | "
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ]
+  },
+  {
+   "id": "Q-027",
+   "titulo": "Tocar el logo se cuenta una vez por día, como los demás pasos",
+   "entrada": {
+    "funcion": "conteos",
+    "args": [
+     [
+      [
+       "abrio",
+       "2026-12-11"
+      ],
+      [
+       "toco_logo",
+       "2026-12-11"
+      ],
+      [
+       "toco_logo",
+       "2026-12-11"
+      ],
+      [
+       "toco_logo",
+       "2026-12-12"
+      ]
+     ]
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "2026-12-11 abrio",
+     "2026-12-11 toco_logo",
+     "2026-12-12 toco_logo"
+    ]
+   },
+   "capa": "funciones",
+   "alcance": "hoy",
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Saber si la gente busca el inicio o le basta la barra (PO, 2026-12-11)."
+  },
+  {
+   "id": "Q-028",
+   "titulo": "El embudo dice cuántos llegaron por un carrito compartido y cuántos armaron la Lista de la casa al terminar",
+   "entrada": {
+    "funcion": "embudo",
+    "args": [
+     {
+      "abrio": 10,
+      "llego_carrito": 2,
+      "carrito": 4,
+      "casa_desde_carrito": 1
+     }
+    ]
+   },
+   "esperado": {
+    "valor": [
+     "abrio | 10 | 100 | por un carrito que le pasaron 2",
+     "anoto | 0 | 0 | ",
+     "direccion | 0 | 0 | ",
+     "precios | 0 | 0 | ",
+     "comparo | 0 | 0 | ",
+     "carrito | 4 | 40 | armó la Lista de la casa al terminar 1",
+     "cierre_todo | 0 | 0 | ",
+     "volvio | 0 | 0 | ",
+     "toco_logo | 0 | 0 | "
+    ]
+   },
+   "dimensiones": [
+    "contexto"
+   ],
+   "por_que": "Auditoría F-02 y D-02: medir si el carrito compartido trae gente y si la invitación a la casa sirve.",
+   "capa": "funciones",
+   "alcance": "hoy"
+  }
+ ]
 }
