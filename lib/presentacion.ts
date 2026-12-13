@@ -135,7 +135,29 @@ export function loQueLaDistingue(nombre: string | undefined, pedido: string, mar
   const conector = /^(de|del|con|en|y|para|la|el|x)$/i;
   while (quedan.length && conector.test(quedan[0])) quedan.shift();
   while (quedan.length && conector.test(quedan[quedan.length - 1])) quedan.pop();
-  const texto = quedan.join(" ").trim();
+  // Sin paréntesis cojos ni «Kg aprox)» suelto (QA-15, 2026-12-11).
+  const texto = equilibrar(quedan.join(" "))
+    .replace(/\b(?:x\s*)?kg\s+aprox\.?/gi, "")
+    .replace(/\(\s*\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
   if (texto.length < 3) return nombre;
   return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+// Quita los paréntesis que quedaron sin pareja al recortar el nombre.
+function equilibrar(t: string): string {
+  let abiertos = 0;
+  const salida: string[] = [];
+  for (const ch of t) {
+    if (ch === "(") abiertos++;
+    if (ch === ")") {
+      if (abiertos === 0) continue;
+      abiertos--;
+    }
+    salida.push(ch);
+  }
+  let r = salida.join("");
+  while (abiertos-- > 0) r = r.replace(/\((?![^(]*\()/, "");
+  return r;
 }

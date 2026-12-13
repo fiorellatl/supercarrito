@@ -40,7 +40,9 @@ export type ItemResuelto = {
   // elige ella (decisión de la PO, 2026-11-27). Mientras tanto no suma, igual que
   // un producto sin cantidad. Al elegir, el perfil lo recuerda para la próxima.
   porElegir?: boolean;
-  recienElegido?: boolean; // la familia lo eligió en esta lista: «lo acabas de elegir»
+  recienElegido?: boolean;
+  // Lo puso Listaza la primera vez, de precio medio, sin preguntar (B-04).
+  propuesto?: boolean; // la familia lo eligió en esta lista: «lo acabas de elegir»
   cantidadPedida?: number;
   unidadPedida?: "kg" | "un" | "l";
   envasePedido?: string; // «una bolsa de pan»: no se cuenta, se pregunta
@@ -151,6 +153,7 @@ export function conLoComprado(it: ItemResuelto, sku: string, cantidad?: number):
     elegido: mismo,
     porPerfil: true,
     porElegir: false,
+    propuesto: false,
     cantidadPedida: undefined,
     unidadPedida: undefined,
     envasePedido: undefined,

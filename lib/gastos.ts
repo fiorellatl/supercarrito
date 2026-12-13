@@ -49,6 +49,10 @@ function limpiar(s: string): string {
 export function familiaDe(ruta: string | undefined): Familia {
   if (!ruta || !ruta.trim()) return SIN_CLASIFICAR;
   const partes = ruta.split("/").filter(Boolean);
+  // Los huevos viven en «Carnes, Aves y Pescados/Aves y Huevos» en algunas
+  // cadenas: para la casa son de la refrigeradora, con los lácteos (QA-13).
+  if (partes.slice(1).some((p) => /\bhuevos?\b/.test(limpiar(p)) && !/\b(pascua|chocolate)\b/.test(limpiar(p))))
+    return { id: "lacteos", nombre: "Lácteos y huevos" };
   for (const texto of [partes[0] ?? "", partes.join(" ")]) {
     const t = limpiar(texto);
     for (const [id, nombre, re] of REGLAS) if (re.test(t)) return { id, nombre };

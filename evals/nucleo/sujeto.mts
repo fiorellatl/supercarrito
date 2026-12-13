@@ -31,7 +31,7 @@ import { convieneCambiar } from "../../lib/conviene.ts";
 import { elegirProveedor } from "../../lib/lector.ts";
 import { cuentaPedido, MAX_LINEAS } from "../../lib/limites.ts";
 import { mapear } from "../../lib/wongvtex.ts";
-import { envasesParaCubrir, otrasMarcasDelMismoTipo, parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
+import { deGamaMedia, envasesParaCubrir, otrasMarcasDelMismoTipo, parentesco, semejanzaOtraMarca } from "../../lib/homologar.ts";
 import { recorrer } from "../../lib/navegacion.ts";
 import { distritoDe, quienDespacha } from "../../lib/ubicacion.ts";
 import { leerPhoton } from "../../lib/direcciones.ts";
@@ -208,6 +208,8 @@ export async function observar(capa: string, entrada: Record<string, unknown>, q
       preciosConTarjeta,
       // ¿Se recomienda otro supermercado? (auditoría 2026-12-11, A-01)
       convieneCambiar: (c) => convieneCambiar(c),
+      // La propuesta por defecto la primera vez (B-04): cuál pone, o null.
+      gamaMedia: (cands) => deGamaMedia(cands)?.nombre ?? null,
       // «Repetir esta compra» (A-02): con el producto comprado, cuál va y si se pregunta.
       repetirYElegir: (item, sku, cantidad) => {
         const r = conLoComprado(item, sku, cantidad ?? undefined);

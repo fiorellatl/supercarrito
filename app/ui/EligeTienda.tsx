@@ -420,7 +420,8 @@ export default function EligeTienda({
   }, [almacenes, tiendas]);
   // Primero el supermercado, que lo elige la familia (PO, 2026-12-05: «le
   // tenemos que dejar decidir dónde quiere comprar»; antes la app proponía un
-  // Wong a 2 km a quien tiene un Plaza Vea a dos cuadras). Nada viene marcado.
+  // Wong a 2 km a quien tiene un Plaza Vea a dos cuadras). Nada viene marcado
+  // (confirmado por la PO el 2026-12-11, B-05 de la auditoría).
   // Después, de ese supermercado, la tienda que él dice que despacha o, si no
   // lo dice, la más cerca; se cambia con un toque.
   const [cadenaElegida, setCadenaElegida] = useState<string | null>(null);

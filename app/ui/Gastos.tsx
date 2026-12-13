@@ -106,7 +106,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
           {soles(mes.total)}
         </div>
         <div style={{ ...lapiz, fontSize: 13, marginTop: 4 }}>
-          {mes.compras} {mes.compras === 1 ? "compra" : "compras"} · {mes.tiendas.join(", ")}
+          {mes.compras} {mes.compras === 1 ? "carrito" : "carritos"} · {mes.tiendas.join(", ")}
         </div>
         {previo && (
           <div style={{ ...lapiz, fontSize: 13, marginTop: 2, fontVariantNumeric: "tabular-nums" }}>
@@ -115,7 +115,7 @@ export default function Gastos({ compras }: { compras: CompraCerrada[] }) {
               // noviembre» a los tres días sería una alarma falsa.
               <>
                 En {previo.mes}: {soles(previo.total)} en {previo.compras}{" "}
-                {previo.compras === 1 ? "compra" : "compras"}
+                {previo.compras === 1 ? "carrito" : "carritos"}
               </>
             ) : (
               <>

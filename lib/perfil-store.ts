@@ -457,3 +457,8 @@ export class MisPreferenciasLocalStorage implements RepositorioMisPreferencias {
 }
 
 export const repositorioMisPreferencias = new MisPreferenciasConCuenta(new MisPreferenciasLocalStorage());
+
+// «Carrito» hasta que se pague (regla del viaje; auditoría 2026-12-11, B-01).
+// Un carrito pasa a ser «compra» solo cuando la familia dice que le llegó.
+export const esCompraConfirmada = (cierre?: CierreDeCompra) => cierre?.llego === "todo" || cierre?.llego === "falto";
+export const comoSeLlama = (cierre?: CierreDeCompra) => (esCompraConfirmada(cierre) ? "compra" : "carrito");

@@ -65,7 +65,7 @@ export default function LineaCarrito({
   estado: EstadoLinea;
   cantidad?: number;
   subtotal?: number;
-  confianza?: { tono: "confirmado" | "sabido" | "pendiente" | "problema"; texto: string };
+  confianza?: { tono: "confirmado" | "sabido" | "pendiente" | "problema"; texto: string; aLaVista?: boolean };
   acciones?: { texto: string; onClick: () => void }[];
   mostrarPara?: boolean;
   atenuada?: boolean; // "dejarlo anotado": sigue a la vista, ya no compra
@@ -273,7 +273,7 @@ export default function LineaCarrito({
           </div>
         )}
 
-        {confianza && !agotado && (abierta || confianza.tono === "pendiente" || confianza.tono === "problema") && (
+        {confianza && !agotado && (abierta || confianza.aLaVista || confianza.tono === "pendiente" || confianza.tono === "problema") && (
           <div style={{ marginTop: 6 }}>
             <Sello tono={confianza.tono}>{confianza.texto}</Sello>
           </div>
