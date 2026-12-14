@@ -32,6 +32,7 @@ import { PRIME_EN_LA_COMPRA, primeEnEnvio, type ConPrime } from "@/lib/prime";
 import { Dice } from "@/app/ui/Elenco";
 import { Circulo, Tachado } from "@/app/ui/Lapiz";
 import { convieneCambiar } from "@/lib/conviene";
+import type { LineaAlla } from "@/lib/comparar";
 
 export const OTRO_DISTRITO = "Otro distrito";
 
@@ -67,6 +68,7 @@ export type EstadoComparar =
       fuera: { nombre: string; motivo: string }[];
       equivalentes: Record<string, ProductoWong>;
       unidadesAlla?: Record<string, number>;
+      porLinea?: Record<string, LineaAlla>; // cada producto como va allá (boletas lado a lado)
     };
 
 // Otra marca del mismo tipo cuando la tuya no está allá (lib/comparar.ts).
@@ -1449,7 +1451,7 @@ export function HojaTottus({
 }
 
 /** «mañana 9–11 am»: si no cabe, parte entre el día y la hora, nunca dentro de la hora. */
-function Llega({ texto }: { texto: string | null | undefined }) {
+export function Llega({ texto }: { texto: string | null | undefined }) {
   if (!texto) return <>—</>;
   const m = texto.match(/^(.*?)\s*(\S+ (?:am|pm))$/);
   if (!m) return <>{texto}</>;

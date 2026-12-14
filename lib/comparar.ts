@@ -102,6 +102,17 @@ export type Comparacion = {
   // Cuántos envases van allá cuando la presentación cambia (3 bolsas de 2 kg
   // por 5 kg). Solo los que no son uno por uno.
   unidadesAlla: Record<string, number>;
+  // Cada producto de tu lista, como va allá (boletas lado a lado, 2026-12-14):
+  // SKU de acá -> lo que se lleva allá y lo que cuesta ESA línea, o por qué no va.
+  porLinea: Record<string, LineaAlla>;
+};
+
+export type LineaAlla = {
+  corto?: string; // lo que va allá, corto: «Arroz Extra Costeño 5 kg»
+  cuantos?: string; // «2» o «1.2 kg»
+  paga?: number; // lo que cuesta esa línea allá
+  cambio?: "otra marca" | "otro producto" | "otro tamaño";
+  falta?: string; // por qué no va, en palabras de la familia
 };
 
 // Lo que la familia contó en Mis preferencias, para elegir la otra marca.
@@ -400,7 +411,41 @@ export async function comparar(
   const plata = (n?: number) => (n == null || !Number.isFinite(n) ? undefined : Math.round(n * 100) / 100);
   const paga = (unit: number | undefined, cuantos: number) => (unit == null ? undefined : plata(unit * cuantos));
 
+  const porLinea: Record<string, LineaAlla> = {};
+  const deOtraMarcaSet = new Set(deOtraMarca.map((l) => l.sku));
+  const similaresSet = new Set(similares.map((l) => l.sku));
+  for (const l of lineas) {
+    const eq = equivalentes.get(l.sku);
+    const motivo = fuera.find((f) => f.nombre === l.nombre)?.motivo;
+    if (!eq || motivo || !comparables.includes(l)) {
+      porLinea[l.sku] = { falta: motivo ?? `no está en ${destino.nombre}` };
+      continue;
+    }
+    const n = alla.get(l.sku);
+    if (esOtroPaso(l)) {
+      const kg = porKiloAlla.get(eq.sku!);
+      porLinea[l.sku] = { corto: eq.nombre ?? nombreCorto(eq), cuantos: formatearCantidad(kilos(l), "kg"), paga: paga(kg, kilos(l)), cambio: "otro tamaño" };
+      continue;
+    }
+    const cuantas = n ?? l.unidades;
+    const mismaMarca =
+      !!l.marca && normal(eq.marca).replace(/\s/g, "") === normal(l.marca).replace(/\s/g, "");
+    porLinea[l.sku] = {
+      corto: eq.nombre ?? nombreCorto(eq),
+      cuantos: alPeso(eq) ? formatearCantidad(kilos(l), "kg") : String(cuantas),
+      paga: alPeso(eq) ? paga(precioAlla.get(eq.sku!), kilos(l)) : paga(precioAlla.get(eq.sku!) ?? eq.precio, cuantas),
+      cambio: deOtraMarcaSet.has(l.sku)
+        ? mismaMarca
+          ? "otro producto"
+          : "otra marca"
+        : similaresSet.has(l.sku)
+          ? "otro tamaño"
+          : undefined,
+    };
+  }
+
   return {
+    porLinea,
     comparados: iguales.length,
     parecidos: similares.map((l) => {
       const eq = equivalentes.get(l.sku)!;

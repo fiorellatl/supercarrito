@@ -1010,3 +1010,52 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 @media (min-width: 560px) { .sc-hoja-ancha { max-width: 640px !important; } }
 @media (min-width: 900px) { .sc-hoja-ancha { max-width: 880px !important; } }
 @media (hover: hover) { .sc-elige-tarjeta:hover { border-color: #141414 !important; } }
+
+/* Las boletas lado a lado (2026-12-14). Cada supermercado es una boleta; los
+   renglones comparten altura entre boletas (subgrid), así cada producto queda
+   a la misma altura y se lee de izquierda a derecha. */
+.sc-boletas { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--fondo, #F2F2EE); padding: 24px 32px 48px; }
+.sc-boletas-cabeza { display: flex; align-items: center; gap: 14px; max-width: 1060px; margin: 0 auto; }
+.sc-boletas-cabeza h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #141414; }
+.sc-boletas-volver { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E2E1DB; background: #fff; color: #141414; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.sc-boletas button:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+.sc-boletas-elegir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 1060px; margin: 16px auto 0; padding-left: 58px; }
+.sc-boletas-chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid #E2E1DB; background: #fff; font: inherit; font-size: 14px; font-weight: 500; color: #141414; cursor: pointer; }
+.sc-boletas-chip[aria-pressed="true"] { background: #141414; border-color: #141414; color: #fff; }
+.sc-boletas-grilla { display: grid; justify-content: center; column-gap: 20px; margin: 24px auto 0; }
+.sc-boleta-col {
+  display: grid; grid-template-rows: subgrid; background: #fff; padding: 16px 18px 30px; min-width: 0;
+  box-shadow: 0 8px 16px -8px rgba(20,20,20,.3);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  font-size: 14px; line-height: 1.35; color: #141414;
+}
+.sc-boleta-col-cab { display: grid; gap: 2px; align-content: start; padding-bottom: 10px; border-bottom: 1.5px dashed #D6D3CB; }
+.sc-boleta-col-cab b { font-size: 16px; font-weight: 700; }
+.sc-boleta-col-cab small { font-size: 12.5px; color: #5F5B55; }
+.sc-boleta-tag { justify-self: start; font-size: 12px; font-weight: 700; color: #fff; background: #141414; border-radius: 999px; padding: 2px 9px; margin-bottom: 4px; }
+.sc-boleta-tag-suave { background: none; color: #5F5B55; padding: 0; font-weight: 500; }
+.sc-boleta-renglon { display: grid; align-content: space-between; gap: 4px; padding: 9px 0; border-bottom: 1px dashed #E2E1DB; min-width: 0; }
+.sc-boleta-nombre { font-size: 14px; overflow-wrap: anywhere; }
+.sc-boleta-nombre em { font-style: normal; font-size: 12.5px; color: #C8321F; font-weight: 500; }
+.sc-boleta-cuenta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; color: #5F5B55; font-variant-numeric: tabular-nums; }
+.sc-boleta-cuenta b { font-size: 14px; font-weight: 600; color: #141414; white-space: nowrap; }
+.sc-boleta-falta .sc-boleta-nombre { color: #6B675F; }
+.sc-boleta-pie { padding-top: 10px; }
+.sc-boleta-suma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; color: #3D3A36; font-variant-numeric: tabular-nums; }
+.sc-boleta-suma b { font-weight: 500; text-align: right; white-space: nowrap; }
+.sc-boleta-raya { grid-column: 1 / -1; border-top: 1.5px solid #141414; margin-top: 4px; }
+.sc-boleta-suma .sc-boleta-total { font-size: 18px; font-weight: 700; color: #141414; padding-top: 2px; }
+.sc-boleta-incompleta { grid-column: 1 / -1; font-size: 13px; color: #5F5B55; line-height: 1.4; }
+@media (max-width: 720px) {
+  .sc-boletas { padding: 14px 12px 40px; }
+  .sc-boletas-cabeza h2 { font-size: 22px; }
+  .sc-boletas-elegir { padding-left: 0; }
+  .sc-boletas-grilla { column-gap: 8px; }
+  .sc-boleta-col { padding: 12px 10px 26px; font-size: 13px; }
+  .sc-boleta-nombre { font-size: 13px; }
+  .sc-boleta-cuenta { flex-wrap: wrap; column-gap: 4px; }
+  .sc-boleta-suma { gap: 3px 6px; font-size: 13px; }
+  .sc-boleta-suma .sc-boleta-total { font-size: 16px; }
+  .sc-boleta-pie .sc-boton, .sc-boleta-pie button { font-size: 14px !important; padding: 10px 8px !important; min-height: 48px !important; }
+}

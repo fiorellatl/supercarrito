@@ -489,3 +489,18 @@ end;
 $$;
 revoke all on function public.anotar_no_encontrado(text, text) from public;
 grant execute on function public.anotar_no_encontrado(text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Boletas lado a lado (2026-12-14). PEGAR ESTE BLOQUE ENTERO.
+-- Un paso nuevo: «abrió las boletas lado a lado». Mismo dato de siempre.
+alter table public.conteos drop constraint if exists conteos_paso_check;
+alter table public.conteos add constraint conteos_paso_check check (paso in (
+  'abrio', 'anoto', 'direccion', 'precios', 'comparo', 'carrito', 'volvio',
+  'llego_enlace', 'llego_casa',
+  'anoto_escribio', 'anoto_pego', 'anoto_foto', 'anoto_voz', 'anoto_receta', 'anoto_repitio',
+  'no_encontro',
+  'cierre_todo', 'cierre_falto', 'cierre_no_compro',
+  'toco_logo',
+  'llego_carrito', 'casa_desde_carrito',
+  'vio_boletas'
+));
