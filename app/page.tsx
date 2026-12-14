@@ -60,6 +60,8 @@ import {
   esCompraConfirmada,
 } from "@/lib/perfil-store";
 import { deGamaMedia } from "@/lib/homologar";
+import Boletas, { estiloEnlace, type CeldaBoleta, type ColumnaBoleta } from "@/app/ui/Boletas";
+import { franja } from "@/app/ui/Revisar";
 import { conLoComprado, nombreDeLinea, otraVez, soloLoNuevo, type ItemResuelto } from "@/lib/carrito";
 import { ahora } from "@/lib/historial";
 import {
@@ -497,6 +499,10 @@ export default function App() {
   const [valoradaPara, setValoradaPara] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [envio, setEnvio] = useState<EstadoEnvio>({ tipo: "sin-distrito" });
+  // Las boletas lado a lado (2026-12-14): se abren desde «Comparado con».
+  const [verBoletas, setVerBoletas] = useState(false);
+  // Mientras se vuelve a comparar (cambió un producto), las boletas de antes siguen a la vista.
+  const boletasPrevias = useRef<ColumnaBoleta[]>([]);
   const [hojaPago, setHojaPago] = useState(false);
   // Una comparación por cada otra cadena, en el orden de lib/cadenas.ts.
   const [comparaciones, setComparaciones] = useState<{ id: string; estado: EstadoComparar }[]>([]);
@@ -741,6 +747,7 @@ export default function App() {
     mirarSugerencia();
   }, [misPrefs, mirarSugerencia]);
   useCapa(prefsAbiertas, () => setPrefsAbiertas(false));
+  useCapa(verBoletas, () => setVerBoletas(false));
   function responderSugerencia(si: boolean) {
     if (!sugerencia) return;
     const { marca } = sugerencia;
@@ -2740,6 +2747,181 @@ export default function App() {
 
   // «Dónde te conviene»: el paso «Revisar y pedir» en el celular y la columna
   // de al lado de Mi lista en la computadora. Una sola pieza para los dos.
+  // «Dónde te conviene» y las boletas lado a lado comparten estas cuentas.
+  // Con el envío de los dos lados, como lo muestra la tarjeta (ahorro
+  // realista): Makro salía «Dónde te conviene» con «+S/ 4.67» porque era
+  // más barato en productos y más caro con su envío (2026-12-06).
+  const conEnvioReal = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
+  const ahorro = (e: EstadoComparar) =>
+    e.tipo === "listo" && comparable(e)
+      ? cuentaConOtra(e.origen, e.destino, conEnvioReal, perfil.pago?.tarjetas).diferencia
+      : ahorroDe(e);
+  const ordenadas = [...comparaciones].sort((x, y) => ahorro(y.estado) - ahorro(x.estado));
+  const conCuenta = ordenadas.filter((c) => comparable(c.estado));
+  // Solo con la lista completa y un ahorro de verdad (A-01, 2026-12-11).
+  const mejor = conCuenta.find((c) => convieneOtra(c.estado, conEnvioReal, perfil.pago?.tarjetas));
+  const filas = conCuenta.filter((c) => c !== mejor);
+  const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
+  // Tottus va en la misma línea cuando no hay nada que mostrar de él.
+  const tottusSinCuenta =
+    tottus.tipo === "sin-respuesta" ||
+    (tottus.tipo === "listo" && (tottus.comparados === 0 || tottus.origen.total == null));
+  const sinComparar = [
+    ...comparaciones
+      .filter((c) => c.estado.tipo === "sin-respuesta" || (c.estado.tipo === "listo" && !comparable(c.estado)))
+      .map((c) => cadenaDe(c.id).nombre),
+    ...(tottusSinCuenta ? ["Tottus"] : []),
+  ];
+  // Las boletas lado a lado (2026-12-14): tu carrito entero y, por cada
+  // supermercado comparado, cada producto como iría allá.
+  const columnasBoletas: ColumnaBoleta[] = (() => {
+    const conLlega = (d?: string, h?: string) => franja(d, h);
+    const enviosDe = (precio: number | undefined, hay: boolean, primeAplica?: boolean) =>
+      conEnvioReal && hay && precio != null ? (precio === 0 || primeAplica ? (primeAplica && precio > 0 ? "gratis con Prime" : "gratis") : soles(precio)) : undefined;
+    const primeTuya = primeEnEnvio(perfil.tienda?.cadena, perfil.pago?.tarjetas, montoEntrega);
+    const envioTuyo = envio.tipo === "listo" ? envio.precio : undefined;
+    const cobroTuyo = conEnvioReal && envioTuyo != null && !primeTuya?.aplica ? envioTuyo : 0;
+    const tuyaCol: ColumnaBoleta = {
+      id: cadenaDe(perfil.tienda?.cadena).id,
+      cadena: tuCadena,
+      tienda: perfil.tienda?.nombre ?? tuCadena,
+      tuya: true,
+      celdas: Object.fromEntries(
+        entrega.viajan
+          .filter((v) => v.sku)
+          .map((v) => [
+            v.sku!,
+            {
+              corto: v.nombre,
+              cuenta: `${formatearCantidad(v.cantidadQueCruza, v.unidad)}${v.precio != null ? ` × ${soles(v.precio)}${etiquetaUnitaria(v.unidad).replace(" c/u", "")}` : ""}`,
+              paga: v.subtotalQueCruza,
+              cambiable: true,
+            },
+          ])
+      ),
+      productos: montoEntrega ?? undefined,
+      envio: enviosDe(envioTuyo, envio.tipo === "listo", primeTuya?.aplica),
+      llega: envio.tipo === "listo" ? conLlega(envio.desde, envio.hasta) : null,
+      total: montoEntrega != null ? Math.round((montoEntrega + cobroTuyo) * 100) / 100 : undefined,
+      conEnvio: conEnvioReal && envio.tipo === "listo",
+      faltan: 0,
+      cambios: 0,
+    };
+    const otrasCols: ColumnaBoleta[] = comparaciones.flatMap((c) => {
+      const e = c.estado;
+      if (e.tipo !== "listo" || !e.porLinea || e.destino.total == null) return [];
+      const { prime } = cuentaConOtra(e.origen, e.destino, conEnvioReal, perfil.pago?.tarjetas);
+      const d = e.destino;
+      const hay = !!d.envio?.hay && d.envio.precio != null;
+      const primeAplica = !!prime(d)?.aplica;
+      const cobro = conEnvioReal && hay && !primeAplica ? d.envio!.precio! : 0;
+      const celdas: Record<string, CeldaBoleta> = Object.fromEntries(
+        entrega.viajan
+          .filter((v) => v.sku)
+          .map((v): [string, CeldaBoleta] => {
+            const x = e.porLinea![v.sku!];
+            const om = e.otrasMarcas?.find((o) => o.sku === v.sku);
+            const opciones = om?.opciones.map((o) => ({ sku: o.sku, nombre: o.nombre, precio: o.precio }));
+            if (!x || x.falta)
+              return [
+                v.sku!,
+                {
+                  corto: v.nombre,
+                  falta: x?.falta ?? "sin comparar",
+                  opciones: x?.sugerencia?.sku ? [{ sku: x.sugerencia.sku, nombre: x.sugerencia.nombre, precio: x.sugerencia.precio }] : undefined,
+                },
+              ];
+            const n = Number(x.cuantos);
+            const cuenta =
+              x.cuantos && Number.isFinite(n) && n > 0 && x.paga != null
+                ? `${n} × ${soles(Math.round((x.paga / n) * 100) / 100)}`
+                : x.cuantos;
+            return [v.sku!, { corto: x.corto ?? v.nombre, cuenta, paga: x.paga, nota: x.cambio, opciones, elegida: om?.sku_alla, noComparable: x.noComparable }];
+          })
+      );
+      const faltan = Object.values(celdas).filter((x) => x.falta).length;
+      return [
+        {
+          id: c.id,
+          cadena: cadenaDe(c.id).nombre,
+          tienda: d.tienda.nombre,
+          celdas,
+          productos: d.total,
+          envio: enviosDe(d.envio?.precio, hay, primeAplica),
+          llega: conLlega(d.envio?.desde, d.envio?.hasta),
+          total: Math.round((d.total! + cobro) * 100) / 100,
+          conEnvio: conEnvioReal && hay,
+          faltan,
+          cambios: Object.values(celdas).filter((x) => x.nota).length,
+          onPedir: () => pedirAlla(d.tienda, e.equivalentes, e.unidadesAlla),
+        },
+      ];
+    });
+    otrasCols.sort((a, b) => a.faltan - b.faltan || (a.total ?? 0) - (b.total ?? 0));
+    return [tuyaCol, ...otrasCols];
+  })();
+  if (comparando === 0 && columnasBoletas.length > 1) boletasPrevias.current = columnasBoletas;
+  const abrirBoletas = () => {
+    contar("vio_boletas");
+    // En la computadora ya están en la página, debajo de tu lista.
+    const aqui = alLado ? document.getElementById("boletas") : null;
+    if (aqui) aqui.scrollIntoView({ behavior: "smooth", block: "start" });
+    else setVerBoletas(true);
+  };
+  // El botón para pedir, con la copia del enlace al lado: en Android la
+  // app se come el enlace y la copia tiene que estar ANTES del salto.
+  const pedir = (variante: "lleno" | "fantasma") =>
+    entrega.url ? (
+      <>
+        <a
+          href={entrega.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            entregar();
+            const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
+            if (web !== entrega.url) {
+              e.preventDefault();
+              window.location.href = web;
+            }
+          }}
+          style={{ textDecoration: "none", display: "block" }}
+        >
+          <Boton variante={variante} style={{ width: "100%" }}>
+            Abrir mi carrito en {tuCadena}
+          </Boton>
+        </a>
+        {/* En Android la app de Wong se come el enlace: la copia es el
+            único camino, y tiene que estar ANTES del salto. */}
+        <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
+          {/* El horario, el pago y la tienda a elegir van en «Ver el detalle»
+              (crítica 2026-12-07). En Android la app se come el enlace: la
+              copia tiene que estar ANTES del salto. */}
+          <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
+            {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
+          </button>
+        </p>
+      </>
+    ) : null;
+  // Las boletas: encima de la pantalla en el celular, debajo de tu lista en la computadora.
+  const boletas = (enLinea: boolean) => (
+    <Boletas
+                actualizando={comparando > 0}
+                renglones={entrega.viajan.filter((v) => v.sku).map((v) => ({ clave: v.sku!, nombre: v.nombre }))}
+                columnas={(comparando > 0 && boletasPrevias.current.length > 1 ? boletasPrevias.current : columnasBoletas).map((c) =>
+                  c.tuya ? { ...c, accion: (lleno: boolean) => pedir(lleno ? "lleno" : "fantasma") } : c
+                )}
+                recomendada={mejor?.id ?? columnasBoletas[0].id}
+                onCambiarTuyo={(sku) => {
+                  const it = (items ?? []).find((i) => i.elegido?.sku === sku);
+                  if (it) setHoja({ tipo: "opciones", ingrediente: it.ingrediente });
+                }}
+                onOtraMarca={(cadena, skuAca, eleccion) => actualizarMisPrefs((p) => elegirOtraMarca(p, cadena, skuAca, eleccion))}
+                hora={horaPrecios ? hora(horaPrecios) : undefined}
+                enLinea={enLinea}
+                onCerrar={enLinea ? undefined : () => volverAtras(() => setVerBoletas(false))}
+              />
+  );
   const conviene = (
     <>
       {/* «Dónde te conviene» (PO, 2026-12-04): la respuesta arriba, con su
@@ -2749,65 +2931,6 @@ export default function App() {
         Dónde te conviene
       </h2>
       {(() => {
-        // Con el envío de los dos lados, como lo muestra la tarjeta (ahorro
-        // realista): Makro salía «Dónde te conviene» con «+S/ 4.67» porque era
-        // más barato en productos y más caro con su envío (2026-12-06).
-        const conEnvioReal = !!perfil.envio?.distrito && perfil.envio.distrito !== OTRO_DISTRITO;
-        const ahorro = (e: EstadoComparar) =>
-          e.tipo === "listo" && comparable(e)
-            ? cuentaConOtra(e.origen, e.destino, conEnvioReal, perfil.pago?.tarjetas).diferencia
-            : ahorroDe(e);
-        const ordenadas = [...comparaciones].sort((x, y) => ahorro(y.estado) - ahorro(x.estado));
-        const conCuenta = ordenadas.filter((c) => comparable(c.estado));
-        // Solo con la lista completa y un ahorro de verdad (A-01, 2026-12-11).
-        const mejor = conCuenta.find((c) => convieneOtra(c.estado, conEnvioReal, perfil.pago?.tarjetas));
-        const filas = conCuenta.filter((c) => c !== mejor);
-        const comparando = comparaciones.filter((c) => c.estado.tipo === "cargando").length;
-        // Tottus va en la misma línea cuando no hay nada que mostrar de él.
-        const tottusSinCuenta =
-          tottus.tipo === "sin-respuesta" ||
-          (tottus.tipo === "listo" && (tottus.comparados === 0 || tottus.origen.total == null));
-        const sinComparar = [
-          ...comparaciones
-            .filter((c) => c.estado.tipo === "sin-respuesta" || (c.estado.tipo === "listo" && !comparable(c.estado)))
-            .map((c) => cadenaDe(c.id).nombre),
-          ...(tottusSinCuenta ? ["Tottus"] : []),
-        ];
-        // El botón para pedir, con la copia del enlace al lado: en Android la
-        // app se come el enlace y la copia tiene que estar ANTES del salto.
-        const pedir = (variante: "lleno" | "fantasma") =>
-          entrega.url ? (
-            <>
-              <a
-                href={entrega.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  entregar();
-                  const web = enlaceSoloWeb(entrega.url!, navigator.userAgent);
-                  if (web !== entrega.url) {
-                    e.preventDefault();
-                    window.location.href = web;
-                  }
-                }}
-                style={{ textDecoration: "none", display: "block" }}
-              >
-                <Boton variante={variante} style={{ width: "100%" }}>
-                  Abrir mi carrito en {tuCadena}
-                </Boton>
-              </a>
-              {/* En Android la app de Wong se come el enlace: la copia es el
-                  único camino, y tiene que estar ANTES del salto. */}
-              <p style={{ ...lapiz, margin: "8px 0 0", textAlign: "center" }}>
-                {/* El horario, el pago y la tienda a elegir van en «Ver el detalle»
-                    (crítica 2026-12-07). En Android la app se come el enlace: la
-                    copia tiene que estar ANTES del salto. */}
-                <button onClick={copiarEnlace} style={{ ...enlaceTexto, minHeight: 32 }}>
-                  {copiado ? "✓ Enlace copiado" : "¿Se abrió la app vacía? Copia el enlace"}
-                </button>
-              </p>
-            </>
-          ) : null;
         const otra = (id: string, estado: EstadoComparar, modo: "destacada" | "fila") => (
           <OtraTienda
             key={id}
@@ -2823,6 +2946,7 @@ export default function App() {
                 if (estado.tipo === "listo")
                   actualizarMisPrefs((p) => elegirOtraMarca(p, cadenaDe(estado.destino.tienda.cadena).id, sku, eleccion));
               }}
+              onLadoALado={columnasBoletas.length > 1 ? abrirBoletas : undefined}
           />
         );
         const tuya = (
@@ -2857,11 +2981,29 @@ export default function App() {
             )}
             {(filas.length > 0 || comparando > 0 || sinComparar.length > 0) && (
               <div style={{ marginTop: 8 }}>
-                <Seccion>Comparado con</Seccion>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+                  <Seccion>Comparado con</Seccion>
+                  {columnasBoletas.length > 1 && (
+                    <button type="button" onClick={abrirBoletas} style={{ ...estiloEnlace, fontSize: 13, padding: "6px 0", minHeight: 36 }}>
+                      {alLado ? "Ver las boletas ↓" : "Ver lado a lado"}
+                    </button>
+                  )}
+                </div>
                 <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "0 16px", overflow: "hidden" }}>
+                  {alLado && columnasBoletas.length > 1 ? (
+                    // En la computadora la comparación son las boletas, debajo de tu lista.
+                    <p style={{ margin: 0, padding: "12px 0", fontSize: 14, color: color.tinta }}>
+                      {(() => {
+                        const ns = columnasBoletas.filter((c) => !c.tuya).map((c) => c.cadena);
+                        return ns.length > 1 ? `${ns.slice(0, -1).join(", ")} y ${ns[ns.length - 1]}` : ns[0];
+                      })()}
+                      : sus boletas están debajo de tu lista, producto por producto.
+                    </p>
+                  ) : (
                   <div style={{ marginTop: -1 }}>{filas.map((c) => otra(c.id, c.estado, "fila"))}</div>
+                  )}
                   {comparando > 0 && (
-                    <p className="sc-pulso" style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length ? `1px solid ${color.renglon}` : 0 }}>
+                    <p className="sc-pulso" style={{ ...lapiz, margin: 0, padding: "12px 0", borderTop: filas.length || (alLado && columnasBoletas.length > 1) ? `1px solid ${color.renglon}` : 0 }}>
                       Comparando con {comparando === 1 ? "otro supermercado" : `${comparando} supermercados`}…
                     </p>
                   )}
@@ -2873,6 +3015,7 @@ export default function App() {
                 </div>
               </div>
             )}
+            {verBoletas && !alLado && (columnasBoletas.length > 1 || boletasPrevias.current.length > 1) && boletas(false)}
             {!tottusSinCuenta && (
             <TottusCard
               estado={tottus}
@@ -3445,6 +3588,20 @@ export default function App() {
             ) : undefined
           }
         />
+      )}
+
+      {/* En la computadora, la comparación son las boletas lado a lado, debajo
+          de tu lista (Fiore, 2026-12-14). */}
+      {ruta === "lista" && alLado && porDecidir.length === 0 && (
+        <section id="boletas" style={{ scrollMarginTop: 16 }}>
+          {columnasBoletas.length > 1 || boletasPrevias.current.length > 1 ? (
+            boletas(true)
+          ) : comparando > 0 ? (
+            <p className="sc-pulso" style={{ ...lapiz, padding: "32px 0" }}>
+              Armando las boletas de {comparando === 1 ? "otro supermercado" : `${comparando} supermercados`}…
+            </p>
+          ) : null}
+        </section>
       )}
 
       {/* Paso 3. NO es un checkout: es el traspaso. Aquí se enseña qué cruza y

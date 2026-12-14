@@ -37,6 +37,7 @@ export const PASOS = [
   // Auditoría 2026-12-11 (F-02, D-02): ¿el carrito compartido trae gente?
   // ¿la invitación a la Lista de la casa después del primer carrito sirve?
   "llego_carrito", "casa_desde_carrito",
+  "vio_boletas", // abrió las boletas lado a lado (2026-12-14)
 ] as const;
 export type Paso = (typeof PASOS)[number];
 
@@ -206,7 +207,7 @@ const ETAPAS: { paso: Paso; texto: string; detalle?: [Paso, string][] }[] = [
   },
   { paso: "direccion", texto: "Dio su dirección" },
   { paso: "precios", texto: "Vio precios", detalle: [["no_encontro", "le salió «no lo encontré»"]] },
-  { paso: "comparo", texto: "Comparó supermercados" },
+  { paso: "comparo", texto: "Comparó supermercados", detalle: [["vio_boletas", "vio las boletas lado a lado"]] },
   { paso: "carrito", texto: "Abrió su carrito en el supermercado", detalle: [["casa_desde_carrito", "armó la Lista de la casa al terminar"]] },
   {
     paso: "cierre_todo",

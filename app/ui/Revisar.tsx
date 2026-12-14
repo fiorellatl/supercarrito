@@ -32,6 +32,7 @@ import { PRIME_EN_LA_COMPRA, primeEnEnvio, type ConPrime } from "@/lib/prime";
 import { Dice } from "@/app/ui/Elenco";
 import { Circulo, Tachado } from "@/app/ui/Lapiz";
 import { convieneCambiar } from "@/lib/conviene";
+import type { LineaAlla, Sugerencia } from "@/lib/comparar";
 
 export const OTRO_DISTRITO = "Otro distrito";
 
@@ -64,9 +65,10 @@ export type EstadoComparar =
       otrasMarcas?: OtraMarca[];
       origen: Lado;
       destino: Lado;
-      fuera: { nombre: string; motivo: string }[];
+      fuera: { nombre: string; motivo: string; sugerencia?: Sugerencia }[];
       equivalentes: Record<string, ProductoWong>;
       unidadesAlla?: Record<string, number>;
+      porLinea?: Record<string, LineaAlla>; // cada producto como va allá (boletas lado a lado)
     };
 
 // Otra marca del mismo tipo cuando la tuya no está allá (lib/comparar.ts).
@@ -487,6 +489,8 @@ export function cuentaConOtra(origen: Lado, destino: Lado, conDistrito: boolean,
 // «Dónde te conviene», la fila y la barra de Mi lista.
 export function convieneOtra(e: EstadoComparar, conDistrito: boolean, tarjetas?: string[]): boolean {
   if (e.tipo !== "listo" || !comparable(e)) return false;
+  // Con un producto de otro tamaño que no se compara, no es la misma compra (2026-12-14).
+  if (Object.values(e.porLinea ?? {}).some((x) => x.noComparable)) return false;
   const cubiertos = e.comparados + (e.parecidos?.length ?? 0) + (e.otrasMarcas?.length ?? 0);
   const { total, diferencia } = cuentaConOtra(e.origen, e.destino, conDistrito, tarjetas);
   return convieneCambiar({ cubiertos, todos: cubiertos + e.fuera.length, diferencia, totalAca: total(e.origen) });
@@ -501,8 +505,10 @@ export function OtraTienda({
   tarjetas,
   onPedirAlla,
   onOtraMarca,
+  onLadoALado,
   modo = "fila",
 }: {
+  onLadoALado?: () => void; // abre las boletas lado a lado (2026-12-14)
   // «destacada»: la que te conviene, arriba y con su botón. «fila»: una línea
   // con el total y la diferencia; se abre para ver la cuenta (2026-12-04).
   modo?: "destacada" | "fila";
@@ -579,6 +585,12 @@ export function OtraTienda({
         fuera.map((f) => (
           <p key={f.nombre} style={{ ...lapiz, margin: "2px 0" }}>
             {f.nombre} · {f.motivo}
+            {f.sugerencia && (
+              <span style={{ display: "block", color: color.tinta }}>
+                Allá hay {f.sugerencia.nombre}
+                {f.sugerencia.precio != null ? ` a ${soles(f.sugerencia.precio)}` : ""}
+              </span>
+            )}
           </p>
         ))}
       {masBarata && verFuera && (
@@ -926,6 +938,13 @@ export function OtraTienda({
             Pedir en {otra}
           </Boton>
         </div>
+        {onLadoALado && (
+          <div style={{ marginTop: 8, textAlign: "center" }}>
+            <Boton variante="suave" chico onClick={onLadoALado}>
+              Ver las boletas lado a lado
+            </Boton>
+          </div>
+        )}
       </div>
     );
 
@@ -965,13 +984,18 @@ export function OtraTienda({
         <div style={{ paddingBottom: 12 }}>
           {cuenta}
           {sinComparar}
-          {(masBarata || faltanAlla > 0) && (
-            <div style={{ marginTop: 10 }}>
+          <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {onLadoALado && (
+              <Boton variante="fantasma" chico onClick={onLadoALado}>
+                Ver lado a lado
+              </Boton>
+            )}
+            {(masBarata || faltanAlla > 0) && (
               <Boton variante="fantasma" chico onClick={pedir}>
                 {faltanAlla > 0 ? `Pedir en ${otra} sin ${faltanAlla === 1 ? "1 producto" : `${faltanAlla} productos`}` : `Pedir en ${otra}`}
               </Boton>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -1253,8 +1277,8 @@ export function TottusCard({
     return (
       <div style={{ ...tarjeta(false), display: "flex", gap: 10, alignItems: "center" }}>
         <Punto on={false} />
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
-        <span style={{ ...lapiz, fontSize: 13 }}>no tiene {fuera.length} · solo para comparar</span>
+        <span style={{ flex: "1 0 auto", fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
+        <span style={{ ...lapiz, fontSize: 13, textAlign: "right" }}>no tiene {fuera.length} · solo para comparar</span>
       </div>
     );
 
@@ -1449,7 +1473,7 @@ export function HojaTottus({
 }
 
 /** «mañana 9–11 am»: si no cabe, parte entre el día y la hora, nunca dentro de la hora. */
-function Llega({ texto }: { texto: string | null | undefined }) {
+export function Llega({ texto }: { texto: string | null | undefined }) {
   if (!texto) return <>—</>;
   const m = texto.match(/^(.*?)\s*(\S+ (?:am|pm))$/);
   if (!m) return <>{texto}</>;

@@ -29,6 +29,8 @@ import { buscarEnWongVtex, mapear, type VtexProduct } from "@/lib/wongvtex";
 import {
   consultaDeTipo,
   consultaPara,
+  delMismoTipo,
+  mismoConOtraEtiqueta,
   consultasMasCortas,
   envasesParaCubrir,
   frescoSinMarca,
@@ -96,12 +98,30 @@ export type Comparacion = {
   origen: LadoComparado;
   destino: LadoComparado;
   // Lo que no entra en la suma, con el porqué en palabras de la familia.
-  fuera: { nombre: string; motivo: string }[];
+  fuera: { nombre: string; motivo: string; sugerencia?: Sugerencia }[];
   // SKU de origen -> el mismo producto en la otra cadena, para «Pedir en Metro».
   equivalentes: Record<string, ProductoWong>;
   // Cuántos envases van allá cuando la presentación cambia (3 bolsas de 2 kg
   // por 5 kg). Solo los que no son uno por uno.
   unidadesAlla: Record<string, number>;
+  // Cada producto de tu lista, como va allá (boletas lado a lado, 2026-12-14):
+  // SKU de acá -> lo que se lleva allá y lo que cuesta ESA línea, o por qué no va.
+  porLinea: Record<string, LineaAlla>;
+};
+
+// Lo más cercano allá cuando no hay nada que se pueda sumar (2026-12-14).
+export type Sugerencia = { nombre: string; precio?: number; sku?: string };
+
+export type LineaAlla = {
+  sugerencia?: Sugerencia; // se ofrece, no se suma
+  corto?: string; // lo que va allá, corto: «Arroz Extra Costeño 5 kg»
+  cuantos?: string; // «2» o «1.2 kg»
+  paga?: number; // lo que cuesta esa línea allá
+  cambio?: "otra marca" | "otro producto" | "otro tamaño";
+  // Elegido por la familia aunque el tamaño no se compare (10 unidades contra
+  // 250 g): va en la cuenta de allá, pero ese total ya no es la misma compra.
+  noComparable?: boolean;
+  falta?: string; // por qué no va, en palabras de la familia
 };
 
 // Lo que la familia contó en Mis preferencias, para elegir la otra marca.
@@ -137,6 +157,7 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[], prefs: M
   const porSku = new Map<string, ProductoWong>();
   const parecidos = new Set<string>();
   const otras = new Map<string, ProductoWong[]>(); // sku de acá → opciones de otra marca, la elegida primero
+  const sugeridos = new Map<string, ProductoWong>(); // sku de acá → lo más cercano, que no entra en la cuenta
   const elegidaAntes = (sku: string) => prefs.otraMarca?.[`${cadena.id}:${sku}`];
   const conItem = (p: VtexProduct, encaja: (it: { itemId?: string; ean?: string }) => boolean) => {
     const item = p.items?.find(encaja);
@@ -186,7 +207,8 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[], prefs: M
           candidatos.push(...[r, ...(r.alternativas ?? [])].filter((c) => c.encontrado));
           const igual =
             candidatos.find((c) => mismoNombre(c.nombre, l.nombre)) ??
-            candidatos.find((c) => parentesco(l, c) === "mismo");
+            candidatos.find((c) => parentesco(l, c) === "mismo") ??
+            candidatos.find((c) => c.disponible !== false && mismoConOtraEtiqueta(l, c));
           if (igual) {
             porSku.set(l.sku, { ...igual, alternativas: undefined });
             return;
@@ -230,14 +252,20 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[], prefs: M
             .sort((a, b) => b.s - a.s)
             .map(({ x }) => x);
         if (yaDijo) {
-          // La que la familia eligió con «Cambiar», si allá sigue.
-          const suya = opciones.find((x) => x.sku === yaDijo);
+          // La que la familia eligió con «Cambiar», si allá sigue. También la
+          // que se le ofreció fuera de la cuenta (otro tamaño que no se compara):
+          // si la eligió, va, y se cuenta como lo que es.
+          const suya = opciones.find((x) => x.sku === yaDijo) ?? candidatos.find((x) => x.sku === yaDijo && x.disponible !== false);
           if (suya) opciones = [suya, ...opciones.filter((x) => x !== suya)];
         }
         if (opciones[0]) {
           porSku.set(l.sku, { ...opciones[0], alternativas: undefined });
           otras.set(l.sku, opciones.slice(0, 6));
+          return;
         }
+        // Nada que se pueda sumar: lo más cercano se ofrece igual, fuera de la cuenta.
+        const cerca = candidatos.find((x) => x.disponible !== false && x.precio != null && !c.excluir(x) && delMismoTipo(l, x));
+        if (cerca) sugeridos.set(l.sku, cerca);
       } catch {
         // Si la otra cadena no contesta para este, queda fuera y se dice que
         // no contestó: no es lo mismo que no tenerlo.
@@ -246,7 +274,7 @@ async function equivalentesEn(cadena: Cadena, lineas: LineaAComparar[], prefs: M
     },
     A_LA_VEZ
   );
-  return { porSku, parecidos, otras, sinRespuesta };
+  return { porSku, parecidos, otras, sinRespuesta, sugeridos };
 }
 
 const A_LA_VEZ = 6;
@@ -292,7 +320,7 @@ export async function comparar(
   const cercanas = [...tiendasDestino].sort((a, b) => distancia(a, ref) - distancia(b, ref)).slice(0, 3);
   let tiendaDestino = cercanas[0];
 
-  const { porSku: equivalentes, parecidos, otras, sinRespuesta } = await equivalentesEn(destino, lineas, prefs);
+  const { porSku: equivalentes, parecidos, otras, sinRespuesta, sugeridos } = await equivalentesEn(destino, lineas, prefs);
 
   // Cuántos envases van allá: uno por uno si es el mismo tamaño; si cambia la
   // presentación, los que cubren lo que se lleva (PO, 2026-12-06).
@@ -333,13 +361,18 @@ export async function comparar(
   const comparables: LineaAComparar[] = [];
   for (const l of lineas) {
     const eq = equivalentes.get(l.sku);
-    if (!eq)
+    if (!eq) {
+      const sug = sugeridos.get(l.sku);
       fuera.push({
         nombre: l.nombre,
         motivo: sinRespuesta.has(l.sku)
           ? `${destino.nombre} no contestó a tiempo`
-          : `no está en ${destino.nombre}, ni otra marca del mismo tipo`,
+          : sug
+            ? `no está en ${destino.nombre}; lo más cercano no se puede comparar`
+            : `no está en ${destino.nombre}, ni otra marca del mismo tipo`,
+        ...(sug ? { sugerencia: { nombre: sug.nombre ?? "", precio: sug.precio, sku: sug.sku } } : {}),
       });
+    }
     else if ((eq.cantidadMinima ?? 1) !== (l.cantidadMinima ?? 1) && !(alPeso(l) && alPeso(eq)))
       fuera.push({ nombre: l.nombre, motivo: `${destino.nombre} lo vende en otra medida` });
     else if (alla.get(l.sku) === 0)
@@ -400,7 +433,47 @@ export async function comparar(
   const plata = (n?: number) => (n == null || !Number.isFinite(n) ? undefined : Math.round(n * 100) / 100);
   const paga = (unit: number | undefined, cuantos: number) => (unit == null ? undefined : plata(unit * cuantos));
 
+  const porLinea: Record<string, LineaAlla> = {};
+  const deOtraMarcaSet = new Set(deOtraMarca.map((l) => l.sku));
+  const similaresSet = new Set(similares.map((l) => l.sku));
+  for (const l of lineas) {
+    const eq = equivalentes.get(l.sku);
+    const f = fuera.find((x) => x.nombre === l.nombre);
+    if (!eq || f || !comparables.includes(l)) {
+      porLinea[l.sku] = { falta: f?.motivo ?? `no está en ${destino.nombre}`, sugerencia: f?.sugerencia };
+      continue;
+    }
+    const n = alla.get(l.sku);
+    if (esOtroPaso(l)) {
+      const kg = porKiloAlla.get(eq.sku!);
+      porLinea[l.sku] = { corto: eq.nombre ?? nombreCorto(eq), cuantos: formatearCantidad(kilos(l), "kg"), paga: paga(kg, kilos(l)), cambio: "otro tamaño" };
+      continue;
+    }
+    const cuantas = n ?? l.unidades;
+    const mismaMarca =
+      !!l.marca && normal(eq.marca).replace(/\s/g, "") === normal(l.marca).replace(/\s/g, "");
+    const ta = tamanoTotal(l.nombre);
+    const tb = tamanoTotal(eq.nombre ?? "");
+    const noComparable = deOtraMarcaSet.has(l.sku) && (!ta || !tb || ta.unidad !== tb.unidad);
+    porLinea[l.sku] = {
+      noComparable: noComparable || undefined,
+      corto: eq.nombre ?? nombreCorto(eq),
+      cuantos: alPeso(eq) ? formatearCantidad(kilos(l), "kg") : String(cuantas),
+      paga: alPeso(eq) ? paga(precioAlla.get(eq.sku!), kilos(l)) : paga(precioAlla.get(eq.sku!) ?? eq.precio, cuantas),
+      cambio: noComparable
+        ? "otro tamaño"
+        : deOtraMarcaSet.has(l.sku)
+        ? mismaMarca
+          ? "otro producto"
+          : "otra marca"
+        : similaresSet.has(l.sku)
+          ? "otro tamaño"
+          : undefined,
+    };
+  }
+
   return {
+    porLinea,
     comparados: iguales.length,
     parecidos: similares.map((l) => {
       const eq = equivalentes.get(l.sku)!;

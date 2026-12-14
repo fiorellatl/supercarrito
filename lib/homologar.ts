@@ -432,3 +432,37 @@ export function deGamaMedia<T extends Candidato & { nombre?: string; encontrado?
   const maximo = precios[precios.length - 1];
   return misma.find((x) => Math.abs(x.m.precio - mediana) <= mediana * 0.15 && x.m.precio < maximo)?.c;
 }
+
+/**
+ * El mismo producto aunque cada cadena le ponga otra marca (2026-12-14): Wong
+ * vende el «Helado Kit Kat Triple Layers 900ml» con marca «Donofrio» y Plaza
+ * Vea el «Helado NESTLE Kit Kat Triple Layers Pote x 900ml» con «KIT KAT», y
+ * salía «no está en Plaza Vea». Todo lo que dice el nuestro está en el otro,
+ * el mismo tamaño, las mismas piezas y las mismas variantes (sabor incluido).
+ */
+export function mismoConOtraEtiqueta(nuestro: Producto, otro: Producto): boolean {
+  if (!nuestro.nombre || !otro.nombre || nuestro.unidadVenta === "kg" || otro.unidadVenta === "kg") return false;
+  const a = palabras(nuestro.nombre);
+  const b = palabras(otro.nombre);
+  if (a.size < 3) return false;
+  const ta = tamanoTotal(nuestro.nombre);
+  const tb = tamanoTotal(otro.nombre);
+  if (!ta || !tb || ta.unidad !== tb.unidad || Math.abs(ta.valor - tb.valor) > Math.max(2, ta.valor * 0.02)) return false;
+  if ((piezasDelEnvase(nuestro.nombre) ?? 1) !== (piezasDelEnvase(otro.nombre) ?? 1)) return false;
+  return cubre(a, b) === 1 && cubre(b, a) >= 0.6 && mismasVariantes(nuestro.nombre, otro.nombre);
+}
+
+/**
+ * Lo más cercano que hay allá cuando no se puede poner en la cuenta (Fiore,
+ * 2026-12-14: «si no hay pan francés no busca un sustituto para ofrecer»): el
+ * mismo tipo y las mismas variantes, aunque el tamaño no se pueda comparar
+ * (10 unidades contra una bolsa de 250 g). Se OFRECE, no se suma: la familia lo
+ * ve con su precio y decide.
+ */
+export function delMismoTipo(nuestro: Producto, otro: Producto): boolean {
+  if (!nuestro.nombre || !otro.nombre) return false;
+  const tipo = tipoDe(nuestro);
+  if (tipo.length === 0) return false;
+  const suyas = palabras(otro.nombre, otro.marca);
+  return tipo.every((w) => suyas.has(w)) && mismasVariantes(nuestro.nombre, otro.nombre);
+}
