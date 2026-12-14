@@ -1069,3 +1069,9 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 }
 /* Con las boletas abiertas, la barra de navegación no se monta encima. */
 body:has(.sc-boletas) .sc-p-nav, body:has(.sc-boletas) nav.sc-nav { display: none; }
+
+/* En la computadora, las boletas son la comparación: van debajo de tu lista,
+   a todo el ancho del marco (Fiore, 2026-12-14). */
+.sc-boletas-enlinea { padding: 32px 0 56px; border-top: 1.5px dashed #D6D3CB; margin-top: 8px; }
+.sc-boletas-enlinea .sc-boletas-cabeza, .sc-boletas-enlinea .sc-boletas-elegir { max-width: none; padding-left: 0; }
+.sc-boletas-enlinea .sc-boletas-grilla { justify-content: stretch; }

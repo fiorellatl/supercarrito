@@ -1277,8 +1277,8 @@ export function TottusCard({
     return (
       <div style={{ ...tarjeta(false), display: "flex", gap: 10, alignItems: "center" }}>
         <Punto on={false} />
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
-        <span style={{ ...lapiz, fontSize: 13 }}>no tiene {fuera.length} · solo para comparar</span>
+        <span style={{ flex: "1 0 auto", fontSize: 15, fontWeight: 700, color: color.tinta }}>Tottus</span>
+        <span style={{ ...lapiz, fontSize: 13, textAlign: "right" }}>no tiene {fuera.length} · solo para comparar</span>
       </div>
     );
 

@@ -58,18 +58,22 @@ export default function Boletas({
   hora,
   recomendada,
   actualizando,
+  enLinea,
   onCerrar,
   onCambiarTuyo,
   onOtraMarca,
 }: {
   actualizando?: boolean; // se está volviendo a preguntar a los supermercados
+  // En la computadora, la vista principal de la comparación (Fiore, 2026-12-14):
+  // en la página, debajo de tu lista, no encima.
+  enLinea?: boolean;
   onCambiarTuyo?: (clave: string) => void; // abre «¿Cuál?» de tu lista
   onOtraMarca?: (cadena: string, skuAca: string, eleccion: string) => void;
   recomendada?: string; // la que «Dónde te conviene» recomienda: lleva el botón lleno (uno solo)
   renglones: { clave: string; nombre: string }[];
   columnas: ColumnaBoleta[]; // la primera es la tuya; las otras, de la más barata a la más cara
   hora?: string;
-  onCerrar: () => void;
+  onCerrar?: () => void;
 }) {
   const [angosto, setAngosto] = useState(false);
   useEffect(() => {
@@ -118,20 +122,27 @@ export default function Boletas({
 
   // Escape cierra, como atrás.
   useEffect(() => {
+    if (enLinea || !onCerrar) return;
     const f = (e: KeyboardEvent) => e.key === "Escape" && onCerrar();
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
-  }, [onCerrar]);
+  }, [onCerrar, enLinea]);
 
   const n = renglones.length;
   const cuerpo = (
-    <div className="sc-boletas" role="dialog" aria-modal="true" aria-label="Las boletas lado a lado">
+    <div
+      className={enLinea ? "sc-boletas-enlinea" : "sc-boletas"}
+      {...(enLinea ? { role: "region" } : { role: "dialog", "aria-modal": true })}
+      aria-label="Las boletas lado a lado"
+    >
       <div className="sc-boletas-cabeza">
+        {!enLinea && (
         <button type="button" className="sc-boletas-volver" onClick={onCerrar} aria-label="Volver a tu lista">
           <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </button>
+        )}
         <div style={{ minWidth: 0 }}>
           <h2>Tu lista en {visibles.length} supermercados</h2>
           <p style={{ ...lapiz, margin: 0, fontSize: 14 }}>
@@ -379,6 +390,13 @@ export default function Boletas({
       <p style={{ ...lapiz, margin: "10px 0 0" }}>Me acuerdo de lo que elijas para la próxima.</p>
     </Hoja>
   );
+  if (enLinea)
+    return (
+      <>
+        {cuerpo}
+        {typeof document === "undefined" ? null : createPortal(hoja, document.body)}
+      </>
+    );
   return typeof document === "undefined"
     ? null
     : createPortal(
