@@ -501,6 +501,8 @@ export default function App() {
   const [envio, setEnvio] = useState<EstadoEnvio>({ tipo: "sin-distrito" });
   // Las boletas lado a lado (2026-12-14): se abren desde «Comparado con».
   const [verBoletas, setVerBoletas] = useState(false);
+  // Mientras se vuelve a comparar (cambió un producto), las boletas de antes siguen a la vista.
+  const boletasPrevias = useRef<ColumnaBoleta[]>([]);
   const [hojaPago, setHojaPago] = useState(false);
   // Una comparación por cada otra cadena, en el orden de lib/cadenas.ts.
   const [comparaciones, setComparaciones] = useState<{ id: string; estado: EstadoComparar }[]>([]);
@@ -2801,6 +2803,7 @@ export default function App() {
                     corto: v.nombre,
                     cuenta: `${formatearCantidad(v.cantidadQueCruza, v.unidad)}${v.precio != null ? ` × ${soles(v.precio)}${etiquetaUnitaria(v.unidad).replace(" c/u", "")}` : ""}`,
                     paga: v.subtotalQueCruza,
+                    cambiable: true,
                   },
                 ])
             ),
@@ -2825,13 +2828,23 @@ export default function App() {
                 .filter((v) => v.sku)
                 .map((v): [string, CeldaBoleta] => {
                   const x = e.porLinea![v.sku!];
-                  if (!x || x.falta) return [v.sku!, { corto: v.nombre, falta: x?.falta ?? "sin comparar" }];
+                  const om = e.otrasMarcas?.find((o) => o.sku === v.sku);
+                  const opciones = om?.opciones.map((o) => ({ sku: o.sku, nombre: o.nombre, precio: o.precio }));
+                  if (!x || x.falta)
+                    return [
+                      v.sku!,
+                      {
+                        corto: v.nombre,
+                        falta: x?.falta ?? "sin comparar",
+                        opciones: x?.sugerencia?.sku ? [{ sku: x.sugerencia.sku, nombre: x.sugerencia.nombre, precio: x.sugerencia.precio }] : undefined,
+                      },
+                    ];
                   const n = Number(x.cuantos);
                   const cuenta =
                     x.cuantos && Number.isFinite(n) && n > 0 && x.paga != null
                       ? `${n} × ${soles(Math.round((x.paga / n) * 100) / 100)}`
                       : x.cuantos;
-                  return [v.sku!, { corto: x.corto ?? v.nombre, cuenta, paga: x.paga, nota: x.cambio }];
+                  return [v.sku!, { corto: x.corto ?? v.nombre, cuenta, paga: x.paga, nota: x.cambio, opciones, elegida: om?.sku_alla, noComparable: x.noComparable }];
                 })
             );
             const faltan = Object.values(celdas).filter((x) => x.falta).length;
@@ -2855,6 +2868,11 @@ export default function App() {
           otrasCols.sort((a, b) => a.faltan - b.faltan || (a.total ?? 0) - (b.total ?? 0));
           return [tuyaCol, ...otrasCols];
         })();
+        if (comparando === 0 && columnasBoletas.length > 1) boletasPrevias.current = columnasBoletas;
+        const abrirBoletas = () => {
+          contar("vio_boletas");
+          setVerBoletas(true);
+        };
         // El botón para pedir, con la copia del enlace al lado: en Android la
         // app se come el enlace y la copia tiene que estar ANTES del salto.
         const pedir = (variante: "lleno" | "fantasma") =>
@@ -2905,6 +2923,7 @@ export default function App() {
                 if (estado.tipo === "listo")
                   actualizarMisPrefs((p) => elegirOtraMarca(p, cadenaDe(estado.destino.tienda.cadena).id, sku, eleccion));
               }}
+              onLadoALado={columnasBoletas.length > 1 ? abrirBoletas : undefined}
           />
         );
         const tuya = (
@@ -2939,7 +2958,14 @@ export default function App() {
             )}
             {(filas.length > 0 || comparando > 0 || sinComparar.length > 0) && (
               <div style={{ marginTop: 8 }}>
-                <Seccion>Comparado con</Seccion>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+                  <Seccion>Comparado con</Seccion>
+                  {columnasBoletas.length > 1 && (
+                    <button type="button" onClick={abrirBoletas} style={{ ...estiloEnlace, fontSize: 13, padding: "6px 0", minHeight: 36 }}>
+                      Ver lado a lado
+                    </button>
+                  )}
+                </div>
                 <div style={{ background: color.papel, borderRadius: 16, border: `1px solid ${color.renglon}`, padding: "0 16px", overflow: "hidden" }}>
                   <div style={{ marginTop: -1 }}>{filas.map((c) => otra(c.id, c.estado, "fila"))}</div>
                   {comparando > 0 && (
@@ -2953,18 +2979,21 @@ export default function App() {
                     </p>
                   )}
                 </div>
-                {columnasBoletas.length > 1 && (
-                  <button type="button" onClick={() => { contar("vio_boletas"); setVerBoletas(true); }} style={estiloEnlace}>
-                    Ver las boletas lado a lado
-                  </button>
-                )}
               </div>
             )}
-            {verBoletas && columnasBoletas.length > 1 && (
+            {verBoletas && (columnasBoletas.length > 1 || boletasPrevias.current.length > 1) && (
               <Boletas
+                actualizando={comparando > 0}
                 renglones={entrega.viajan.filter((v) => v.sku).map((v) => ({ clave: v.sku!, nombre: v.nombre }))}
-                columnas={columnasBoletas.map((c) => (c.tuya ? { ...c, accion: (lleno: boolean) => pedir(lleno ? "lleno" : "fantasma") } : c))}
+                columnas={(comparando > 0 && boletasPrevias.current.length > 1 ? boletasPrevias.current : columnasBoletas).map((c) =>
+                  c.tuya ? { ...c, accion: (lleno: boolean) => pedir(lleno ? "lleno" : "fantasma") } : c
+                )}
                 recomendada={mejor?.id ?? columnasBoletas[0].id}
+                onCambiarTuyo={(sku) => {
+                  const it = (items ?? []).find((i) => i.elegido?.sku === sku);
+                  if (it) setHoja({ tipo: "opciones", ingrediente: it.ingrediente });
+                }}
+                onOtraMarca={(cadena, skuAca, eleccion) => actualizarMisPrefs((p) => elegirOtraMarca(p, cadena, skuAca, eleccion))}
                 hora={horaPrecios ? hora(horaPrecios) : undefined}
                 onCerrar={() => volverAtras(() => setVerBoletas(false))}
               />

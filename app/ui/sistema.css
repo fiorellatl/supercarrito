@@ -1014,7 +1014,7 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 /* Las boletas lado a lado (2026-12-14). Cada supermercado es una boleta; los
    renglones comparten altura entre boletas (subgrid), así cada producto queda
    a la misma altura y se lee de izquierda a derecha. */
-.sc-boletas { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--fondo, #F2F2EE); padding: 24px 32px 48px; }
+.sc-boletas { position: fixed; inset: 0; z-index: 38; overflow-y: auto; background: var(--fondo, #F2F2EE); padding: 24px 32px 48px; }
 .sc-boletas-cabeza { display: flex; align-items: center; gap: 14px; max-width: 1060px; margin: 0 auto; }
 .sc-boletas-cabeza h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #141414; }
 .sc-boletas-volver { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E2E1DB; background: #fff; color: #141414; cursor: pointer; display: grid; place-items: center; padding: 0; }
@@ -1041,6 +1041,14 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
 .sc-boleta-cuenta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; color: #5F5B55; font-variant-numeric: tabular-nums; }
 .sc-boleta-cuenta b { font-size: 14px; font-weight: 600; color: #141414; white-space: nowrap; }
 .sc-boleta-falta .sc-boleta-nombre { color: #6B675F; }
+.sc-boleta-toca { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: space-between; gap: 4px; padding: 9px 0; border-bottom: 1px dashed #E2E1DB; min-width: 0; }
+.sc-boleta-toca:hover .sc-boleta-nombre { text-decoration: underline; text-underline-offset: 3px; }
+.sc-boleta-toca:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+.sc-boleta-sugerencia { font-size: 12.5px; color: #141414; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.sc-boleta-opcion { all: unset; box-sizing: border-box; width: 100%; display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #E2E1DB; cursor: pointer; font-size: 15px; color: #141414; }
+.sc-boleta-opcion small { display: block; font-size: 13px; color: #5F5B55; }
+.sc-boleta-radio { flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 2px solid #141414; }
+.sc-boleta-radio[data-on] { background: #141414; }
 .sc-boleta-pie { padding-top: 10px; }
 .sc-boleta-suma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; color: #3D3A36; font-variant-numeric: tabular-nums; }
 .sc-boleta-suma b { font-weight: 500; text-align: right; white-space: nowrap; }
@@ -1059,3 +1067,5 @@ html.sc-vt-pestana::view-transition-new(root) { animation: sc-vt-entra 150ms eas
   .sc-boleta-suma .sc-boleta-total { font-size: 16px; }
   .sc-boleta-pie .sc-boton, .sc-boleta-pie button { font-size: 14px !important; padding: 10px 8px !important; min-height: 48px !important; }
 }
+/* Con las boletas abiertas, la barra de navegación no se monta encima. */
+body:has(.sc-boletas) .sc-p-nav, body:has(.sc-boletas) nav.sc-nav { display: none; }
